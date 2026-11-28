@@ -83,6 +83,8 @@ export const VIDEOS: Record<string, string> = {
   rwa2: "video/rwa2.mp4", // RWA 엣지 AI 데이터센터 — 서버실 점검(반복용 이음 처리)
   rwa1: "video/rwa1.mp4", // RWA 부동산 개발 — 크레인·차량 움직임(반복용 이음 처리)
   ma: "video/ma.mp4",
+  case1: "video/case1.mp4", // 사례 카드 — 오피스 리모델링(제미나이, 반복 이음)
+  case3: "video/case3.mp4", // 사례 카드 — 호텔 로비(제미나이, 반복 이음)
   ceo2: "video/ceo2.mp4", // 대표 인사말 — 창가 반복 영상(제미나이, 이음 처리)
 };
 
