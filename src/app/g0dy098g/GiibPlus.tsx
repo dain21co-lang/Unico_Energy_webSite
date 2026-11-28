@@ -8,7 +8,7 @@ import { LangCtx, useLang, pick, CO_EN, PROCESS_EN, PRINCIPLES_EN, RECORD_STATS_
 import type { Lang } from "./i18n";
 import GiibLogo, { GiibMini } from "./GiibLogo";
 import DeckViewer from "./DeckViewer";
-import { CityModelReveal, CloserLook, PlayToggle, useAutoPlay } from "./GiibCinema";
+import { CityModelReveal, CloserLook } from "./GiibCinema";
 
 /*
  * 벤치마킹: BlackRock(흑백 타이포·여백) · Brookfield(큰 사진 + 사진 아래 문장) · Macquarie(사업부 목록)
@@ -872,22 +872,16 @@ function CompanyDirectory() {
   );
 }
 
-const CAT: Record<string, string> = {
-  "https://daeyang-metal-sample.vercel.app": "co", "https://gblabs.co.kr": "health", "/": "infra", "/seobu/m": "re", "/sinchon/orbit-care": "health",
-  "/gasan/m4r9": "re", "/sinchon": "re", "/jeongseon": "re", "/pqw8nt7": "co", "https://www.gblabs.co.kr/ko/k-beauty-europa": "co", "/oksu": "infra",
-  "/r4d7k2xq": "infra", "https://www.gblabs.co.kr/ko/murua-korea": "infra", "/xxrhbd2": "co", "/thek": "re", "/daonvill": "re",
-};
-const CATS: [string, string, string][] = [["all", "전체", "All"], ["re", "부동산", "Real estate"], ["health", "헬스케어", "Healthcare"], ["infra", "산업·인프라", "Industry"], ["co", "기업", "Companies"]];
-
 function ProjectShowcase() {
   const lang = useLang();
   const video = useRef<HTMLVideoElement>(null);
-  const feat = useRef<HTMLVideoElement>(null);
-  useAutoPlay(video);
-  useAutoPlay(feat);
-  const [cat, setCat] = useState("all");
-  const gridTop = useRef<HTMLDivElement>(null);
-  const list = PROJECT_LINKS.filter((p) => cat === "all" || CAT[p[4]] === cat);
+  const inView = useInView(video);
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    if (inView) element.play().catch(() => {});
+    else element.pause();
+  }, [inView]);
   return (
     <section id="work" style={{ background: "var(--gi-ink)", color: "#fff" }}>
       <div className="relative flex aspect-[16/9] items-end overflow-hidden px-5 pb-6">
@@ -900,50 +894,23 @@ function ProjectShowcase() {
           </h2>
         </div>
       </div>
-      {/* 대표 사례: 큰 화면 */}
-      <div className="px-4 pt-6">
-        <div className="gi-en text-[10.5px] font-bold tracking-[0.2em] text-[#ead2a2]">FEATURED</div>
-        <div className="relative mt-2 aspect-[4/5] overflow-hidden rounded-[10px]">
-          <video ref={feat} src="/g0dy098g/video/daonvill-orbit.mp4" poster="/g0dy098g/video/daonvill-orbit-poster.webp" muted loop playsInline preload="metadata" aria-label={pick(lang, "다온빌 외관 드론 영상 (AI 영상 예시)", "Daonvill drone video (AI example)")} className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-          <span className="absolute right-3 top-3 rounded-sm bg-black/50 px-2 py-1 text-[10px]">{pick(lang, "AI 영상 · 예시", "AI video · example")}</span>
-          <div className="absolute inset-x-0 bottom-0 p-4">
-            <div className="text-[11px] font-bold text-[#ead2a2]">{pick(lang, "부동산 · 신축 임대", "Real estate · rentals")}</div>
-            <div className="mt-1 text-[24px] font-extrabold leading-tight">{pick(lang, "화성 무송 다온빌", "Daonvill Musong")}</div>
-            <div className="mt-3 flex items-center gap-2.5">
-              <span onClick={() => { if (feat.current) feat.current.dataset.user = "1"; }}><PlayToggle video={feat} /></span>
-              <a href="/daonvill" className="flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-bold" style={{ background: "#ead2a2", color: "#1c2414" }}>{pick(lang, "사이트 보기", "Open site")} →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      {/* 분류 */}
-      <div ref={gridTop} />
-      <div className="sticky top-[56px] z-10 mt-6 flex gap-2 overflow-x-auto px-4 py-2.5" style={{ background: "var(--gi-ink)", scrollbarWidth: "none" }}>
-        {CATS.map(([k, ko, en]) => (
-          <button key={k} type="button" onClick={() => { setCat(k); const el = gridTop.current; if (el && el.getBoundingClientRect().top < 0) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 60, behavior: "smooth" }); }} className="shrink-0 rounded-full border px-3.5 py-2 text-[12.5px] font-bold transition-colors" style={cat === k ? { background: "#ead2a2", borderColor: "#ead2a2", color: "#1c2414" } : { borderColor: "rgba(255,255,255,.3)", color: "rgba(255,255,255,.85)" }}>
-            {pick(lang, ko, en)} <span className="opacity-60">{k === "all" ? PROJECT_LINKS.length : PROJECT_LINKS.filter((p) => CAT[p[4]] === k).length}</span>
-          </button>
-        ))}
-      </div>
-      <div className="px-4 pt-3 pb-9">
-        <motion.ul layout className="grid grid-cols-2 gap-x-3 gap-y-6">
-          {list.map(([ko, en, detailKo, detailEn, href, image, englishHref]) => (
-            <motion.li layout key={href} className="min-w-0" initial={{ y: 16 }} animate={{ y: 0 }} transition={{ duration: 0.45, ease: EASE }}>
-              <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="group block focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={`${pick(lang, ko, en)} · ${pick(lang, detailKo, detailEn)}`}>
-                <span className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[8px] bg-[#36452a]">
-                  {image ? <img src={image === "gblabs" ? "/gasan/m4r9/gblabs-logo-dark.png" : `/g0dy098g/work/${image}.webp`} alt="" loading="lazy" className={image === "gblabs" ? "h-full w-full bg-[#eeeee7] object-contain p-4" : "h-full w-full object-cover object-top transition-transform duration-700 group-active:scale-105"} /> : <span aria-hidden="true" className="px-2 text-center text-[13px] font-bold tracking-wider text-[#ead2a2]">{englishHref ? <>DAEYANG<br />METAL</> : en}</span>}
+      <div className="px-3 pt-4 pb-9">
+        <ul className="grid grid-cols-4 gap-x-2 gap-y-4">
+          {PROJECT_LINKS.map(([ko, en, detailKo, detailEn, href, image, englishHref]) => (
+            <li key={href} className="min-w-0">
+              <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="block focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={`${pick(lang, ko, en)} · ${pick(lang, detailKo, detailEn)}`}>
+                <span className="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-sm bg-[#36452a]">
+                  {image ? <img src={image === "gblabs" ? "/gasan/m4r9/gblabs-logo-dark.png" : `/g0dy098g/work/${image}.webp`} alt="" loading="lazy" className={image === "gblabs" ? "h-full w-full bg-[#eeeee7] object-contain p-2" : "h-full w-full object-cover object-top"} /> : <span aria-hidden="true" className="px-1 text-center text-[10px] font-bold tracking-wider text-[#ead2a2]">{englishHref ? <>DAEYANG<br />METAL</> : en}</span>}
                 </span>
-                <span className="mt-2.5 block break-words text-[14px] font-bold leading-snug">{pick(lang, ko, en)}</span>
-                <span className="mt-0.5 block text-[11.5px] text-white/60">{pick(lang, detailKo, detailEn)}</span>
+                <span className="mt-2 block break-words text-[11px] font-semibold leading-snug">{pick(lang, ko, en)}</span>
               </a>
-              {englishHref && <div className="mt-1 flex flex-wrap gap-x-3 text-[11px] text-[#ead2a2]">
+              {englishHref && <div className="mt-1 flex flex-wrap gap-x-2 text-[10px] text-[#ead2a2]">
                 <a href={href} target="_blank" rel="noopener" className="py-1" aria-label="대양금속 한국어">KO ↗</a>
                 <a href={englishHref} target="_blank" rel="noopener" className="py-1" aria-label="Daeyang Metal English">EN ↗</a>
               </div>}
-            </motion.li>
+            </li>
           ))}
-        </motion.ul>
+        </ul>
         <CompanyDirectory />
       </div>
     </section>
