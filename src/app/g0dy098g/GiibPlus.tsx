@@ -931,16 +931,16 @@ function AssetTransitionVideo() {
   }, [inView, reduceMotion]);
 
   return (
-    <div className="px-4 pt-6" style={{ background: "#1c2414" }}>
+    <div style={{ background: "#1c2414" }}>
       <video
         ref={video}
         src="/g0dy098g/video/rwa-transition.mp4"
         aria-label={pick(lang, "실물자산 섹션 전환 영상", "Real-world assets transition video")}
-        className="mx-auto block aspect-[714/1280] w-full max-w-[280px] rounded-lg bg-black object-contain"
+        className="pointer-events-none block aspect-[714/1280] w-full bg-black object-cover"
         muted
         loop
         playsInline
-        controls
+        disablePictureInPicture
         preload="metadata"
       />
     </div>
