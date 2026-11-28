@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLang, pick } from "./i18n";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -33,61 +33,32 @@ function PlayToggle({ video, light = true }: { video: React.RefObject<HTMLVideoE
   );
 }
 
-/**
- * 도시 → 현장: 스크롤하면 서울 전경 위로 둥근 창이 열리며
- * 대표 프로젝트(다온빌) 드론 영상으로 들어간다.
- */
-export function CityToSite({ onAll }: { onAll: () => void }) {
+/** 서울 야경에서 도시 모형으로 이어지는 첫 스크롤. */
+export function CityModelReveal({ onAll }: { onAll: () => void }) {
   const lang = useLang();
   const ref = useRef<HTMLElement>(null);
-  const vid = useRef<HTMLVideoElement>(null);
+  const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const cityScale = useTransform(scrollYProgress, [0, 0.6], [1, 1.35]);
-  const r = useTransform(scrollYProgress, [0.12, 0.62], [0, 120]);
-  const clip = useTransform(r, (v) => `circle(${v}% at 50% 56%)`);
-  const ring = useTransform(r, (v) => `${Math.min(v, 100) * 0.9}vmax`);
-  const t1y = useTransform(scrollYProgress, [0.1, 0.3], ["0%", "-140%"]);
-  const t2y = useTransform(scrollYProgress, [0.58, 0.78], ["120%", "0%"]);
-  const [showUi, setShowUi] = useState(false);
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setShowUi(v > 0.6);
-    const el = vid.current;
-    if (el && v > 0.1 && el.paused && !el.dataset.user) el.play().catch(() => {});
-  });
+  const cityScale = useTransform(scrollYProgress, [0, 0.65], [1, 1.12]);
+  const clip = useTransform(scrollYProgress, [0.08, 0.8], ["circle(0% at 58% 54%)", "circle(100% at 58% 54%)"]);
+  const modelScale = useTransform(scrollYProgress, [0.08, 0.8], [1.06, 1]);
+
   return (
-    <section ref={ref} className="relative h-[260svh]" style={{ background: "#11150c" }}>
-      <div className="sticky top-[56px] h-[calc(100svh-56px)] overflow-hidden">
-        {/* 도시 */}
-        <motion.img src="/g0dy098g/city.webp" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" style={{ scale: cityScale, transformOrigin: "50% 56%" }} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(17,21,12,.55), rgba(17,21,12,.15) 40%, rgba(17,21,12,.6))" }} />
-        <div className="absolute inset-x-0 top-[14%] overflow-hidden px-6 text-white">
-          <motion.div style={{ y: t1y }}>
-            <div className="gi-en text-[11px] font-bold tracking-[0.2em]" style={{ color: "var(--gi-sand)" }}>FROM CITY TO SITE</div>
-            <h2 className="mt-3 text-[30px] font-extrabold leading-[1.25] tracking-[-0.02em]">{pick(lang, "도시에서,", "From the city,")}<br />{pick(lang, "현장으로.", "into the site.")}</h2>
-            <p className="mt-3 text-[13.5px] text-white/75">{pick(lang, "스크롤하면 진행 중인 프로젝트 한 곳으로 들어갑니다", "Scroll to step into a live project")}</p>
-          </motion.div>
-        </div>
-        {/* 금빛 링 */}
-        <motion.div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 rounded-full border" style={{ width: ring, height: ring, borderColor: "rgba(234,210,162,.75)", boxShadow: "0 0 40px rgba(234,210,162,.35)" }} />
-        {/* 현장 영상: 원형 창으로 열림 */}
-        <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
-          <video ref={vid} src="/g0dy098g/video/daonvill-orbit.mp4" poster="/g0dy098g/video/daonvill-orbit-poster.webp" muted loop playsInline preload="metadata" aria-label={pick(lang, "대표 프로젝트 화성 무송 다온빌 외관 드론 영상 (AI 영상 예시)", "Featured project drone video (AI example)")} className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,0) 45%, rgba(0,0,0,.7))" }} />
+    <section ref={ref} className={reducedMotion ? "relative" : "relative h-[165svh]"} aria-label={pick(lang, "한강과 서울 도시 모형", "Han River and Seoul scale model")}>
+      <div className={`h-[calc(100svh-56px)] overflow-hidden bg-[#101d31] ${reducedMotion ? "relative" : "sticky top-[56px]"}`}>
+        {!reducedMotion && (
+          <motion.img src="/g0dy098g/city.webp" alt="" className="absolute inset-0 h-full w-full object-cover" style={{ scale: cityScale, transformOrigin: "58% 54%" }} />
+        )}
+        <motion.div className="absolute inset-0" style={reducedMotion ? undefined : { clipPath: clip, scale: modelScale }}>
+          <picture>
+            <source media="(min-aspect-ratio: 5/4) and (min-width: 768px)" srcSet="/g0dy098g/city-model-wide.webp" />
+            <img src="/g0dy098g/city-model.webp" alt="" className="h-full w-full object-cover" decoding="async" />
+          </picture>
         </motion.div>
-        {/* 현장 캡션 + 조작 */}
-        <div className="absolute inset-x-0 bottom-0 overflow-hidden px-5 pb-7 text-white">
-          <motion.div style={{ y: t2y }}>
-            <div className="gi-en text-[11px] font-bold tracking-[0.2em]" style={{ color: "var(--gi-sand)" }}>FEATURED PROJECT</div>
-            <h3 className="mt-2 text-[26px] font-extrabold leading-tight">{pick(lang, "화성 무송 다온빌", "Daonvill Musong")}</h3>
-            <p className="mt-1 text-[13px] text-white/80">{pick(lang, "2025 신축 · 원룸·투룸 임대 · 리모델링 시뮬레이션", "2025 new build · rentals · remodel simulation")}</p>
-            <div className="mt-4 flex items-center gap-2.5" style={{ pointerEvents: showUi ? "auto" : "none" }}>
-              <span onClick={() => { if (vid.current) vid.current.dataset.user = "1"; }}><PlayToggle video={vid} /></span>
-              <a href="/daonvill" className="flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-bold" style={{ background: "var(--gi-sand)", color: "#1c2414" }}>{pick(lang, "현장 둘러보기", "Visit site")} →</a>
-              <button type="button" onClick={onAll} className="flex h-11 items-center rounded-full border px-4 text-[13.5px] font-bold" style={{ borderColor: "rgba(255,255,255,.7)" }}>{pick(lang, "전체 프로젝트", "All projects")}</button>
-            </div>
-            <div className="mt-3 text-[10.5px] text-white/55">{pick(lang, "AI 영상 · 예시", "AI video · example")}</div>
-          </motion.div>
-        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#101924]/85 to-transparent" />
+        <button type="button" onClick={onAll} className="absolute bottom-7 left-5 min-h-11 rounded-full border border-white/70 bg-[#101924]/80 px-5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4">
+          {pick(lang, "전체 프로젝트 보기", "View all projects")} →
+        </button>
       </div>
     </section>
   );
