@@ -75,17 +75,26 @@ const STEPS = [
 ];
 export function CloserLook() {
   const lang = useLang();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const vid = useRef<HTMLVideoElement>(null);
   const [step, setStep] = useState(0);
-  useMotionValueEvent(scrollYProgress, "change", (v) => setStep(Math.min(2, Math.max(0, Math.floor(v * 3.2)))));
-  const bar = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const inView = useInView(vid, { amount: 0.4 });
+  useEffect(() => {
+    const v = vid.current;
+    if (!v) return;
+    if (inView) v.play().catch(() => {}); else v.pause();
+  }, [inView]);
+  useEffect(() => {
+    const v = vid.current;
+    if (!v) return;
+    const on = () => { const t = v.currentTime; setStep(t < 3.4 ? 0 : t < 6.2 ? 1 : 2); };
+    v.addEventListener("timeupdate", on);
+    return () => v.removeEventListener("timeupdate", on);
+  }, []);
   return (
-    <section ref={ref} className="relative h-[300svh]" style={{ background: "#f4f1ea" }}>
-      <div className="sticky top-[56px] flex h-[calc(100svh-56px)] flex-col overflow-hidden px-5 pt-7 pb-6">
+    <section className="relative" style={{ background: "#f4f1ea" }}>
+      <div className="px-5 pt-12 pb-5">
         <div className="gi-en text-[11px] font-bold tracking-[0.2em]" style={{ color: "var(--gi-copper)" }}>TAKE A CLOSER LOOK</div>
         <h2 className="mt-2 text-[24px] font-extrabold leading-tight" style={{ color: "var(--gi-black)" }}>{pick(lang, "자산에서 기업까지, 한 걸음씩", "From asset to company, step by step")}</h2>
-        {/* 진행 표시 */}
         <div className="mt-4 flex gap-1.5">
           {STEPS.map((s, i) => (
             <div key={i} className="h-[3px] flex-1 overflow-hidden rounded-full" style={{ background: "rgba(28,36,20,.15)" }}>
@@ -93,30 +102,22 @@ export function CloserLook() {
             </div>
           ))}
         </div>
-        {/* 이미지: 단계마다 아래에서 위로 덮으며 교체 */}
-        <div className="relative mt-4 min-h-0 flex-1 overflow-hidden rounded-[10px]" style={{ background: "#1c2414" }}>
-          {STEPS.map((s, i) => (
-            <motion.div key={i} className="absolute inset-0" initial={false} animate={{ clipPath: step >= i ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)" }} transition={{ duration: 0.9, ease: EASE }}>
-              <motion.img src={s.img} alt="" aria-hidden="true" className="h-full w-full object-cover" initial={false} animate={{ scale: step === i ? 1.08 : 1 }} transition={{ duration: 6, ease: "linear" }} />
-              <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.65))" }} />
-            </motion.div>
-          ))}
-          <div className="absolute left-4 top-4 rounded-full px-3 py-1.5 text-[11px] font-bold" style={{ background: "rgba(255,255,255,.9)", color: "#1c2414" }}>0{step + 1} / 03</div>
-        </div>
-        {/* 문장 */}
-        <div className="relative mt-4 h-[118px] overflow-hidden">
+      </div>
+      <div className="relative">
+        <video ref={vid} src="/g0dy098g/video/asset-to-company.mp4" poster="/g0dy098g/video/asset-to-company-poster.webp" muted loop playsInline disablePictureInPicture preload="metadata" aria-label={pick(lang, "실물자산 현장에서 거래 구조를 거쳐 상장사 계약까지 이어지는 영상 (AI 영상 예시)", "From asset site to deal structure to listed-company signing (AI video example)")} className="pointer-events-none block aspect-[9/16] w-full bg-black object-cover" />
+        <div className="absolute left-4 top-4 rounded-full px-3 py-1.5 text-[11px] font-bold" style={{ background: "rgba(255,255,255,.9)", color: "#1c2414" }}>0{step + 1} / 03</div>
+        <div className="absolute inset-x-0 bottom-0 h-[150px] overflow-hidden px-5 pb-6" style={{ background: "linear-gradient(transparent, rgba(0,0,0,.72) 45%)" }}>
           {STEPS.map((s, i) => {
             const [k, h, d] = lang === "en" ? s.en : s.ko;
             return (
-              <motion.div key={i} className="absolute inset-0" initial={false} animate={{ y: step === i ? "0%" : step > i ? "-110%" : "110%" }} transition={{ duration: 0.7, ease: EASE }}>
-                <div className="text-[12px] font-bold" style={{ color: "var(--gi-copper)" }}>{k}</div>
-                <div className="mt-1 text-[21px] font-extrabold" style={{ color: "var(--gi-black)" }}>{h}</div>
-                <p className="mt-1.5 text-[13.5px] leading-[1.65]" style={{ color: "var(--gi-sub)" }}>{d}</p>
+              <motion.div key={i} className="absolute inset-x-5 bottom-6 text-white" initial={false} animate={{ y: step === i ? "0%" : step > i ? "-160%" : "160%" }} transition={{ duration: 0.7, ease: EASE }}>
+                <div className="text-[12px] font-bold" style={{ color: "var(--gi-sand)" }}>{k}</div>
+                <div className="mt-1 text-[21px] font-extrabold">{h}</div>
+                <p className="mt-1 text-[13px] leading-[1.6] text-white/80">{d}</p>
               </motion.div>
             );
           })}
         </div>
-        <motion.div aria-hidden="true" className="absolute bottom-0 left-0 h-[2px] w-full origin-left" style={{ scaleX: bar, background: "var(--gi-copper)" }} />
       </div>
     </section>
   );
