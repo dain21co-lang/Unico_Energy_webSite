@@ -917,6 +917,36 @@ function ProjectShowcase() {
   );
 }
 
+function AssetTransitionVideo() {
+  const lang = useLang();
+  const video = useRef<HTMLVideoElement>(null);
+  const inView = useInView(video, { amount: 0.5 });
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    if (inView && !reduceMotion) element.play().catch(() => {});
+    else element.pause();
+  }, [inView, reduceMotion]);
+
+  return (
+    <div className="px-4 pt-6" style={{ background: "#1c2414" }}>
+      <video
+        ref={video}
+        src="/g0dy098g/video/rwa-transition.mp4"
+        aria-label={pick(lang, "실물자산 섹션 전환 영상", "Real-world assets transition video")}
+        className="mx-auto block aspect-[714/1280] w-full max-w-[280px] rounded-lg bg-black object-contain"
+        muted
+        loop
+        playsInline
+        controls
+        preload="metadata"
+      />
+    </div>
+  );
+}
+
 const FEE_STEPS = [
   { ko: "무료 진단", en: "Free diagnosis", c: "#3cc3a8" },
   { ko: "실비 견적", en: "Cost estimate", c: "#9fc46a" },
@@ -1243,6 +1273,7 @@ export default function GiibPlus() {
         <ListedMA />
         <Solutions />
         <ProjectShowcase />
+        <AssetTransitionVideo />
         <Rwa />
 
         {/* 투자 접근 — 번호 목록 */}
