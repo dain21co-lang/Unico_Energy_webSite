@@ -8,7 +8,7 @@ import { LangCtx, useLang, pick, CO_EN, PROCESS_EN, PRINCIPLES_EN, RECORD_STATS_
 import type { Lang } from "./i18n";
 import GiibLogo, { GiibMini } from "./GiibLogo";
 import DeckViewer from "./DeckViewer";
-import { CityModelReveal } from "./GiibCinema";
+import { CityModelReveal, CloserLook } from "./GiibCinema";
 
 /*
  * 벤치마킹: BlackRock(흑백 타이포·여백) · Brookfield(큰 사진 + 사진 아래 문장) · Macquarie(사업부 목록)
@@ -1268,6 +1268,7 @@ export default function GiibPlus() {
         <Film />
         <VisionRoadmap />
 
+        <CloserLook />
         <Pillars onGo={go} />
         <ListedMA />
         <Solutions />
