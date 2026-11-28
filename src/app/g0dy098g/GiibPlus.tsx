@@ -917,7 +917,7 @@ function ProjectShowcase() {
   );
 }
 
-function AssetTransitionVideo() {
+function AssetTransitionVideo({ src = "/g0dy098g/video/rwa-transition.mp4", ko = "실물자산 섹션 전환 영상", en = "Real-world assets transition video", ratio = "aspect-[714/1280]" }: { src?: string; ko?: string; en?: string; ratio?: string }) {
   const lang = useLang();
   const video = useRef<HTMLVideoElement>(null);
   const inView = useInView(video, { amount: 0.5 });
@@ -934,9 +934,9 @@ function AssetTransitionVideo() {
     <div style={{ background: "#1c2414" }}>
       <video
         ref={video}
-        src="/g0dy098g/video/rwa-transition.mp4"
-        aria-label={pick(lang, "실물자산 섹션 전환 영상", "Real-world assets transition video")}
-        className="pointer-events-none block aspect-[714/1280] w-full bg-black object-cover"
+        src={src}
+        aria-label={pick(lang, ko, en)}
+        className={`pointer-events-none block ${ratio} w-full bg-black object-cover`}
         muted
         loop
         playsInline
@@ -1275,6 +1275,7 @@ export default function GiibPlus() {
         <ProjectShowcase />
         <AssetTransitionVideo />
         <Rwa />
+        <AssetTransitionVideo src="/g0dy098g/video/asset-cube.mp4" ko="실물자산이 투자 단위로 바뀌는 과정을 표현한 영상" en="Video: real assets turning into investable units" ratio="aspect-[9/16]" />
 
         {/* 투자 접근 — 번호 목록 */}
         <section id="approach" className="px-5 pt-14 pb-14">
