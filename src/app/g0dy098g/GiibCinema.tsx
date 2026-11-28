@@ -71,7 +71,7 @@ export function CityModelReveal({ onAll }: { onAll: () => void }) {
 const STEPS = [
   { img: "/g0dy098g/develop.webp", ko: ["실물자산", "현장에서 시작합니다", "부동산 개발 · 엣지 AI 데이터센터 · NPL. 등기부와 현장을 먼저 확인합니다."], en: ["Real assets", "It starts on site", "Real estate, edge AI data centers, NPL — registry and site checked first."] },
   { img: "/g0dy098g/dealroom.webp", ko: ["거래 구조", "구조로 지킵니다", "SPV · 트랜치 · 메자닌. 자산을 투자 단위로 나누고 위험을 계약에 담습니다."], en: ["Deal structure", "Protected by structure", "SPV, tranches, mezzanine — assets become investable units."] },
-  { img: "/g0dy098g/ma.webp", ko: ["기업", "상장사와 잇습니다", "경영권 거래 · 유상증자 · 신사업 편입. 자산이 기업의 성장 스토리가 됩니다."], en: ["Companies", "Linked to listed firms", "Control deals, rights offerings, new-business transfers."] },
+  { img: "/g0dy098g/closer-company.webp", ko: ["기업", "상장사와 잇습니다", "경영권 거래 · 유상증자 · 신사업 편입. 자산이 기업의 성장 스토리가 됩니다."], en: ["Companies", "Linked to listed firms", "Control deals, rights offerings, new-business transfers."] },
 ];
 export function CloserLook() {
   const lang = useLang();
