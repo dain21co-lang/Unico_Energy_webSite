@@ -1598,10 +1598,6 @@ export default function GiibPlus() {
 
         {/* 푸터 */}
         <footer className="relative isolate overflow-hidden px-5 pb-0" style={{ background: "#141c10", color: "#abb59e" }}>
-          <div data-footer-favorite className="relative -mx-5 aspect-video overflow-hidden bg-[#101924]">
-            <img src="/g0dy098g/video/film-poster.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
-            <video src="/g0dy098g/video/film.mp4" poster="/g0dy098g/video/film-poster.webp" autoPlay muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
-          </div>
           <div data-footer-city-layer className="relative isolate">
             <div aria-hidden="true" className="pointer-events-none absolute -inset-x-5 top-0 -z-10 h-[720px] overflow-hidden">
               <img src="/g0dy098g/city-model.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_62%]" />
@@ -1622,7 +1618,11 @@ export default function GiibPlus() {
                 />
               </motion.div>
             </div>
-            <div className="flex min-h-[145px] flex-col items-start justify-end pb-6">
+            <div className="relative isolate flex min-h-[145px] flex-col items-start justify-end pb-6">
+              <div data-footer-favorite className="pointer-events-none absolute -inset-x-5 inset-y-0 -z-10 overflow-hidden bg-[#101924]">
+                <img src="/g0dy098g/video/film-poster.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+                <video src="/g0dy098g/video/film.mp4" poster="/g0dy098g/video/film-poster.webp" autoPlay muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
+              </div>
               <div className="rounded-2xl border border-white/15 bg-[#141c10]/75 px-4 py-3">
                 <Logo dark size={42} />
                 <div className="mt-4"><LangSwitch lang={lang} set={setLang} dark /></div>
