@@ -666,9 +666,9 @@ function Pillars({ onGo }: { onGo: (id: string) => void }) {
     if (!play) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) setStep((current) => (current + 1) % CLOSE_FLOW.length);
-    }, 3000);
+    }, step === 0 ? 2000 : 3000);
     return () => window.clearInterval(timer);
-  }, [play]);
+  }, [play, step]);
   return (
     <section id="business" className="px-5 pt-16 pb-16" style={{ background: "var(--gi-paper)" }}>
       <Kicker>HOW WE WORK</Kicker>
