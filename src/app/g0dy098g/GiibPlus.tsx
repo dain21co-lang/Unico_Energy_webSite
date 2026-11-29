@@ -1450,6 +1450,20 @@ export default function GiibPlus() {
             <img src="/g0dy098g/city-model.webp" alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 63%" }} />
             <video src="/g0dy098g/video/footer-city.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" style={{ objectPosition: "50% 63%" }} />
             <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(17,24,13,.60), rgba(17,24,13,.28) 40%, #141c10 98%)" }} />
+            <motion.div
+              data-footer-light
+              className="absolute inset-x-0 top-[110px] h-[270px] overflow-hidden motion-reduce:hidden"
+              initial="rest"
+              whileInView="sweep"
+              viewport={{ amount: 0.2 }}
+            >
+              <motion.div
+                className="absolute inset-y-0 left-0 w-[48%]"
+                style={{ background: "linear-gradient(108deg, transparent 10%, rgba(255,193,99,.24) 42%, rgba(255,221,152,.65) 51%, rgba(255,193,99,.20) 62%, transparent 88%)", mixBlendMode: "screen", filter: "blur(8px)", maskImage: "linear-gradient(transparent, black 30%, black 68%, transparent)" }}
+                variants={{ rest: { x: "-110%" }, sweep: { x: ["-110%", "225%", "225%"] } }}
+                transition={{ duration: 5.8, times: [0, 0.76, 1], ease: "easeInOut", repeat: Infinity }}
+              />
+            </motion.div>
           </div>
           <div className="flex min-h-[235px] flex-col items-start justify-end pb-6">
             <div className="rounded-2xl border border-white/15 bg-[#141c10]/75 px-4 py-3">
