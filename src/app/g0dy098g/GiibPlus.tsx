@@ -960,7 +960,7 @@ function VisionRoadmap() {
         <Lift delay={0.08}><span style={{ color: "var(--gi-copper)" }}>{lang === "en" ? "a platform for asset value." : "자산가치를 키우는 플랫폼."}</span></Lift>
       </h2>
       <p className="mt-5 max-w-[34ch] text-[14.5px] leading-[1.8]" style={{ color: "var(--gi-sub)" }}>{pick(lang, "부동산의 실물 가치와 금융의 구조화 역량을 하나로 묶어, 자산이 더 높은 가치로 거래되고 운용되도록 설계합니다.", "We combine the physical value of real estate with financial structuring, so assets trade and are managed at higher value.")}</p>
-      <div className="mt-7 overflow-hidden rounded-lg"><AssetTransitionVideo src="/g0dy098g/video/vision-field.mp4" ko="도면을 들고 현장을 살피는 모습" en="Reviewing plans on site" ratio="aspect-[16/9]" /></div>
+      <div className="mt-7 overflow-hidden rounded-lg"><AssetTransitionVideo src="/g0dy098g/video/roadmap-city.mp4" ko="금빛으로 연결되는 서울 도시 모형" en="Gold routes connecting a Seoul scale model" ratio="aspect-[16/9]" /></div>
       <div className="mt-8 grid grid-cols-3 gap-2">
         {[[pick(lang, "실물자산", "Real assets"), "#9fc46a"], [pick(lang, "금융 구조화", "Structuring"), "#5b9cf0"], [pick(lang, "가치 증대", "Value up"), "var(--gi-copper)"]].map(([t, c], i) => (
           <Rise key={t} delay={i * 0.08}>
