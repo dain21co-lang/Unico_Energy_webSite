@@ -484,6 +484,17 @@ function SolIcon({ i, c }: { i: number; c: string }) {
 const SOLUTION_VISUALS = ["ma", "case4", "advisory", "rwa3"] as const;
 const SOLUTION_FILMS = ["transactions", "restructuring", "ir", "valuation-review"] as const;
 
+const PROJECT_DOCUMENTS: Array<[string, string, string, string, string, string?, string?]> = [
+  ["유니코에너지그룹","UNICO ENERGY GROUP","사업제안서","Business proposal","/deck","/documents/unico_business_proposal_kr.pdf","/documents/unico_business_proposal_en.pdf"],
+  ["GB LABS","GB LABS","회사소개서","Company profile","https://www.gblabs.co.kr/ko/deck","https://www.gblabs.co.kr/files/gblabs-profile-kr.pdf","https://www.gblabs.co.kr/files/gblabs-profile-en.pdf"],
+  ["The K 스마트호스텔","The K Smart Hostel","IR","IR","/thek/ir"],
+  ["신촌 AI 스마트호스텔","Sinchon AI Smart Hostel","IR","IR","/sinchon/ir"],
+  ["해연에프엔지","Haeyeon F&G","IR","IR","/pqw8nt7/ir"],
+  ["해연에프엔지","Haeyeon F&G","회사소개서","Company profile","/pqw8nt7/deck","/haeyeon/files/haeyeon-company-profile.pdf"],
+  ["K-BEAUTY EUROPA","K-BEAUTY EUROPA","IR","IR","https://www.gblabs.co.kr/ko/k-beauty-europa/deck","https://www.gblabs.co.kr/files/kbeauty-europa-ir-kr.pdf","https://www.gblabs.co.kr/files/kbeauty-europa-ir-en.pdf"],
+  ["MURUA KOREA","MURUA KOREA","회사소개서","Company profile","https://www.gblabs.co.kr/ko/murua-korea/deck","https://www.gblabs.co.kr/files/murua-korea-profile-kr.pdf","https://www.gblabs.co.kr/files/murua-korea-profile-en.pdf"],
+];
+
 function Solutions() {
   const lang = useLang();
   const [open, setOpen] = useState(0);
@@ -532,6 +543,23 @@ function Solutions() {
                           <li key={it} className="flex items-center justify-between border-t py-3 text-[14px]" style={{ borderColor: "var(--gi-line)" }}>{it}<span style={{ color: "var(--gi-copper)" }}><Arrow size={15} /></span></li>
                         ))}
                       </ul>
+                      {s.no === "03" && (
+                        <div className="mt-6 rounded-lg border bg-[#f6f5ee] p-4" style={{ borderColor: "var(--gi-line)" }}>
+                          <h3 className="text-[15px] font-bold">{pick(lang, "프로젝트 자료", "Project materials")}</h3>
+                          <ul className="mt-2 divide-y divide-black/10">
+                            {PROJECT_DOCUMENTS.map(([ko, en, kindKo, kindEn, preview, pdfKo, pdfEn]) => (
+                              <li key={preview} className="py-3">
+                                <p className="text-sm font-semibold">{pick(lang, ko, en)} · {pick(lang, kindKo, kindEn)}</p>
+                                <div className="mt-1 flex flex-wrap gap-x-4 text-[13px] font-semibold text-[#3d5531]">
+                                  <a href={preview} target="_blank" rel="noopener noreferrer" className="py-1 underline underline-offset-2">{pick(lang, "미리보기", "Preview")}</a>
+                                  {pdfKo && <a href={pdfKo} target="_blank" rel="noopener noreferrer" download className="py-1 underline underline-offset-2">{pick(lang, "국문 PDF", "Korean PDF")}</a>}
+                                  {pdfEn && <a href={pdfEn} target="_blank" rel="noopener noreferrer" download className="py-1 underline underline-offset-2">{pick(lang, "영문 PDF", "English PDF")}</a>}
+                                </div>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                     </div>
                   </motion.div>
                 )}
