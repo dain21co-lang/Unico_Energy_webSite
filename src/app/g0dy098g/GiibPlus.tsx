@@ -405,21 +405,81 @@ function Cases() {
 }
 
 /* 남색 거점(HUB) 모션그래픽 — 첫 시안의 메인 그래픽을 문의 아래 띠로 */
+const HUB_TOWERS = [
+  [49, 55], [86, 89], [126, 71], [165, 128], [211, 98], [249, 141], [295, 77], [330, 107],
+] as const;
+const HUB_ROUTES = [
+  "M30 67 Q108 52 200 133",
+  "M200 26 Q184 79 200 133",
+  "M370 67 Q292 52 200 133",
+] as const;
+
 function HubBand() {
   const lang = useLang();
   const ref = useRef<HTMLDivElement>(null);
-  const seen = useInView(ref, { once: true, margin: "-40px" });
+  const seen = useInView(ref, { amount: 0.3, once: true });
+  const reduceMotion = useReducedMotion();
+  const reveal = seen || reduceMotion;
+  const [replay, setReplay] = useState(0);
+
   return (
-    <div ref={ref} className="relative mt-6 h-[280px]">
-      <motion.div className="absolute inset-0 overflow-hidden" style={{ background: "#2b3620" }} initial={{ clipPath: "inset(0% 0% 100% 0%)" }} animate={{ clipPath: seen ? "inset(0% 0% 0% 0%)" : "inset(0% 0% 100% 0%)" }} transition={{ duration: 1.1, ease: EASE }}>
-        <HubScene />
-        <LiveBlob fill="rgba(201,154,98,.22)" seeds={[1, 4, 7, 2]} dur={11} className="pointer-events-none absolute -left-16 -top-14 h-[200px] w-[200px]" />
-        <LiveBlob fill="rgba(60,74,44,.45)" seeds={[3, 6, 9, 5]} dur={13} r={78} className="pointer-events-none absolute -right-16 top-1/3 h-[220px] w-[220px]" />
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between px-4 pb-3" style={{ background: "linear-gradient(180deg, rgba(22,28,16,0) 0%, rgba(22,28,16,.85) 100%)" }}>
-          <span className="gi-en text-[10px] font-bold" style={{ color: "var(--gi-sand)" }}>GLOBAL INFRA HUB</span>
-          <span className="text-[12px] text-white/80">{pick(lang, "사람과 자본, 자산을 잇는 거점", "Connecting people, capital and assets")}</span>
+    <div ref={ref} data-hub-finale className="relative mt-8 overflow-hidden rounded-xl border border-[#9a8153]/30 bg-[#101910] text-white">
+      <svg key={replay} viewBox="0 0 400 275" className="block w-full" aria-hidden="true">
+        <defs>
+          <radialGradient id="gi-hub-field">
+            <stop stopColor="#526041" />
+            <stop offset="1" stopColor="#101910" />
+          </radialGradient>
+          <linearGradient id="gi-hub-gold" x2="1" y2="1">
+            <stop stopColor="#f1dfb5" />
+            <stop offset=".5" stopColor="#b4955e" />
+            <stop offset="1" stopColor="#52432d" />
+          </linearGradient>
+        </defs>
+        <rect width="400" height="275" fill="url(#gi-hub-field)" />
+        <g fill="none" stroke="#d0b47d" opacity=".18">
+          <ellipse cx="200" cy="142" rx="170" ry="99" />
+          <ellipse cx="200" cy="142" rx="134" ry="75" />
+          <ellipse cx="200" cy="142" rx="98" ry="52" />
+        </g>
+        {HUB_ROUTES.map((path, i) => (
+          <g key={path}>
+            <path d={path} fill="none" stroke="#a18c65" strokeWidth="1" strokeDasharray="3 5" />
+            <motion.path d={path} fill="none" stroke="#f7dda6" strokeWidth="2" strokeLinecap="round"
+              initial={{ pathLength: reduceMotion ? 1 : 0, opacity: reduceMotion ? 0.85 : 0 }} animate={{ pathLength: reveal ? 1 : 0, opacity: reveal ? 0.85 : 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.95, delay: reduceMotion ? 0 : i * 0.11, ease: EASE }} />
+            {seen && !reduceMotion && (
+              <circle r="3.4" fill="#fff1c9">
+                <animateMotion path={path} dur="1.15s" begin={`${i * 0.12}s`} fill="freeze" />
+              </circle>
+            )}
+          </g>
+        ))}
+        {HUB_TOWERS.map(([x, height], i) => (
+          <motion.g key={x} style={{ transformOrigin: `${x}px 239px` }} initial={{ scaleY: reduceMotion ? 1 : 0.12, opacity: reduceMotion ? 1 : 0.22 }}
+            animate={{ scaleY: reveal ? 1 : 0.12, opacity: reveal ? 1 : 0.22 }}
+            transition={{ delay: reduceMotion ? 0 : 0.95 + i * 0.072, duration: reduceMotion ? 0 : 0.72, ease: EASE }}>
+            <path d={`M${x} 239 v-${height} l16 -8 l15 8 v${height} Z`} fill={i % 3 === 1 ? "url(#gi-hub-gold)" : "#2b3927"} stroke="#bca36f" strokeWidth=".8" />
+            <path d={`M${x + 16} 239 v-${height + 8}`} fill="none" stroke="#e4cc9d" opacity=".45" />
+          </motion.g>
+        ))}
+        <path d="M25 239 H375" stroke="#c3a873" strokeOpacity=".55" />
+        <motion.circle cx="200" cy="133" r="24" fill="#101910" stroke="#e4c88d" strokeWidth="1.6"
+          initial={false} animate={{ opacity: reveal ? 1 : 0.45 }} transition={{ delay: reduceMotion ? 0 : 0.9, duration: reduceMotion ? 0 : 0.4 }} />
+        {seen && !reduceMotion && <motion.circle cx="200" cy="133" fill="none" stroke="#f5dba0" strokeWidth="1.4"
+          initial={{ r: 24, opacity: 0 }} animate={{ r: [24, 24, 64], opacity: [0, 0.92, 0] }}
+          transition={{ delay: 1.03, duration: 1.05, times: [0, 0.15, 1], ease: EASE }} />}
+        <text x="200" y="137" textAnchor="middle" fill="#f1deb1" fontSize="11" fontWeight="700" letterSpacing="2">HUB</text>
+      </svg>
+      <div className="flex items-center justify-between gap-3 border-t border-[#9a8153]/30 px-4 py-3.5">
+        <div>
+          <p className="gi-en text-[10px] font-bold text-[#e8d4a7]">GLOBAL INFRA HUB</p>
+          <p className="mt-1 text-[12px] text-white/80">{pick(lang, "사람과 자본, 자산을 잇는 거점", "Connecting people, capital and assets")}</p>
         </div>
-      </motion.div>
+        {!reduceMotion && <button type="button" onClick={() => setReplay((value) => value + 1)}
+          className="min-h-11 min-w-11 shrink-0 rounded-full border border-[#9a8153]/65 px-3 text-[#f1deb1] focus-visible:outline-2"
+          aria-label={pick(lang, "모션 다시 보기", "Replay animation")}>↻</button>}
+      </div>
     </div>
   );
 }
