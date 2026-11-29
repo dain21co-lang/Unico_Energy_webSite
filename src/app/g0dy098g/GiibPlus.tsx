@@ -658,10 +658,17 @@ function Pillars({ onGo }: { onGo: (id: string) => void }) {
   const lang = useLang();
   const reduceMotion = useReducedMotion();
   const [step, setStep] = useState(0);
-  const [replay, setReplay] = useState(0);
-  const flow = useRef<SVGSVGElement>(null);
-  const seen = useInView(flow, { once: true, amount: 0.25 });
-  const play = seen || replay > 0;
+  const [paused, setPaused] = useState(false);
+  const flow = useRef<HTMLDivElement>(null);
+  const visible = useInView(flow, { amount: 0.25 });
+  const play = visible && !paused && reduceMotion === false;
+  useEffect(() => {
+    if (!play) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setStep((current) => (current + 1) % CLOSE_FLOW.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [play]);
   return (
     <section id="business" className="px-5 pt-16 pb-16" style={{ background: "var(--gi-paper)" }}>
       <Kicker>HOW WE WORK</Kicker>
@@ -694,16 +701,17 @@ function Pillars({ onGo }: { onGo: (id: string) => void }) {
       </div>
 
       {/* 두 줄기가 하나로 모이는 그림 */}
-      <svg ref={flow} data-deal-flow viewBox="0 0 350 130" className="mt-2 block w-full" aria-hidden="true">
+      <div ref={flow} data-deal-autoplay>
+      <svg data-deal-flow viewBox="0 0 350 130" className="mt-2 block w-full" aria-hidden="true">
         {DEAL_PATHS.map(([path, color]) => (
           <g key={color}>
             <path d={path} fill="none" stroke={color} strokeOpacity=".4" strokeWidth="2" strokeDasharray="6 6" />
-            <motion.path key={replay} d={path} fill="none" stroke={color} strokeWidth="3" strokeLinecap="round"
-              initial={{ pathLength: reduceMotion ? 1 : 0 }} animate={{ pathLength: reduceMotion || play ? 1 : 0 }}
+            <motion.path key={step} d={path} fill="none" stroke={color} strokeWidth="3" strokeLinecap="round"
+              initial={{ pathLength: play ? 0 : 1 }} animate={{ pathLength: 1 }}
               transition={{ duration: reduceMotion ? 0 : 0.75, ease: "easeInOut" }} />
           </g>
         ))}
-        {play && !reduceMotion && <motion.circle key={replay} cx="175" cy="104" r="9" fill="none"
+        {play && !reduceMotion && <motion.circle key={step} cx="175" cy="104" r="9" fill="none"
           stroke="var(--gi-copper)" strokeWidth="2" initial={{ r: 9, opacity: 0.8 }}
           animate={{ r: 21, opacity: 0 }} transition={{ delay: 0.68, duration: 0.55 }} />}
         <circle cx="175" cy="104" r="9" fill="var(--gi-copper)" />
@@ -717,7 +725,7 @@ function Pillars({ onGo }: { onGo: (id: string) => void }) {
         {CLOSE_FLOW.map(([ko, en], i) => (
           <li key={ko}>
             <button type="button" aria-pressed={step === i} aria-controls="deal-flow-detail"
-              onClick={() => { setStep(i); setReplay((value) => value + 1); }}
+              onClick={() => { setStep(i); setPaused(true); }}
               className="block min-h-14 w-full rounded-md border px-1 py-2 text-left focus-visible:outline-2"
               style={{ background: step === i ? "#26351f" : "#fff", color: step === i ? "#fff" : "var(--gi-black)", borderColor: step === i ? "#26351f" : "var(--gi-line)" }}>
               <span className="gi-en block text-[9px] font-bold" style={{ color: step === i ? "var(--gi-sand)" : "var(--gi-sub)" }}>0{i + 1}</span>
@@ -726,11 +734,20 @@ function Pillars({ onGo }: { onGo: (id: string) => void }) {
           </li>
         ))}
       </ol>
-      <div id="deal-flow-detail" aria-live="polite" className="mt-3 min-h-[100px] rounded-md border bg-white p-4" style={{ borderColor: "var(--gi-line)" }}>
+      <div id="deal-flow-detail" aria-live={play ? "off" : "polite"} className="mt-3 min-h-[100px] rounded-md border bg-white p-4" style={{ borderColor: "var(--gi-line)" }}>
         <motion.div key={step} initial={reduceMotion ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
           <p className="text-sm font-bold" style={{ color: "var(--gi-black)" }}>{pick(lang, CLOSE_FLOW[step][0], CLOSE_FLOW[step][1])}</p>
           <p className="mt-1 text-[13px] leading-relaxed" style={{ color: "var(--gi-sub)" }}>{pick(lang, CLOSE_FLOW[step][2], CLOSE_FLOW[step][3])}</p>
         </motion.div>
+      </div>
+
+      {reduceMotion === false && (
+        <div className="mt-2 flex justify-end">
+          <button type="button" onClick={() => setPaused(!paused)} className="min-h-11 px-2 text-xs font-semibold text-[#425537] underline underline-offset-4">
+            {paused ? pick(lang, "자동 재생", "Play automatically") : pick(lang, "일시정지", "Pause")}
+          </button>
+        </div>
+      )}
       </div>
 
       {/* GIIB만의 연결 */}
