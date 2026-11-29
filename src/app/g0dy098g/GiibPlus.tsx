@@ -1394,7 +1394,9 @@ export default function GiibPlus() {
         {/* 인사말 */}
         <section id="ceo" className="px-5 pt-14 pb-14" style={{ background: "var(--gi-paper)" }}>
           <Kicker>CEO MESSAGE</Kicker>
-          {SRC("ceo2") && <Visual k="ceo2" className="mt-5 h-[440px]" tag={T("대표이사 유현근", "CEO Hyun-geun You")} />}
+          <div className="mt-5 -mx-5">
+            <AssetTransitionVideo src="/g0dy098g/video/ceo-profile.mp4" ko="대표이사 유현근 프로필 영상" en="CEO Hyun-geun You profile video" ratio="aspect-[9/16]" />
+          </div>
           <Rise>
             <p className="mt-5 text-[21px] font-bold leading-[1.55]" style={{ color: "var(--gi-black)" }}>&ldquo;{lang === "en" ? <>We will be a trusted hub<br />between investors and sponsors.</> : <>투자자와 사업자 사이에서<br />믿을 수 있는 거점이 되겠습니다.</>}&rdquo;</p>
           </Rise>
@@ -1415,8 +1417,6 @@ export default function GiibPlus() {
           </div>
           <p className="mt-6 text-[14px]" style={{ color: "var(--gi-sub)" }}>{T("대표이사", "CEO")} <b className="ml-1 text-[17px]" style={{ color: "var(--gi-black)", letterSpacing: lang === "en" ? "0.02em" : "0.12em" }}>{coCeo}</b></p>
         </section>
-
-        <AssetTransitionVideo src="/g0dy098g/video/ceo-contact.mp4" ko="대표이사 인사말 후 소개 영상" en="Company film following the CEO message" ratio="aspect-[9/16]" />
 
         {/* 문의 */}
         <section id="contact" className="px-5 pt-14 pb-14">
