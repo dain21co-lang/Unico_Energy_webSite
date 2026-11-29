@@ -1471,7 +1471,7 @@ export default function GiibPlus() {
               <div className="mt-4"><LangSwitch lang={lang} set={setLang} dark /></div>
             </div>
           </div>
-          <div className="overflow-hidden rounded-2xl border border-white/15 px-4" style={{ background: "linear-gradient(180deg, rgba(24,33,18,.82), #1a2415 65%)" }}>
+          <div className="overflow-hidden rounded-2xl border border-white/15 px-4" style={{ background: "linear-gradient(180deg, transparent 20%, rgba(26,36,21,.76) 88%), linear-gradient(90deg, rgba(24,33,18,.82) 5%, rgba(24,33,18,.60) 38%, rgba(24,33,18,.22) 76%, rgba(24,33,18,.30))" }}>
             {menuList.map(([id, l]) => (
               <button key={id} onClick={() => go(id)} className="flex w-full items-center justify-between border-b py-3.5 text-left text-[14px] text-white" style={{ borderColor: "#3d4a2e" }}>{l}<Arrow size={15} /></button>
             ))}
