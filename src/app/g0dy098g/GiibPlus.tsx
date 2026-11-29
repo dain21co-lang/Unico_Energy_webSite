@@ -1070,7 +1070,7 @@ function ProjectShowcase() {
   return (
     <section id="work" style={{ background: "var(--gi-ink)", color: "#fff" }}>
       <div className="relative flex aspect-[16/9] items-end overflow-hidden px-5 pb-6">
-        <video ref={video} src="/g0dy098g/video/film.mp4" poster="/g0dy098g/video/film-poster.webp" muted loop playsInline preload="metadata" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        <video ref={video} src="/g0dy098g/video/project-field.mp4" poster="/g0dy098g/project-field.webp" muted loop playsInline preload="metadata" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
         <div className="relative">
           <div className="gi-en text-[11px] font-bold text-[#ead2a2]">05 · LIVE DEALS</div>
@@ -1599,8 +1599,8 @@ export default function GiibPlus() {
         {/* 푸터 */}
         <footer className="relative isolate overflow-hidden px-5 pt-12 pb-12" style={{ background: "#141c10", color: "#abb59e" }}>
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] overflow-hidden">
-            <img src="/g0dy098g/city-model.webp" alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 63%" }} />
-            <video src="/g0dy098g/video/city-flow.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" style={{ objectPosition: "50% 63%" }} />
+            <img src="/g0dy098g/video/film-poster.webp" alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 63%" }} />
+            <video src="/g0dy098g/video/film.mp4" poster="/g0dy098g/video/film-poster.webp" autoPlay muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" style={{ objectPosition: "50% 63%" }} />
             <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(17,24,13,.60), rgba(17,24,13,.28) 40%, #141c10 98%)" }} />
             <motion.div
               data-footer-light
