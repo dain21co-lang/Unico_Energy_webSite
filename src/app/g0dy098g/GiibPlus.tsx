@@ -910,7 +910,7 @@ function Rwa() {
       </div>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={tab} initial={{ x: 24 }} animate={{ x: 0 }} exit={{ x: -24 }} transition={{ duration: 0.35, ease: EASE }} className="pt-7">
-          {SRC(`rwa${tab + 1}`) && <Visual k={`rwa${tab + 1}`} className="mb-6 h-[200px]" />}
+          {tab === 1 ? <div className="mb-6 overflow-hidden rounded-lg"><AssetTransitionVideo src="/g0dy098g/video/rwa-edge.mp4" ko="엣지 AI 데이터센터 점검" en="Inspecting an edge AI data center" ratio="aspect-[16/9]" /></div> : SRC(`rwa${tab + 1}`) && <Visual k={`rwa${tab + 1}`} className="mb-6 h-[200px]" />}
           <p className="text-[15px] leading-[1.8]" style={{ color: "#e4e5da" }}>{lang === "en" ? L.den : L.dko}</p>
           <dl className="mt-6">
             {L.rows.map(([k, ke, v, ve]) => (
@@ -960,6 +960,7 @@ function VisionRoadmap() {
         <Lift delay={0.08}><span style={{ color: "var(--gi-copper)" }}>{lang === "en" ? "a platform for asset value." : "자산가치를 키우는 플랫폼."}</span></Lift>
       </h2>
       <p className="mt-5 max-w-[34ch] text-[14.5px] leading-[1.8]" style={{ color: "var(--gi-sub)" }}>{pick(lang, "부동산의 실물 가치와 금융의 구조화 역량을 하나로 묶어, 자산이 더 높은 가치로 거래되고 운용되도록 설계합니다.", "We combine the physical value of real estate with financial structuring, so assets trade and are managed at higher value.")}</p>
+      <div className="mt-7 overflow-hidden rounded-lg"><AssetTransitionVideo src="/g0dy098g/video/vision-field.mp4" ko="도면을 들고 현장을 살피는 모습" en="Reviewing plans on site" ratio="aspect-[16/9]" /></div>
       <div className="mt-8 grid grid-cols-3 gap-2">
         {[[pick(lang, "실물자산", "Real assets"), "#9fc46a"], [pick(lang, "금융 구조화", "Structuring"), "#5b9cf0"], [pick(lang, "가치 증대", "Value up"), "var(--gi-copper)"]].map(([t, c], i) => (
           <Rise key={t} delay={i * 0.08}>
@@ -1184,6 +1185,7 @@ function Fee() {
       <Kicker>FEE STRUCTURE</Kicker>
       <h2 className="mt-4 text-[30px] font-extrabold leading-[1.25] tracking-[-0.03em]" style={{ color: "var(--gi-black)" }}><Lift>{lang === "en" ? "Costs first," : "실비는 먼저,"}</Lift><Lift delay={0.08}><span style={{ color: "var(--gi-copper)" }}>{lang === "en" ? "fees on results." : "보수는 결과로."}</span></Lift></h2>
       <p className="mt-4 text-[14.5px] leading-[1.8]" style={{ color: "var(--gi-sub)" }}>{pick(lang, "외부 기관에 실제로 나가는 비용만 먼저 받고, 저희 보수는 거래가 성사된 뒤에 받습니다. 자문사와 고객이 같은 결과를 바라보게 하는 구조입니다.", "We take only real third-party costs upfront and earn our fee after the deal closes — so advisor and client aim for the same result.")}</p>
+      <div className="mt-7 overflow-hidden rounded-lg"><AssetTransitionVideo src="/g0dy098g/video/fee-review.mp4" ko="거래 비용 검토 서류" en="Reviewing deal expenses" ratio="aspect-[16/9]" /></div>
       <div ref={ref} className="relative mt-8 rounded-[16px] px-4 py-5" style={{ background: "#1c2414" }}>
         <svg viewBox="0 0 320 70" className="w-full" aria-hidden="true">
           <path d="M20 35 H300" stroke="#44523a" strokeWidth="3" strokeLinecap="round" fill="none" />
@@ -1483,7 +1485,7 @@ export default function GiibPlus() {
         <section id="approach" className="px-5 pt-14 pb-14">
           <Kicker>OUR APPROACH</Kicker>
           <h2 className="mt-4 text-[28px] font-extrabold leading-[1.3] tracking-[-0.02em]" style={{ color: "var(--gi-black)" }}><Lift>{lang === "en" ? <>From sourcing to exit,<br />in four steps</> : <>발굴에서 출구까지,<br />네 단계</>}</Lift></h2>
-          <Visual k="approach" variant={2} className="mt-7 h-[200px]" />
+          <div className="mt-7 overflow-hidden rounded-lg"><AssetTransitionVideo src="/g0dy098g/video/approach-inspection.mp4" ko="건물 접합부 현장 실사" en="Inspecting a structural joint" ratio="aspect-[16/9]" /></div>
           <ol className="mt-8 border-t" style={{ borderColor: "var(--gi-black)" }}>
             {proc_.map((p, i) => (
               <motion.li key={p.en} className="grid grid-cols-[56px_1fr] border-b py-6" style={{ borderColor: "var(--gi-line)" }}
