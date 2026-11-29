@@ -481,9 +481,12 @@ function SolIcon({ i, c }: { i: number; c: string }) {
   return <g {...p}><path d={paths[i]} /></g>;
 }
 
+const SOLUTION_VISUALS = ["ma", "case4", "advisory", "rwa3"] as const;
+
 function Solutions() {
   const lang = useLang();
   const [open, setOpen] = useState(0);
+  const reducedMotion = useReducedMotion();
   return (
     <section id="solutions" className="px-5 pt-20 pb-16" style={{ background: "#fff" }}>
       <Kicker>ADVISORY SIDE · SOLUTIONS</Kicker>
@@ -503,7 +506,7 @@ function Solutions() {
           const on = open === i;
           return (
             <div key={s.no} className="border-b" style={{ borderColor: "var(--gi-line)" }}>
-              <button onClick={() => setOpen(on ? -1 : i)} className="flex w-full items-baseline gap-4 py-6 text-left">
+              <button type="button" aria-expanded={on} aria-controls={`solution-detail-${s.no}`} onClick={() => setOpen(on ? -1 : i)} className="flex w-full items-baseline gap-4 py-6 text-left">
                 <span className="gi-en w-6 shrink-0 text-[11px] font-bold" style={{ color: "var(--gi-copper)" }}>{s.no}</span>
                 <span className="flex-1">
                   <span className="block text-[22px] font-extrabold tracking-[-0.02em]" style={{ color: "var(--gi-black)" }}>{lang === "en" ? s.eko : s.ko}</span>
@@ -513,8 +516,15 @@ function Solutions() {
               </button>
               <AnimatePresence initial={false}>
                 {on && (
-                  <motion.div key="d" className="overflow-hidden" initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.45, ease: EASE }}>
-                    <div className="pb-7 pl-10">
+                  <motion.div key="d" id={`solution-detail-${s.no}`} className="overflow-hidden" initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: reducedMotion ? 0 : 0.45, ease: EASE }}>
+                    <div className="pb-7 sm:pl-10">
+                      <motion.div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-md bg-[#182113]"
+                        initial={reducedMotion ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
+                        animate={{ clipPath: "inset(0% 0% 0% 0%)" }} transition={{ duration: reducedMotion ? 0 : 0.65, ease: EASE }}>
+                        <motion.img src={SRC(SOLUTION_VISUALS[i])} alt="" loading="lazy" decoding="async"
+                          className="h-full w-full object-cover"
+                          initial={reducedMotion ? false : { scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: reducedMotion ? 0 : 1.1, ease: EASE }} />
+                      </motion.div>
                       <p className="text-[15px] leading-[1.8]" style={{ color: "var(--gi-text)" }}>{lang === "en" ? s.den : s.dko}</p>
                       <ul className="mt-4">
                         {(lang === "en" ? s.ien : s.iko).map((it) => (
