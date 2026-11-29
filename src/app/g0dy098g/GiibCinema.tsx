@@ -42,7 +42,6 @@ export function CityModelReveal({ onAll }: { onAll: () => void }) {
   const cityScale = useTransform(scrollYProgress, [0, 0.65], [1, 1.12]);
   const clip = useTransform(scrollYProgress, [0.08, 0.8], ["circle(0% at 58% 54%)", "circle(100% at 58% 54%)"]);
   const modelScale = useTransform(scrollYProgress, [0.08, 0.8], [1.06, 1]);
-  const lightX = useTransform(scrollYProgress, [0.15, 0.8], ["-110%", "225%"]);
   const video = useRef<HTMLVideoElement>(null);
   const visible = useInView(ref);
   useEffect(() => {
@@ -51,6 +50,11 @@ export function CityModelReveal({ onAll }: { onAll: () => void }) {
     if (visible && !reducedMotion) element.play().catch(() => {});
     else element.pause();
   }, [visible, reducedMotion]);
+
+  function adjustIntroSpeed(element: HTMLVideoElement) {
+    const rate = element.currentTime < 2.5 ? 1.6 : 1;
+    if (element.playbackRate !== rate) element.playbackRate = rate;
+  }
 
   return (
     <section ref={ref} className={reducedMotion ? "relative" : "relative h-[165svh]"} aria-label={pick(lang, "한강과 서울 도시 모형", "Han River and Seoul scale model")}>
@@ -64,8 +68,7 @@ export function CityModelReveal({ onAll }: { onAll: () => void }) {
             <img src="/g0dy098g/city-model.webp" alt="" className="h-full w-full object-cover" decoding="async" />
           </picture>
           {!reducedMotion && <>
-            <video ref={video} src="/g0dy098g/video/city-flow.mp4" muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
-            <motion.div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-[48%] motion-reduce:hidden" style={{ x: lightX, background: "linear-gradient(105deg, transparent, rgba(255,203,118,.35), transparent)", mixBlendMode: "screen", filter: "blur(12px)", maskImage: "linear-gradient(transparent 35%, black 65%, transparent)" }} />
+            <video ref={video} src="/g0dy098g/video/city-flow.mp4" onPlay={(event) => adjustIntroSpeed(event.currentTarget)} onTimeUpdate={(event) => adjustIntroSpeed(event.currentTarget)} muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
           </>}
         </motion.div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#101924]/85 to-transparent" />
