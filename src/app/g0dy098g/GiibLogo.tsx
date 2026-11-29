@@ -7,23 +7,24 @@
 import { useId } from "react";
 import type React from "react";
 import { motion } from "framer-motion";
-import { GL_G, GL_B, GL_XB, GL_T1, GL_T2, GL_TW, GL_W, GL_TAG, GL_TAGW } from "./giibLogoPaths";
+import { GL_T1, GL_T2, GL_TW, GL_W, GL_TAG, GL_TAGW } from "./giibLogoPaths";
 
 const E = [0.16, 1, 0.3, 1] as const;
 const BASE = 1000; // 글자 기준선(y)
-const CX = GL_W / 2, CY = 640, RX = 1240, RY = 210;
+const CX = GL_W / 2, CY = 640, RX = 860, RY = 150;
 const T1H = 800, T2H = 900;
 const tower = (x: number, h: number) => `${x},${BASE} ${x + GL_TW},${BASE} ${x + GL_TW},${BASE - h} ${x},${BASE - h + 70}`;
 const TAG_S = (GL_W * 0.86) / GL_TAGW;
 const TAG_X = (GL_W - GL_TAGW * TAG_S) / 2;
 const TAG_Y = 1268;
 /* 글자별 모래가 차는 범위 [왼쪽, 오른쪽, 꼭대기, 시작시각] */
-const GB = [35, 849];
+const GL_G = "M880 291 C565 345 330 486 330 665 C330 848 554 987 880 998 L880 648 H664 V706 H744 V889 C576 859 471 769 471 665 C471 556 623 438 880 394 Z";
+const GL_B = "M1270 291 C1525 334 1690 440 1690 551 C1690 608 1648 654 1575 679 C1665 704 1710 754 1710 817 C1710 915 1531 986 1270 998 Z M1384 422 V630 C1488 615 1553 588 1553 547 C1553 500 1484 454 1384 422 Z M1384 728 V901 C1500 881 1572 850 1572 811 C1572 770 1508 742 1384 728 Z";
 const SAND: [number, number, number, number][] = [
   [GL_T1, GL_T1 + GL_TW, BASE - T1H - 60, 0.55],
   [GL_T2, GL_T2 + GL_TW, BASE - T2H - 60, 0.7],
-  [GB[0], GB[1], 200, 0.85],
-  [GL_XB + 30, GL_XB + 707, 200, 1.0],
+  [330, 880, 245, 0.85],
+  [1270, 1710, 245, 1.0],
 ];
 const mound = (x0: number, x1: number, y: number) => `M ${x0 - 40} ${y + 40} Q ${(x0 + x1) / 2} ${y - 60} ${x1 + 40} ${y + 40} L ${x1 + 40} ${BASE + 60} L ${x0 - 40} ${BASE + 60} Z`;
 const GRAINS = [-30, 12, -8, 26, -18, 4, 34, -2, 20, -26, 8, -12];
@@ -35,8 +36,8 @@ export default function GiibLogo({ animate = true, className, style, tagline = t
   const T = (delay: number, duration = 1) => ({ duration: a ? duration : 0, delay: a ? delay : 0, ease: E });
   const letters = (
     <>
-      <path d={GL_G} transform={`translate(0 ${BASE}) scale(1 -1)`} />
-      <path d={GL_B} transform={`translate(${GL_XB} ${BASE}) scale(1 -1)`} />
+      <path d={GL_G} />
+      <path d={GL_B} fillRule="evenodd" />
     </>
   );
   const vbH = tagline ? 1330 : 1090;
@@ -88,7 +89,7 @@ export default function GiibLogo({ animate = true, className, style, tagline = t
       </defs>
 
       {/* 궤도 링 — 뒤쪽 반원 */}
-      <g transform={`rotate(-9 ${CX} ${CY})`}>
+      <g transform={`rotate(-2 ${CX} ${CY})`}>
         <motion.path d={`M ${CX - RX} ${CY} A ${RX} ${RY} 0 0 1 ${CX + RX} ${CY}`} fill="none" stroke={gold} strokeWidth="16" strokeLinecap="round"
           initial={{ pathLength: a ? 0 : 1 }} animate={{ pathLength: 1 }} transition={T(1.6, 0.9)} />
       </g>
@@ -109,8 +110,8 @@ export default function GiibLogo({ animate = true, className, style, tagline = t
       ))}
       {/* G · B — 금선으로 그린 뒤 금박이 차오름 */}
       <g fill="none" stroke={gold} strokeWidth="7">
-        <motion.path d={GL_G} transform={`translate(0 ${BASE}) scale(1 -1)`} initial={{ pathLength: a ? 0 : 1 }} animate={{ pathLength: 1 }} transition={T(0.45, 1.3)} />
-        <motion.path d={GL_B} transform={`translate(${GL_XB} ${BASE}) scale(1 -1)`} initial={{ pathLength: a ? 0 : 1 }} animate={{ pathLength: 1 }} transition={T(0.6, 1.3)} />
+        <motion.path d={GL_G} initial={{ pathLength: a ? 0 : 1 }} animate={{ pathLength: 1 }} transition={T(0.45, 1.3)} />
+        <motion.path d={GL_B} fillRule="evenodd" initial={{ pathLength: a ? 0 : 1 }} animate={{ pathLength: 1 }} transition={T(0.6, 1.3)} />
       </g>
       <g clipPath={`url(#${id}fill)`}>
         <g fill={gold}>{letters}</g>
@@ -128,7 +129,7 @@ export default function GiibLogo({ animate = true, className, style, tagline = t
       </g>
 
       {/* 궤도 링 — 앞쪽 반원 (글자 위로 지나감) */}
-      <g transform={`rotate(-9 ${CX} ${CY})`}>
+      <g transform={`rotate(-2 ${CX} ${CY})`}>
         <motion.path d={`M ${CX + RX} ${CY} A ${RX} ${RY} 0 0 1 ${CX - RX} ${CY}`} fill="none" stroke={gold} strokeWidth="26" strokeLinecap="round"
           initial={{ pathLength: a ? 0 : 1 }} animate={{ pathLength: 1 }} transition={T(2.0, 0.9)} />
         {/* 링을 따라 도는 빛 */}
@@ -163,10 +164,14 @@ export function GiibMini({ size = 32 }: { size?: number }) {
         </linearGradient>
       </defs>
       <rect width="64" height="64" rx="14" fill="#1c2414" />
-      <path d="M8 38 A24 7 0 0 1 56 38" transform="rotate(-9 32 38)" fill="none" stroke={`url(#${id}m)`} strokeWidth="1.6" />
-      <polygon points="22,50 30,50 30,17 22,21" fill={`url(#${id}m)`} />
-      <polygon points="34,50 42,50 42,11 34,15" fill={`url(#${id}m)`} />
-      <path d="M56 38 A24 7 0 0 1 8 38" transform="rotate(-9 32 38)" fill="none" stroke={`url(#${id}m)`} strokeWidth="2.6" strokeLinecap="round" />
+      <g transform="translate(2 12) scale(.0296)" fill={`url(#${id}m)`}>
+        <path d={`M ${CX - RX} ${CY} A ${RX} ${RY} 0 0 1 ${CX + RX} ${CY}`} fill="none" stroke={`url(#${id}m)`} strokeWidth="36" />
+        <path d={GL_G} />
+        <path d={GL_B} fillRule="evenodd" />
+        <polygon points={tower(GL_T1, T1H)} />
+        <polygon points={tower(GL_T2, T2H)} />
+        <path d={`M ${CX + RX} ${CY} A ${RX} ${RY} 0 0 1 ${CX - RX} ${CY}`} fill="none" stroke={`url(#${id}m)`} strokeWidth="48" strokeLinecap="round" />
+      </g>
     </svg>
   );
 }
