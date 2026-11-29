@@ -1602,6 +1602,20 @@ export default function GiibPlus() {
             <img src="/g0dy098g/city-model.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_62%]" />
             <video src="/g0dy098g/video/footer-coda.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover object-[50%_62%] motion-reduce:hidden" />
             <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(14,21,12,.26), rgba(14,21,12,.30) 55%, #141c10 100%)" }} />
+            <motion.div
+              data-footer-light
+              className="absolute inset-x-0 top-[110px] h-[270px] overflow-hidden motion-reduce:hidden"
+              initial="rest"
+              whileInView="sweep"
+              viewport={{ amount: 0.2 }}
+            >
+              <motion.div
+                className="absolute inset-y-0 left-0 w-[48%]"
+                style={{ background: "linear-gradient(108deg, transparent 10%, rgba(255,193,99,.24) 42%, rgba(255,221,152,.65) 51%, rgba(255,193,99,.20) 62%, transparent 88%)", mixBlendMode: "screen", filter: "blur(8px)", maskImage: "linear-gradient(transparent, black 30%, black 68%, transparent)" }}
+                variants={{ rest: { x: "-110%" }, sweep: { x: ["-110%", "225%", "225%"] } }}
+                transition={{ duration: 5.8, times: [0, 0.76, 1], ease: "easeInOut", repeat: Infinity }}
+              />
+            </motion.div>
           </div>
           <div data-footer-favorite className="relative -mx-5 aspect-video overflow-hidden bg-[#101924]">
             <img src="/g0dy098g/video/film-poster.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
