@@ -80,7 +80,7 @@ export default function GiibLogo({ animate = true, className, style, tagline = t
         </clipPath>
         {tagline && (
           <clipPath id={`${id}tag`} clipPathUnits="userSpaceOnUse">
-            <motion.rect y={TAG_Y - 155} height="325" initial={{ x: a ? CX : -100, width: a ? 0 : GL_W + 200 }} animate={{ x: -100, width: GL_W + 200 }} transition={T(2.3, 1.1)} />
+            <motion.rect y={TAG_Y - 155} height="355" initial={{ x: a ? CX : -100, width: a ? 0 : GL_W + 200 }} animate={{ x: -100, width: GL_W + 200 }} transition={T(2.3, 1.1)} />
           </clipPath>
         )}
         <path id={`${id}orbit`} d={`M ${CX - RX} ${CY} A ${RX} ${RY} 0 1 1 ${CX + RX} ${CY} A ${RX} ${RY} 0 1 1 ${CX - RX} ${CY}`} />
@@ -142,10 +142,19 @@ export default function GiibLogo({ animate = true, className, style, tagline = t
         <g clipPath={`url(#${id}tag)`}>
           <path d={`M 255 ${TAG_Y - 115} H ${CX - 30} M ${CX + 30} ${TAG_Y - 115} H ${GL_W - 255}`} fill="none" stroke={gold} strokeWidth="5" />
           <circle cx={CX} cy={TAG_Y - 115} r="15" fill={gold} />
-          <text x={CX} y={TAG_Y} fill={gold} textAnchor="middle" fontFamily="system-ui, sans-serif" fontSize="96" fontWeight="700" letterSpacing="10">
-            <tspan x={CX}>GLOBAL INFRASTRUCTURE</tspan>
-            <tspan x={CX} dy="110">INVESTMENT BANK</tspan>
-          </text>
+          <g fill="#fff4d9" textAnchor="middle" fontFamily="system-ui, sans-serif"
+            fontWeight="700" style={{ filter: "drop-shadow(0 13px 12px rgba(0,0,0,.9))" }}>
+            <motion.text x={CX} y={TAG_Y} fontSize="118" letterSpacing="4"
+              initial={{ opacity: a ? 0 : 1, y: a ? 34 : 0 }} animate={{ opacity: 1, y: 0 }}
+              transition={T(2.6, 0.72)}>
+              GLOBAL INFRASTRUCTURE
+            </motion.text>
+            <motion.text x={CX} y={TAG_Y + 127} fontSize="126" letterSpacing="12"
+              initial={{ opacity: a ? 0 : 1, y: a ? 34 : 0 }} animate={{ opacity: 1, y: 0 }}
+              transition={T(2.87, 0.72)}>
+              INVESTMENT BANK
+            </motion.text>
+          </g>
         </g>
       )}
     </svg>
