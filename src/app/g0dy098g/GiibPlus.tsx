@@ -829,7 +829,7 @@ const PROJECT_LINKS: ProjectLink[] = [
       ["K-BEAUTY EUROPA","K-BEAUTY EUROPA","K-뷰티 유럽 진출","K-beauty in Europe","https://www.gblabs.co.kr/ko/k-beauty-europa","kbeauty"],
       ["옥수 복합 개발","Oksu mixed-use","개발 · 환경","Development","/oksu","oksu"],
       ["강화 광산 인프라 소재","Ganghwa mine materials","자원 · 인프라","Resources","/r4d7k2xq","ganghwa"],
-      ["MURUA KOREA","MURUA KOREA","브랜드 사이트","Brand website","https://www.gblabs.co.kr/ko/murua-korea"],
+      ["MURUA KOREA","MURUA KOREA","브랜드 사이트","Brand website","https://www.gblabs.co.kr/ko/murua-korea","murua"],
       ["솔루믹스","SOLUMIX","코넥스 상장사","KONEX-listed","/xxrhbd2","solumix"],
       ["평생주치의 케어하우스","Lifelong-care house","헬스케어 · 돌봄","Healthcare","/sinchon/orbit-care","care"],
       ["화성 무송 다온빌","Daonvill Musong (Hwaseong)","신축 원룸·투룸 임대","New-build rentals","/daonvill","daonvill"],
@@ -872,7 +872,7 @@ function CompanyDirectory() {
   );
 }
 
-function ProjectVideoCover({ project }: { project: "seobu" | "gblabs" }) {
+function ProjectVideoCover({ project }: { project: "seobu" | "gblabs" | "murua" }) {
   const ref = useRef<HTMLVideoElement>(null);
   const visible = useInView(ref, { amount: 0.3 });
   useEffect(() => {
@@ -916,7 +916,7 @@ function ProjectShowcase() {
             <li key={href} className="min-w-0">
               <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="block focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={`${pick(lang, ko, en)} · ${pick(lang, detailKo, detailEn)}`}>
                 <span className="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-sm bg-[#36452a]">
-                  {image === "seobu" || image === "gblabs" ? <ProjectVideoCover project={image} /> : image ? <img src={`/g0dy098g/work/${image}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" /> : <span aria-hidden="true" className="px-1 text-center text-[10px] font-bold tracking-wider text-[#ead2a2]">{englishHref ? <>DAEYANG<br />METAL</> : en}</span>}
+                  {image === "seobu" || image === "gblabs" || image === "murua" ? <ProjectVideoCover project={image} /> : image ? <img src={`/g0dy098g/work/${image}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" /> : <span aria-hidden="true" className="px-1 text-center text-[10px] font-bold tracking-wider text-[#ead2a2]">{englishHref ? <>DAEYANG<br />METAL</> : en}</span>}
                 </span>
                 <span className="mt-2 block break-words text-[11px] font-semibold leading-snug">{pick(lang, ko, en)}</span>
               </a>
