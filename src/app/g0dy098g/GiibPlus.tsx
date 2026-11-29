@@ -482,7 +482,7 @@ function SolIcon({ i, c }: { i: number; c: string }) {
 }
 
 const SOLUTION_VISUALS = ["ma", "case4", "advisory", "rwa3"] as const;
-const SOLUTION_FILMS = ["transactions", "restructuring", "ir", "valuation"] as const;
+const SOLUTION_FILMS = ["transactions", "restructuring", "ir", "valuation-review"] as const;
 
 function Solutions() {
   const lang = useLang();
