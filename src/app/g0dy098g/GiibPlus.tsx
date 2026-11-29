@@ -1570,25 +1570,27 @@ export default function GiibPlus() {
 
         {/* 문의 */}
         <section id="contact" className="px-5 pt-14 pb-14">
-          <Kicker>CONTACT US</Kicker>
-          <h2 className="mt-4 text-[28px] font-extrabold tracking-[-0.02em]" style={{ color: "var(--gi-black)" }}>{T("문의", "Contact")}</h2>
-          <dl className="mt-6 border-t text-[14px]" style={{ borderColor: "var(--gi-black)" }}>
+          <div data-contact-card className="rounded-xl border border-[#b99b63]/30 bg-gradient-to-br from-[#26351f] to-[#141c10] px-5 py-6 text-white shadow-sm">
+          <Kicker light>CONTACT US</Kicker>
+          <h2 className="mt-4 text-[28px] font-extrabold tracking-[-0.02em]" style={{ color: "#fff" }}>{T("문의", "Contact")}</h2>
+          <dl className="mt-5 border-t border-white/20 text-[14px]">
             {([[T("주소", "Address"), coAddr || <Pending>{T("등기 정리 후 입력", "Pending")}</Pending>], CO.phone ? [T("대표전화", "Phone"), <a key="p" href={`tel:${CO.phone}`}>{CO.phone}</a>] : null, [T("이메일", "Email"), CO.email ? <a href={`mailto:${CO.email}`}>{CO.email}</a> : <Pending />]].filter(Boolean) as [string, ReactNode][]).map(([k, v], i) => (
-              <div key={i} className="grid grid-cols-[76px_1fr] gap-3 border-b py-3.5" style={{ borderColor: "var(--gi-line)" }}>
-                <dt className="font-semibold" style={{ color: "var(--gi-black)" }}>{k}</dt><dd>{v}</dd>
+              <div key={i} className="grid grid-cols-[66px_minmax(0,1fr)] gap-3 border-b border-white/15 py-3">
+                <dt className="font-semibold text-[#e8d4a7]">{k}</dt><dd className="min-w-0 break-words text-white/90">{v}</dd>
               </div>
             ))}
           </dl>
-          <form className="mt-8 grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+          </div>
+          <form className="mt-4 grid gap-4 rounded-xl border border-[#dddcd0] bg-[#f6f5ee] p-4 sm:p-5" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
             {[["gi-nm", T("이름 / 회사명", "Name / Company")], ["gi-ph", T("연락처", "Phone")]].map(([id, l]) => (
               <label key={id} htmlFor={id} className="grid gap-1.5 text-[12.5px] font-semibold" style={{ color: "var(--gi-black)" }}>{l}
-                <input id={id} className="w-full min-w-0 border-b px-0 py-2.5 text-[16px] outline-none" style={{ borderColor: "var(--gi-black)" }} />
+                <input id={id} className="w-full min-w-0 rounded-md border border-[#d5d5c9] bg-white px-3 py-2.5 text-[16px] focus-visible:outline-2 focus-visible:outline-[#8b6e43]" />
               </label>
             ))}
             <label htmlFor="gi-msg" className="grid gap-1.5 text-[12.5px] font-semibold" style={{ color: "var(--gi-black)" }}>{T("문의 내용", "Message")}
-              <textarea id="gi-msg" rows={4} className="w-full min-w-0 border px-3 py-3 text-[16px] outline-none" style={{ borderColor: "var(--gi-line)" }} />
+              <textarea id="gi-msg" rows={4} className="w-full min-w-0 rounded-md border border-[#d5d5c9] bg-white px-3 py-3 text-[16px] focus-visible:outline-2 focus-visible:outline-[#8b6e43]" />
             </label>
-            <button type="submit" className="mt-2 flex items-center justify-between px-5 py-4 text-[15px] font-bold text-white" style={{ background: "var(--gi-black)" }}>{T("문의 보내기", "Send Inquiry")} <Arrow /></button>
+            <button type="submit" className="mt-2 flex items-center justify-between rounded-md px-5 py-4 text-[15px] font-bold text-white" style={{ background: "var(--gi-black)" }}>{T("문의 보내기", "Send Inquiry")} <Arrow /></button>
             <p className="min-h-[1em] text-[12.5px]" style={{ color: "var(--gi-copper)" }} aria-live="polite">{sent ? T("임시 홈페이지라 아직 전송되지 않습니다. 정식 오픈 후 담당자에게 바로 전달됩니다.", "This is a preview site, so messages are not sent yet. After launch they will go straight to our team.") : ""}</p>
           </form>
           <HubBand />
