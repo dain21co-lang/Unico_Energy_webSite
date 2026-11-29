@@ -1598,27 +1598,10 @@ export default function GiibPlus() {
 
         {/* 푸터 */}
         <footer className="relative isolate overflow-hidden px-5 pb-0" style={{ background: "#141c10", color: "#abb59e" }}>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] overflow-hidden">
-            <img src="/g0dy098g/video/film-poster.webp" alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 63%" }} />
-            <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(17,24,13,.60), rgba(17,24,13,.28) 40%, #141c10 98%)" }} />
-            <motion.div
-              data-footer-light
-              className="absolute inset-x-0 top-[110px] h-[270px] overflow-hidden motion-reduce:hidden"
-              initial="rest"
-              whileInView="sweep"
-              viewport={{ amount: 0.2 }}
-            >
-              <motion.div
-                className="absolute inset-y-0 left-0 w-[48%]"
-                style={{ background: "linear-gradient(108deg, transparent 10%, rgba(255,193,99,.24) 42%, rgba(255,221,152,.65) 51%, rgba(255,193,99,.20) 62%, transparent 88%)", mixBlendMode: "screen", filter: "blur(8px)", maskImage: "linear-gradient(transparent, black 30%, black 68%, transparent)" }}
-                variants={{ rest: { x: "-110%" }, sweep: { x: ["-110%", "225%", "225%"] } }}
-                transition={{ duration: 5.8, times: [0, 0.76, 1], ease: "easeInOut", repeat: Infinity }}
-              />
-            </motion.div>
-          </div>
-          <div data-footer-favorite className="relative -mx-5 aspect-video overflow-hidden bg-[#101924]">
-            <img src="/g0dy098g/video/film-poster.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
-            <video src="/g0dy098g/video/film.mp4" poster="/g0dy098g/video/film-poster.webp" autoPlay muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px] overflow-hidden">
+            <img src="/g0dy098g/city-model.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_62%]" />
+            <video src="/g0dy098g/video/footer-coda.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover object-[50%_62%] motion-reduce:hidden" />
+            <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(14,21,12,.26), rgba(14,21,12,.30) 55%, #141c10 100%)" }} />
           </div>
           <div className="flex min-h-[145px] flex-col items-start justify-end pb-6">
             <div className="rounded-2xl border border-white/15 bg-[#141c10]/75 px-4 py-3">
@@ -1632,11 +1615,6 @@ export default function GiibPlus() {
             ))}
           </div>
           <div data-footer-address className="relative isolate -mx-5 mt-6 min-h-[245px] overflow-hidden px-5 py-7">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-              <img src="/g0dy098g/city-model.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_62%]" />
-              <video src="/g0dy098g/video/footer-coda.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover object-[50%_62%] motion-reduce:hidden" />
-              <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(14,21,12,.87), rgba(14,21,12,.47)), linear-gradient(0deg, rgba(14,21,12,.68), transparent 70%)" }} />
-            </div>
             <p className="text-[12px] text-white/85 leading-[1.8]">{coName} · {T("대표이사", "CEO")} {coCeo}<br />{T("사업자등록번호", "Business Reg. No.")} {CO.bizNo}{coAddr ? <><br />{coAddr}</> : null}</p>
             <p className="gi-en mt-5 text-[10.5px]">© 2026 GIIB · GLOBAL INFRA HUB</p>
             <p className="mt-3 text-[10.5px]" style={{ color: "#d0d6c8" }}>{T("임시 홈페이지 · 내용 확정 후 giibgroup.com으로 옮길 예정입니다", "Preview site · will move to giibgroup.com once finalized")}</p>
