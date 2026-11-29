@@ -1448,15 +1448,8 @@ export default function GiibPlus() {
         <footer className="relative isolate overflow-hidden px-5 pt-12 pb-12" style={{ background: "#141c10", color: "#abb59e" }}>
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] overflow-hidden">
             <img src="/g0dy098g/city-model.webp" alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 63%" }} />
+            <video src="/g0dy098g/video/footer-city.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" style={{ objectPosition: "50% 63%" }} />
             <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(17,24,13,.60), rgba(17,24,13,.28) 40%, #141c10 98%)" }} />
-            <motion.div
-              className="absolute inset-y-0 w-[55%] motion-reduce:hidden"
-              style={{ background: "linear-gradient(105deg, transparent 25%, rgba(244,195,112,.32) 49%, transparent 70%)", mixBlendMode: "screen" }}
-              initial={{ x: "-110%" }}
-              whileInView={{ x: "240%" }}
-              viewport={{ once: true }}
-              transition={{ duration: 6, ease: "easeInOut" }}
-            />
           </div>
           <div className="flex min-h-[235px] flex-col items-start justify-end pb-6">
             <div className="rounded-2xl border border-white/15 bg-[#141c10]/75 px-4 py-3">
