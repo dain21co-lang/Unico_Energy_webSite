@@ -679,7 +679,7 @@ function Pillars({ onGo }: { onGo: (id: string) => void }) {
         {PILLARS.map((p, i) => (
           <Rise key={p.side} delay={i * 0.08}>
             <div className="bg-white">
-              <Visual k={p.img} variant={i + 1} className="h-[180px]" />
+              {p.img === "advisory" ? <AssetTransitionVideo src="/g0dy098g/video/advisory-cards.mp4" ko="거래 구조 카드 검토" en="Reviewing deal structure cards" ratio="aspect-[16/9]" /> : <Visual k={p.img} variant={i + 1} className="h-[180px]" />}
               <motion.div className="h-[3px] origin-left" style={{ background: p.c }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.15 + i * 0.1, ease: EASE }} />
               <div className="p-5">
                 <div className="flex items-baseline justify-between">
