@@ -1239,6 +1239,7 @@ export default function GiibPlus() {
 
         {deck && <DeckViewer lang={lang} onClose={() => setDeck(false)} />}
         <Intro onNext={() => go("main")} onWork={() => go("work")} />
+        <CityModelReveal onAll={() => go("work")} />
 
         {/* HERO — 코람코·글로벌PMC식: 화면 가득 찬 어두운 이미지 위에 문장 */}
         <section id="main" className="relative h-[86dvh] min-h-[560px] overflow-hidden" style={{ background: "#1c2414" }}>
@@ -1270,8 +1271,6 @@ export default function GiibPlus() {
           {/* 첫 등장: 검은 막이 아래로 걷힌다 */}
           <motion.div className="absolute inset-0" style={{ background: "#161d10" }} initial={{ clipPath: "inset(0% 0% 0% 0%)" }} animate={{ clipPath: "inset(100% 0% 0% 0%)" }} transition={{ duration: 1.2, delay: 0.1, ease: EASE }} />
         </section>
-
-        <CityModelReveal onAll={() => go("work")} />
 
         {/* 큰 문장 (BlackRock식) */}
         <section id="about" className="border-t px-5 pt-14 pb-14" style={{ borderColor: "var(--gi-line)" }}>
