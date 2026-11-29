@@ -7,16 +7,14 @@
 import { useId } from "react";
 import type React from "react";
 import { motion } from "framer-motion";
-import { GL_T1, GL_T2, GL_TW, GL_W, GL_TAG, GL_TAGW } from "./giibLogoPaths";
+import { GL_T1, GL_T2, GL_TW, GL_W } from "./giibLogoPaths";
 
 const E = [0.16, 1, 0.3, 1] as const;
 const BASE = 1000; // 글자 기준선(y)
 const CX = GL_W / 2, CY = 640, RX = 860, RY = 150;
 const T1H = 800, T2H = 900;
 const tower = (x: number, h: number) => `${x},${BASE} ${x + GL_TW},${BASE} ${x + GL_TW},${BASE - h} ${x},${BASE - h + 70}`;
-const TAG_S = (GL_W * 0.86) / GL_TAGW;
-const TAG_X = (GL_W - GL_TAGW * TAG_S) / 2;
-const TAG_Y = 1268;
+const TAG_Y = 1185;
 /* 글자별 모래가 차는 범위 [왼쪽, 오른쪽, 꼭대기, 시작시각] */
 const GL_G = "M880 291 C565 345 330 486 330 665 C330 848 554 987 880 998 L880 648 H664 V706 H744 V889 C576 859 471 769 471 665 C471 556 623 438 880 394 Z";
 const GL_B = "M1270 291 C1525 334 1690 440 1690 551 C1690 608 1648 654 1575 679 C1665 704 1710 754 1710 817 C1710 915 1531 986 1270 998 Z M1384 422 V630 C1488 615 1553 588 1553 547 C1553 500 1484 454 1384 422 Z M1384 728 V901 C1500 881 1572 850 1572 811 C1572 770 1508 742 1384 728 Z";
@@ -40,9 +38,9 @@ export default function GiibLogo({ animate = true, className, style, tagline = t
       <path d={GL_B} fillRule="evenodd" />
     </>
   );
-  const vbH = tagline ? 1330 : 1090;
+  const vbH = tagline ? 1340 : 1090;
   return (
-    <svg viewBox={`-300 40 ${GL_W + 600} ${vbH}`} className={className} style={style} role="img" aria-label="GIIB Global Infra Hub">
+    <svg viewBox={`-210 40 ${GL_W + 420} ${vbH}`} className={className} style={style} role="img" aria-label={tagline ? "GIIB Global Infrastructure Investment Bank" : "GIIB"}>
       <defs>
         <linearGradient id={`${id}g`} gradientUnits="userSpaceOnUse" x1="0" y1="260" x2="0" y2="1010">
           <stop offset="0" stopColor={dark ? "#fff3c8" : "#e9c97f"} />
@@ -82,7 +80,7 @@ export default function GiibLogo({ animate = true, className, style, tagline = t
         </clipPath>
         {tagline && (
           <clipPath id={`${id}tag`} clipPathUnits="userSpaceOnUse">
-            <motion.rect y={TAG_Y - 160} height="220" initial={{ x: a ? CX : -100, width: a ? 0 : GL_W + 200 }} animate={{ x: -100, width: GL_W + 200 }} transition={T(2.3, 1.1)} />
+            <motion.rect y={TAG_Y - 155} height="325" initial={{ x: a ? CX : -100, width: a ? 0 : GL_W + 200 }} animate={{ x: -100, width: GL_W + 200 }} transition={T(2.3, 1.1)} />
           </clipPath>
         )}
         <path id={`${id}orbit`} d={`M ${CX - RX} ${CY} A ${RX} ${RY} 0 1 1 ${CX + RX} ${CY} A ${RX} ${RY} 0 1 1 ${CX - RX} ${CY}`} />
@@ -142,11 +140,12 @@ export default function GiibLogo({ animate = true, className, style, tagline = t
 
       {tagline && (
         <g clipPath={`url(#${id}tag)`}>
-          <line x1="-60" x2={TAG_X - 60} y1={TAG_Y - 50} y2={TAG_Y - 50} stroke={gold} strokeWidth="5" />
-          <line x1={GL_W - TAG_X + 60} x2={GL_W + 60} y1={TAG_Y - 50} y2={TAG_Y - 50} stroke={gold} strokeWidth="5" />
-          <g fill={gold} transform={`translate(${TAG_X} ${TAG_Y}) scale(${TAG_S} ${-TAG_S})`}>
-            {GL_TAG.map(([x, d], i) => <path key={i} d={d} transform={`translate(${x} 0)`} />)}
-          </g>
+          <path d={`M 255 ${TAG_Y - 115} H ${CX - 30} M ${CX + 30} ${TAG_Y - 115} H ${GL_W - 255}`} fill="none" stroke={gold} strokeWidth="5" />
+          <circle cx={CX} cy={TAG_Y - 115} r="15" fill={gold} />
+          <text x={CX} y={TAG_Y} fill={gold} textAnchor="middle" fontFamily="system-ui, sans-serif" fontSize="96" fontWeight="700" letterSpacing="10">
+            <tspan x={CX}>GLOBAL INFRASTRUCTURE</tspan>
+            <tspan x={CX} dy="110">INVESTMENT BANK</tspan>
+          </text>
         </g>
       )}
     </svg>
