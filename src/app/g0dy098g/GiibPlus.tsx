@@ -423,7 +423,7 @@ function HubBand() {
   const [replay, setReplay] = useState(0);
 
   return (
-    <div ref={ref} data-hub-finale className="relative mt-8 overflow-hidden rounded-xl border border-[#9a8153]/30 bg-[#101910] text-white">
+    <div ref={ref} data-hub-finale className="relative mt-[30px] overflow-hidden rounded-xl border border-[#9a8153]/30 bg-[#101910] text-white">
       <svg key={replay} viewBox="0 0 400 275" className="block w-full" aria-hidden="true">
         <defs>
           <radialGradient id="gi-hub-field">
@@ -1569,7 +1569,7 @@ export default function GiibPlus() {
         </section>
 
         {/* 문의 */}
-        <section id="contact" className="px-5 pt-14 pb-14">
+        <section id="contact" className="px-5 pt-14 pb-[58px]">
           <div data-contact-card className="rounded-xl border border-[#b99b63]/30 bg-gradient-to-br from-[#26351f] to-[#141c10] px-5 py-6 text-white shadow-sm">
           <Kicker light>CONTACT US</Kicker>
           <h2 className="mt-4 text-[28px] font-extrabold tracking-[-0.02em]" style={{ color: "#fff" }}>{T("문의", "Contact")}</h2>
