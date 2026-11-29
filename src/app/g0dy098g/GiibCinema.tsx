@@ -36,6 +36,7 @@ function PlayToggle({ video, light = true }: { video: React.RefObject<HTMLVideoE
 /** 서울 야경에서 도시 모형으로 이어지는 첫 스크롤. */
 export function CityModelReveal({ onAll }: { onAll: () => void }) {
   const lang = useLang();
+  const [opened, setOpened] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -62,7 +63,9 @@ export function CityModelReveal({ onAll }: { onAll: () => void }) {
         {!reducedMotion && (
           <motion.img src="/g0dy098g/city.webp" alt="" className="absolute inset-0 h-full w-full object-cover" style={{ scale: cityScale, transformOrigin: "58% 54%" }} />
         )}
-        <motion.div className="absolute inset-0" style={reducedMotion ? undefined : { clipPath: clip, scale: modelScale }}>
+        <motion.div className="absolute inset-0" style={reducedMotion ? undefined : { clipPath: opened ? undefined : clip, scale: opened ? undefined : modelScale }}
+          animate={opened && !reducedMotion ? { clipPath: "circle(100% at 58% 54%)", scale: 1 } : undefined}
+          transition={{ duration: 0.85, ease: EASE }}>
           <picture>
             <source media="(min-aspect-ratio: 5/4) and (min-width: 768px)" srcSet="/g0dy098g/city-model-wide.webp" />
             <img src="/g0dy098g/city-model.webp" alt="" className="h-full w-full object-cover" decoding="async" />
@@ -72,6 +75,15 @@ export function CityModelReveal({ onAll }: { onAll: () => void }) {
           </>}
         </motion.div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#101924]/85 to-transparent" />
+        {!opened && !reducedMotion && (
+          <button type="button" data-city-open aria-label={pick(lang, "도시 영상 펼치기", "Reveal the city video")}
+            className="absolute inset-0 cursor-pointer touch-pan-y focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+            onClick={() => {
+              setOpened(true);
+              video.current?.play().catch(() => {});
+            }}
+          />
+        )}
         <button type="button" onClick={onAll} className="absolute bottom-7 left-5 min-h-11 rounded-full border border-white/70 bg-[#101924]/80 px-5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4">
           {pick(lang, "전체 프로젝트 보기", "View all projects")} →
         </button>
