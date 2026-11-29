@@ -872,7 +872,26 @@ function CompanyDirectory() {
   );
 }
 
-function ProjectVideoCover({ project }: { project: "seobu" | "gblabs" | "murua" | "daeyang" }) {
+const PROJECT_COVERS: Record<string, { src: string; poster: string } | undefined> = {
+  gblabs: { src: "/g0dy098g/work/gblabs-card.mp4", poster: "/g0dy098g/work/gblabs-card.webp" },
+  unico: { src: "/videos/hero-web-v4.mp4", poster: "/videos/hero-web-v4-poster.jpg" },
+  seobu: { src: "/g0dy098g/work/seobu-card.mp4", poster: "/g0dy098g/work/seobu-card.webp" },
+  thek: { src: "/thek/video/hero.mp4", poster: "/thek/video/hero-poster.webp" },
+  gasan: { src: "/gasan/m4r9/hero-bus.mp4", poster: "/gasan/m4r9/hero-bus-poster.jpg" },
+  hostel: { src: "/sinchon/hero.mp4", poster: "/sinchon/hero-poster.webp" },
+  jeongseon: { src: "/jeongseon/video/hero.mp4", poster: "/jeongseon/video/hero-poster.webp" },
+  haeyeon: { src: "/haeyeon/video/haeyeon-film.mp4", poster: "/haeyeon/video/poster.jpg" },
+  kbeauty: { src: "https://www.gblabs.co.kr/videos/kbeauty-sharks-hanbok.mp4", poster: "https://www.gblabs.co.kr/images/kbeauty/sharks-hanbok-poster.jpg" },
+  oksu: { src: "/oksu/video/oksu-hero.mp4", poster: "/oksu/video/oksu-hero-poster.jpg" },
+  ganghwa: { src: "/r4d7k2xq/hero2.mp4", poster: "/r4d7k2xq/hero-poster.webp" },
+  murua: { src: "/g0dy098g/work/murua-card.mp4", poster: "/g0dy098g/work/murua-card.webp" },
+  solumix: { src: "/solumix/video/solumix-film.mp4", poster: "/solumix/video/solumix-film-poster.jpg" },
+  care: { src: "/sinchon/care/intro-20261120-v7.mp4", poster: "/sinchon/care/intro-20261120-v2-poster.webp" },
+  daonvill: { src: "/daonvill/main.mp4", poster: "/daonvill/main-poster.webp" },
+  daeyang: { src: "https://daeyang-metal-sample.vercel.app/video/hero.mp4", poster: "https://daeyang-metal-sample.vercel.app/video/hero-poster.jpg" },
+};
+
+function ProjectVideoCover({ src, poster }: { src: string; poster: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const visible = useInView(ref, { amount: 0.3 });
   useEffect(() => {
@@ -883,8 +902,7 @@ function ProjectVideoCover({ project }: { project: "seobu" | "gblabs" | "murua" 
   }, [visible]);
   return (
     <video ref={ref} muted loop playsInline preload="none" aria-hidden="true"
-      src={project === "daeyang" ? "https://daeyang-metal-sample.vercel.app/video/hero.mp4" : `/g0dy098g/work/${project}-card.mp4`}
-      poster={project === "daeyang" ? "https://daeyang-metal-sample.vercel.app/video/hero-poster.jpg" : `/g0dy098g/work/${project}-card.webp`}
+      src={src} poster={poster}
       className="pointer-events-none h-full w-full object-cover" />
   );
 }
@@ -917,7 +935,7 @@ function ProjectShowcase() {
             <li key={href} className="min-w-0">
               <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="block focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={`${pick(lang, ko, en)} · ${pick(lang, detailKo, detailEn)}`}>
                 <span className="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-sm bg-[#36452a]">
-                  {image === "seobu" || image === "gblabs" || image === "murua" || image === "daeyang" ? <ProjectVideoCover project={image} /> : image ? <img src={`/g0dy098g/work/${image}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" /> : <span aria-hidden="true" className="px-1 text-center text-[10px] font-bold tracking-wider text-[#ead2a2]">{englishHref ? <>DAEYANG<br />METAL</> : en}</span>}
+                  {image && PROJECT_COVERS[image] ? <ProjectVideoCover {...PROJECT_COVERS[image]} /> : image ? <img src={`/g0dy098g/work/${image}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" /> : <span aria-hidden="true" className="px-1 text-center text-[10px] font-bold tracking-wider text-[#ead2a2]">{englishHref ? <>DAEYANG<br />METAL</> : en}</span>}
                 </span>
                 <span className="mt-2 block break-words text-[11px] font-semibold leading-snug">{pick(lang, ko, en)}</span>
               </a>
