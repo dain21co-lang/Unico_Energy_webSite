@@ -482,6 +482,7 @@ function SolIcon({ i, c }: { i: number; c: string }) {
 }
 
 const SOLUTION_VISUALS = ["ma", "case4", "advisory", "rwa3"] as const;
+const SOLUTION_FILMS = ["transactions", "restructuring", "ir", "valuation"] as const;
 
 function Solutions() {
   const lang = useLang();
@@ -521,9 +522,9 @@ function Solutions() {
                       <motion.div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-md bg-[#182113]"
                         initial={reducedMotion ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
                         animate={{ clipPath: "inset(0% 0% 0% 0%)" }} transition={{ duration: reducedMotion ? 0 : 0.65, ease: EASE }}>
-                        <motion.img src={SRC(SOLUTION_VISUALS[i])} alt="" loading="lazy" decoding="async"
-                          className="h-full w-full object-cover"
-                          initial={reducedMotion ? false : { scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: reducedMotion ? 0 : 1.1, ease: EASE }} />
+                        <video src={`/g0dy098g/video/solutions-${SOLUTION_FILMS[i]}.mp4`}
+                          poster={SRC(SOLUTION_VISUALS[i])} autoPlay={!reducedMotion} muted loop playsInline
+                          preload="none" aria-hidden="true" className="h-full w-full object-cover" />
                       </motion.div>
                       <p className="text-[15px] leading-[1.8]" style={{ color: "var(--gi-text)" }}>{lang === "en" ? s.den : s.dko}</p>
                       <ul className="mt-4">
