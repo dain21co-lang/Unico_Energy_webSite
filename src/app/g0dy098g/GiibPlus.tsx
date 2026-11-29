@@ -1603,6 +1603,10 @@ export default function GiibPlus() {
             <video src="/g0dy098g/video/footer-coda.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover object-[50%_62%] motion-reduce:hidden" />
             <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(14,21,12,.26), rgba(14,21,12,.30) 55%, #141c10 100%)" }} />
           </div>
+          <div data-footer-favorite className="relative -mx-5 aspect-video overflow-hidden bg-[#101924]">
+            <img src="/g0dy098g/video/film-poster.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <video src="/g0dy098g/video/film.mp4" poster="/g0dy098g/video/film-poster.webp" autoPlay muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
+          </div>
           <div className="flex min-h-[145px] flex-col items-start justify-end pb-6">
             <div className="rounded-2xl border border-white/15 bg-[#141c10]/75 px-4 py-3">
               <Logo dark size={42} />
@@ -1614,7 +1618,7 @@ export default function GiibPlus() {
               <button key={id} onClick={() => go(id)} className="flex w-full items-center justify-between border-b py-3.5 text-left text-[14px] text-white" style={{ borderColor: "#3d4a2e" }}>{l}<Arrow size={15} /></button>
             ))}
           </div>
-          <div data-footer-address className="relative isolate -mx-5 mt-6 min-h-[245px] overflow-hidden px-5 py-7">
+          <div data-footer-address className="relative isolate -mx-5 mt-3 overflow-hidden px-5 pt-4 pb-5">
             <p className="text-[12px] text-white/85 leading-[1.8]">{coName} · {T("대표이사", "CEO")} {coCeo}<br />{T("사업자등록번호", "Business Reg. No.")} {CO.bizNo}{coAddr ? <><br />{coAddr}</> : null}</p>
             <p className="gi-en mt-5 text-[10.5px]">© 2026 GIIB · GLOBAL INFRA HUB</p>
             <p className="mt-3 text-[10.5px]" style={{ color: "#d0d6c8" }}>{T("임시 홈페이지 · 내용 확정 후 giibgroup.com으로 옮길 예정입니다", "Preview site · will move to giibgroup.com once finalized")}</p>
