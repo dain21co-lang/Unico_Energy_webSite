@@ -636,8 +636,26 @@ function ListedMA() {
   const lang = useLang();
   const [step, setStep] = useState(0);
   const S = MA_STEPS[step];
+  const background = useRef<HTMLVideoElement>(null);
+  const visible = useInView(background);
+  const reduceMotion = useReducedMotion();
+  useEffect(() => {
+    const video = background.current;
+    if (!video) return;
+    if (visible && !reduceMotion) video.play().catch(() => {});
+    else video.pause();
+  }, [visible, reduceMotion]);
   return (
-    <section id="ma" className="px-5 pt-20 pb-16 text-white" style={{ background: "#141a0e" }}>
+    <section id="ma" className="relative isolate px-5 pt-20 pb-16 text-white" style={{ background: "#141a0e" }}>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="sticky top-0 h-[100svh] overflow-hidden">
+          <video ref={background} data-ma-background src="/g0dy098g/video/dealroom.mp4" poster="/g0dy098g/dealroom.webp"
+            muted loop playsInline preload="none"
+            className="absolute inset-0 h-full w-full object-cover grayscale"
+            style={{ objectPosition: "62% center" }} />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(20,26,14,.92), rgba(20,26,14,.72)), linear-gradient(180deg, #141a0e, transparent 22%, transparent 76%, #141a0e)" }} />
+        </div>
+      </div>
       <Kicker light>LISTED-COMPANY M&amp;A</Kicker>
       <h2 className="mt-5 text-[34px] font-extrabold leading-[1.18] tracking-[-0.03em]"><Lift>{lang === "en" ? "Listed-company M&A," : "상장사 M&A,"}</Lift><Lift delay={0.08}><span style={{ color: "var(--gi-sand)" }}>{lang === "en" ? "structure to disclosure." : "구조부터 공시까지."}</span></Lift></h2>
       <p className="mt-5 max-w-[34ch] text-[14.5px] leading-[1.8] text-white/70">{pick(lang, "코스피·코스닥 상장사와 직접 연결된 네트워크로 경영권 거래, 자본 조달, 신사업 편입을 한 흐름으로 설계합니다.", "Through a network directly connected to KOSPI and KOSDAQ companies, we design control deals, capital raising and new-business injection as one flow.")}</p>
@@ -656,7 +674,7 @@ function ListedMA() {
       <div className="mt-10 grid grid-cols-2 gap-px" style={{ background: "rgba(255,255,255,.1)" }}>
         {MA_SERVICES.map(([k, e, d], i) => (
           <Rise key={k} delay={(i % 2) * 0.06}>
-            <div className="h-full p-4" style={{ background: "#141a0e" }}>
+            <div className="h-full p-4" style={{ background: "rgba(20,26,14,.72)" }}>
               <div className="gi-en text-[10px] font-bold" style={{ color: "var(--gi-sand)" }}>0{i + 1}</div>
               <div className="mt-2 text-[15px] font-bold leading-[1.35]">{lang === "en" ? e : k}</div>
               <div className="mt-1.5 text-[12px] leading-[1.55] text-white/55">{lang === "en" ? MA_SERVICES_EN_D[i] : d}</div>
