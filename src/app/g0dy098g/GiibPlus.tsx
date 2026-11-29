@@ -1597,10 +1597,9 @@ export default function GiibPlus() {
         </section>
 
         {/* 푸터 */}
-        <footer className="relative isolate overflow-hidden px-5 pt-12 pb-12" style={{ background: "#141c10", color: "#abb59e" }}>
+        <footer className="relative isolate overflow-hidden px-5 pb-0" style={{ background: "#141c10", color: "#abb59e" }}>
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] overflow-hidden">
             <img src="/g0dy098g/video/film-poster.webp" alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 63%" }} />
-            <video src="/g0dy098g/video/film.mp4" poster="/g0dy098g/video/film-poster.webp" autoPlay muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" style={{ objectPosition: "50% 63%" }} />
             <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(17,24,13,.60), rgba(17,24,13,.28) 40%, #141c10 98%)" }} />
             <motion.div
               data-footer-light
@@ -1617,7 +1616,11 @@ export default function GiibPlus() {
               />
             </motion.div>
           </div>
-          <div className="flex min-h-[235px] flex-col items-start justify-end pb-6">
+          <div data-footer-favorite className="relative -mx-5 aspect-video overflow-hidden bg-[#101924]">
+            <img src="/g0dy098g/video/film-poster.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <video src="/g0dy098g/video/film.mp4" poster="/g0dy098g/video/film-poster.webp" autoPlay muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
+          </div>
+          <div className="flex min-h-[145px] flex-col items-start justify-end pb-6">
             <div className="rounded-2xl border border-white/15 bg-[#141c10]/75 px-4 py-3">
               <Logo dark size={42} />
               <div className="mt-4"><LangSwitch lang={lang} set={setLang} dark /></div>
@@ -1631,6 +1634,10 @@ export default function GiibPlus() {
           <p className="mt-6 text-[12px] leading-[1.8]">{coName} · {T("대표이사", "CEO")} {coCeo}<br />{T("사업자등록번호", "Business Reg. No.")} {CO.bizNo}{coAddr ? <><br />{coAddr}</> : null}</p>
           <p className="gi-en mt-5 text-[10.5px]">© 2026 GIIB · GLOBAL INFRA HUB</p>
           <p className="mt-3 text-[10.5px]" style={{ color: "#7d8770" }}>{T("임시 홈페이지 · 내용 확정 후 giibgroup.com으로 옮길 예정입니다", "Preview site · will move to giibgroup.com once finalized")}</p>
+          <div data-footer-coda className="relative -mx-5 mt-6 aspect-[134/179] overflow-hidden bg-[#101924]">
+            <img src="/g0dy098g/city-model.webp" alt={T("서울 도시 모형 야경", "Seoul city model at dusk")} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <video src="/g0dy098g/video/footer-coda.mp4" autoPlay muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
+          </div>
         </footer>
 
         <AnimatePresence>
