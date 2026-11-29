@@ -1448,7 +1448,7 @@ export default function GiibPlus() {
         <footer className="relative isolate overflow-hidden px-5 pt-12 pb-12" style={{ background: "#141c10", color: "#abb59e" }}>
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] overflow-hidden">
             <img src="/g0dy098g/city-model.webp" alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 63%" }} />
-            <video src="/g0dy098g/video/footer-city.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" style={{ objectPosition: "50% 63%" }} />
+            <video src="/g0dy098g/video/city-flow.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" style={{ objectPosition: "50% 63%" }} />
             <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(17,24,13,.60), rgba(17,24,13,.28) 40%, #141c10 98%)" }} />
             <motion.div
               data-footer-light

@@ -42,6 +42,15 @@ export function CityModelReveal({ onAll }: { onAll: () => void }) {
   const cityScale = useTransform(scrollYProgress, [0, 0.65], [1, 1.12]);
   const clip = useTransform(scrollYProgress, [0.08, 0.8], ["circle(0% at 58% 54%)", "circle(100% at 58% 54%)"]);
   const modelScale = useTransform(scrollYProgress, [0.08, 0.8], [1.06, 1]);
+  const lightX = useTransform(scrollYProgress, [0.15, 0.8], ["-110%", "225%"]);
+  const video = useRef<HTMLVideoElement>(null);
+  const visible = useInView(ref);
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    if (visible && !reducedMotion) element.play().catch(() => {});
+    else element.pause();
+  }, [visible, reducedMotion]);
 
   return (
     <section ref={ref} className={reducedMotion ? "relative" : "relative h-[165svh]"} aria-label={pick(lang, "한강과 서울 도시 모형", "Han River and Seoul scale model")}>
@@ -54,6 +63,10 @@ export function CityModelReveal({ onAll }: { onAll: () => void }) {
             <source media="(min-aspect-ratio: 5/4) and (min-width: 768px)" srcSet="/g0dy098g/city-model-wide.webp" />
             <img src="/g0dy098g/city-model.webp" alt="" className="h-full w-full object-cover" decoding="async" />
           </picture>
+          {!reducedMotion && <>
+            <video ref={video} src="/g0dy098g/video/city-flow.mp4" muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
+            <motion.div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-[48%] motion-reduce:hidden" style={{ x: lightX, background: "linear-gradient(105deg, transparent, rgba(255,203,118,.35), transparent)", mixBlendMode: "screen", filter: "blur(12px)", maskImage: "linear-gradient(transparent 35%, black 65%, transparent)" }} />
+          </>}
         </motion.div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#101924]/85 to-transparent" />
         <button type="button" onClick={onAll} className="absolute bottom-7 left-5 min-h-11 rounded-full border border-white/70 bg-[#101924]/80 px-5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4">
