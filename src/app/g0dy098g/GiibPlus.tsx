@@ -679,7 +679,7 @@ function Pillars({ onGo }: { onGo: (id: string) => void }) {
         {PILLARS.map((p, i) => (
           <Rise key={p.side} delay={i * 0.08}>
             <div className="bg-white">
-              {p.img === "advisory" ? <AssetTransitionVideo src="/g0dy098g/video/advisory-cards.mp4" ko="거래 구조 카드 검토" en="Reviewing deal structure cards" ratio="aspect-[16/9]" /> : <Visual k={p.img} variant={i + 1} className="h-[180px]" />}
+              {p.img === "advisory" ? <AssetTransitionVideo src="/g0dy098g/video/advisory-cards.mp4" ko="거래 구조 카드 검토" en="Reviewing deal structure cards" ratio="aspect-[16/9]" /> : <AssetTransitionVideo src="/g0dy098g/video/asset-lobby.mp4" ko="오피스 로비 현장 점검" en="Inspecting an office lobby" ratio="aspect-[16/9]" />}
               <motion.div className="h-[3px] origin-left" style={{ background: p.c }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.15 + i * 0.1, ease: EASE }} />
               <div className="p-5">
                 <div className="flex items-baseline justify-between">
@@ -910,7 +910,11 @@ function Rwa() {
       </div>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={tab} initial={{ x: 24 }} animate={{ x: 0 }} exit={{ x: -24 }} transition={{ duration: 0.35, ease: EASE }} className="pt-7">
-          {tab === 1 ? <div className="mb-6 overflow-hidden rounded-lg"><AssetTransitionVideo src="/g0dy098g/video/rwa-edge.mp4" ko="엣지 AI 데이터센터 점검" en="Inspecting an edge AI data center" ratio="aspect-[16/9]" /></div> : SRC(`rwa${tab + 1}`) && <Visual k={`rwa${tab + 1}`} className="mb-6 h-[200px]" />}
+          <div className="mb-6 overflow-hidden rounded-lg">
+            {tab === 0 ? <AssetTransitionVideo src="/g0dy098g/video/rwa-development.mp4" ko="서울 복합개발 단지 조감 영상" en="Aerial view of a mixed-use development in Seoul" ratio="aspect-[16/9]" /> :
+              tab === 1 ? <AssetTransitionVideo src="/g0dy098g/video/rwa-edge.mp4" ko="엣지 AI 데이터센터 점검" en="Inspecting an edge AI data center" ratio="aspect-[16/9]" /> :
+              <AssetTransitionVideo src="/g0dy098g/video/rwa-npl.mp4" ko="담보 건물 사진과 등기 자료 대조" en="Comparing collateral property and registry records" ratio="aspect-[16/9]" />}
+          </div>
           <p className="text-[15px] leading-[1.8]" style={{ color: "#e4e5da" }}>{lang === "en" ? L.den : L.dko}</p>
           <dl className="mt-6">
             {L.rows.map(([k, ke, v, ve]) => (
