@@ -543,10 +543,26 @@ const PILLARS = [
     dko: "상장사의 경영권과 자본 구조를 설계하고, 딜을 성사시킵니다.", den: "We design control and capital structures for listed companies and get deals done.",
     items: [["상장사 M&A · 투자유치", "Listed-company M&A · capital"], ["기업 구조조정", "Corporate restructuring"], ["사업계획서 · IR · 가치평가", "Plans · IR · valuation"]] },
 ];
-const CLOSE_FLOW = [["발굴", "Source"], ["구조화", "Structure"], ["자본 연결", "Capital"], ["클로징", "Close"], ["사후관리", "After-care"]];
+const CLOSE_FLOW = [
+  ["발굴", "Source", "현장과 자료를 살펴 투자 검토 대상과 거래 상대를 찾습니다.", "Review sites and records to identify assets and counterparties."],
+  ["구조화", "Structure", "자산과 기업의 요건을 맞추고 거래 조건과 위험 분담을 설계합니다.", "Align asset and company needs and define deal terms and risk allocation."],
+  ["자본 연결", "Capital", "거래 구조에 맞는 투자자와 조달 방식을 연결합니다.", "Match the structure with investors and financing."],
+  ["클로징", "Close", "실사 결과를 계약에 반영하고 선행조건을 확인해 거래를 마무리합니다.", "Reflect diligence in the contract and verify conditions before closing."],
+  ["사후관리", "After-care", "거래 이후 약정 이행과 주요 일정을 점검합니다.", "Track obligations and milestones after closing."],
+];
+const DEAL_PATHS = [
+  ["M70 0 C70 60, 175 50, 175 96", "#78994c"],
+  ["M280 0 C280 60, 175 50, 175 96", "#4f82ba"],
+];
 
 function Pillars({ onGo }: { onGo: (id: string) => void }) {
   const lang = useLang();
+  const reduceMotion = useReducedMotion();
+  const [step, setStep] = useState(0);
+  const [replay, setReplay] = useState(0);
+  const flow = useRef<SVGSVGElement>(null);
+  const seen = useInView(flow, { once: true, amount: 0.25 });
+  const play = seen || replay > 0;
   return (
     <section id="business" className="px-5 pt-16 pb-16" style={{ background: "var(--gi-paper)" }}>
       <Kicker>HOW WE WORK</Kicker>
@@ -579,10 +595,19 @@ function Pillars({ onGo }: { onGo: (id: string) => void }) {
       </div>
 
       {/* 두 줄기가 하나로 모이는 그림 */}
-      <svg viewBox="0 0 350 120" className="mt-2 block w-full" aria-hidden="true">
-        <path d="M70 0 C70 60, 175 50, 175 96" fill="none" stroke="#9fc46a" strokeWidth="2" strokeDasharray="6 6" className="gi-flow" />
-        <path d="M280 0 C280 60, 175 50, 175 96" fill="none" stroke="#5b9cf0" strokeWidth="2" strokeDasharray="6 6" className="gi-flow" />
-        <circle cx="175" cy="104" r="9" fill="var(--gi-copper)" className="gi-node" />
+      <svg ref={flow} data-deal-flow viewBox="0 0 350 130" className="mt-2 block w-full" aria-hidden="true">
+        {DEAL_PATHS.map(([path, color]) => (
+          <g key={color}>
+            <path d={path} fill="none" stroke={color} strokeOpacity=".4" strokeWidth="2" strokeDasharray="6 6" />
+            <motion.path key={replay} d={path} fill="none" stroke={color} strokeWidth="3" strokeLinecap="round"
+              initial={{ pathLength: reduceMotion ? 1 : 0 }} animate={{ pathLength: reduceMotion || play ? 1 : 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.75, ease: "easeInOut" }} />
+          </g>
+        ))}
+        {play && !reduceMotion && <motion.circle key={replay} cx="175" cy="104" r="9" fill="none"
+          stroke="var(--gi-copper)" strokeWidth="2" initial={{ r: 9, opacity: 0.8 }}
+          animate={{ r: 21, opacity: 0 }} transition={{ delay: 0.68, duration: 0.55 }} />}
+        <circle cx="175" cy="104" r="9" fill="var(--gi-copper)" />
         <circle cx="175" cy="104" r="4" fill="#fff" />
       </svg>
       <div className="text-center">
@@ -590,16 +615,24 @@ function Pillars({ onGo }: { onGo: (id: string) => void }) {
         <div className="mt-1 text-[19px] font-extrabold" style={{ color: "var(--gi-black)" }}>{pick(lang, "하나의 딜로 완성", "Completed as one deal")}</div>
       </div>
       <ol className="mt-7 grid grid-cols-5 gap-1.5">
-        {CLOSE_FLOW.map(([k, e], i) => (
-          <li key={k}>
-            <div className="h-[3px] overflow-hidden" style={{ background: "var(--gi-line)" }}>
-              <motion.div className="h-full origin-left" style={{ background: "var(--gi-black)" }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 * i, ease: EASE }} />
-            </div>
-            <div className="gi-en mt-2 text-[9px] font-bold" style={{ color: "var(--gi-sub)" }}>0{i + 1}</div>
-            <div className="mt-0.5 text-[12.5px] font-bold" style={{ color: "var(--gi-black)" }}>{lang === "en" ? e : k}</div>
+        {CLOSE_FLOW.map(([ko, en], i) => (
+          <li key={ko}>
+            <button type="button" aria-pressed={step === i} aria-controls="deal-flow-detail"
+              onClick={() => { setStep(i); setReplay((value) => value + 1); }}
+              className="block min-h-14 w-full rounded-md border px-1 py-2 text-left focus-visible:outline-2"
+              style={{ background: step === i ? "#26351f" : "#fff", color: step === i ? "#fff" : "var(--gi-black)", borderColor: step === i ? "#26351f" : "var(--gi-line)" }}>
+              <span className="gi-en block text-[9px] font-bold" style={{ color: step === i ? "var(--gi-sand)" : "var(--gi-sub)" }}>0{i + 1}</span>
+              <span className="mt-1 block break-words text-[11.5px] font-bold">{pick(lang, ko, en)}</span>
+            </button>
           </li>
         ))}
       </ol>
+      <div id="deal-flow-detail" aria-live="polite" className="mt-3 min-h-[100px] rounded-md border bg-white p-4" style={{ borderColor: "var(--gi-line)" }}>
+        <motion.div key={step} initial={reduceMotion ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+          <p className="text-sm font-bold" style={{ color: "var(--gi-black)" }}>{pick(lang, CLOSE_FLOW[step][0], CLOSE_FLOW[step][1])}</p>
+          <p className="mt-1 text-[13px] leading-relaxed" style={{ color: "var(--gi-sub)" }}>{pick(lang, CLOSE_FLOW[step][2], CLOSE_FLOW[step][3])}</p>
+        </motion.div>
+      </div>
 
       {/* GIIB만의 연결 */}
       <Rise>
