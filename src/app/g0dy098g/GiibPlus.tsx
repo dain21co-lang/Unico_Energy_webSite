@@ -817,7 +817,7 @@ function VisionRoadmap() {
 type ProjectLink = [ko: string, en: string, detailKo: string, detailEn: string, href: string, image?: string, englishHref?: string];
 
 const PROJECT_LINKS: ProjectLink[] = [
-      ["대양금속","Daeyang Metal","기업 사이트 샘플","Corporate website sample","https://daeyang-metal-sample.vercel.app","","https://daeyang-metal-sample.vercel.app/en"],
+      ["대양금속","Daeyang Metal","기업 사이트 샘플","Corporate website sample","https://daeyang-metal-sample.vercel.app","daeyang","https://daeyang-metal-sample.vercel.app/en"],
       ["GB LABS","GB LABS","AI 디지털 헬스케어 · 공식","AI digital health · official","https://gblabs.co.kr","gblabs"],
       ["유니코에너지그룹","UNICO ENERGY GROUP","에너지·원자재 · 공식","Energy & commodities · official","/","unico"],
       ["서부중앙시장 재개발","Seobu market redevelopment","주거·상업 재개발","Redevelopment","/seobu/m","seobu"],
@@ -872,7 +872,7 @@ function CompanyDirectory() {
   );
 }
 
-function ProjectVideoCover({ project }: { project: "seobu" | "gblabs" | "murua" }) {
+function ProjectVideoCover({ project }: { project: "seobu" | "gblabs" | "murua" | "daeyang" }) {
   const ref = useRef<HTMLVideoElement>(null);
   const visible = useInView(ref, { amount: 0.3 });
   useEffect(() => {
@@ -883,7 +883,8 @@ function ProjectVideoCover({ project }: { project: "seobu" | "gblabs" | "murua" 
   }, [visible]);
   return (
     <video ref={ref} muted loop playsInline preload="none" aria-hidden="true"
-      src={`/g0dy098g/work/${project}-card.mp4`} poster={`/g0dy098g/work/${project}-card.webp`}
+      src={project === "daeyang" ? "https://daeyang-metal-sample.vercel.app/video/hero.mp4" : `/g0dy098g/work/${project}-card.mp4`}
+      poster={project === "daeyang" ? "https://daeyang-metal-sample.vercel.app/video/hero-poster.jpg" : `/g0dy098g/work/${project}-card.webp`}
       className="pointer-events-none h-full w-full object-cover" />
   );
 }
@@ -916,7 +917,7 @@ function ProjectShowcase() {
             <li key={href} className="min-w-0">
               <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="block focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={`${pick(lang, ko, en)} · ${pick(lang, detailKo, detailEn)}`}>
                 <span className="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-sm bg-[#36452a]">
-                  {image === "seobu" || image === "gblabs" || image === "murua" ? <ProjectVideoCover project={image} /> : image ? <img src={`/g0dy098g/work/${image}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" /> : <span aria-hidden="true" className="px-1 text-center text-[10px] font-bold tracking-wider text-[#ead2a2]">{englishHref ? <>DAEYANG<br />METAL</> : en}</span>}
+                  {image === "seobu" || image === "gblabs" || image === "murua" || image === "daeyang" ? <ProjectVideoCover project={image} /> : image ? <img src={`/g0dy098g/work/${image}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" /> : <span aria-hidden="true" className="px-1 text-center text-[10px] font-bold tracking-wider text-[#ead2a2]">{englishHref ? <>DAEYANG<br />METAL</> : en}</span>}
                 </span>
                 <span className="mt-2 block break-words text-[11px] font-semibold leading-snug">{pick(lang, ko, en)}</span>
               </a>
