@@ -649,11 +649,11 @@ function ListedMA() {
     <section id="ma" className="relative isolate px-5 pt-20 pb-16 text-white" style={{ background: "#141a0e" }}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="sticky top-0 h-[100svh] overflow-hidden">
-          <video ref={background} data-ma-background src="/g0dy098g/video/dealroom.mp4" poster="/g0dy098g/dealroom.webp"
+          <video ref={background} data-ma-background src="/g0dy098g/video/ma-meeting.mp4" poster="/g0dy098g/dealroom.webp"
             muted loop playsInline preload="none"
             className="absolute inset-0 h-full w-full object-cover grayscale"
             style={{ objectPosition: "62% center" }} />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(20,26,14,.92), rgba(20,26,14,.72)), linear-gradient(180deg, #141a0e, transparent 22%, transparent 76%, #141a0e)" }} />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(20,26,14,.92), rgba(20,26,14,.57)), linear-gradient(180deg, #141a0e, transparent 22%, transparent 76%, #141a0e)" }} />
         </div>
       </div>
       <Kicker light>LISTED-COMPANY M&amp;A</Kicker>
