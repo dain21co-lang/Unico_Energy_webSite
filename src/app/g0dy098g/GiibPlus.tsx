@@ -1416,6 +1416,8 @@ export default function GiibPlus() {
           <p className="mt-6 text-[14px]" style={{ color: "var(--gi-sub)" }}>{T("대표이사", "CEO")} <b className="ml-1 text-[17px]" style={{ color: "var(--gi-black)", letterSpacing: lang === "en" ? "0.02em" : "0.12em" }}>{coCeo}</b></p>
         </section>
 
+        <AssetTransitionVideo src="/g0dy098g/video/ceo-contact.mp4" ko="대표이사 인사말 후 소개 영상" en="Company film following the CEO message" ratio="aspect-[9/16]" />
+
         {/* 문의 */}
         <section id="contact" className="px-5 pt-14 pb-14">
           <Kicker>CONTACT US</Kicker>
