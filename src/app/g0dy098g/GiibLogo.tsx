@@ -131,7 +131,8 @@ export default function GiibLogo({ animate = true, className, style, tagline = t
         <motion.path d={`M ${CX + RX} ${CY} A ${RX} ${RY} 0 0 1 ${CX - RX} ${CY}`} fill="none" stroke={gold} strokeWidth="26" strokeLinecap="round"
           initial={{ pathLength: a ? 0 : 1 }} animate={{ pathLength: 1 }} transition={T(2.0, 0.9)} />
         {/* 링을 따라 도는 빛 */}
-        <circle r="34" fill={`url(#${id}sp)`}>
+        <circle r="34" fill={`url(#${id}sp)`} visibility="hidden">
+          <set attributeName="visibility" to="visible" begin={a ? "3s" : "0s"} />
           <animateMotion dur="7s" begin={a ? "3s" : "0s"} repeatCount="indefinite" rotate="auto">
             <mpath href={`#${id}orbit`} />
           </animateMotion>
