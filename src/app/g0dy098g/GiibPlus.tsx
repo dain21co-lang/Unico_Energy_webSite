@@ -872,7 +872,7 @@ function CompanyDirectory() {
   );
 }
 
-function SeobuCover() {
+function ProjectVideoCover({ project }: { project: "seobu" | "gblabs" }) {
   const ref = useRef<HTMLVideoElement>(null);
   const visible = useInView(ref, { amount: 0.3 });
   useEffect(() => {
@@ -883,7 +883,7 @@ function SeobuCover() {
   }, [visible]);
   return (
     <video ref={ref} muted loop playsInline preload="none" aria-hidden="true"
-      src="/g0dy098g/work/seobu-card.mp4" poster="/g0dy098g/work/seobu-card.webp"
+      src={`/g0dy098g/work/${project}-card.mp4`} poster={`/g0dy098g/work/${project}-card.webp`}
       className="pointer-events-none h-full w-full object-cover" />
   );
 }
@@ -916,7 +916,7 @@ function ProjectShowcase() {
             <li key={href} className="min-w-0">
               <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="block focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={`${pick(lang, ko, en)} · ${pick(lang, detailKo, detailEn)}`}>
                 <span className="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-sm bg-[#36452a]">
-                  {image === "seobu" ? <SeobuCover /> : image ? <img src={image === "gblabs" ? "/gasan/m4r9/gblabs-logo-dark.png" : `/g0dy098g/work/${image}.webp`} alt="" loading="lazy" className={image === "gblabs" ? "h-full w-full bg-[#eeeee7] object-contain p-2" : "h-full w-full object-cover object-top"} /> : <span aria-hidden="true" className="px-1 text-center text-[10px] font-bold tracking-wider text-[#ead2a2]">{englishHref ? <>DAEYANG<br />METAL</> : en}</span>}
+                  {image === "seobu" || image === "gblabs" ? <ProjectVideoCover project={image} /> : image ? <img src={`/g0dy098g/work/${image}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" /> : <span aria-hidden="true" className="px-1 text-center text-[10px] font-bold tracking-wider text-[#ead2a2]">{englishHref ? <>DAEYANG<br />METAL</> : en}</span>}
                 </span>
                 <span className="mt-2 block break-words text-[11px] font-semibold leading-snug">{pick(lang, ko, en)}</span>
               </a>
