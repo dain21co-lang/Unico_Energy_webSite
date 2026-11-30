@@ -1180,6 +1180,36 @@ const FEE_TRUST = [
   { ko: ["분쟁 소지 있는 거래는 사절", "법적 분쟁 위험이 있는 거래는 보수와 관계없이 맡지 않습니다."], en: ["No risky deals", "We decline any deal with legal-dispute risk, regardless of the fee."] },
 ];
 
+function FeeClosingVideo() {
+  const video = useRef<HTMLVideoElement>(null);
+  const section = useRef<HTMLDivElement>(null);
+  const inView = useInView(section, { amount: 0.5, once: true });
+  const reduceMotion = useReducedMotion();
+  const [ended, setEnded] = useState(false);
+
+  useEffect(() => {
+    if (inView && !reduceMotion && !ended) video.current?.play().catch(() => {});
+  }, [inView, reduceMotion, ended]);
+
+  return (
+    <div ref={section} className="relative mt-7 aspect-video overflow-hidden rounded-lg bg-[#1c2414]">
+      <AmbientVideo
+        ref={video}
+        src="/g0dy098g/video/fee-closing.mp4"
+        poster="/g0dy098g/video/fee-closing.webp"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        aria-hidden="true"
+        muted
+        playsInline
+        preload="metadata"
+        onEnded={() => setEnded(true)}
+      />
+      <img src="/g0dy098g/video/fee-closed.webp" alt="" aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${ended ? "" : "invisible"}`} />
+    </div>
+  );
+}
+
 function Fee() {
   const lang = useLang();
   const ref = useRef<HTMLDivElement>(null);
@@ -1190,7 +1220,7 @@ function Fee() {
       <Kicker>FEE STRUCTURE</Kicker>
       <h2 className="mt-4 text-[30px] font-extrabold leading-[1.25] tracking-[-0.03em]" style={{ color: "var(--gi-black)" }}><Lift>{lang === "en" ? "Costs first," : "실비는 먼저,"}</Lift><Lift delay={0.08}><span style={{ color: "var(--gi-copper)" }}>{lang === "en" ? "fees on results." : "보수는 결과로."}</span></Lift></h2>
       <p className="mt-4 text-[14.5px] leading-[1.8]" style={{ color: "var(--gi-sub)" }}>{pick(lang, "외부 기관에 실제로 나가는 비용만 먼저 받고, 저희 보수는 거래가 성사된 뒤에 받습니다. 자문사와 고객이 같은 결과를 바라보게 하는 구조입니다.", "We take only real third-party costs upfront and earn our fee after the deal closes — so advisor and client aim for the same result.")}</p>
-      <div className="mt-7 overflow-hidden rounded-lg"><AssetTransitionVideo src="/g0dy098g/video/fee-review.mp4" ko="거래 비용 검토 서류" en="Reviewing deal expenses" ratio="aspect-[16/9]" /></div>
+      <FeeClosingVideo />
       <div ref={ref} className="relative mt-8 rounded-[16px] px-4 py-5" style={{ background: "#1c2414" }}>
         <svg viewBox="0 0 320 70" className="w-full" aria-hidden="true">
           <path d="M20 35 H300" stroke="#44523a" strokeWidth="3" strokeLinecap="round" fill="none" />
