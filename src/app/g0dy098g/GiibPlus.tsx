@@ -1183,13 +1183,15 @@ const FEE_TRUST = [
 function FeeClosingVideo() {
   const video = useRef<HTMLVideoElement>(null);
   const section = useRef<HTMLDivElement>(null);
-  const inView = useInView(section, { amount: 0.5, once: true });
+  const inView = useInView(section, { amount: 0.5 });
   const reduceMotion = useReducedMotion();
-  const [ended, setEnded] = useState(false);
 
   useEffect(() => {
-    if (inView && !reduceMotion && !ended) video.current?.play().catch(() => {});
-  }, [inView, reduceMotion, ended]);
+    const element = video.current;
+    if (!element) return;
+    if (inView && !reduceMotion) element.play().catch(() => {});
+    else element.pause();
+  }, [inView, reduceMotion]);
 
   return (
     <div ref={section} className="relative mt-7 aspect-video overflow-hidden rounded-lg bg-[#1c2414]">
@@ -1202,10 +1204,8 @@ function FeeClosingVideo() {
         muted
         playsInline
         preload="metadata"
-        onEnded={() => setEnded(true)}
+        loop
       />
-      <img src="/g0dy098g/video/fee-closed.webp" alt="" aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${ended ? "" : "invisible"}`} />
     </div>
   );
 }
