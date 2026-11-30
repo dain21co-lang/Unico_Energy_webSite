@@ -1,5 +1,6 @@
 "use client";
 
+import AmbientVideo from "./AmbientVideo";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode, CSSProperties } from "react";
 import { motion, AnimatePresence, useInView, animate, useScroll, useTransform, useReducedMotion } from "framer-motion";
@@ -160,7 +161,7 @@ function Visual({ k, className, variant = 0, tag }: { k: string; className?: str
       <motion.div className="absolute inset-0 overflow-hidden" initial={{ clipPath: "inset(0% 0% 100% 0%)" }} animate={{ clipPath: seen ? "inset(0% 0% 0% 0%)" : "inset(0% 0% 100% 0%)" }} transition={{ duration: 1.1, ease: EASE }}>
         <motion.div className="relative h-full w-full" initial={{ scale: 1.12 }} animate={{ scale: seen ? 1 : 1.12 }} transition={{ duration: 1.6, ease: EASE }}>
           {src ? <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: IMG_POS[k] }} /> : <HubScene variant={variant} />}
-          {VIDEOS[k] && seen && <video src={`/g0dy098g/${VIDEOS[k]}`} poster={src || undefined} autoPlay muted loop playsInline aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: IMG_POS[k], ...(k === "develop" ? { transform: "scale(1.03)", transformOrigin: "right center" } : {}) }} />}
+          {VIDEOS[k] && seen && <AmbientVideo src={`/g0dy098g/${VIDEOS[k]}`} poster={src || undefined} autoPlay muted loop playsInline aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: IMG_POS[k], ...(k === "develop" ? { transform: "scale(1.03)", transformOrigin: "right center" } : {}) }} />}
         </motion.div>
         {tag && <span className="absolute bottom-2 left-2 bg-white px-1.5 py-0.5 text-[10px] font-semibold" style={{ color: "var(--gi-black)" }}>{tag}</span>}
       </motion.div>
@@ -184,7 +185,7 @@ function Film() {
     <section ref={ref} className="relative" style={{ background: "#11150c" }}>
       <motion.div className="relative aspect-[16/9] w-full overflow-hidden" initial={{ clipPath: "inset(0% 100% 0% 0%)" }} animate={{ clipPath: seen ? "inset(0% 0% 0% 0%)" : "inset(0% 100% 0% 0%)" }} transition={{ duration: 1.2, ease: EASE }}>
         <img src="/g0dy098g/dealroom.webp" alt={pick(lang, "딜 룸에서 거래 구조를 검토하는 팀", "Team reviewing a deal structure in the deal room")} className="absolute inset-0 h-full w-full object-cover" />
-        {FILM_VIDEO && <video ref={vid} src={`/g0dy098g/${FILM_VIDEO}`} poster="/g0dy098g/dealroom.webp" muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover" />}
+        {FILM_VIDEO && <AmbientVideo ref={vid} src={`/g0dy098g/${FILM_VIDEO}`} poster="/g0dy098g/dealroom.webp" muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover" />}
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(17,21,12,0) 55%, rgba(17,21,12,.85) 100%)" }} />
         <div className="absolute bottom-3 left-5 right-5 flex items-end justify-between text-white">
           <span className="gi-en text-[10px] font-semibold" style={{ color: "var(--gi-sand)" }}>ASSET × ADVISORY</span>
@@ -593,7 +594,7 @@ function Solutions() {
                       <motion.div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-md bg-[#182113]"
                         initial={reducedMotion ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
                         animate={{ clipPath: "inset(0% 0% 0% 0%)" }} transition={{ duration: reducedMotion ? 0 : 0.65, ease: EASE }}>
-                        <video src={`/g0dy098g/video/solutions-${SOLUTION_FILMS[i]}.mp4`}
+                        <AmbientVideo src={`/g0dy098g/video/solutions-${SOLUTION_FILMS[i]}.mp4`}
                           poster={SRC(SOLUTION_VISUALS[i])} autoPlay={!reducedMotion} muted loop playsInline
                           preload="none" aria-hidden="true" className="h-full w-full object-cover" />
                       </motion.div>
@@ -798,7 +799,7 @@ function ListedMA() {
     <section id="ma" className="relative isolate px-5 pt-20 pb-16 text-white" style={{ background: "#141a0e" }}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="sticky top-0 h-[100svh] overflow-hidden">
-          <video ref={background} data-ma-background src="/g0dy098g/video/ma-meeting.mp4" poster="/g0dy098g/dealroom.webp"
+          <AmbientVideo ref={background} data-ma-background src="/g0dy098g/video/ma-meeting.mp4" poster="/g0dy098g/dealroom.webp"
             muted loop playsInline preload="none"
             className="absolute inset-0 h-full w-full object-cover grayscale"
             style={{ objectPosition: "62% center" }} />
@@ -1073,7 +1074,7 @@ function ProjectVideoCover({ src, poster }: { src: string; poster: string }) {
     else video.pause();
   }, [visible]);
   return (
-    <video ref={ref} muted loop playsInline preload="none" aria-hidden="true"
+    <AmbientVideo ref={ref} muted loop playsInline preload="none" aria-hidden="true"
       src={src} poster={poster}
       className="pointer-events-none h-full w-full object-cover" />
   );
@@ -1092,7 +1093,7 @@ function ProjectShowcase() {
   return (
     <section id="work" style={{ background: "var(--gi-ink)", color: "#fff" }}>
       <div className="relative flex aspect-[16/9] items-end overflow-hidden px-5 pb-6">
-        <video ref={video} src="/g0dy098g/video/project-field.mp4" poster="/g0dy098g/project-field.webp" muted loop playsInline preload="metadata" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        <AmbientVideo ref={video} src="/g0dy098g/video/project-field.mp4" poster="/g0dy098g/project-field.webp" muted loop playsInline preload="metadata" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
         <div className="relative">
           <div className="gi-en text-[11px] font-bold text-[#ead2a2]">05 · LIVE DEALS</div>
@@ -1139,7 +1140,7 @@ function AssetTransitionVideo({ src = "/g0dy098g/video/rwa-transition.mp4", ko =
 
   return (
     <div style={{ background: "#1c2414" }}>
-      <video
+      <AmbientVideo
         ref={video}
         src={src}
         aria-label={pick(lang, ko, en)}
@@ -1624,13 +1625,13 @@ export default function GiibPlus() {
           <div data-footer-city-layer className="relative isolate">
             <div aria-hidden="true" className="pointer-events-none absolute -inset-x-5 top-7 -z-10 h-[720px] overflow-hidden">
               <img src="/g0dy098g/city-model.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_62%]" />
-              <video src="/g0dy098g/video/footer-coda.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover object-[50%_62%] motion-reduce:hidden" />
+              <AmbientVideo src="/g0dy098g/video/footer-coda.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover object-[50%_62%] motion-reduce:hidden" />
               <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(14,21,12,.26), rgba(14,21,12,.30) 55%, #141c10 100%)" }} />
             </div>
             <div className="relative isolate flex min-h-[173px] flex-col items-start justify-end pb-6 pt-7">
               <div data-footer-favorite className="pointer-events-none absolute -inset-x-5 inset-y-0 -z-10 overflow-hidden bg-[#101924]">
                 <img src="/g0dy098g/video/film-poster.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
-                <video src="/g0dy098g/video/film.mp4" poster="/g0dy098g/video/film-poster.webp" autoPlay muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
+                <AmbientVideo src="/g0dy098g/video/film.mp4" poster="/g0dy098g/video/film-poster.webp" autoPlay muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
               <motion.div
                 data-footer-light
                 className="absolute inset-x-0 inset-y-0 overflow-hidden motion-reduce:hidden"

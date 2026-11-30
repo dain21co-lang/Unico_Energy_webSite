@@ -37,3 +37,8 @@
 @keyframes gi-sand-fall { 0% { transform: translateY(-160px); } 100% { transform: translateY(1010px); } }
 .gi .gi-sand { transform: translateY(-160px); animation-name: gi-sand-fall; animation-timing-function: cubic-bezier(.5,0,1,1); animation-iteration-count: 5; animation-fill-mode: both; }
 @media (prefers-reduced-motion: reduce) { .gi .gi-sand { animation: none; } }
+
+/* Keep the poster visible while the native player starts or pauses. */
+.gi .gi-ambient-video[data-playing="false"] { opacity: 0; }
+.gi .gi-ambient-video::-webkit-media-controls-start-playback-button { display: none !important; }
+.gi .gi-ambient-video::-webkit-media-controls-overlay-play-button { display: none !important; }

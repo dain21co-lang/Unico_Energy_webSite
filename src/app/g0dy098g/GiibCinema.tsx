@@ -1,5 +1,6 @@
 "use client";
 
+import AmbientVideo from "./AmbientVideo";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLang, pick } from "./i18n";
@@ -71,7 +72,7 @@ export function CityModelReveal({ onAll }: { onAll: () => void }) {
             <img src="/g0dy098g/city-model.webp" alt="" className="h-full w-full object-cover" decoding="async" />
           </picture>
           {!reducedMotion && <>
-            <video ref={video} src="/g0dy098g/video/city-flow.mp4" onPlay={(event) => adjustIntroSpeed(event.currentTarget)} onTimeUpdate={(event) => adjustIntroSpeed(event.currentTarget)} muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
+            <AmbientVideo ref={video} src="/g0dy098g/video/city-flow.mp4" onPlay={(event) => adjustIntroSpeed(event.currentTarget)} onTimeUpdate={(event) => adjustIntroSpeed(event.currentTarget)} muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
           </>}
         </motion.div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#101924]/85 to-transparent" />
