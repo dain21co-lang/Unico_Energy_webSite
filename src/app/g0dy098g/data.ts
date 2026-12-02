@@ -11,7 +11,7 @@ export const CO = {
   founded: "2015년 5월",
   address: "서울특별시 (본점 이전 예정)", // 등기 정리 후 실제 주소로 교체
   phone: "", // 비워 두면 줄이 숨겨집니다
-  email: "contact@giibgroup.com", // 가상 — 실제 메일 개설 후 교체
+  email: "contract@giibhub.com",
 };
 
 export const BUSINESS = [
