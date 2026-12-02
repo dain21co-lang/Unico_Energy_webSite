@@ -546,6 +546,7 @@ const SOLUTION_VISUALS = ["ma", "case4", "advisory", "rwa3"] as const;
 const SOLUTION_FILMS = ["transactions", "restructuring", "ir", "valuation-review"] as const;
 
 const PROJECT_DOCUMENTS: Array<[string, string, string, string, string, string?, string?]> = [
+  ["오이아호텔 명지","OIA Hotel Myeongji","IR","IR","https://oia-myeongji-hotel-concept.appreciativeberyl16.chatgpt.site/ir/"],
   ["유니코에너지그룹","UNICO ENERGY GROUP","사업제안서","Business proposal","/deck","/documents/unico_business_proposal_kr.pdf","/documents/unico_business_proposal_en.pdf"],
   ["GB LABS","GB LABS","회사소개서","Company profile","https://www.gblabs.co.kr/ko/deck","https://www.gblabs.co.kr/files/gblabs-profile-kr.pdf","https://www.gblabs.co.kr/files/gblabs-profile-en.pdf"],
   ["The K 스마트호스텔","The K Smart Hostel","IR","IR","/thek/ir"],
