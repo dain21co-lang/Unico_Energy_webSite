@@ -556,6 +556,51 @@ const PROJECT_DOCUMENTS: Array<[string, string, string, string, string, string?,
   ["MURUA KOREA","MURUA KOREA","회사소개서","Company profile","https://www.gblabs.co.kr/ko/murua-korea/deck","https://www.gblabs.co.kr/files/murua-korea-profile-kr.pdf","https://www.gblabs.co.kr/files/murua-korea-profile-en.pdf"],
 ];
 
+const PROJECT_DOCUMENT_TYPES = [
+  ["사업제안서", "Business proposal", "사업제안서", "Business proposals"],
+  ["IR", "IR", "투자유치 IR", "Investor presentations"],
+  ["회사소개서", "Company profile", "회사소개서", "Company profiles"],
+] as const;
+
+function ProjectMaterials() {
+  const lang = useLang();
+  return (
+    <div className="mt-6 rounded-lg border bg-[#f6f5ee] p-4 sm:p-6" style={{ borderColor: "var(--gi-line)" }}>
+      <h3 className="text-base font-bold">{pick(lang, "프로젝트 자료", "Project materials")}</h3>
+      {PROJECT_DOCUMENT_TYPES.map(([kindKo, , groupKo, groupEn]) => (
+        <section key={kindKo} className="mt-5 border-t border-black/10 pt-4">
+          <h4 className="text-[15px] font-bold text-[#3d5531]">{pick(lang, groupKo, groupEn)}</h4>
+          <ul className="mt-2 grid gap-2">
+            {PROJECT_DOCUMENTS.filter(([, , kind]) => kind === kindKo).map(([ko, en, , , preview, pdfKo, pdfEn]) => {
+              const name = pick(lang, ko, en);
+              const links = [
+                [preview, pick(lang, "미리보기", "Preview")],
+                [pdfKo, pick(lang, "국문 PDF", "Korean PDF")],
+                [pdfEn, pick(lang, "영문 PDF", "English PDF")],
+              ] as const;
+              return (
+                <li key={preview} className="rounded-md border border-black/10 bg-white px-3 py-2.5">
+                  <p className="break-words text-sm font-semibold">{name}</p>
+                  <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-[#3d5531]">
+                    {links.map(([href, label], index) => href && (
+                      <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                        download={index > 0 && href.startsWith("/") ? true : undefined}
+                        aria-label={name + " · " + label}
+                        className="inline-flex min-h-10 items-center underline underline-offset-4">
+                        {label}
+                      </a>
+                    ))}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 function Solutions() {
   const lang = useLang();
   const [open, setOpen] = useState(0);
@@ -604,23 +649,7 @@ function Solutions() {
                           <li key={it} className="flex items-center justify-between border-t py-3 text-[14px]" style={{ borderColor: "var(--gi-line)" }}>{it}<span style={{ color: "var(--gi-copper)" }}><Arrow size={15} /></span></li>
                         ))}
                       </ul>
-                      {s.no === "03" && (
-                        <div className="mt-6 rounded-lg border bg-[#f6f5ee] p-4" style={{ borderColor: "var(--gi-line)" }}>
-                          <h3 className="text-[15px] font-bold">{pick(lang, "프로젝트 자료", "Project materials")}</h3>
-                          <ul className="mt-2 divide-y divide-black/10">
-                            {PROJECT_DOCUMENTS.map(([ko, en, kindKo, kindEn, preview, pdfKo, pdfEn]) => (
-                              <li key={preview} className="py-3">
-                                <p className="text-sm font-semibold">{pick(lang, ko, en)} · {pick(lang, kindKo, kindEn)}</p>
-                                <div className="mt-1 flex flex-wrap gap-x-4 text-[13px] font-semibold text-[#3d5531]">
-                                  <a href={preview} target="_blank" rel="noopener noreferrer" className="py-1 underline underline-offset-2">{pick(lang, "미리보기", "Preview")}</a>
-                                  {pdfKo && <a href={pdfKo} target="_blank" rel="noopener noreferrer" download className="py-1 underline underline-offset-2">{pick(lang, "국문 PDF", "Korean PDF")}</a>}
-                                  {pdfEn && <a href={pdfEn} target="_blank" rel="noopener noreferrer" download className="py-1 underline underline-offset-2">{pick(lang, "영문 PDF", "English PDF")}</a>}
-                                </div>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
+                      {s.no === "03" && <ProjectMaterials />}
                     </div>
                   </motion.div>
                 )}
