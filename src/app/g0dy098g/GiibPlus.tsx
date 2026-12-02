@@ -1368,7 +1368,6 @@ export default function GiibPlus() {
   const [deck, setDeck] = useState(false);
   const [sub, setSub] = useState<number | null>(null);
   const [prin, setPrin] = useState(0);
-  const [sent, setSent] = useState(false);
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -1635,18 +1634,10 @@ export default function GiibPlus() {
             ))}
           </dl>
           </div>
-          <form className="mt-4 grid gap-4 rounded-xl border border-[#dddcd0] bg-[#f6f5ee] p-4 sm:p-5" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-            {[["gi-nm", T("이름 / 회사명", "Name / Company")], ["gi-ph", T("연락처", "Phone")]].map(([id, l]) => (
-              <label key={id} htmlFor={id} className="grid gap-1.5 text-[12.5px] font-semibold" style={{ color: "var(--gi-black)" }}>{l}
-                <input id={id} className="w-full min-w-0 rounded-md border border-[#d5d5c9] bg-white px-3 py-2.5 text-[16px] focus-visible:outline-2 focus-visible:outline-[#8b6e43]" />
-              </label>
-            ))}
-            <label htmlFor="gi-msg" className="grid gap-1.5 text-[12.5px] font-semibold" style={{ color: "var(--gi-black)" }}>{T("문의 내용", "Message")}
-              <textarea id="gi-msg" rows={4} className="w-full min-w-0 rounded-md border border-[#d5d5c9] bg-white px-3 py-3 text-[16px] focus-visible:outline-2 focus-visible:outline-[#8b6e43]" />
-            </label>
-            <button type="submit" className="mt-2 flex items-center justify-between rounded-md px-5 py-4 text-[15px] font-bold text-white" style={{ background: "var(--gi-black)" }}>{T("문의 보내기", "Send Inquiry")} <Arrow /></button>
-            <p className="min-h-[1em] text-[12.5px]" style={{ color: "var(--gi-copper)" }} aria-live="polite">{sent ? T("임시 홈페이지라 아직 전송되지 않습니다. 정식 오픈 후 담당자에게 바로 전달됩니다.", "This is a preview site, so messages are not sent yet. After launch they will go straight to our team.") : ""}</p>
-          </form>
+          <div className="mt-4 grid gap-3 rounded-xl border border-[#dddcd0] bg-[#f6f5ee] p-4 sm:p-5">
+            <p className="text-sm" style={{ color: "var(--gi-black)" }}>{T("사업 및 계약 문의는 이메일로 보내주세요.", "Please email us for business and contract inquiries.")}</p>
+            <a href={`mailto:${CO.email}`} className="flex items-center justify-between rounded-md px-5 py-4 text-[15px] font-bold text-white" style={{ background: "var(--gi-black)" }}>{T("이메일로 문의하기", "Email us")} <Arrow /></a>
+          </div>
           <HubBand />
         </section>
 
@@ -1690,7 +1681,7 @@ export default function GiibPlus() {
             <div data-footer-address className="relative isolate -mx-5 mt-3 overflow-hidden px-5 pt-4 pb-5">
               <p className="text-[12px] text-white/85 leading-[1.8]">{coName} · {T("대표이사", "CEO")} {coCeo}<br />{T("사업자등록번호", "Business Reg. No.")} {CO.bizNo}{coAddr ? <><br />{coAddr}</> : null}</p>
               <p className="gi-en mt-5 text-[10.5px]">© 2026 GIIB · GLOBAL INFRA HUB</p>
-              <p className="mt-3 text-[10.5px]" style={{ color: "#d0d6c8" }}>{T("임시 홈페이지 · 내용 확정 후 giibgroup.com으로 옮길 예정입니다", "Preview site · will move to giibgroup.com once finalized")}</p>
+              <p className="mt-3 text-[10.5px]" style={{ color: "#d0d6c8" }}>{T("공식 웹사이트 · giibhub.co.kr", "Official website · giibhub.co.kr")}</p>
             </div>
           </div>
         </footer>
