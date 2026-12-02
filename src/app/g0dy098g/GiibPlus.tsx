@@ -1627,7 +1627,7 @@ export default function GiibPlus() {
           <Kicker light>CONTACT US</Kicker>
           <h2 className="mt-4 text-[28px] font-extrabold tracking-[-0.02em]" style={{ color: "#fff" }}>{T("문의", "Contact")}</h2>
           <dl className="mt-5 border-t border-white/20 text-[14px]">
-            {([[T("주소", "Address"), coAddr || <Pending>{T("등기 정리 후 입력", "Pending")}</Pending>], CO.phone ? [T("대표전화", "Phone"), <a key="p" href={`tel:${CO.phone}`}>{CO.phone}</a>] : null, [T("이메일", "Email"), CO.email ? <a href={`mailto:${CO.email}`}>{CO.email}</a> : <Pending />]].filter(Boolean) as [string, ReactNode][]).map(([k, v], i) => (
+            {([[T("주소", "Address"), coAddr || <Pending>{T("등기 정리 후 입력", "Pending")}</Pending>], CO.phone ? [T("사무실 전화", "Office phone"), <a key="p" href={`tel:+82${CO.phone.slice(1).replaceAll("-", "")}`}>{CO.phone}</a>] : null, CO.fax ? [T("팩스", "Fax"), CO.fax] : null, [T("이메일", "Email"), CO.email ? <a href={`mailto:${CO.email}`}>{CO.email}</a> : <Pending />]].filter(Boolean) as [string, ReactNode][]).map(([k, v], i) => (
               <div key={i} className="grid grid-cols-[66px_minmax(0,1fr)] gap-3 border-b border-white/15 py-3">
                 <dt className="font-semibold text-[#e8d4a7]">{k}</dt><dd className="min-w-0 break-words text-white/90">{v}</dd>
               </div>
