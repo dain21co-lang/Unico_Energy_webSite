@@ -173,11 +173,11 @@ const SLIDES: Slide[] = [
       <S>
         <It><Head ey="Company" t="회사 개요" /></It>
         <div className="mt-6 grid gap-0">
-          {[["상호", "주식회사 글로벌인프라허브 (GIIB)"], ["대표이사", "유현근"], ["설립", "2015년 5월"], ["사업자등록번호", "622-88-00109"], ["본점", "서울특별시 (본점 이전 예정)"], ["핵심 사업", "상장사 M&A · 구조조정 · RWA · IR · 가치평가"], ["향후", "M&A 홀딩스 · 자산운용사/PE 등록 추진"]].map(([k, v]) => (
+          {[["상호", "주식회사 글로벌인프라허브 (GIIB)"], ["대표이사", "유현근"], ["설립", "2015년 5월"], ["사업자등록번호", "622-88-00109"], ["본점", "서울특별시 서초구 서운로26길 5 (서초동 1302-7), 에코빌딩 4층"], ["핵심 사업", "상장사 M&A · 구조조정 · RWA · IR · 가치평가"], ["향후", "M&A 홀딩스 · 자산운용사/PE 등록 추진"]].map(([k, v]) => (
             <It key={k}><div className="flex gap-4 border-t py-3 text-[13.5px]" style={{ borderColor: "var(--k-line)" }}><span className="w-[92px] shrink-0 font-bold" style={{ color: "var(--k-gold)" }}>{k}</span><span>{v}</span></div></It>
           ))}
         </div>
-        <Src>본점 주소는 등기 정리 후 확정됩니다.</Src>
+        
       </S>
     </Body>
   ) },
