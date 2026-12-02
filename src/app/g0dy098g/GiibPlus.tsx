@@ -990,7 +990,7 @@ function VisionRoadmap() {
 type ProjectLink = [ko: string, en: string, detailKo: string, detailEn: string, href: string, image?: string, englishHref?: string];
 
 const PROJECT_LINKS: ProjectLink[] = [
-      ["유니코에너지그룹","UNICO ENERGY GROUP","에너지·원자재 · 공식","Energy & commodities · official","/","unico"],
+      ["유니코에너지그룹","UNICO ENERGY GROUP","에너지·원자재 · 공식","Energy & commodities · official","https://www.unicoenergygroup.com/","unico"],
       ["GB LABS","GB LABS","AI 디지털 헬스케어 · 공식","AI digital health · official","https://gblabs.co.kr","gblabs"],
       ["오이아호텔 명지","Oia Hotel Myeongji","호텔 · 리모델링 시안","Hotel · remodeling concept","https://oia-myeongji-hotel-concept.appreciativeberyl16.chatgpt.site","oia"],
       ["서부중앙시장 재개발","Seobu market redevelopment","주거·상업 재개발","Redevelopment","/seobu/m","seobu"],
