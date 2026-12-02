@@ -10,7 +10,8 @@ export const CO = {
   bizNo: "622-88-00109",
   founded: "2015년 5월",
   address: "서울특별시 (본점 이전 예정)", // 등기 정리 후 실제 주소로 교체
-  phone: "", // 비워 두면 줄이 숨겨집니다
+  phone: "02-6204-9001",
+  fax: "02-6204-9002",
   email: "contract@giibhub.com",
 };
 
