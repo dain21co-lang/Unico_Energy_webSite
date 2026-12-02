@@ -992,7 +992,7 @@ type ProjectLink = [ko: string, en: string, detailKo: string, detailEn: string, 
 const PROJECT_LINKS: ProjectLink[] = [
       ["유니코에너지그룹","UNICO ENERGY GROUP","에너지·원자재 · 공식","Energy & commodities · official","/","unico"],
       ["GB LABS","GB LABS","AI 디지털 헬스케어 · 공식","AI digital health · official","https://gblabs.co.kr","gblabs"],
-      ["대양금속","Daeyang Metal","기업 사이트 샘플","Corporate website sample","https://daeyang-metal-sample.vercel.app","daeyang","https://daeyang-metal-sample.vercel.app/en"],
+      ["오이아호텔 명지","Oia Hotel Myeongji","호텔 · 리모델링 시안","Hotel · remodeling concept","https://oia-myeongji-hotel-concept.appreciativeberyl16.chatgpt.site","oia"],
       ["서부중앙시장 재개발","Seobu market redevelopment","주거·상업 재개발","Redevelopment","/seobu/m","seobu"],
       ["금촌동 The K 스마트호스텔","The K Smart Hostel (Geumchon)","숙박 · 리모델링","Hospitality · remodeling","/thek","thek"],
       ["가산 메디컬·AI 빌딩(가칭)","Gasan Medical·AI Building","오피스 리포지셔닝","Office repositioning","/gasan/m4r9","gasan"],
@@ -1011,7 +1011,7 @@ const PROJECT_LINKS: ProjectLink[] = [
 const COMPANY_LINKS: ProjectLink[] = [
       ["에이전트AI","Agent AI","AI 에이전트 · 기업 홈페이지","AI agents · corporate website","https://www.agentai.xyz/"],
       ["크라우드웍스","Crowdworks","기업 홈페이지","Corporate website","https://www.crowdworks.ai/"],
-      ["대호에이엘","Daeho AL","기업 홈페이지","Corporate website","https://daeho-al.com/"],
+      ["대양금속","Daeyang Metal","기업 사이트 샘플","Corporate website sample","https://daeyang-metal-sample.vercel.app",undefined,"https://daeyang-metal-sample.vercel.app/en"],
       ["제이케이시냅스(구 소니드)","JK Synapse (formerly Sonid)","기업 홈페이지","Corporate website","http://www.jksynapse.co.kr/"],
       ["스피어","Sphere","기업 홈페이지","Corporate website","https://spherecorp.kr/"],
       ["캐리(구 윌링스)","Carry (formerly Willings)","기업 홈페이지","Corporate website","https://www.willings.co.kr/"],
@@ -1029,9 +1029,9 @@ function CompanyDirectory() {
       </div>
       <h3 className="px-2 text-[18px] font-extrabold">{pick(lang, "상장사 관련 기업 소개", "Related Company Profiles")}</h3>
       <ul className="mt-3 grid grid-cols-2 gap-2">
-        {COMPANY_LINKS.map(([ko, en, detailKo, detailEn, href], index) => (
+        {COMPANY_LINKS.map(([ko, en, detailKo, detailEn, href, , englishHref], index) => (
           <motion.li key={href} initial={reduceMotion ? false : { y: 12 }} whileInView={{ y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.45, delay: Math.floor(index / 2) * 0.08, ease: EASE }}>
-            <motion.a whileTap={reduceMotion ? undefined : { scale: 0.97 }} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="flex h-full items-center justify-between gap-2 rounded-sm border border-white/20 px-2.5 py-3 transition-colors hover:border-[#ead2a2]/60 hover:bg-white/5 active:border-[#ead2a2]/60 active:bg-white/10 focus-visible:border-[#ead2a2]/60 focus-visible:outline-2">
+            <motion.a whileTap={reduceMotion ? undefined : { scale: 0.97 }} href={lang === "en" && englishHref ? englishHref : href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="flex h-full items-center justify-between gap-2 rounded-sm border border-white/20 px-2.5 py-3 transition-colors hover:border-[#ead2a2]/60 hover:bg-white/5 active:border-[#ead2a2]/60 active:bg-white/10 focus-visible:border-[#ead2a2]/60 focus-visible:outline-2">
               <span className="min-w-0">
                 <span className="block break-words text-[13px] font-bold leading-snug">{pick(lang, ko, en)}</span>
                 <span className="mt-1 block text-[10px] text-white/70">{pick(lang, detailKo, detailEn)}</span>
@@ -1061,7 +1061,7 @@ const PROJECT_COVERS: Record<string, { src: string; poster: string } | undefined
   solumix: { src: "/solumix/video/solumix-film.mp4", poster: "/solumix/video/solumix-film-poster.jpg" },
   care: { src: "/sinchon/care/intro-20261120-v7.mp4", poster: "/sinchon/care/intro-20261120-v2-poster.webp" },
   daonvill: { src: "/daonvill/main.mp4", poster: "/daonvill/main-poster.webp" },
-  daeyang: { src: "https://daeyang-metal-sample.vercel.app/video/hero.mp4", poster: "https://daeyang-metal-sample.vercel.app/video/hero-poster.jpg" },
+  oia: { src: "https://oia-myeongji-hotel-concept.appreciativeberyl16.chatgpt.site/assets/oia-summer-preview.mp4", poster: "https://oia-myeongji-hotel-concept.appreciativeberyl16.chatgpt.site/assets/oia-summer-poster.webp" },
 };
 
 function ProjectVideoCover({ src, poster }: { src: string; poster: string }) {
