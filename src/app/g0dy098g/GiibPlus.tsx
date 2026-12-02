@@ -1009,9 +1009,9 @@ const PROJECT_LINKS: ProjectLink[] = [
 ];
 
 const COMPANY_LINKS: ProjectLink[] = [
-      ["삼아알미늄","Sama Aluminium","기업 홈페이지","Corporate website","https://www.sama-al.com/kor/"],
-      ["크라우드웍스","Crowdworks","기업 홈페이지","Corporate website","https://www.crowdworks.ai/"],
       ["대양금속","Daeyang Metal","기업 사이트 샘플","Corporate website sample","https://daeyang-metal-sample.vercel.app",undefined,"https://daeyang-metal-sample.vercel.app/en"],
+      ["크라우드웍스","Crowdworks","기업 홈페이지","Corporate website","https://www.crowdworks.ai/"],
+      ["삼아알미늄","Sama Aluminium","기업 홈페이지","Corporate website","https://www.sama-al.com/kor/"],
       ["제이케이시냅스(구 소니드)","JK Synapse (formerly Sonid)","기업 홈페이지","Corporate website","http://www.jksynapse.co.kr/"],
       ["스피어","Sphere","기업 홈페이지","Corporate website","https://spherecorp.kr/"],
       ["캐리(구 윌링스)","Carry (formerly Willings)","기업 홈페이지","Corporate website","https://www.willings.co.kr/"],
