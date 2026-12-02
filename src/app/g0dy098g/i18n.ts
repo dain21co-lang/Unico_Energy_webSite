@@ -14,7 +14,7 @@ export const CO_EN = {
   name: "Global Infra Hub Co., Ltd.",
   ceo: "Hyun-geun You",
   founded: "May 2015",
-  address: "Seoul, Korea (head office relocation pending)",
+  address: "4F, Eco Building, 5 Seoun-ro 26-gil (1302-7 Seocho-dong), Seocho-gu, Seoul, Republic of Korea",
 };
 
 export const BUSINESS_EN = [
