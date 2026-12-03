@@ -610,3 +610,6 @@ header nav a{color:#e2cb92!important}
 .hotel-experiences{background:#fff!important}
 .dining{background:#123a3e!important}
 .hotel-experiences .hotel-opening-action{color:#fff!important;background:#0f2b2f!important;border-color:#0f2b2f!important}
+.gallery-stage{background:#0f2b2f!important}
+.gallery-stage .gallery-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;aspect-ratio:auto}
+.gallery-stage:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,#0f2b2f66,#0f2b2fb3 70%);pointer-events:none}
