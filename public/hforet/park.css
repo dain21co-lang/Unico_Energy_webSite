@@ -166,6 +166,14 @@ figcaption b{display:block;font:400 9.5px/1.4 var(--lat);letter-spacing:.28em;co
 .ot-chs button b{display:block;font:500 12.5px/1.4 var(--kr)}
 .ot-chs button.on{background:#a8843f;border-color:#a8843f}
 .ot .scroll-dn{bottom:62px}
+.ot:after{background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.18) 30%,rgba(0,0,0,.1) 48%,rgba(0,0,0,.6) 80%,rgba(0,0,0,.7))}
+.ot-copy{position:absolute;left:0;right:0;top:19svh;z-index:3;text-align:center;color:#fff;text-shadow:0 0 18px rgba(0,0,0,.5);pointer-events:none}
+.ot-copy h1{margin-top:12px;font:200 31px/1.1 var(--lat);letter-spacing:.17em}
+.ot-copy h1 span{display:block;white-space:nowrap}
+.ot-copy h1 small{display:block;font-size:12.5px;letter-spacing:.62em;margin-top:12px;padding-left:.62em}
+.ot-index{position:absolute;left:0;right:0;bottom:196px;z-index:3;display:flex;flex-direction:column;align-items:center;font:300 9.5px/2 var(--lat);letter-spacing:.15em;color:#fff;text-shadow:0 0 12px rgba(0,0,0,.6)}
+.ot-copy h1 span{animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(22px);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0 0 -10% 0)}}
 
 /* plan graphics */
 
