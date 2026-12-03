@@ -623,26 +623,3 @@ video.hotel-opening-exterior{filter:none}
 .brand,.brand small{color:#c9a961}
 h2,h1{letter-spacing:-.04em}
 .eyebrow,.spaced-label{color:#a8843f}
-
-/* Charcoal surrounds the editorial panels; figures stay on warm paper. */
-:root { --noir: #121212; --champagne: #dfc38b; }
-body { background: var(--noir); }
-header { border-bottom-color: #65563d !important; }
-header .brand, header .brand small { color: var(--champagne); }
-header nav a { color: #eee8dd !important; }
-header nav a:hover, header nav a:focus-visible { color: var(--champagne) !important; }
-.intro, .hf-gal, .oia-plan, .rooms, .dining-details, .rooftop { background: var(--paper); }
-.hotel-opening-copy, .arrival, .design-note, #history, .oia-foot {
-  background: linear-gradient(138deg,#20201e 0%,var(--noir) 72%) !important;
-  border-block-start: 1px solid #514839;
-  box-shadow: 0 0 0 100vmax var(--noir);
-}
-.arrival .ghost-sub, .design-note .ghost-sub { color: #e2d4b9; }
-#history figcaption strong { color: #f2eada; }
-#history figcaption span { color: #d0ccc4; }
-.oia-plan .pn { color: #725524; }
-.oia-plan .pt-d { color: #57534c !important; }
-.oia-plan .prow { border-color: #d1c4aa; }
-.hotel-opening-copy .hotel-opening-action { border-color: #b59a67 !important; }
-.oia-ending .ghost-word { -webkit-text-stroke-color: var(--champagne) !important; }
-.oia-foot .foot-mark small { color: var(--champagne); }
