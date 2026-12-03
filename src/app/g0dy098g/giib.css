@@ -42,3 +42,38 @@
 .gi .gi-ambient-video[data-playing="false"] { opacity: 0; }
 .gi .gi-ambient-video::-webkit-media-controls-start-playback-button { display: none !important; }
 .gi .gi-ambient-video::-webkit-media-controls-overlay-play-button { display: none !important; }
+
+/* GIIB corporate homepage: graphite surround, light reading panels and gold details. */
+.gi.gi-olive {
+  --gi-ink: #252421;
+  background-color: #101010;
+}
+.gi.gi-olive > .mx-auto {
+  background-color: #fff;
+}
+.gi.gi-olive :is(#ma, #rwa, #work, footer) {
+  background-color: #171717 !important;
+  --gi-sand: #ead4a8;
+  --gi-copper: #cfad71;
+}
+.gi.gi-olive #ma .sticky > .absolute:last-child {
+  background: linear-gradient(90deg, rgb(20 20 20 / 92%), rgb(20 20 20 / 57%)),
+              linear-gradient(180deg, #171717, transparent 22%, transparent 76%, #171717) !important;
+}
+.gi.gi-olive #work {
+  border-block: 1px solid #766344;
+}
+.gi.gi-olive #work a:focus-visible {
+  outline-color: #ead4a8;
+}
+.gi.gi-olive header {
+  border-bottom-color: #b49a6d !important;
+}
+.gi.gi-olive header a[href$="/ir"],
+.gi.gi-olive header button:has(+ a[href$="/ir"]) {
+  background-color: #22211f !important;
+  color: #eed9b1 !important;
+}
+.gi.gi-olive footer [data-footer-city-layer] > [aria-hidden] > div:last-child {
+  background: linear-gradient(180deg, rgb(17 17 17 / 26%), rgb(17 17 17 / 30%) 55%, #171717) !important;
+}
