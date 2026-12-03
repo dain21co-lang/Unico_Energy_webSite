@@ -328,6 +328,15 @@ footer{background:#e9e2d5;color:#6b6457}
 @keyframes hsh{0%{background-position:100% 0}45%,100%{background-position:0% 0}}
 .hero .hsub span{display:inline-block;clip-path:inset(0 100% 0 0);animation:hwipe 1.4s cubic-bezier(.22,.8,.2,1) 1.5s forwards}
 .hero .cta{transform:translateY(160%);animation:hup .9s cubic-bezier(.22,.8,.2,1) 1.9s forwards}
+
+.hf-brand{padding:clamp(26px,5vw,60px) 16px;background:#0c2028;text-align:center;color:#f6e9cc}
+.hf-brand video{display:block;width:min(100%,680px);height:auto;aspect-ratio:5/4;object-fit:contain;margin:0 auto}
+.hf-brand button{display:block;margin:14px auto 0;background:transparent;color:inherit;border:1px solid #b79c63;border-radius:999px;padding:10px 16px;font:inherit}
+.hf-brand button[hidden]{display:none}
+.hf-brand nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:680px;margin:22px auto 0}
+.hf-brand nav a{display:grid;place-items:center;min-height:44px;padding:8px;color:inherit;border:1px solid #b79c6366;text-decoration:none;font-size:14px}
+.hf-brand nav a:focus-visible,.hf-brand button:focus-visible{outline:2px solid #f6e9cc;outline-offset:3px}
+@media(max-width:420px){.hf-brand nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style><script>(function(){try{var t=document.createElement('div');t.style.cssText='position:absolute;visibility:hidden;left:-999px;font-size:100px;line-height:1;white-space:nowrap';t.textContent='가';document.documentElement.appendChild(t);var f=t.getBoundingClientRect().height/100;var c=parseFloat(getComputedStyle(t).fontSize)/100;t.remove();var z=Math.max(f,c);var k=z>1.04?Math.max(.55,1/z):1;document.documentElement.style.setProperty('--k',(k*0.94).toFixed(3));}catch(e){}})();</script></head><body><main>
 
 <header><a class="logo" href="#intro" aria-label="헤리티지포레"><svg viewBox="0 0 260 118" width="96" style="display:block;margin:0;overflow:visible" role="img" aria-label="HERITAGE FORÊT"><defs><linearGradient id="hfs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c8"/><stop offset=".38" stop-color="#e2bd6c"/><stop offset=".55" stop-color="#9c6d24"/><stop offset=".75" stop-color="#e9c97f"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs><circle cx="130" cy="22" r="19" fill="none" stroke="url(#hfs)" stroke-width="1.8"/><circle cx="130" cy="22" r="15.5" fill="none" stroke="url(#hfs)" stroke-width=".7"/><text x="130" y="28.5" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="17" letter-spacing="-.5" fill="url(#hfs)">HF</text><text x="130" y="80" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="33" letter-spacing="2" fill="url(#hfs)">HERITAGE</text><line x1="40" y1="103" x2="88" y2="103" stroke="url(#hfs)" stroke-width="1.2"/><line x1="172" y1="103" x2="220" y2="103" stroke="url(#hfs)" stroke-width="1.2"/><text x="130" y="109" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" letter-spacing="7" fill="url(#hfs)">FORÊT</text></svg></a><nav><a href="#onetake" class="pill glass">브랜드 필름</a><button class="pill glass" id="openInfo">안내</button></nav></header>
@@ -345,6 +354,14 @@ footer{background:#e9e2d5;color:#6b6457}
   </div>
 </section>
 
+<section class="hf-brand" aria-label="헤리티지포레 브랜드 모션">
+  <video id="hf-opening" muted playsinline preload="none" poster="/seobu/video/hf-opening.webp" data-motion="/seobu/video/hf-opening.mp4" aria-label="HERITAGE FORET 금빛 HF 모노그램"></video>
+  <button type="button" id="hf-replay" hidden>로고 모션 다시 보기</button>
+  <nav aria-label="주요 섹션">
+    <a href="#onetake">브랜드 필름</a><a href="#place">입지</a><a href="#plans">건축 구성</a><a href="#revised">사업 개요</a>
+  </nav>
+</section>
+
 <section class="lead" id="lead">
   <p class="kick rv" style="color:var(--coral)">HERITAGE FORÊT (가칭)</p>
   <p class="l1 rv">거리에는 도시의 품격이 흐르는 스트리트몰,<br>삶에는 오직 110세대만이 누리는 프레스티지 레지던스.</p>
@@ -353,9 +370,7 @@ footer{background:#e9e2d5;color:#6b6457}
   <div class="gifbox rv"><video src="/seobu/video/g-morning.mp4" poster="/seobu/video/g-morning.webp" autoplay muted loop playsinline preload="metadata"></video><span class="badge">BOUTIQUE STREET · AI 예시</span></div>
 </section>
 
-<section class="shade" id="spark"><canvas id="sparkc"></canvas>
-  <div class="stx"><p class="kick" style="letter-spacing:.42em;font-size:calc(10px*var(--k));color:#9fb6bd">HERITAGE&nbsp;&nbsp;/&nbsp;&nbsp;FORÊT</p><p class="sh">한 줄기 빛이 빚어낸 가치 위에<br>새로운 품격을 그리다</p><i class="ln" style="background:var(--coral)"></i></div>
-</section>
+
 
 <section class="paper pad" id="who">
   <p class="kick rv" style="color:#7a7466">WHO IT'S FOR</p>
@@ -377,7 +392,7 @@ footer{background:#e9e2d5;color:#6b6457}
   <p class="kick rv" style="color:#8f6f3e">01 / BRAND FILM</p>
   <h2 class="big rv">The Art of Living.<br><em>One take, no cuts.</em></h2>
   <p class="sub rv"><b>삶의 모든 순간이 예술이 되다.</b><br>도시를 품은 풍경, 자연을 담은 공간. 섬세하게 설계된 아름다움과 깊이 있는 여유. 일상이 한 편의 작품이 되는 헤리티지포레에서의 하루를 단 한 번의 호흡으로 담았습니다.</p>
-  <div class="ot" id="ot"><video id="otv" muted playsinline loop preload="none" poster="/seobu/video/onetake.webp"></video><span class="badge tc" id="otc">0:00 · 증산역</span><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="badge l" style="position:absolute;left:14px;bottom:16px">AI 영상 · 예시</span><div class="bar"><b id="otb"></b></div></div>
+  <div class="ot" id="ot"><video id="otv" muted playsinline loop preload="none" poster="/seobu/video/onetake.webp"></video><span class="badge tc" id="otc">0:00 · 북한산 자락</span><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="badge l" style="position:absolute;left:14px;bottom:16px">AI 영상 · 예시</span><div class="bar"><b id="otb"></b></div></div>
   <div class="chs" id="chs"></div>
   <p class="mcap">버튼을 누르면 그 장면으로 이동합니다. 화면을 누르면 멈춤·재생.</p>
 </section>
@@ -562,27 +577,24 @@ s+=`<path class="rt" d="M104 285 C 140 270, 180 246, 214 232 C 230 170, 212 110,
 sv.innerHTML=s+`<style>@keyframes rg{from{transform:scale(.2);stroke-width:2}to{transform:scale(1);stroke-width:.2}}#mapbox.in .rt{stroke-dashoffset:0!important}</style>`;}
 
 // 오프닝: 한 점의 빛이 ㄱ자 건물을 그린다
-const sp=$('#spark'),cv=$('#sparkc'),cx2=cv.getContext('2d');let spOn=false,spT0=0;
-const stars=Array.from({length:70},()=>[Math.random(),Math.random()*.8,Math.random()*1.2+.3]);
-function spark(){const r=sp.getBoundingClientRect();const vis=r.top<innerHeight*.7&&r.bottom>0;if(vis&&!spOn){spOn=true;sp.classList.add('on');spT0=performance.now();requestAnimationFrame(spDraw);}}
-function spDraw(now){const W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}const c=cx2;c.setTransform(dpr,0,0,dpr,0,0);
- const g=c.createRadialGradient(W/2,H*.42,10,W/2,H*.42,H*.7);g.addColorStop(0,'#1b2c3d');g.addColorStop(1,'#0b1117');c.fillStyle=g;c.fillRect(0,0,W,H);
- stars.forEach(([x,y,z],i)=>{c.fillStyle=`rgba(200,225,230,${.25+.25*Math.sin(now/900+i)})`;c.fillRect(x*W,y*H,z,z);});
- const s=Math.min(W*.78,H*.4),x0=(W-s)/2,y0=H*.22,h=s*.78,w=s,wing=s*.32,arm=h*.34;
- const P=[[x0,y0+h],[x0,y0],[x0+w,y0],[x0+w,y0+arm],[x0+wing,y0+arm],[x0+wing,y0+h],[x0,y0+h]];
- let L=[],tot=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);L.push(d);tot+=d;}
- const T=(now-spT0)/1000,dur=5,pr=Math.min(1,T/dur),ease=1-Math.pow(1-pr,3),len=ease*tot;
- const gr=c.createLinearGradient(x0,0,x0+w,0);gr.addColorStop(0,'#ffd28a');gr.addColorStop(1,'#b8925a');
- for(let pass=0;pass<2;pass++){c.beginPath();c.moveTo(P[0][0],P[0][1]);let acc=0,hx=P[0][0],hy=P[0][1];
-  for(let i=1;i<P.length;i++){const d=L[i-1];if(acc+d<=len){c.lineTo(P[i][0],P[i][1]);acc+=d;hx=P[i][0];hy=P[i][1];}else{const t=(len-acc)/d;hx=P[i-1][0]+(P[i][0]-P[i-1][0])*t;hy=P[i-1][1]+(P[i][1]-P[i-1][1])*t;c.lineTo(hx,hy);break;}}
-  c.strokeStyle=gr;c.lineWidth=pass?1.4:7;c.globalAlpha=pass?1:.12;c.lineJoin='round';c.stroke();c.globalAlpha=1;
-  if(pass){const glow=c.createRadialGradient(hx,hy,0,hx,hy,44);glow.addColorStop(0,'rgba(255,214,140,.55)');glow.addColorStop(1,'rgba(255,214,140,0)');c.fillStyle=glow;c.beginPath();c.arc(hx,hy,44,0,7);c.fill();c.fillStyle='#fff3d6';c.beginPath();c.arc(hx,hy,3,0,7);c.fill();}}
- if(pr>=1){const k=Math.min(1,(T-dur)/2.4);c.strokeStyle='rgba(255,210,138,.35)';c.lineWidth=.8;
-  for(let j=1;j<4;j++){const yy=y0+arm*(j/4);const cut=Math.min(1,k*1.4-j*.12);if(cut<=0)continue;c.beginPath();c.moveTo(x0,yy);c.lineTo(x0+w*cut,yy);c.stroke();}
-  for(let j=1;j<7;j++){const yy=y0+arm+(h-arm)*(j/7);const cut=Math.min(1,k*1.4-(j+3)*.1);if(cut<=0)continue;c.beginPath();c.moveTo(x0,yy);c.lineTo(x0+wing*cut,yy);c.stroke();}}
- const r=sp.getBoundingClientRect();if(r.bottom>-50&&r.top<innerHeight+50)requestAnimationFrame(spDraw);else{spOn=false;sp.classList.remove('on');}}
-
-// 원테이크
+const hf=$('#hf-opening'),hfReplay=$('#hf-replay');
+const hfReduced=matchMedia('(prefers-reduced-motion: reduce)');
+function playHf(){
+ if(!hf.src)hf.src=hf.dataset.motion;
+ hfReplay.hidden=true;
+ hf.play().catch(()=>{hfReplay.hidden=false;});
+}
+hfReplay.onclick=()=>{hf.currentTime=0;playHf();};
+hf.addEventListener('ended',()=>{hfReplay.hidden=false;});
+hf.addEventListener('error',()=>{hfReplay.hidden=true;});
+if('IntersectionObserver' in window&&!hfReduced.matches){
+ let hfStarted=false;
+ const hfObserver=new IntersectionObserver(([entry])=>{
+  if(entry.isIntersecting&&!hf.ended){hfStarted=true;playHf();}
+  else if(hfStarted&&!hf.ended)hf.pause();
+ },{threshold:.5});
+ hfObserver.observe(hf);
+}
 const CHS=[[0,'북한산 자락'],[8,'증산역'],[12,'수변 산책로'],[27,'헤리티지포레'],[41,'스카이 가든'],[54,'불광천'],[78,'새절역'],[90,'다시 타워로'],[96,'그랜드 로비'],[105,'라운지·아트리움'],[141,'레지던스'],[162,'스카이 뷰'],[180,'스트리트몰'],[192,'마켓 갤러리'],[201,'나이트 뷰'],[209,'엔딩']];
 const ot=$('#ot'),otv=$('#otv'),mm=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;let otPaused=false,otCur=-1;
 $('#chs').innerHTML=CHS.map(([s,l],i)=>`<button data-s="${s}"><i>${mm(s)}</i><b>${l}</b></button>`).join('');
@@ -632,7 +644,7 @@ function playVis(){clips.forEach(c=>{const r=c.getBoundingClientRect(),v=c.query
 $$('.fl button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
 let pend=$$('.rv,.dc .img,#mapbox,#ot,#cmp,#units,#tl');
 function reveal(){const vh=innerHeight;pend=pend.filter(el=>{const r=el.getBoundingClientRect();if(r.top<vh*.88&&r.bottom>0){el.classList.add('in');return false;}return true;});}
-const tick=()=>{jText();reveal();playVis();stats();spark();otVis();};addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);requestAnimationFrame(tick);
+const tick=()=>{jText();reveal();playVis();stats();otVis();};addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);requestAnimationFrame(tick);
 }
 </script><script type="importmap">{"imports":{"three":"/gasan/m4r9/three/build/three.module.js","three/addons/":"/gasan/m4r9/three/examples/jsm/"}}</script>
 <script type="module">
