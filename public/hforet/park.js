@@ -1,6 +1,6 @@
 (() => {
   const top = document.querySelector(".top"), burger = document.querySelector(".burger"), menu = document.querySelector(".menu");
-  const hero = document.querySelector("#hero");
+  const hero = document.querySelector("#brand");
   const onScroll = () => {
     const limit = hero ? hero.offsetTop + hero.offsetHeight - 60 : 600;
     top.classList.toggle("solid", scrollY > limit || menu.classList.contains("open"));
