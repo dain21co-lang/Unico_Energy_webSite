@@ -151,6 +151,21 @@ figcaption b{display:block;font:400 9.5px/1.4 var(--lat);letter-spacing:.28em;co
 .rv-img{clip-path:inset(10% 0 0 0);transition:clip-path 1.3s cubic-bezier(.2,.7,.2,1)}
 .rv-img.in{clip-path:inset(0)}
 @media (prefers-reduced-motion:reduce){.rv,.rv-img,.stage-word span{transform:none!important;clip-path:none!important;transition:none!important}}
+/* one-take main film */
+.ot{position:relative;height:100svh;overflow:hidden;background:#1d2a2c}
+.ot video{width:100%;height:100%;object-fit:cover}
+.ot:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.28),transparent 22%,transparent 62%,rgba(0,0,0,.55));pointer-events:none}
+.ot-tc{position:absolute;left:16px;top:72px;z-index:3;font:400 11px/1 var(--kr);color:#fff;background:rgba(20,18,15,.45);padding:7px 12px;border-radius:99px}
+.ot .ai-badge{top:72px}
+.ot-bar{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:rgba(255,255,255,.2)}
+.ot-bar i{display:block;height:100%;background:#c9a961;transform-origin:left;transform:scaleX(0)}
+.ot-chs{position:absolute;left:0;right:0;bottom:118px;z-index:3;display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.ot-chs::-webkit-scrollbar{display:none}
+.ot-chs button{flex:0 0 auto;text-align:left;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:14px;padding:8px 13px;background:rgba(20,18,15,.25)}
+.ot-chs button i{display:block;font:300 11px/1.2 var(--lat);font-style:normal;letter-spacing:.05em}
+.ot-chs button b{display:block;font:500 12.5px/1.4 var(--kr)}
+.ot-chs button.on{background:#a8843f;border-color:#a8843f}
+.ot .scroll-dn{bottom:62px}
 
 /* plan graphics */
 

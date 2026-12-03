@@ -3,7 +3,7 @@
 <meta property="og:title" content="HERITAGE FORÊT SEOUL"><meta property="og:image" content="https://unicoenergygroup.com/hforet/assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="park.css?v=p1"></head>
+<link rel="stylesheet" href="park.css?v=p2"></head>
 <body>
 <header class="top"><button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
 <a class="mark" href="#top">HF<small>HERITAGE FORÊT</small></a><span class="lang"><b>KOR</b><span>ENG</span></span></header>
@@ -11,7 +11,15 @@
 <p class="fix-left">SEOUL · 110</p><a class="pill" href="#plan">HERITAGE<br>FORÊT 110</a>
 <main id="top">
 
-<section class="brand-film" aria-label="헤리티지포레 브랜드 영상">
+<section class="ot" id="onetake" aria-label="헤리티지포레 원테이크 필름">
+<video id="otv" src="/seobu/video/onetake.mp4" poster="/seobu/video/onetake.webp" muted autoplay loop playsinline preload="auto"></video>
+<span class="ot-tc" id="otc">0:00 · 북한산 자락</span><span class="ai-badge">AI 영상 · 예시</span>
+<div class="ot-bar"><i id="otb"></i></div>
+<div class="ot-chs" id="chs"></div>
+<a class="scroll-dn" href="#brand" aria-label="아래로"><span></span></a>
+</section>
+
+<section class="brand-film" id="brand" aria-label="헤리티지포레 브랜드 영상">
 <video src="assets/hf-brand.mp4" poster="assets/hf-brand.webp" muted autoplay loop playsinline preload="auto"></video>
 <a class="scroll-dn" href="#hero" aria-label="아래로"><span></span></a>
 </section>
@@ -282,5 +290,5 @@
 </footer>
 
 <div class="modal" hidden><button class="modal-x" type="button" aria-label="닫기"></button><video playsinline controls></video></div>
-<script src="film.js?v=p1" defer></script><script src="park.js?v=p1" defer></script>
+<script src="film.js?v=p1" defer></script><script src="park.js?v=p2" defer></script>
 </body></html>
