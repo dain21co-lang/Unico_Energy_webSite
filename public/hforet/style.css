@@ -615,3 +615,4 @@ header nav a{color:#e2cb92!important}
 .gallery-stage:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,#0f2b2f66,#0f2b2fb3 70%);pointer-events:none}
 .hotel-experiences-banner{min-height:11rem!important}.hotel-experiences-banner img{object-position:center 30%!important;opacity:.92!important}
 .rooms .room-living{grid-column:1/-1;width:min(100%,460px);margin:0 auto}.room-living video{width:100%;display:block}
+.hf-gal{padding-block:clamp(56px,12vw,110px);border-top:1px solid var(--rule)}.hf-gal h2{margin-bottom:28px}.hf-gal-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(20px,6vw,80px));padding-inline:clamp(20px,6vw,80px);scrollbar-width:none}.hf-gal-track::-webkit-scrollbar{display:none}.hf-gal-track figure{flex:0 0 80%;scroll-snap-align:center}.hf-gal-track img{aspect-ratio:4/5}.hf-gal-hint{font-size:.74rem;color:var(--sub);text-align:right;margin-top:14px}
