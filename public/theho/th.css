@@ -183,3 +183,6 @@ a{color:inherit;text-decoration:none}
 .draw text.s{font:500 8px var(--sn);fill:#6f6457;letter-spacing:.04em}
 .draw .lgd{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-top:14px;font:400 11.5px var(--kr);color:var(--tx)}
 .draw .lgd i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid #cdbfae}
+/* logo timing after sketch intro */
+.lg .h1{animation-delay:4s}.lg .h2{animation-delay:4.25s}.lg .br{animation-delay:5.7s}
+.lg .wn{animation-delay:6s}.lg .gd{animation-delay:6.1s}.lg .tl{animation-delay:7.5s}
