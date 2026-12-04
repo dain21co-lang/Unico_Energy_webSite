@@ -102,3 +102,4 @@ img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}butt
 .room .tbody{margin-top:14px}
 .room .pair{position:relative}
 .room .pair .ai{top:10px}
+.vbox.bloom{aspect-ratio:9/16;max-height:100svh;width:100%}
