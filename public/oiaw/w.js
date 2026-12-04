@@ -89,3 +89,20 @@
   addEventListener("scroll", () => { if (!tk) { tk = true; requestAnimationFrame(run); } }, { passive: true });
   addEventListener("resize", run); addEventListener("load", run); run();
 })();
+(() => {
+  const s = document.getElementById("wsh"); if (!s) return;
+  const st = s.querySelector(".ws-st"), v = s.querySelector("video"); let tk = false;
+  if (v && !v.src) { v.src = v.dataset.src; v.play().catch(() => {}); }
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const run = () => { tk = false;
+    const r = s.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, s.offsetHeight - innerHeight)));
+    const a = sm(.05, .6, p), b = sm(.35, .8, p), c = sm(.5, .95, p);
+    st.style.setProperty("--t", (12 * a) + "%"); st.style.setProperty("--r", (46 * a) + "%");
+    st.style.setProperty("--b", (58 * a) + "%"); st.style.setProperty("--l", (6 * a) + "%"); st.style.setProperty("--rd", (4 * a) + "px");
+    st.style.setProperty("--cy", (-60 * a) + "px");
+    st.style.setProperty("--sx", (120 - 120 * b) + "%");
+    st.style.setProperty("--ty", (60 - 60 * c) + "px"); st.style.setProperty("--cc", (100 - 100 * c) + "%");
+  };
+  addEventListener("scroll", () => { if (!tk) { tk = true; requestAnimationFrame(run); } }, { passive: true });
+  addEventListener("resize", run); run();
+})();
