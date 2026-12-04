@@ -93,4 +93,12 @@ img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}butt
 .rv{transform:translateY(22px);transition:transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{transform:none}
 @media (prefers-reduced-motion:reduce){.rv{transform:none;transition:none}}
 /* 흑백 → 컬러 스크롤 */
-.gs{filter:grayscale(var(--g,1));will-change:filter}
+.gs{filter:grayscale(1);transition:filter 1.4s ease .15s}.gs.col{filter:grayscale(0)}
+
+.room{background:var(--cream)}
+.room img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.room .rtxt{padding:30px var(--pad) 46px}
+.room h3{font:500 30px/1.15 var(--en),var(--krs);color:var(--ink)}
+.room .tbody{margin-top:14px}
+.room .pair{position:relative}
+.room .pair .ai{top:10px}

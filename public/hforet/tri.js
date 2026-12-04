@@ -13,20 +13,12 @@
   md.querySelector(".tx").addEventListener("click", () => { mv.pause(); mv.removeAttribute("src"); mv.load(); md.hidden = true; });
 })();
 (() => {
-  const els = [...document.querySelectorAll(".pic img,.vbox video,.fcard img,.tour img,.tm-logo")].filter((e) => !e.closest(".thero"));
+  // 트립틱 방식: 화면에 들어오면 흑백에서 천천히 컬러로, 화면 밖으로 나가면 다시 흑백
+  const els = [...document.querySelectorAll(".pic img,.vbox video,.fcard img,.tour img,.tm-logo,.room img")].filter((e) => !e.closest(".thero"));
   els.forEach((e) => e.classList.add("gs"));
-  let tick = false;
-  const run = () => {
-    const vh = innerHeight;
-    for (const e of els) {
-      const r = e.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > vh + 50) continue;
-      // 화면 아래에서 들어와 화면 중간쯤 오면 완전 컬러
-      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.55)));
-      e.style.setProperty("--g", (1 - p).toFixed(3));
-    }
-    tick = false;
-  };
-  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
-  addEventListener("resize", run); run();
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.intersectionRatio >= 0.45) e.target.classList.add("col");
+    else if (!e.isIntersecting) e.target.classList.remove("col");
+  }), { threshold: [0, 0.45] });
+  els.forEach((e) => io.observe(e));
 })();
