@@ -20,3 +20,6 @@ li.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;
 (function(){var v=document.querySelector('.hero video');if(!v)return;var done=false;
 function go(){if(done)return;done=true;setTimeout(function(){v.classList.add('col')},1300)}
 v.addEventListener('playing',go,{once:true});setTimeout(go,3500);})();
+(function(){var vs=document.querySelectorAll('.full .f video');if(!vs.length)return;
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var v=e.target.querySelector('video');setTimeout(function(){v.classList.add('col')},900);o.unobserve(e.target)}})},{threshold:.55});
+vs.forEach(function(v){o.observe(v.closest('figure'))});})();

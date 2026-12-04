@@ -165,3 +165,5 @@ a{color:inherit;text-decoration:none}
 /* hero: black & white -> colour */
 .hero .ph video{filter:grayscale(1) contrast(1.08) brightness(.96);transition:transform 3s cubic-bezier(.2,.7,.2,1),filter 4.2s cubic-bezier(.45,0,.25,1)}
 .hero .ph video.col{filter:grayscale(0) contrast(1) brightness(1)}
+.full .f video{filter:grayscale(1) contrast(1.06);transition:filter 3.6s cubic-bezier(.45,0,.25,1)}
+.full .f video.col{filter:grayscale(0) contrast(1)}
