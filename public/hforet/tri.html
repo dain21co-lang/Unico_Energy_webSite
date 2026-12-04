@@ -4,7 +4,7 @@
 <meta property="og:image" content="https://unicoenergygroup.com/hforet/assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;600&family=Noto+Sans+KR:wght@300;400;500&family=Cinzel:wght@500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tri.css?v=t16"></head><body>
+<link rel="stylesheet" href="tri.css?v=t17"></head><body>
 <header class="th">
 <a class="tlogo" href="#home"><b>HF</b><small>HERITAGE FORÊT<br>SEOUL</small></a>
 <a class="tbook" href="#contact">관심고객 등록</a>
@@ -173,7 +173,7 @@ const tick=now=>{requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/10
  const build=sm(0,.28,p)*1.0001,ex=sm(.5,.68,p),fill=sm(.56,.72,p);
  floors.forEach(({g,k,fills})=>{const t=Math.min(1,Math.max(0,.35+build*(TOP+.6)-(k-1)));const e=t*t*(3-2*t);g.scale.y=Math.max(1e-4,e);g.position.y=(k-1)*FH+(1-e)*-1.2+ex*(k-1)*1.8;g.visible=t>.001;fills.forEach(m=>m.material.opacity=fill*.7)});
  const rt=Math.min(1,Math.max(0,.35+build*(TOP+.6)-TOP));roof.visible=rt>.001;roof.scale.y=Math.max(1e-4,rt);roof.position.y=TOP*FH+ex*TOP*1.8;
- if(p<.36)tmp.copy(cB).lerp(cM,sm(.22,.36,p));else if(p<.6)tmp.copy(cM).lerp(cG,sm(.36,.5,p));else tmp.copy(cG).lerp(cI,sm(.6,.72,p)*.55);mats.forEach(m=>m.color.copy(tmp));grid.material.color.set('#6f8399');base.material.color.set('#9fb6bd');
+ if(p<.36)tmp.copy(cB).lerp(cM,sm(.22,.36,p));else if(p<.6)tmp.copy(cM).lerp(cG,sm(.36,.5,p));else tmp.copy(cG).lerp(cI,sm(.6,.72,p)*.55);mats.forEach(m=>m.color.copy(tmp));grid.material.color.set('#6f9993');base.material.color.set('#9fbdb6');
  if(!down){drag+=vel;vel*=.92}yaw+=dt*.12;root.rotation.y=yaw+drag+sm(.24,.5,p)*Math.PI*.85;const side=sm(.5,.6,p)-sm(.78,.86,p);root.position.x=side*6;
  const span=TOP*FH+ex*TOP*1.8,narrow=cam.aspect<.75,dist=(narrow?200:150)+ex*(narrow?130:90),ty=Math.max(10,span*.5*(.35+.65*build))+(narrow?span*.05:0),elev=.32+ex*.22-sm(.28,.48,p)*.08;
  cam.position.set(0,ty+Math.sin(elev)*dist,Math.cos(elev)*dist);cam.lookAt(0,ty,0);R.render(scene,cam)};requestAnimationFrame(tick)}

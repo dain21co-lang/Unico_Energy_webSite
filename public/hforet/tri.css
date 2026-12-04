@@ -171,3 +171,5 @@ img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}butt
 #sk .ai{top:72px}
 #sk .l3{filter:brightness(calc(.86 + .2*var(--z,0))) saturate(calc(.85 + .3*var(--z,0)))}
 #sk .l0{opacity:.28}
+#hstory .hstage{background:radial-gradient(120% 70% at 50% 38%,#24585a 0%,#163a3c 52%,#0f2b2f 100%)}
+#hstory .glass{background:rgba(15,43,47,.62);border-color:rgba(215,255,245,.16)}
