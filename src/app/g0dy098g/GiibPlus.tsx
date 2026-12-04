@@ -1106,9 +1106,9 @@ function ProjectVideoCover({ src, poster }: { src: string; poster: string }) {
     else video.pause();
   }, [visible]);
   return (
-    <AmbientVideo ref={ref} muted loop playsInline preload="none" aria-hidden="true"
-      src={src} poster={poster}
-      className="pointer-events-none h-full w-full object-cover" />
+    <video ref={ref} autoPlay={visible} muted loop playsInline preload="none" aria-hidden="true"
+      src={src} poster={poster} disablePictureInPicture
+      className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
   );
 }
 
