@@ -1467,7 +1467,7 @@ export default function GiibPlus() {
                   </div>
                 ))}
               </div>
-              <p className="px-5 pt-8 pb-10 text-[12px]" style={{ color: "var(--gi-sub)" }}>{coName} · {T("대표이사", "CEO")} {coCeo}</p>
+              <p className="px-5 pt-8 pb-10 text-[12px]" style={{ color: "var(--gi-sub)" }}>{coName}</p>
             </motion.div>
           )}
         </AnimatePresence>
@@ -1526,7 +1526,7 @@ export default function GiibPlus() {
             ))}
           </div>
           <dl className="mt-10 text-[13.5px]">
-            {[[T("상호", "Company"), coName], [T("영문", "Brand"), `${CO.brand} · ${CO.nameEn}`], [T("대표이사", "CEO"), coCeo], [T("설립", "Founded"), T(CO.founded, CO_EN.founded)], [T("본점", "Head office"), coAddr || <Pending>{T("등기 정리 후 입력", "Pending")}</Pending>]].map(([k, v], i) => (
+            {[[T("상호", "Company"), coName], [T("영문", "Brand"), `${CO.brand} · ${CO.nameEn}`], [T("설립", "Founded"), T("2015년 5월 14일", "May 14, 2015")], [T("주소", "Address"), coAddr || <Pending>{T("등기 정리 후 입력", "Pending")}</Pending>]].map(([k, v], i) => (
               <div key={i} className="grid grid-cols-[92px_1fr] gap-3 border-b py-3" style={{ borderColor: "var(--gi-line)" }}>
                 <dt className="font-semibold" style={{ color: "var(--gi-black)" }}>{k}</dt><dd>{v}</dd>
               </div>
@@ -1711,7 +1711,7 @@ export default function GiibPlus() {
               ))}
             </div>
             <div data-footer-address className="relative isolate -mx-5 mt-3 overflow-hidden px-5 pt-4 pb-5">
-              <p className="text-[12px] text-white/85 leading-[1.8]">{coName} · {T("대표이사", "CEO")} {coCeo}<br />{T("사업자등록번호", "Business Reg. No.")} {CO.bizNo}{coAddr ? <><br />{coAddr}</> : null}</p>
+              <p className="text-[12px] text-white/85 leading-[1.8]">{coName}<br />{T("사업자등록번호", "Business Reg. No.")} {CO.bizNo}{coAddr ? <><br />{coAddr}</> : null}</p>
               <p className="gi-en mt-5 text-[10.5px]">© 2026 GIIB · GLOBAL INFRA HUB</p>
               <p className="mt-3 text-[10.5px]" style={{ color: "#d0d6c8" }}>{T("공식 웹사이트 · giibhub.co.kr", "Official website · giibhub.co.kr")}</p>
             </div>
