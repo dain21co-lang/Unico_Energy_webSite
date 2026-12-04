@@ -269,4 +269,12 @@ html[lang=en] .pt-d{font-family:"Cormorant Garamond",serif!important;font-size:c
 @keyframes pgBar{to{transform:scaleX(1)}}
 @keyframes pgRise{to{transform:none}}
 @keyframes pgDrop{to{transform:none}}
-@keyframes pgDraw{to{stroke-dashoffset:0}}
+@keyframes pgDraw{to{stroke-dashoffset:0}}/* 화이트 구간 */
+.blk.wt,.aw.wt{background:#faf7f1}
+.blk.wt .ttl,.aw.wt .ttl{color:#8a6536}
+.blk.wt .sub{color:#a77f4d}
+.blk.wt .bd{color:#4a4239}
+.blk.wt .lk{color:#38322b}
+.aw.wt .awl li{color:#5d554a}.aw.wt .awl b{color:#a77f4d}
+.aw.wt .awq{color:#38322b}
+.aw.wt{border-top:1px solid #e6dccb}
