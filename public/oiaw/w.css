@@ -338,3 +338,7 @@ html,body{overflow-x:clip}main{overflow-x:clip}
 @keyframes lgZoom2{to{transform:scale(1)}}
 .whero:before{background:radial-gradient(75% 30% at 50% 74%,rgba(10,8,6,.62),rgba(10,8,6,.15) 70%,transparent)}
 .whero .mem{bottom:30px}
+.lgm{bottom:30px}
+.whero .mem{top:78px;bottom:auto;font-size:15px;letter-spacing:.14em;text-shadow:0 1px 10px rgba(0,0,0,.45);clip-path:inset(0 0 100% 0);animation:lgWipeB 1.2s ease 4.2s forwards}
+.whero:after{background:linear-gradient(rgba(0,0,0,.42),transparent 22%,transparent 55%,rgba(0,0,0,.5))}
+.whero:before{background:radial-gradient(80% 30% at 50% 84%,rgba(10,8,6,.6),rgba(10,8,6,.12) 70%,transparent)}
