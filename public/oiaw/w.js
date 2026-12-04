@@ -77,3 +77,15 @@
   addEventListener("scroll", () => { if (!tk) { tk = true; requestAnimationFrame(run); } }, { passive: true });
   addEventListener("resize", run); im.addEventListener("load", run); run();
 })();
+(() => {
+  const s = document.getElementById("hgal"); if (!s) return;
+  const tr = s.querySelector(".hg-tr"), bar = s.querySelector(".hg-bar i"); let tk = false;
+  const run = () => { tk = false;
+    const r = s.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, s.offsetHeight - innerHeight)));
+    const travel = Math.max(0, tr.scrollWidth - innerWidth + 24);
+    tr.style.setProperty("--x", (innerWidth * .35 - (travel + innerWidth * .35) * p).toFixed(1) + "px");
+    bar.style.setProperty("--p", p.toFixed(3));
+  };
+  addEventListener("scroll", () => { if (!tk) { tk = true; requestAnimationFrame(run); } }, { passive: true });
+  addEventListener("resize", run); addEventListener("load", run); run();
+})();

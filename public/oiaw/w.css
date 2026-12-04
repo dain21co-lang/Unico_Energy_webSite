@@ -349,3 +349,17 @@ html,body{overflow-x:clip}main{overflow-x:clip}
 .gp-st .ai{top:64px}
 .gp-cap{position:absolute;left:24px;right:24px;bottom:34px;z-index:2;font:400 19px/1.55 var(--serif);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6);clip-path:inset(0 0 100% 0);transform:translateY(14px);transition:clip-path 1s ease,transform 1s ease}
 .gp-cap.on{clip-path:inset(0 0 -10% 0);transform:none}
+/* 가로로 흐르는 사진 갤러리 */
+.hgal{height:360svh;position:relative;background:#1e3438}
+.hg-st{position:sticky;top:0;height:100svh;overflow:hidden}
+.hg-bg{position:absolute;inset:-20px;background:url(assets/oia-sinjeon-harbor.webp) center/cover;filter:blur(6px) saturate(.8);transform:scale(1.08)}
+.hg-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,42,48,.72),rgba(16,42,48,.55) 50%,rgba(16,42,48,.8))}
+.hg-t{position:absolute;right:24px;top:84px;z-index:2;text-align:right;font:300 22px/1.45 var(--serif);color:#fff}
+.hg-tr{position:absolute;left:0;top:50%;z-index:2;display:flex;align-items:center;gap:14px;padding:0 24px;transform:translate(var(--x,0px),-38%);will-change:transform}
+.hc{flex:0 0 auto;width:62vw;max-width:300px;transform:translateY(var(--dy))}
+.hc:nth-child(even){width:48vw;max-width:230px}
+.hc img{width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.hc:nth-child(3n) img{aspect-ratio:1/1}
+.hc figcaption{margin-top:8px;font-size:11px;letter-spacing:.06em;color:#d8e4e2}
+.hg-bar{position:absolute;left:24px;right:24px;bottom:34px;height:1px;background:rgba(255,255,255,.2);z-index:2}
+.hg-bar i{display:block;height:1px;background:#e9c487;transform-origin:left;transform:scaleX(var(--p,0))}
