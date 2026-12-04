@@ -17,3 +17,6 @@ lb.querySelector('.pv').addEventListener('click',function(){show(cur-1)});
 var sx=0;li.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
 li.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(cur+(d<0?1:-1))});
 })();
+(function(){var v=document.querySelector('.hero video');if(!v)return;var done=false;
+function go(){if(done)return;done=true;setTimeout(function(){v.classList.add('col')},1300)}
+v.addEventListener('playing',go,{once:true});setTimeout(go,3500);})();
