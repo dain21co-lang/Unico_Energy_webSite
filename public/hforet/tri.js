@@ -22,3 +22,14 @@
   }), { threshold: [0, 0.45] });
   els.forEach((e) => io.observe(e));
 })();
+(() => {
+  const s = document.querySelector(".fmo"); if (!s) return;
+  const ct = s.querySelector(".fct"); let raf = 0;
+  const count = () => { const t0 = performance.now() + 1400, dur = 110 * 28 + 500;
+    const step = (now) => { const p = Math.min(1, Math.max(0, (now - t0) / dur)); ct.textContent = String(Math.round(110 * p)).padStart(3, "0") + " / 110"; if (p < 1) raf = requestAnimationFrame(step); };
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(step); };
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { s.classList.add("go"); count(); }
+    else { s.classList.remove("go"); cancelAnimationFrame(raf); ct.textContent = "000 / 110"; }
+  }, { threshold: .35 }).observe(s);
+})();

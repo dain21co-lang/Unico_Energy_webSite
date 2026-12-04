@@ -104,3 +104,17 @@ img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}butt
 .room .pair .ai{top:10px}
 .vbox.bloom{aspect-ratio:9/16;max-height:100svh;width:100%}
 .tend{background:#0f2b2f;height:100svh;max-height:860px;overflow:hidden}.tend video{width:100%;height:100%;object-fit:cover}
+/* 푸터 모션그래픽: 110개의 불빛 */
+.tfoot{position:relative}
+.fmo{position:absolute;right:14px;top:36px;width:46%;max-width:200px;height:auto;overflow:visible}
+.fmo .ln{fill:none;stroke:#c9a961;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1)}
+.fmo .ln:nth-of-type(2){transition-delay:.3s}.fmo .ln:nth-of-type(3){transition-delay:.9s}.fmo .ln:nth-of-type(4){transition-delay:.6s}.fmo .ln:nth-of-type(5){transition-delay:1.2s}
+.fmo .w{fill:transparent;stroke:rgba(201,169,97,.35);stroke-width:.5;transition:fill .5s ease,stroke .5s ease;transition-delay:calc(1.4s + var(--i) * 28ms)}
+.fmo.go .ln{stroke-dashoffset:0}
+.fmo.go .w{fill:#e2bf7c;stroke:#e2bf7c}
+.fct{font:400 11px "Cinzel",serif;letter-spacing:.18em;fill:#d7b47a}
+@media (prefers-reduced-motion:reduce){.fmo .ln,.fmo .w{transition:none}}
+.tfoot{padding-bottom:40px}
+.tfoot>ul,.tfoot>img{position:relative;z-index:1}
+.fmo{top:30px;width:44%}
+.tfoot p{position:relative;z-index:1;margin-top:150px;padding-top:18px;border-top:1px solid rgba(201,169,97,.3)}
