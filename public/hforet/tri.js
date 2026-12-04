@@ -14,7 +14,7 @@
 })();
 (() => {
   // 트립틱 방식: 화면에 들어오면 흑백에서 천천히 컬러로, 화면 밖으로 나가면 다시 흑백
-  const els = [...document.querySelectorAll(".pic img,.vbox video,.fcard img,.tour img,.tm-logo,.room img")].filter((e) => !e.closest(".thero"));
+  const els = [...document.querySelectorAll("img.bw")];
   els.forEach((e) => e.classList.add("gs"));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.intersectionRatio >= 0.45) e.target.classList.add("col");
