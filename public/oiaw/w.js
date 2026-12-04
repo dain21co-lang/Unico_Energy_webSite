@@ -53,3 +53,13 @@
   }, { threshold: .4 });
   rows.forEach((r) => io.observe(r));
 })();
+(() => {
+  const l = document.querySelector(".awl"), q = document.querySelector(".awq"); if (!l) return;
+  const run = () => { l.classList.add("go");
+    l.querySelectorAll("b[data-to]").forEach((b, k) => { const to = +b.dataset.to, u = b.dataset.u || "", t0 = performance.now() + 200 + k * 120, d = 1400;
+      const st = (t) => { const p = Math.min(1, Math.max(0, (t - t0) / d)), e = 1 - Math.pow(1 - p, 3); b.textContent = Math.round(to * e) + u; if (p < 1) requestAnimationFrame(st); };
+      requestAnimationFrame(st); });
+    setTimeout(() => q && q.classList.add("go"), 1600); };
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { run(); io.disconnect(); } }, { threshold: .3 });
+  io.observe(l);
+})();

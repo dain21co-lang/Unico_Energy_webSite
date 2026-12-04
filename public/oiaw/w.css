@@ -278,3 +278,32 @@ html[lang=en] .pt-d{font-family:"Cormorant Garamond",serif!important;font-size:c
 .aw.wt .awl li{color:#5d554a}.aw.wt .awl b{color:#a77f4d}
 .aw.wt .awq{color:#38322b}
 .aw.wt{border-top:1px solid #e6dccb}
+html,body{overflow-x:clip}main{overflow-x:clip}
+/* At a Glance 모션 */
+.aw .awl li{display:flex;flex-direction:column;align-items:center}
+.aw .awl li.wide{grid-column:1/-1}
+.ag{width:100%;max-width:150px;height:auto;margin-bottom:8px;overflow:visible}
+.ag.rt{max-width:300px}
+.ag .d{fill:#d9cdb9;transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.ag .d.n{fill:#c39a5c}
+.ag .b{fill:#c39a5c;transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)}
+.ag .q{fill:none;stroke:#a77f4d;stroke-width:1.4;stroke-dasharray:100;stroke-dashoffset:100}
+.ag .t{fill:#c39a5c;transform-box:fill-box;transform-origin:bottom;transform:scale(0)}
+.ag .ln{fill:none;stroke:#a77f4d;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1}
+.ag .route{stroke-dasharray:.012 .012;stroke-dashoffset:0;clip-path:inset(0 100% 0 0)}
+.ag .plane{fill:none;stroke:#8a6536;stroke-width:1.4;offset-path:path("M20 52 C 80 10, 140 60, 200 30 S 270 20, 282 22");offset-distance:0%}
+.ag .pin{fill:#c39a5c;transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.ag .lb{font:400 7.5px "Jost",sans-serif;letter-spacing:.2em;fill:#8a7d6b}
+.awl.go .d{animation:agPop .45s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--i)*12ms)}
+.awl.go .b{animation:agUp .7s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(.2s + var(--i)*90ms)}
+.awl.go .q{animation:agDraw .9s ease forwards;animation-delay:calc(.3s + var(--i)*180ms)}
+.awl.go .t{animation:agPop .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(.3s + var(--i)*110ms)}
+.awl.go .ln{animation:agDraw 1s ease forwards}
+.awl.go .route{animation:agWipe 2.2s cubic-bezier(.5,0,.3,1) .4s forwards}
+.awl.go .plane{animation:agFly 2.2s cubic-bezier(.5,0,.3,1) .4s forwards}
+.awl.go .pin{animation:agPop .5s cubic-bezier(.3,1.6,.5,1) 2.5s forwards}
+@keyframes agPop{to{transform:scale(1)}}@keyframes agUp{to{transform:scaleY(1)}}
+@keyframes agDraw{to{stroke-dashoffset:0}}@keyframes agWipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes agFly{to{offset-distance:100%}}
+.awq .tw{display:inline-block;clip-path:inset(0 100% 0 0);transition:clip-path 2.4s steps(18) .2s}
+.awq.go .tw{clip-path:inset(0 0 0 0)}
