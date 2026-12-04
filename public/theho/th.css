@@ -130,3 +130,5 @@ a{color:inherit;text-decoration:none}
 .ft .nt p+p{margin-top:6px}
 .up{transform:translateY(22px);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .up.in{transform:none}
+.hero .ph video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 3s cubic-bezier(.2,.7,.2,1)}
+.hero.in .ph video{transform:none}
