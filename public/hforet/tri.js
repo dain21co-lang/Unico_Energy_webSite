@@ -33,3 +33,21 @@
     else { s.classList.remove("go"); cancelAnimationFrame(raf); ct.textContent = "000 / 110"; }
   }, { threshold: .35 }).observe(s);
 })();
+(() => {
+  const s = document.getElementById("sk"); if (!s) return;
+  const st = s.querySelector(".skst"), steps = [...s.querySelectorAll(".skstep b")], h2 = s.querySelector(".skt h2");
+  const T = ["펜 한 자루로<br>시작된 숲 위의 집", "재료와 빛이<br>더해지고", "그리고, 불이 켜지면"];
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  let cur = -1, tk = false;
+  const run = () => { tk = false;
+    const r = s.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, s.offsetHeight - innerHeight)));
+    const a = sm(0, .32, p) * 100, b = sm(.42, .78, p) * 100;
+    const scan = p < .38 ? a : b; const showScan = (p < .36 && a > 0 && a < 100) || (p > .4 && b > 0 && b < 100);
+    st.style.setProperty("--a", a + "%"); st.style.setProperty("--b", b + "%"); st.style.setProperty("--s", scan + "%");
+    st.style.setProperty("--z", sm(.78, 1, p).toFixed(3));
+    s.querySelector(".scan").style.display = showScan ? "block" : "none";
+    const k = p < .38 ? 0 : p < .8 ? 1 : 2;
+    if (k !== cur) { cur = k; h2.innerHTML = T[k]; steps.forEach((x, i) => x.classList.toggle("on", i === k)); }
+  };
+  addEventListener("scroll", () => { if (!tk) { tk = true; requestAnimationFrame(run); } }, { passive: true }); addEventListener("resize", run); run();
+})();

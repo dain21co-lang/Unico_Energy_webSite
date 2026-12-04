@@ -4,7 +4,7 @@
 <meta property="og:image" content="https://unicoenergygroup.com/hforet/assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500;600&family=Noto+Sans+KR:wght@300;400;500&family=Cinzel:wght@500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/hforet/tri.css?v=t14"></head><body>
+<link rel="stylesheet" href="/hforet/tri.css?v=t15"></head><body>
 <header class="th">
 <a class="tlogo" href="#home"><b>HF</b><small>HERITAGE FORÊT<br>SEOUL</small></a>
 <a class="tbook" href="#contact">관심고객 등록</a>
@@ -44,7 +44,15 @@
 
 <section class="tsec cream" id="development"><h2 class="serif rv">Development</h2><p class="tbody rv">북한산 능선과 불광천 사이, 석재와 유리로 빚은 12층의 실루엣. 지하 2층~지상 1층은 리테일, 2~12층은 레지던스, 옥상에는 북한산을 바라보는 정원을 둡니다.</p>
 <dl class="tnums rv"><div><dt>110</dt><dd>세대<br><small>당초 78세대에서 설계변경</small></dd></div><div><dt>12</dt><dd>층<br><small>지하 4층 ~ 지상 12층</small></dd></div><div><dt>8</dt><dd>개 타입<br><small>전용 55 ~ 84㎡</small></dd></div><div><dt>200</dt><dd>m<br><small>6호선 증산역에서 걸어서</small></dd></div></dl><a class="tbtn " href="#residences">건축 계획 자세히<i></i></a></section>
-<figure class="pic tall"><img class="bw" src="/hforet/assets/p-cd_aerial.webp" alt="불광천 옆 헤리티지포레 전경" loading="lazy"><span class="ai">AI 이미지</span></figure>
+<section id="sk" aria-label="스케치에서 완성 렌더로 바뀌는 헤리티지포레 외관">
+<div class="skst">
+<div class="skf"><img src="/hforet/assets/p-cd_sketch.webp" alt="헤리티지포레 외관 스케치" class="l1"><img src="/hforet/assets/p-cd_aerial.webp" alt="불광천 옆 헤리티지포레 완성 렌더" class="l3"><img src="/hforet/assets/p-cd_gold.webp" alt="" class="l2"></div>
+<div class="scan"></div>
+<div class="skt"><p>FROM SKETCH TO LIFE</p><h2>펜 한 자루로<br>시작된 숲 위의 집</h2></div>
+<span class="ai">AI 이미지</span>
+<div class="skstep"><b class="on">01 SKETCH</b><b>02 MATERIAL</b><b>03 LIGHT</b></div>
+</div>
+</section>
 
 <section class="tsec cream" id="lifestyle"><h2 class="serif rv">Lifestyle</h2><p class="tbody rv">문을 열면 호텔 같은 로비가 맞이합니다. 자연광이 쏟아지는 아트리움, 단지 안 피트니스와 라운지, 그리고 주말 오후의 옥상 정원. 몸과 마음을 위한 일상이 집 안에서 완성됩니다.</p>
 <div class="tgrid"><div class="vbox rv"><video muted loop playsinline preload="none" poster="/hforet/assets/hf-lobby.webp" data-src="/hforet/assets/hf-lobby.mp4" aria-label="가족이 로비로 귀가하는 장면"></video><span class="ai">AI 영상</span></div><div class="vbox rv"><video muted loop playsinline preload="none" poster="/hforet/assets/hf-fitness.webp" data-src="/hforet/assets/hf-fitness.mp4" aria-label="입주민 피트니스에서 운동하는 30대 여성과 남성"></video><span class="ai">AI 영상</span></div><figure class="pic rv"><img src="/hforet/assets/p-lounge.webp?v=3" alt="라운지" loading="lazy"><span class="ai">AI 이미지</span></figure><div class="vbox rv"><video muted loop playsinline preload="none" poster="/hforet/assets/hf-roofparty.webp" data-src="/hforet/assets/hf-roofparty.mp4" aria-label="옥상 정원에서 와인으로 건배하는 두 부부와 아이"></video><span class="ai">AI 영상</span></div></div>
@@ -170,5 +178,5 @@ const tick=now=>{requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/10
  const span=TOP*FH+ex*TOP*1.8,narrow=cam.aspect<.75,dist=(narrow?200:150)+ex*(narrow?130:90),ty=Math.max(10,span*.5*(.35+.65*build))+(narrow?span*.05:0),elev=.32+ex*.22-sm(.28,.48,p)*.08;
  cam.position.set(0,ty+Math.sin(elev)*dist,Math.cos(elev)*dist);cam.lookAt(0,ty,0);R.render(scene,cam)};requestAnimationFrame(tick)}
 </script>
-<script src="/hforet/tri.js?v=t13" defer></script>
+<script src="/hforet/tri.js?v=t15" defer></script>
 </body></html>
