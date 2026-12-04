@@ -167,3 +167,19 @@ a{color:inherit;text-decoration:none}
 .hero .ph video.col{filter:grayscale(0) contrast(1) brightness(1)}
 .full .f video{filter:grayscale(1) contrast(1.06);transition:filter 3.6s cubic-bezier(.45,0,.25,1)}
 .full .f video.col{filter:grayscale(0) contrast(1)}
+/* pastel drawings v2 */
+.draw{padding:40px 14px 16px}
+.draw .pl{fill:none;stroke:#6f6457;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1)}
+.draw .pl.t{stroke-width:1.4;stroke:#8a7e70}
+.draw .pl.g{stroke:#b9ad9c;stroke-width:1.6}
+.draw .pl.d{stroke:#a99d8d;stroke-width:1.4;stroke-dasharray:.02 .015}
+.draw.in .pl{stroke-dashoffset:0}
+.draw.in .pl.d{stroke-dashoffset:0}
+.draw .pf{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.draw.in .pf{transform:scaleY(1)}
+.draw .tx{transform-box:fill-box;transform-origin:center;transform:translateY(6px) scale(.9);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.draw.in .tx{transform:none}
+.draw text{font:500 9px var(--sn);fill:#5d544a;letter-spacing:.06em}
+.draw text.s{font:500 8px var(--sn);fill:#6f6457;letter-spacing:.04em}
+.draw .lgd{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-top:14px;font:400 11.5px var(--kr);color:var(--tx)}
+.draw .lgd i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid #cdbfae}
