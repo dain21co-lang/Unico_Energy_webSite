@@ -307,3 +307,22 @@ html,body{overflow-x:clip}main{overflow-x:clip}
 @keyframes agFly{to{offset-distance:100%}}
 .awq .tw{display:inline-block;clip-path:inset(0 100% 0 0);transition:clip-path 2.4s steps(18) .2s}
 .awq.go .tw{clip-path:inset(0 0 0 0)}
+/* 메인 로고 모션 */
+.whero:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 38% at 50% 46%,rgba(10,8,6,.62),rgba(10,8,6,.15) 70%,transparent);pointer-events:none}
+.lgm{position:absolute;left:8%;right:8%;top:50%;z-index:2;aspect-ratio:1336/695;transform:translateY(-58%) scale(.94);animation:lgZoom 7s cubic-bezier(.2,.7,.2,1) forwards}
+.lgs{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lgs .s{fill:none;stroke:#f3c77d;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(255,190,100,.9));animation:lgDraw 2.2s cubic-bezier(.6,0,.2,1) .3s forwards,lgOut 1.2s ease 3.6s forwards}
+.lgs .s2{animation-delay:.6s,3.7s}.lgs .s3{animation-delay:.8s,3.8s}.lgs .s4{animation-delay:1s,3.9s}.lgs .s5{animation-delay:1.3s,4s}
+.lgs .s6{stroke-width:2;animation-delay:2.1s,4.2s}
+.lgi{position:absolute;inset:0;background:url(assets/oia-logo.webp) center/100% 100% no-repeat;filter:brightness(1.55) saturate(1.1) drop-shadow(0 4px 18px rgba(0,0,0,.55))}
+.lgi.top{clip-path:inset(0 100% 18% 0);animation:lgWipeT 1.6s cubic-bezier(.7,0,.2,1) 2.2s forwards}
+.lgi.bot{clip-path:inset(100% 0 0 0);animation:lgWipeB 1s cubic-bezier(.7,0,.2,1) 3.4s forwards}
+.lgsh{position:absolute;inset:0;-webkit-mask:url(assets/oia-logo.webp) center/100% 100% no-repeat;mask:url(assets/oia-logo.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 40%,rgba(255,236,190,.95) 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:lgShine 1.8s ease 4.2s forwards,lgShine 1.8s ease 10s infinite}
+.whero .mem{clip-path:inset(0 0 100% 0);animation:lgWipeB 1.2s ease 4.6s forwards}
+@keyframes lgDraw{to{stroke-dashoffset:0}}
+@keyframes lgOut{to{stroke-dashoffset:-1}}
+@keyframes lgWipeT{to{clip-path:inset(0 0 18% 0)}}
+@keyframes lgWipeB{to{clip-path:inset(0 0 0 0)}}
+@keyframes lgShine{from{background-position:150% 0}to{background-position:-60% 0}}
+@keyframes lgZoom{to{transform:translateY(-58%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.lgs{display:none}.lgi.top,.lgi.bot,.whero .mem{clip-path:none;animation:none}.lgsh{display:none}}
