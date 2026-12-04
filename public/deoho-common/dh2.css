@@ -186,3 +186,6 @@ a{color:inherit;text-decoration:none}
 .ft p+p{margin-top:8px}
 .hero.pan .bg img{object-position:0% 50%;animation:pn 18s 1s ease-in-out infinite alternate}
 @keyframes pn{to{object-position:100% 50%}}
+.aib{position:absolute;right:14px;top:66px;z-index:3;font:400 9.5px var(--sn);letter-spacing:.08em;color:#fff;background:rgba(17,17,17,.5);border:1px solid rgba(255,255,255,.35);padding:4px 8px}
+.ex .pin .aib{top:auto;bottom:18px}
+.end .aib{top:16px}
