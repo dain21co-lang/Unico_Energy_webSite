@@ -92,3 +92,5 @@ img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}butt
 .tx:before,.tx:after{content:"";position:absolute;left:6px;top:19px;width:28px;height:2px;background:#fff;transform:rotate(45deg)}.tx:after{transform:rotate(-45deg)}
 .rv{transform:translateY(22px);transition:transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{transform:none}
 @media (prefers-reduced-motion:reduce){.rv{transform:none;transition:none}}
+/* 흑백 → 컬러 스크롤 */
+.gs{filter:grayscale(var(--g,1));will-change:filter}
