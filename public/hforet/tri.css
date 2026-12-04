@@ -119,3 +119,37 @@ img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}butt
 .fmo{top:30px;width:44%}
 .tfoot p{position:relative;z-index:1;margin-top:150px;padding-top:18px;border-top:1px solid rgba(201,169,97,.3)}
 .vbox.kit{aspect-ratio:9/16;width:100%;max-height:100svh}
+
+/* 3D 여정 (seobu/m에서 이식) */
+#hstory{--k:1;--paper:#f6f8f9;--sub:#e9eef2;height:440svh;position:relative;color:#fff}
+#hstory .hstage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(120% 70% at 50% 38%,#2c4a66 0%,#1a2633 52%,#111920 100%)}
+#hstory .hstage::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:3px 3px}
+#hstory .b3d{position:absolute;left:0;right:0;bottom:0;top:25%}
+#hstory .b3d canvas{display:block;touch-action:pan-y}
+#hstory .hbrand{position:absolute;left:24px;top:70px;font:500 10px/1 "Cinzel",serif;letter-spacing:.3em;color:#d7b47a}
+#hstory .jt{position:absolute;left:24px;right:24px;top:96px;pointer-events:none}
+#hstory .jt .c{animation:hcin .7s cubic-bezier(.22,.8,.2,1) both}
+#hstory .kick{font-size:11px;letter-spacing:.28em;font-weight:700;text-transform:uppercase;margin:0;color:var(--sub)}
+#hstory .jt h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(38px,12vw,54px);line-height:.94;margin:12px 0 0}
+#hstory .jt h3 em{font-style:italic}
+#hstory .jt p.d{margin:14px 0 0;font-size:14.5px;line-height:1.7;color:#d3dce5;white-space:pre-line;font-weight:500}
+#hstory .glass{background:rgba(22,32,42,.62);border:1px solid rgba(215,231,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#hstory .flist{position:absolute;right:10px;top:40%;width:132px;border-radius:16px;padding:10px 12px;pointer-events:none;clip-path:inset(0 0 0 100%);transform:translateX(20px);transition:clip-path .7s,transform .7s}
+#hstory .flist.on{clip-path:inset(0);transform:none}
+#hstory .flist div{display:flex;gap:8px;align-items:baseline;padding:2px 0;font-size:10.5px;color:#dfe7ee;font-weight:500}
+#hstory .flist i{font-family:"Instrument Serif",serif;font-style:normal;font-size:15px;width:44px;color:#ffb35c}
+#hstory .flist .cl i{color:#fff8ea}#hstory .flist .ls i{color:#c3ccd4}
+#hstory .legend{position:absolute;left:20px;right:20px;bottom:92px;border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;pointer-events:none;clip-path:inset(100% 0 0 0);transform:translateY(16px);transition:clip-path .7s,transform .7s}
+#hstory .legend.on{clip-path:inset(0);transform:none}
+#hstory .legend span{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;white-space:nowrap}
+#hstory .legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+#hstory .legend em{font-family:"Instrument Serif",serif;font-size:14px}
+#hstory .jn{position:absolute;left:24px;right:96px;bottom:28px;display:flex;align-items:flex-end;gap:12px;pointer-events:none}
+#hstory .jn .num{font-family:"Instrument Serif",serif;font-size:44px;font-style:italic;line-height:1}
+#hstory .jn>div{flex:1;margin-bottom:6px}
+#hstory .jbar{margin-top:8px;height:1px;background:rgba(255,255,255,.15)}
+#hstory .jbar b{display:block;height:1px;background:var(--paper);transform:scaleX(0);transform-origin:left}
+#hstory .jhint{position:absolute;left:0;right:0;bottom:150px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.7);pointer-events:none;transition:clip-path .5s,transform .5s;animation:hnd 1.8s ease-in-out infinite}
+#hstory .jhint.off{clip-path:inset(0 0 100% 0);transform:translateY(60px)}
+@keyframes hcin{from{clip-path:inset(0 0 100% 0);transform:translateY(24px)}to{clip-path:inset(-10% 0 -10% 0);transform:none}}
+@keyframes hnd{50%{transform:translateY(6px)}}
