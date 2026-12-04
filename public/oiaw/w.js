@@ -1,0 +1,55 @@
+(() => {
+  const h = document.querySelector(".wh"), b = document.querySelector(".wbg"), m = document.querySelector(".wmenu");
+  const sc = () => h.classList.toggle("solid", scrollY > innerHeight * .7 || m.classList.contains("open"));
+  addEventListener("scroll", sc, { passive: true }); sc();
+  const set = (o) => { m.classList.toggle("open", o); b.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; sc(); };
+  b.addEventListener("click", () => set(!m.classList.contains("open")));
+  m.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+  const vo = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target;
+    if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 });
+  document.querySelectorAll("video[data-src]").forEach((v) => vo.observe(v));
+})();
+/* OIA plan motion graphic: start when visible, count 51 → 104 */
+(() => {
+  const box = document.querySelector(".oia-motion");
+  if (!box) return;
+  const num = box.querySelector(".om-num");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still) { num.textContent = "104"; return; }
+  const seen = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    seen.disconnect();
+    box.classList.add("play");
+    setTimeout(() => {
+      const t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / 1300), ease = 1 - Math.pow(1 - k, 3);
+        num.textContent = String(Math.round(51 + 53 * ease));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, 10400);
+  }, { threshold: .35 });
+  seen.observe(box);
+})();/* plan infographic: animate + count up on view */
+(() => {
+  const rows = document.querySelectorAll(".prow");
+  if (!rows.length) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const count = (el) => {
+    const to = +el.dataset.to, t0 = performance.now(), dur = 1200;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = String(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) {
+      e.target.classList.add("in");
+      const n = e.target.querySelector(".pn");
+      if (still) n.textContent = n.dataset.to; else count(n);
+      io.unobserve(e.target);
+    }
+  }, { threshold: .4 });
+  rows.forEach((r) => io.observe(r));
+})();
