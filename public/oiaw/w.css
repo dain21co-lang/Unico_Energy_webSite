@@ -334,3 +334,7 @@ html,body{overflow-x:clip}main{overflow-x:clip}
 @keyframes lgWipeB{to{clip-path:inset(0 0 0 0)}}
 @keyframes lgZoom{to{transform:translateY(-50%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.lg2 *{animation:none!important;transform:none!important;stroke-dashoffset:0!important}.whero .mem{clip-path:none;animation:none}}
+.lgm{top:auto;bottom:118px;left:14%;right:14%;transform:scale(.95);transform-origin:50% 100%;animation:lgZoom2 7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes lgZoom2{to{transform:scale(1)}}
+.whero:before{background:radial-gradient(75% 30% at 50% 74%,rgba(10,8,6,.62),rgba(10,8,6,.15) 70%,transparent)}
+.whero .mem{bottom:30px}
