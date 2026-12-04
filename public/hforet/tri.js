@@ -41,7 +41,7 @@
   let cur = -1, tk = false;
   const run = () => { tk = false;
     const r = s.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, s.offsetHeight - innerHeight)));
-    const a = sm(0, .32, p) * 100, b = sm(.42, .78, p) * 100;
+    const a = 35 + sm(0, .26, p) * 65, b = sm(.42, .78, p) * 100;
     const scan = p < .38 ? a : b; const showScan = (p < .36 && a > 0 && a < 100) || (p > .4 && b > 0 && b < 100);
     st.style.setProperty("--a", a + "%"); st.style.setProperty("--b", b + "%"); st.style.setProperty("--s", scan + "%");
     st.style.setProperty("--z", sm(.78, 1, p).toFixed(3));
