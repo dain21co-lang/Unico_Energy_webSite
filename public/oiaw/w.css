@@ -342,3 +342,10 @@ html,body{overflow-x:clip}main{overflow-x:clip}
 .whero .mem{top:78px;bottom:auto;font-size:15px;letter-spacing:.14em;text-shadow:0 1px 10px rgba(0,0,0,.45);clip-path:inset(0 0 100% 0);animation:lgWipeB 1.2s ease 4.2s forwards}
 .whero:after{background:linear-gradient(rgba(0,0,0,.42),transparent 22%,transparent 55%,rgba(0,0,0,.5))}
 .whero:before{background:radial-gradient(80% 30% at 50% 84%,rgba(10,8,6,.6),rgba(10,8,6,.12) 70%,transparent)}
+/* 연못 정원 스크롤 팬 (위→아래) */
+.gpan{height:300svh;position:relative;background:#1b1712}
+.gp-st{position:sticky;top:0;height:100svh;overflow:hidden}
+.gp-img{position:absolute;left:50%;top:0;height:205%;width:auto;max-width:none;transform:translate(-50%,var(--y,0px)) scale(var(--sc,1.06));transform-origin:50% 0;will-change:transform}
+.gp-st .ai{top:64px}
+.gp-cap{position:absolute;left:24px;right:24px;bottom:34px;z-index:2;font:400 19px/1.55 var(--serif);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6);clip-path:inset(0 0 100% 0);transform:translateY(14px);transition:clip-path 1s ease,transform 1s ease}
+.gp-cap.on{clip-path:inset(0 0 -10% 0);transform:none}

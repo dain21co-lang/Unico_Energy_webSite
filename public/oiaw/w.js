@@ -63,3 +63,17 @@
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { run(); io.disconnect(); } }, { threshold: .3 });
   io.observe(l);
 })();
+(() => {
+  const s = document.getElementById("gpan"); if (!s) return;
+  const st = s.querySelector(".gp-st"), im = s.querySelector(".gp-img"), cap = s.querySelector(".gp-cap"); let tk = false;
+  const run = () => { tk = false;
+    const r = s.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, s.offsetHeight - innerHeight)));
+    const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    const travel = Math.max(0, im.offsetHeight - st.offsetHeight);
+    im.style.setProperty("--y", (-travel * e).toFixed(1) + "px");
+    im.style.setProperty("--sc", (1.06 - .06 * e).toFixed(3));
+    cap.classList.toggle("on", p > .82);
+  };
+  addEventListener("scroll", () => { if (!tk) { tk = true; requestAnimationFrame(run); } }, { passive: true });
+  addEventListener("resize", run); im.addEventListener("load", run); run();
+})();
