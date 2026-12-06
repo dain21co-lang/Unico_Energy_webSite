@@ -186,3 +186,6 @@ a{color:inherit;text-decoration:none}
 /* logo timing after sketch intro */
 .lg .h1{animation-delay:4s}.lg .h2{animation-delay:4.25s}.lg .br{animation-delay:5.7s}
 .lg .wn{animation-delay:6s}.lg .gd{animation-delay:6.1s}.lg .tl{animation-delay:7.5s}
+.hd .ic{gap:8px}
+.hd .ic a.qv{font:600 10.5px var(--kr,'Noto Sans KR');letter-spacing:.04em;color:#f2d48a;background:#121821;border:1px solid #c9a35a;border-radius:20px;padding:6px 11px;margin-right:2px;white-space:nowrap}
+.hd .ic a.qv:active{transform:scale(.94)}
