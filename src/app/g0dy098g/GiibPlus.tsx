@@ -1037,11 +1037,11 @@ const PROJECT_LINKS: ProjectLink[] = [
       ["솔루믹스","SOLUMIX","코넥스 상장사","KONEX-listed","/xxrhbd2","solumix"],
       ["평생주치의 케어하우스","Lifelong-care house","헬스케어 · 돌봄","Healthcare","/sinchon/orbit-care","care"],
       ["화성 무송 다온빌","Daonvill Musong (Hwaseong)","신축 원룸·투룸 임대","New-build rentals","/daonvill","daonvill"],
+      ["더호","THE HO","동탄 상가주택 · 청주 다가구","Dongtan and Cheongju residences","https://unicoenergygroup.com/theho","theho"],
 ];
 
 const COMPANY_LINKS: ProjectLink[] = [
-      ["대양금속","Daeyang Metal","기업 사이트 샘플","Corporate website sample","https://daeyang-metal-sample.vercel.app",undefined,"https://daeyang-metal-sample.vercel.app/en"],
-      ["크라우드웍스","Crowdworks","기업 홈페이지","Corporate website","https://www.crowdworks.ai/"],
+      ["엑시온그룹","EXION Group","기업 홈페이지","Corporate website","https://exiongroup.co.kr/"],
       ["삼아알미늄","Sama Aluminium","기업 홈페이지","Corporate website","https://www.sama-al.com/kor/"],
       ["제이케이시냅스(구 소니드)","JK Synapse (formerly Sonid)","기업 홈페이지","Corporate website","http://www.jksynapse.co.kr/"],
       ["스피어","Sphere","기업 홈페이지","Corporate website","https://spherecorp.kr/"],
@@ -1091,6 +1091,7 @@ const PROJECT_COVERS: Record<string, { src: string; poster: string } | undefined
   murua: { src: "/g0dy098g/work/murua-card.mp4", poster: "/g0dy098g/work/murua-card.webp" },
   solumix: { src: "/solumix/video/solumix-film.mp4", poster: "/solumix/video/solumix-film-poster.jpg" },
   care: { src: "/sinchon/care/intro-20261120-v7.mp4", poster: "/sinchon/care/intro-20261120-v2-poster.webp" },
+  theho: { src: "/theho/img/hero-main.mp4", poster: "/theho/img/hero-main.webp" },
   daonvill: { src: "/daonvill/main.mp4", poster: "/daonvill/main-poster.webp" },
   oia: { src: "https://oia-myeongji-hotel-concept.appreciativeberyl16.chatgpt.site/assets/oia-summer-preview.mp4", poster: "https://oia-myeongji-hotel-concept.appreciativeberyl16.chatgpt.site/assets/oia-summer-poster.webp" },
 };
@@ -1139,13 +1140,13 @@ function ProjectShowcase() {
             <li key={href} className="min-w-0">
               <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="block focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={`${pick(lang, ko, en)} · ${pick(lang, detailKo, detailEn)}`}>
                 <span className="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-sm bg-[#36452a]">
-                  {image && PROJECT_COVERS[image] ? <ProjectVideoCover {...PROJECT_COVERS[image]} /> : image ? <img src={`/g0dy098g/work/${image}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" /> : <span aria-hidden="true" className="px-1 text-center text-[10px] font-bold tracking-wider text-[#ead2a2]">{englishHref ? <>DAEYANG<br />METAL</> : en}</span>}
+                  {image && PROJECT_COVERS[image] ? <ProjectVideoCover {...PROJECT_COVERS[image]} /> : image ? <img src={`/g0dy098g/work/${image}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" /> : <span aria-hidden="true" className="px-1 text-center text-[10px] font-bold tracking-wider text-[#ead2a2]">{en}</span>}
                 </span>
                 <span className="mt-2 block break-words text-[11px] font-semibold leading-snug">{pick(lang, ko, en)}</span>
               </a>
               {englishHref && <div className="mt-1 flex flex-wrap gap-x-2 text-[10px] text-[#ead2a2]">
-                <a href={href} target="_blank" rel="noopener" className="py-1" aria-label="대양금속 한국어">KO ↗</a>
-                <a href={englishHref} target="_blank" rel="noopener" className="py-1" aria-label="Daeyang Metal English">EN ↗</a>
+                <a href={href} target="_blank" rel="noopener" className="py-1" aria-label={`${ko} 한국어`}>KO ↗</a>
+                <a href={englishHref} target="_blank" rel="noopener" className="py-1" aria-label={`${en} English`}>EN ↗</a>
               </div>}
             </li>
           ))}
