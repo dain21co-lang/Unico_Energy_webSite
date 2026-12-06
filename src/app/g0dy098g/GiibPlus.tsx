@@ -8,7 +8,6 @@ import { CO, PROCESS, PRINCIPLES, IMAGES, IMG_POS, SAMPLE, RECORD_STATS, CASES, 
 import { LangCtx, useLang, pick, CO_EN, PROCESS_EN, PRINCIPLES_EN, RECORD_STATS_EN, CASES_EN, SECTORS_EN, MENU_EN } from "./i18n";
 import type { Lang } from "./i18n";
 import GiibLogo, { GiibMini } from "./GiibLogo";
-import DeckViewer from "./DeckViewer";
 import { CityModelReveal, CloserLook } from "./GiibCinema";
 
 /*
@@ -1397,7 +1396,6 @@ export default function GiibPlus() {
   const coName = T(CO.nameKo, CO_EN.name), coCeo = T(CO.ceo, CO_EN.ceo);
   const coAddr = lang === "en" ? CO_EN.address : CO.address;
   const [menu, setMenu] = useState(false);
-  const [deck, setDeck] = useState(false);
   const [sub, setSub] = useState<number | null>(null);
   const [prin, setPrin] = useState(0);
   const [showTop, setShowTop] = useState(false);
@@ -1430,7 +1428,7 @@ export default function GiibPlus() {
           <div className="flex h-[56px] items-center justify-between px-4">
             <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="맨 위로"><Logo /></button>
             <div className="flex items-center gap-2">
-            <span className="flex shrink-0 overflow-hidden"><button onClick={() => setDeck(true)} className="px-2 py-1.5 text-[11px] font-bold leading-none" style={{ background: "#1c2414", color: "var(--gi-sand)" }}>{T("소개서", "Profile")}</button><a href="/g0dy098g/ir" className="border-l px-2 py-1.5 text-[11px] font-bold leading-none" style={{ background: "#1c2414", color: "var(--gi-sand)", borderColor: "rgba(233,210,173,.35)" }}>IR</a></span>
+            <span className="flex shrink-0 overflow-hidden"><a href="/g0dy098g/deck/profile-motion.html" className="px-2 py-1.5 text-[11px] font-bold leading-none" style={{ background: "#1c2414", color: "var(--gi-sand)" }}>{T("소개서", "Profile")}</a><a href="/g0dy098g/deck/ir-motion.html" className="border-l px-2 py-1.5 text-[11px] font-bold leading-none" style={{ background: "#1c2414", color: "var(--gi-sand)", borderColor: "rgba(233,210,173,.35)" }}>IR</a></span>
             <LangSwitch lang={lang} set={setLang} />
             <button onClick={() => setMenu(true)} aria-label={T("메뉴 열기", "Open menu")} className="flex h-10 w-10 flex-col items-end justify-center gap-[5px]">
               <span className="h-[2px] w-6" style={{ background: "var(--gi-black)" }} /><span className="h-[2px] w-6" style={{ background: "var(--gi-black)" }} /><span className="h-[2px] w-6" style={{ background: "var(--gi-black)" }} />
@@ -1472,7 +1470,6 @@ export default function GiibPlus() {
           )}
         </AnimatePresence>
 
-        {deck && <DeckViewer lang={lang} onClose={() => setDeck(false)} />}
         <Intro onNext={() => go("main")} onWork={() => go("work")} />
         <CityModelReveal onAll={() => go("work")} />
 
