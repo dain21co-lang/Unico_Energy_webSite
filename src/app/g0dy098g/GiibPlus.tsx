@@ -1046,7 +1046,6 @@ const COMPANY_LINKS: ProjectLink[] = [
       ["제이케이시냅스(구 소니드)","JK Synapse (formerly Sonid)","기업 홈페이지","Corporate website","http://www.jksynapse.co.kr/"],
       ["스피어","Sphere","기업 홈페이지","Corporate website","https://spherecorp.kr/"],
       ["캐리(구 윌링스)","Carry (formerly Willings)","기업 홈페이지","Corporate website","https://www.willings.co.kr/"],
-      ["에이전트AI","Agent AI","AI 에이전트 · 기업 홈페이지","AI agents · corporate website","https://www.agentai.xyz/"],
       ["삼이그룹","Sami Group","기업 홈페이지","Corporate website","https://topprice.kr/"],
 ];
 
