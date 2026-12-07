@@ -514,3 +514,20 @@ html:not(.js) .dawn{display:none}
 .mcard .mono,.fcard .mono{color:#17140f}
 .mfoot{font-size:9.5px;font-weight:600}
 .fcard .ft1{color:#17140f;font-weight:500}
+
+/* v19: crisper body copy */
+body{font-weight:400}
+.bd{font-size:14.5px;font-weight:500}
+.sd .bd,.sd .typ .c.on{color:#17140f}
+.sd .typ .c{color:rgba(23,20,15,.34)}
+.sd .kr-t,.sd .kr-big,.sd .q{color:#17140f}
+.sd .fine,.fine.dkt{color:#3a3329;font-weight:500}
+.dk .bd,.dk .bd.typ .c.on{color:#e6dabb}
+.dk .typ .c{color:rgba(230,218,187,.3)}
+.dk .fine{color:#b3a584}
+.rows p{color:#d2c5a4;font-weight:400}
+.rtx .bd{font-weight:500}
+.sbox li{font-size:13.5px;font-weight:500}
+.kpi dt{font-size:13.5px;color:#e0d3b1}
+.qa summary{font-weight:500}
+.qa details>div{color:#d8cbaa;font-size:13.5px}
