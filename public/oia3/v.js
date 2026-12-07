@@ -73,7 +73,7 @@
       var pr = pimg.parentElement.getBoundingClientRect();
       if (pr.bottom > 0 && pr.top < vh) {
         var pp = Math.min(1, Math.max(0, (vh - pr.top) / (pr.height)));
-        pimg.style.transform = "translateY(" + ((1 - pp) * 26).toFixed(1) + "%) scale(" + (0.86 + pp * 0.32).toFixed(3) + ")";
+        pimg.style.transform = "translateY(" + ((1 - pp) * 12).toFixed(1) + "%) scale(" + (1 + pp * 0.1).toFixed(3) + ")";
       }
     }
     if (cols) {
