@@ -64,6 +64,57 @@
     };
   }
 
+  /* ── Dawn: sun with three orbits rises behind the walking family and grows until the screen is day ── */
+  function Dawn(sec, cv) {
+    var c = cv.getContext("2d"), dpr = Math.min(1.5, w.devicePixelRatio || 1), CW = 0, CH = 0, G = 4, sd = "#a69171";
+    function size() { CW = cv.clientWidth; CH = cv.clientHeight; cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr); }
+    size(); w.addEventListener("resize", size);
+    var dots = []; for (var i = 0; i < 46; i++) dots.push([hash(i + 1), hash(i + 60), 0.3 + hash(i + 120) * 0.7]);
+    var RG = [{ k: 1.75, sq: 0.34, a: -0.5, sp: 0.5 }, { k: 2.35, sq: 0.42, a: 0.45, sp: -0.36 }, { k: 3.05, sq: 0.3, a: 1.25, sp: 0.26 }];
+    this.draw = function (p, t) {
+      if (!CW) size();
+      var e = clamp((p - 0.6) / 0.36); e = e * e * (3 - 2 * e);
+      var R = CW * (0.12 + 0.1 * p) + CW * 2.6 * e * e, cx = CW * 0.5, cy = CH * (0.7 - 0.26 * clamp(p / 0.7));
+      var cols = Math.ceil(CW / G), rows = Math.ceil(CH / G), wk = walk.d, EW = CW * 0.64, ES = EW / walk.w, EH = walk.h * ES;
+      var ex0 = CW * 0.5 - EW * 0.5, ey0 = CH * 0.79 - EH; if (wk) walk.pose(t);
+      var rs = RG.map(function (r) { var a = r.a + t * r.sp * 0.25; return { k: r.k, sq: r.sq, ca: Math.cos(a), sa: Math.sin(a) }; });
+      c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, CW, CH); c.fillStyle = sd;
+      for (var ci = 0; ci < cols; ci++) {
+        var x = ci * G + G / 2, u = x / CW, hc = hash(ci + 11), ph = Math.floor(hc * 7);
+        var far = CH * (0.735 - 0.045 * Math.sin(u * 3.1 + 0.6) - 0.022 * Math.sin(u * 7.3 + 1.9));
+        var near = CH * (0.792 + 0.012 * Math.sin(u * 5 + 0.4));
+        var ex = Math.floor((x - ex0) / ES), dx = x - cx;
+        for (var ri = 0; ri < rows; ri++) {
+          var y = ri * G + G / 2, dy = y - cy, dd = Math.sqrt(dx * dx + dy * dy), L;
+          if (dd < R) L = 1; else L = 0.62 * Math.exp(-(dd - R) / (R * 0.85 + 30));
+          if (e < 0.5) for (var k = 0; k < 3; k++) {
+            var r = rs[k], rx = (dx * r.ca + dy * r.sa) / (R * r.k), ry = (-dx * r.sa + dy * r.ca) / (R * r.k * r.sq), q = Math.sqrt(rx * rx + ry * ry);
+            if (q > 0.955 && q < 1.045) L = Math.max(L, 0.78);
+          }
+          if (y > near) L = L * (0.25 + 0.75 * e) + 0.1 * (1 - e) + e * 0.75;
+          else if (y > far) L = L * (0.55 + 0.45 * e) + 0.07 * (1 - e);
+          if (wk && ex >= 0 && ex < walk.w) {
+            var eyy = Math.floor((y - ey0) / ES);
+            if (eyy >= 0 && eyy < walk.h) { var tn = wk[eyy * walk.w + ex]; if (tn > 0.06) { var bk = clamp((L - 0.45) / 0.3); L = (1 - bk) * Math.max(L * 0.5, 0.25 + 0.75 * tn) + bk * (0.04 + 0.2 * (1 - tn)); } }
+          }
+          if (L > 0.9) L = 1; else L *= 0.9 + 0.1 * Math.sin(t * 0.9 + ci * 0.31);
+          if (L < 0.045) continue;
+          if (L < 0.16 && ((ri + ph) % 3) !== 0) continue;
+          if (L < 0.36 && ((ri + ph) % 3) === 1) continue;
+          var wd = L > 0.97 ? G + 0.6 : 0.7 + L * (G - 1.1);
+          c.fillRect(ci * G + (G - wd) / 2, ri * G, wd, G + 0.5);
+        }
+      }
+      // drifting motes
+      for (var i = 0; i < dots.length; i++) {
+        var dt = dots[i], yy = ((dt[1] - t * 0.012 * dt[2]) % 1 + 1) % 1, xx = dt[0] + 0.02 * Math.sin(t * 0.5 + i);
+        c.fillStyle = e > 0.6 ? "#2a2723" : sd; c.fillRect(Math.round(xx * CW / G) * G, Math.round(yy * CH * 0.7 / G) * G, G - 1, G - 1);
+      }
+      sec.classList.toggle("on", p > 0.04); sec.classList.toggle("day", e > 0.55);
+    };
+  }
+  var dawnSec = d.getElementById("dawn"), dawnC = d.getElementById("dawnc"), dawn = dawnSec && dawnC && new Dawn(dawnSec, dawnC);
+
   var gold = "#d6c49c", meltEl = null, bars2 = function () {};
   var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2"), c3 = d.getElementById("orb3");
   var orb1 = c1 && new Ele(c1, 200, walk), orb2 = c2 && new Ele(c2, 208, walk), orb3 = c3 && new Ele(c3, 290, front);
@@ -116,6 +167,10 @@
     if (!done || !B.classList.contains("s4")) { if (orb1) orb1.draw(e, t, gold); if (pctEl) pctEl.textContent = Math.round(p * 100); }
     if (p >= 1 && !ready) { ready = true; if (load) load.classList.add("ready"); }
     if (meltEl && B.classList.contains("s2") && w.scrollY < w.innerHeight * 1.4) bars2(meltEl, 1, t);
+    if (dawn && B.classList.contains("s2")) {
+      var dr = dawnSec.getBoundingClientRect(), dvh = w.innerHeight;
+      if (dr.bottom > 0 && dr.top < dvh) dawn.draw(clamp(-dr.top / (dr.height - dvh)), t);
+    }
     if (B.classList.contains("s2")) {
       var vh = w.innerHeight, r2 = orb2 && seen(c2), r3 = orb3 && seen(c3);
       if (r2) orb2.draw(clamp((vh * 0.95 - r2.top) / (vh * 0.45)), t, gold);

@@ -395,3 +395,14 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 .map .oc{font-family:"Arial Black","Helvetica Neue",var(--sans),sans-serif;font-weight:900;font-size:34px;letter-spacing:.04em}
 .map text.e{font-family:var(--mono),var(--sans),monospace}
 .js .map .ocb{transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .5s 1.4s}.js .map.in .ocb{transform:scale(1)}
+
+/* v11: dawn scene — halftone sunrise that grows into the next section */
+.dawn{padding:0;height:260svh;background:var(--dk)}
+.dstage{position:sticky;top:0;height:100svh;overflow:hidden}
+#dawnc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dcap{position:absolute;left:0;right:0;top:13svh;text-align:center;color:#d6c49c;pointer-events:none;transition:color .5s}
+.dcap .mono{font-size:9px;letter-spacing:.2em}
+.dcap .dk1{font-family:var(--kr);font-size:24px;line-height:1.5;margin-top:14px;clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.6,0,.2,1)}
+.dawn.on .dcap .dk1{clip-path:inset(0)}
+.dawn.day .dcap{color:#2a2723}
+html:not(.js) .dawn{display:none}
