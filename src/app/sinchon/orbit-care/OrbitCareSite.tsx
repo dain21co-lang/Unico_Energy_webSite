@@ -837,11 +837,12 @@ function Closing() {
 
 
 /* ───────── 누구를 위한 곳인가 ───────── */
-const TINT = ["#d9eef0", "#fde3dc", "#e6e9f8"];
+const TINT = ["#f3ead9", "#d9eef0", "#fde3dc", "#e6e9f8"];
 const WHO = [
-  { n: "01", t: "지방에서 올라온 환우", d: "세브란스에서 암 치료를 받는 동안, 서울에 머물 곳이 필요한 분", stay: "단기 2~3개월" },
-  { n: "02", t: "수술 후 집에서 관리가 어려운 환우", d: "퇴원은 했지만 상처 관리·영양·재활을 체계적으로 이어 가야 하는 분", stay: "단기 2~3개월" },
-  { n: "03", t: "정기적으로 통원하는 환우", d: "항암·방사선·외래 일정이 이어져 병원 가까이 머무는 것이 나은 분", stay: "통원 기간 동안" },
+  { n: "01", t: "혼자 사는 환우", d: "보호자가 없어 수면마취 검사 날의 귀갓길도, 수술 뒤 첫 밤도 어려운 1인 가구. 보호자의 자리를 팀이 대신합니다.", stay: "검사·수술 전후부터" },
+  { n: "02", t: "지방에서 올라온 환우", d: "세브란스에서 암 치료를 받는 동안, 서울에 머물 곳이 필요한 분", stay: "단기 2~3개월" },
+  { n: "03", t: "수술 후 집에서 관리가 어려운 환우", d: "퇴원은 했지만 상처 관리·영양·재활을 체계적으로 이어 가야 하는 분", stay: "단기 2~3개월" },
+  { n: "04", t: "정기적으로 통원하는 환우", d: "항암·방사선·외래 일정이 이어져 병원 가까이 머무는 것이 나은 분", stay: "통원 기간 동안" },
 ];
 function Who() {
   return (
@@ -861,6 +862,19 @@ function Who() {
           </Reveal>
         ))}
       </div>
+      <Reveal delay={0.1}>
+        <div className="mt-8 rounded-[22px] border border-[#d8cdb8] bg-white/70 p-5">
+          <p className="text-[11.5px] font-bold tracking-[0.18em] text-[#9a7b4a]">WHO COMES FIRST</p>
+          <p className="mt-2 text-[18px] font-black leading-snug">혼자여도, 곁이 있는 회복.</p>
+          <p className="mt-2 text-[13.5px] leading-relaxed text-[#4a4f55]">1인 가구가 늘면서, 보호자 없이 치료를 받는 분들의 빈자리가 커지고 있습니다. 치료와 치료 사이, 그늘막이 필요한 분들을 먼저 떠올립니다.</p>
+          <ul className="mt-4 space-y-2 text-[13.5px] leading-relaxed text-[#33383d]">
+            <li className="flex gap-2"><span className="text-[#9a7b4a]">·</span><span>혼자 사는 1인 가구 환우</span></li>
+            <li className="flex gap-2"><span className="text-[#9a7b4a]">·</span><span>품격 있는 회복 환경을 찾는 중상위 계층</span></li>
+            <li className="flex gap-2"><span className="text-[#9a7b4a]">·</span><span>세브란스병원을 이용하는 환우와 가족</span></li>
+            <li className="flex gap-2"><span className="text-[#9a7b4a]">·</span><span>신촌에서 젊은 날을 보낸 동문 — 연세 · 이화 · 홍익 · 서강 · 명지 · 경기</span></li>
+          </ul>
+        </div>
+      </Reveal>
       <div className="mt-8 grid grid-cols-3 gap-2 text-center">
         {[["세브란스", "가장 가까운 대형 건물", "#8cc2d2"], ["전국", "대기 중인 환우", "#f2a7a0"], ["주차타워", "별도 주차 시설 완비", "#a9c4e8"]].map(([a, b, c], i) => (
           <Reveal key={a} delay={0.1 + i * 0.1}>
