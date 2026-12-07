@@ -249,3 +249,5 @@ figure{position:relative;overflow:hidden;background:#082525}
 .js .ty .ch{color:transparent}
 .js .ty .ch.on{color:inherit}
 .js .ty .ch.cur{box-shadow:2px 0 0 var(--gold)}
+
+.state .s1 video{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
