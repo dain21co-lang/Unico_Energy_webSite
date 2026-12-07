@@ -163,3 +163,20 @@ figure{position:relative;overflow:hidden;background:#082525}
 .glow figure{position:relative;height:92svh;min-height:560px;overflow:hidden}
 .glow figure video,.glow figure img{width:100%;height:100%;object-fit:cover;display:block}
 .glow h2{position:absolute;left:22px;bottom:70px;z-index:2;font-size:52px;font-family:var(--kr);font-weight:300;line-height:1.25}
+
+/* v3: benchmark structure — cover copy, map, room numbers, up arrow */
+.cvp{position:absolute;left:22px;right:22px;bottom:34px;z-index:2;font-size:12.5px;line-height:1.75;color:#eef3ec;max-width:82%;word-break:keep-all}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,30,31,.34) 0%,rgba(6,30,31,0) 34%,rgba(6,30,31,0) 55%,rgba(6,30,31,.66) 100%);pointer-events:none;z-index:1}
+.tabbox.first{margin-top:0}
+.body.pre{padding-top:0}
+.omap{margin:34px -22px 0;aspect-ratio:390/420;overflow:hidden}
+.omap svg{width:100%;height:100%;display:block}
+.btn.sm{margin-top:24px;padding:9px 20px;font-size:10px;letter-spacing:.2em}
+.two{display:flex;gap:26px;margin-top:38px}
+.two div{flex:1}
+.two dt{font-family:var(--disp);font-weight:300;font-size:58px;line-height:1}
+.two dd{font-size:11.5px;color:var(--sub);margin-top:6px}
+.cream .wide+.spec{margin-top:34px}
+.cream .f-l{margin-top:40px}
+.up{display:inline-flex;width:34px;height:34px;border:1px solid rgba(255,255,255,.6);border-radius:50%;align-items:center;justify-content:center;margin-bottom:60px}
+.up i{width:8px;height:8px;border-left:1px solid #fff;border-top:1px solid #fff;transform:translateY(2px) rotate(45deg)}
