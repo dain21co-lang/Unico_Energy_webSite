@@ -315,3 +315,15 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 .dk .bd.typ .c.on{color:#cdbf9f}
 
 .frame.in.tall{aspect-ratio:9/16}
+
+/* v9: the intro waits for a touch */
+.lst .l2{display:none}
+.load.ready .lst .l1{display:none}
+.load.ready .lst .l2{display:inline;font-family:inherit;letter-spacing:.2em;color:#e6d8b4}
+.load .tap{display:none;margin-top:14px;padding:9px 18px;border:1px solid currentColor;border-radius:99px;font-size:9px;letter-spacing:.24em}
+.load.ready .tap{display:block;animation:tapp 1.6s ease-in-out infinite}
+.load.ready{cursor:pointer}
+.load.ready .pct{display:none}
+@keyframes tapp{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.load.ready .tap{animation:none}}
+.load.ready .lmeta .r{display:none}

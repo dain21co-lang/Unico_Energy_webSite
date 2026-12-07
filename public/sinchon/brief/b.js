@@ -99,7 +99,7 @@
   }
 
   /* ── intro sequence ── */
-  var t0 = performance.now(), DUR = 4600, done = false, load = d.querySelector(".load");
+  var t0 = performance.now(), DUR = 3600, done = false, ready = false, load = d.querySelector(".load");
   H.classList.add("lock");
   function finish() {
     if (done) return; done = true;
@@ -112,7 +112,7 @@
   function loop(now) {
     var p = clamp((now - t0) / DUR), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, t = now / 1000;
     if (!done || !B.classList.contains("s4")) { if (orb1) orb1.draw(e, t, gold); if (pctEl) pctEl.textContent = Math.round(p * 100); }
-    if (p >= 1) finish();
+    if (p >= 1 && !ready) { ready = true; if (load) load.classList.add("ready"); }
     if (meltEl && B.classList.contains("s2") && w.scrollY < w.innerHeight * 1.4) bars2(meltEl, 1, t);
     if (B.classList.contains("s2")) {
       var vh = w.innerHeight, r2 = orb2 && seen(c2), r3 = orb3 && seen(c3);
@@ -122,7 +122,12 @@
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
-  setTimeout(finish, DUR + 1500);
+  if (load) {
+    var enter = function (e) { if (ready) { if (e && e.cancelable) e.preventDefault(); finish(); } };
+    load.addEventListener("click", enter);
+    load.addEventListener("touchend", enter, { passive: false });
+    w.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") enter(); });
+  }
 
   /* ── blinds on framed media ── */
   d.querySelectorAll(".bl").forEach(function (el) {
