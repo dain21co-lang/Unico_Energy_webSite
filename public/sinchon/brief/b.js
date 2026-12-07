@@ -118,7 +118,7 @@
     var p = clamp((now - t0) / DUR), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, t = now / 1000;
     if (!done || !B.classList.contains("s4")) { if (orb1) orb1.draw(e, t, gold); if (pctEl) pctEl.textContent = Math.round(p * 100); }
     if (p >= 1) finish();
-    if (meltEl && B.classList.contains("s2") && w.scrollY < w.innerHeight * 1.1) bars2(meltEl, 0.62 + clamp(w.scrollY / w.innerHeight) * 0.75, t);
+    if (meltEl && B.classList.contains("s2") && w.scrollY < w.innerHeight * 1.4) bars2(meltEl, 1, t);
     if (orb2 && B.classList.contains("s2")) {
       var r = c2.getBoundingClientRect();
       if (r.bottom > 0 && r.top < w.innerHeight) orb2.draw(1, t, gold);
