@@ -4,46 +4,47 @@
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var hash = function (n) { var x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
 
-  /* ── Elephant family (three generations), drawn as vertical-line halftone from a tone map ── */
-  var WSW = 200, WSH = 117, SW = WSW, SH = WSH, NF = 111, NC = 10, FPS = 12, eleData = null, wcur = null;
-  (function () {
-    var im = new Image();
+  /* ── Elephant family (three generations): walking frames drawn as vertical-line halftone ── */
+  var FPS = 12;
+  function Walk(url, sw, sh, nf, nc, col) {
+    var src = { w: sw, h: sh, d: null, col: col || 3 }, frames = null, lastT = -1, im = new Image();
     im.onload = function () {
       var o = d.createElement("canvas"); o.width = im.naturalWidth; o.height = im.naturalHeight;
       var x = o.getContext("2d"); x.drawImage(im, 0, 0);
       try {
-        var px = x.getImageData(0, 0, o.width, o.height).data, n = SW * SH, fs = [];
-        for (var f = 0; f < NF; f++) {
-          var a = new Uint8Array(n), ox = (f % NC) * SW, oy = Math.floor(f / NC) * SH;
-          for (var y = 0; y < SH; y++) for (var xx = 0; xx < SW; xx++) a[y * SW + xx] = px[((oy + y) * o.width + ox + xx) * 4];
+        var px = x.getImageData(0, 0, o.width, o.height).data, n = sw * sh, fs = [];
+        for (var f = 0; f < nf; f++) {
+          var a = new Uint8Array(n), ox = (f % nc) * sw, oy = Math.floor(f / nc) * sh;
+          for (var y = 0; y < sh; y++) for (var xx = 0; xx < sw; xx++) a[y * sw + xx] = px[((oy + y) * o.width + ox + xx) * 4];
           fs.push(a);
         }
-        eleData = fs; wcur = new Float32Array(n);
+        frames = fs; src.d = new Float32Array(n);
       } catch (e) {}
     };
-    im.src = "/sinchon/brief/walk.webp";
-  })();
-  // current walking pose: two neighbouring frames blended, shared by every canvas
-  var lastT = -1;
-  function pose(t) {
-    if (!eleData || t === lastT) return; lastT = t;
-    var f = (t * FPS) % NF, i = Math.floor(f), k = f - i, A = eleData[i], Bf = eleData[(i + 1) % NF];
-    for (var j = 0, n = wcur.length; j < n; j++) wcur[j] = (A[j] + (Bf[j] - A[j]) * k) / 255;
+    im.src = url;
+    // current pose: two neighbouring frames blended
+    src.pose = function (t) {
+      if (!frames || t === lastT) return; lastT = t;
+      var f = (t * FPS) % nf, i = Math.floor(f), k = f - i, A = frames[i], Bf = frames[(i + 1) % nf], cur = src.d;
+      for (var j = 0, n = cur.length; j < n; j++) cur[j] = (A[j] + (Bf[j] - A[j]) * k) / 255;
+    };
+    return src;
   }
+  var walk = Walk("/sinchon/brief/walk.webp", 200, 117, 111, 10), front = Walk("/sinchon/brief/front-walk.webp", 250, 177, 111, 10, 2.2);
   function Ele(cv, css, src) {
-    var SW = src ? src.w : WSW, SH = src ? src.h : WSH;
+    var SW = src.w, SH = src.h;
     var c = cv.getContext("2d"), dpr = Math.min(2, w.devicePixelRatio || 1), DRIP = 26;
     var W = Math.round(css * dpr), sc = W / SW, Hh = Math.round((SH + DRIP) * sc);
     cv.width = W; cv.height = Hh;
     cv.style.width = css + "px"; cv.style.height = Math.round(Hh / dpr) + "px";
-    var colw = (src && src.col || 3) * dpr, cols = Math.floor(W / colw);
+    var colw = src.col * dpr, cols = Math.floor(W / colw), thick = src.col / 3;
     this.draw = function (p, t, color) {
-      var cur; if (src) { if (!src.d) return; cur = src.d; } else { if (!eleData) return; pose(t); cur = wcur; }
+      if (!src.d) return; src.pose(t); var cur = src.d;
       c.clearRect(0, 0, W, Hh); c.fillStyle = color;
       for (var ci = 0; ci < cols; ci++) {
         var sx = Math.min(SW - 1, Math.floor((ci + 0.5) * colw / sc)), h = hash(ci + 3), ph = Math.floor(h * 7);
         // lines rise from the ground, each column at its own pace
-        var top = SH * (1 - clamp(p * 1.45 - h * 0.4)), last = -1, lim = SH * 0.93;
+        var top = SH * (1 - clamp(p * 1.45 - h * 0.4)), last = -1;
         var br = 1 + 0.16 * Math.sin(t * 1.1 + sx * 0.07);
         for (var sy = SH - 1; sy >= 0; sy--) {
           if (sy < top) break;
@@ -52,7 +53,7 @@
           if (last < 0) last = sy;
           if (L < 0.2 && ((sy + ph) % 3) !== 0) continue;
           if (L < 0.42 && ((sy + ph) % 3) === 1) continue;
-          var wd = Math.min(colw, (0.7 + L * 2.3 * br) * dpr * colw / (3 * dpr));
+          var wd = Math.min(colw, (0.7 + L * 2.3 * br) * dpr * thick);
           c.fillRect(ci * colw + (colw - wd) / 2, sy * sc, wd, sc + 0.6);
         }
         if (last > SH * 0.93) {
@@ -63,21 +64,9 @@
     };
   }
 
-  // still tone map: the family seen from the front (closing scene)
-  var front = { w: 280, h: 217, d: null, col: 2.2 };
-  (function () {
-    var im = new Image();
-    im.onload = function () {
-      var o = d.createElement("canvas"); o.width = front.w; o.height = front.h;
-      var x = o.getContext("2d"); x.drawImage(im, 0, 0, front.w, front.h);
-      try { var px = x.getImageData(0, 0, front.w, front.h).data, a = new Float32Array(front.w * front.h); for (var i = 0; i < a.length; i++) a[i] = px[i * 4] / 255; front.d = a; } catch (e) {}
-    };
-    im.src = "/sinchon/brief/front.png";
-  })();
-
   var gold = "#d6c49c", meltEl = null, bars2 = function () {};
   var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2"), c3 = d.getElementById("orb3");
-  var orb1 = c1 && new Ele(c1, 200), orb2 = c2 && new Ele(c2, 208), orb3 = c3 && new Ele(c3, 290, front);
+  var orb1 = c1 && new Ele(c1, 200, walk), orb2 = c2 && new Ele(c2, 208, walk), orb3 = c3 && new Ele(c3, 290, front);
   function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < w.innerHeight ? r : null; }
 
   /* ── jagged stripe bands ── */
@@ -178,6 +167,7 @@
   d.querySelectorAll("video[data-src]").forEach(function (v) { vo.observe(v); });
 
   /* ── scroll-driven: reveals, typed quote, stripe bands ── */
+  var mapEl = d.getElementById("map");
   var melt = d.querySelector(".jag.melt"); meltEl = melt; bars2 = bars;
   var rise = d.querySelector(".jag.rise"), quotes = [].slice.call(d.querySelectorAll(".typ[data-scroll]"));
   function bars(j, k, t) { [].forEach.call(j.children, function (b) { var x = parseFloat(b.dataset.x), wv = t === undefined ? 0 : 0.035 * Math.sin(t * 1.3 + x * 9) + 0.02 * Math.sin(t * 0.7 - x * 17); b.style.transform = "scaleY(" + clamp((parseFloat(b.dataset.h) + wv) * k).toFixed(3) + ")"; }); }
@@ -188,6 +178,13 @@
       var r = el.getBoundingClientRect();
       if (r.top < vh * 0.9 && r.bottom > -300 && r.left < w.innerWidth + 200) el.classList.add("in");
     });
+    if (mapEl) {
+      var mr = mapEl.getBoundingClientRect();
+      if (mr.bottom > 0 && mr.top < vh) {
+        if (mr.top < vh * 0.78) mapEl.classList.add("in");
+        mapEl.style.setProperty("--mp", (((mr.top + mr.height / 2) / vh - 0.5) * -1).toFixed(3));
+      }
+    }
     if (rise) { var rr = rise.getBoundingClientRect(); bars(rise, clamp((vh - rr.top) / (vh * 0.75)) * 1.35); }
     quotes.forEach(function (quote) {
       var q = quote.getBoundingClientRect();

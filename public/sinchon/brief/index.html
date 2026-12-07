@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://unicoenergygroup.com/sinchon/care/og-intro.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Syncopate:wght@700&family=IBM+Plex+Mono:wght@400&family=Noto+Serif+KR:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/sinchon/brief/b.css?v=17">
+<link rel="stylesheet" href="/sinchon/brief/b.css?v=19">
 </head>
 <body>
 <div class="load" aria-hidden="true">
@@ -76,13 +76,60 @@
   <p class="mono c">LOCATION</p>
   <h2 class="kr-big rv">두 신촌역 사이,<br>대학병원 생활권</h2>
   <p class="bd typ" data-scroll>연세대학교와 세브란스병원이 가까운 신촌 도심. 회복기의 안전은 거리에서 시작됩니다. 이상 징후가 보이면 먼 길을 돌지 않고 수술받은 병원으로 갑니다.</p>
-  <div class="cards">
+  <div class="map" id="map" aria-label="신촌 입지 개념도: 2호선 신촌역과 경의중앙선 신촌역 사이, 연세대학교와 세브란스병원 가까이" role="img">
+    <svg viewBox="0 0 390 440" preserveAspectRatio="xMidYMid slice">
+      <defs><pattern id="bars" width="3" height="8" patternUnits="userSpaceOnUse"><rect width="2" height="8" fill="#d6c49c"/></pattern></defs>
+      <g class="ly l1">
+        <path class="bk" d="M-10 0H400V96C300 104 200 126 -10 138Z"/>
+        <path class="bk" d="M178 150 262 132 270 186 196 236Z"/>
+        <path class="bk" d="M20 176 132 162 140 300 26 312Z"/>
+        <path class="bk" d="M236 286 372 262 380 300 240 316Z"/>
+        <path class="bk" d="M40 352 150 344 156 440 44 440Z"/>
+        <path class="bk" d="M196 340 330 322 344 440 204 440Z"/>
+      </g>
+      <g class="ly l2">
+        <path class="st dr" pathLength="1" d="M20 176 26 312"/><path class="st dr" pathLength="1" d="M76 168 84 306"/>
+        <path class="st dr" pathLength="1" d="M-10 232 140 222"/><path class="st dr" pathLength="1" d="M196 236 240 316"/>
+        <path class="st dr" pathLength="1" d="M262 132 280 258"/><path class="st dr" pathLength="1" d="M330 110 372 262"/>
+        <path class="st dr" pathLength="1" d="M178 150 196 236"/><path class="st dr" pathLength="1" d="M40 352 44 440"/>
+        <path class="st dr" pathLength="1" d="M100 348 104 440"/><path class="st dr" pathLength="1" d="M204 386 400 362"/>
+        <path class="st dr" pathLength="1" d="M270 330 280 440"/><path class="st dr" pathLength="1" d="M-10 392 156 384"/>
+        <path class="st dr" pathLength="1" d="M300 180 400 164"/><path class="st dr" pathLength="1" d="M60 20 70 132"/><path class="st dr" pathLength="1" d="M210 10 222 118"/>
+      </g>
+      <g class="ly l3">
+        <path class="rd dr" pathLength="1" d="M-10 334C110 330 250 322 400 296"/>
+        <path class="rd dr" pathLength="1" d="M-10 150C120 142 260 126 400 104"/>
+        <path class="rd n dr" pathLength="1" d="M150 330C154 262 160 200 166 132"/>
+        <path class="rl dr" pathLength="1" d="M400 226C330 214 262 196 178 150 120 118 60 112 -10 116"/>
+        <path class="rl t" d="M400 226C330 214 262 196 178 150 120 118 60 112 -10 116"/>
+      </g>
+      <g class="ly l4">
+        <path class="rt r1" d="M214 262 206 300 150 330"/><path class="rt r2" d="M214 262 286 206"/><path class="rt r3" d="M214 262 228 196 286 150 296 104"/>
+        <circle class="run" r="2.4"><animateMotion dur="5s" repeatCount="indefinite" path="M214 262 228 196 286 150 296 104"/></circle>
+        <circle class="run" r="2.4"><animateMotion dur="4s" begin="1.2s" repeatCount="indefinite" path="M150 330 206 300 214 262"/></circle>
+        <circle class="run" r="2.4"><animateMotion dur="3.4s" begin="2.1s" repeatCount="indefinite" path="M286 206 214 262"/></circle>
+      </g>
+      <g class="scan"><path d="M0 60V400M5 110V350M10 30V420M15 150V320M20 80V380M25 190V290"/></g>
+      <g class="ly l5">
+        <g class="mk " transform="translate(150 330)"><circle class="pr" r="7"/><circle class="o" r="7"/><circle class="i" r="2.6"/></g><g class="mk " transform="translate(286 206)"><circle class="pr" r="7"/><circle class="o" r="7"/><circle class="i" r="2.6"/></g><g class="mk " transform="translate(118 84)"><circle class="pr" r="7"/><circle class="o" r="7"/><circle class="i" r="2.6"/></g><g class="mk " transform="translate(296 104)"><circle class="pr" r="7"/><circle class="o" r="7"/><circle class="i" r="2.6"/></g>
+        <g class="lb" transform="translate(150 330)"><text x="-12" y="24" text-anchor="middle" class="k">신촌역</text><text x="-12" y="36" text-anchor="middle" class="e">2호선</text></g>
+        <g class="lb" transform="translate(286 206)"><text x="14" y="-6" class="k">신촌역</text><text x="14" y="6" class="e">경의중앙선</text></g>
+        <g class="lb" transform="translate(118 84)"><text x="0" y="-26" text-anchor="middle" class="k">연세대학교</text><text x="0" y="-14" text-anchor="middle" class="e">UNIVERSITY</text></g>
+        <g class="lb" transform="translate(296 104)"><text x="0" y="-26" text-anchor="middle" class="k">세브란스병원</text><text x="0" y="-14" text-anchor="middle" class="e">HOSPITAL</text></g>
+        <g class="site" transform="translate(214 262)"><circle class="pl p1" r="9"/><circle class="pl p2" r="9"/><circle class="pl p3" r="9"/>
+          <rect class="ocb" x="-34" y="-20" width="68" height="52"/><text class="oc" x="0" y="13" text-anchor="middle">OC</text><text class="e" x="0" y="26" text-anchor="middle">ORBIT CARE</text></g>
+        <g class="cmp" transform="translate(356 396)"><path d="M0 12V-12M-5 -5 0 -12 5 -5"/><text y="26" text-anchor="middle" class="e">N</text></g>
+        <text class="e" x="20" y="424">CONCEPT MAP · NOT TO SCALE</text>
+      </g>
+    </svg>
+  </div>
+  <div class="cards slide">
     <div class="card rv"><b>2<i>역</i></b><p>2호선 신촌역과<br>경의중앙선 신촌역 사이</p></div>
     <div class="card rv"><b>66<i>실</i></b><p>회복실과 가족 체류실<br>2층~10층 (안)</p></div>
     <div class="card rv"><b>2–3<i>개월</i></b><p>단기 체류 중심<br>회복 중간집</p></div>
     <div class="card rv"><b>24<i>시간</i></b><p>간호 호출과<br>안심 확인 (구상)</p></div>
   </div>
-  <div class="frame in bl"><video muted loop playsinline preload="none" poster="/sinchon/brief/map-poster.webp" data-src="/sinchon/brief/map.mp4" aria-label="신촌 입지 약도"></video></div>
+  <p class="fine swp">옆으로 넘겨 보세요 →</p>
   <p class="fine">위치 관계를 단순화한 개략도입니다. 인근 대학·병원은 위치 안내이며 공식 제휴를 뜻하지 않습니다.</p>
 </section>
 
@@ -196,6 +243,6 @@
   <p class="fine">이 화면은 검토용 가상 시뮬레이션이며, 확정된 시설 계획이나 계약 내용이 아닙니다. 이미지와 영상은 AI로 만든 예시이며 실제와 다를 수 있습니다. 인근 대학·병원은 위치 안내이며, 공식 제휴를 뜻하지 않습니다.</p>
 </footer>
 </div>
-<script src="/sinchon/brief/b.js?v=12"></script>
+<script src="/sinchon/brief/b.js?v=13"></script>
 </body>
 </html>
