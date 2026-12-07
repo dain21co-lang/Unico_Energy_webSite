@@ -537,3 +537,13 @@ body{font-weight:400}
 
 .frame.in.plan{aspect-ratio:4/3;margin-top:26px}
 .plan+.sbox{margin-top:10px}
+
+/* v21: white band behind the film, khaki combs above and below */
+.wband{position:relative;background:#f4f0e8;margin:44px -20px -77px;padding:150px 20px 190px;overflow:hidden}
+.wband .frame.in{margin-top:0;color:#2a2723}
+.wband .jag.top{top:-1px;bottom:auto;transform:scaleY(-1);height:150px}
+.wband .jag.kc i{background:var(--sd)}
+.wband .jag.rise{height:170px}
+
+.frame.in.ppl{aspect-ratio:4/5;margin-top:30px;text-align:left}
+.ppl+.mcard{margin-top:-34px;position:relative;z-index:4}
