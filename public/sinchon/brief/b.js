@@ -138,10 +138,10 @@
 
   /* ── room chips ── */
   d.querySelectorAll(".rooms").forEach(function (box) {
-    var imgs = box.querySelectorAll(".rstage img"), btns = box.querySelectorAll(".chips button"), txs = box.querySelectorAll(".rtx>div");
+    var imgs = box.querySelectorAll(".rstage img,.rstage video"), btns = box.querySelectorAll(".chips button"), txs = box.querySelectorAll(".rtx>div");
     btns.forEach(function (b, i) {
       b.addEventListener("click", function () {
-        var cur = box.querySelector(".rstage img.on"); if (cur === imgs[i]) return;
+        var cur = box.querySelector(".rstage .on"); if (cur === imgs[i]) return;
         imgs.forEach(function (m) { m.classList.remove("was"); });
         cur.classList.remove("on"); cur.classList.add("was"); imgs[i].classList.add("on");
         btns.forEach(function (x, k) { x.setAttribute("aria-selected", k === i ? "true" : "false"); });

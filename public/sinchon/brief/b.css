@@ -99,7 +99,7 @@ section{position:relative;padding:70px 20px 76px}
 .reel{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px -20px 0;padding:0 20px;scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
 .reel figure{position:relative;flex:none;width:76%;aspect-ratio:3/4;scroll-snap-align:center;overflow:hidden;background:#1e1c19}
-.reel img{filter:saturate(.82) contrast(1.03)}
+.reel img,.reel video{filter:saturate(.82) contrast(1.03)}
 .reel figcaption{position:absolute;left:12px;right:12px;bottom:10px;z-index:3;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono),var(--sans);font-size:9px;letter-spacing:.14em;color:#fff}
 .reel figcaption b{width:24px;height:24px;border:1px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:300;font-size:14px}
 
@@ -120,9 +120,9 @@ section{position:relative;padding:70px 20px 76px}
 .chips button{font:inherit;font-size:11.5px;padding:7px 14px;border-radius:99px;border:1px solid var(--dk);background:none;color:var(--dk)}
 .chips button[aria-selected=true]{background:var(--dk);color:var(--sd)}
 .rstage{position:relative;aspect-ratio:4/5;margin-top:18px;overflow:hidden;background:#1e1c19}
-.rstage img{position:absolute;inset:0;clip-path:inset(0 100% 0 0);transition:clip-path .8s cubic-bezier(.6,0,.2,1);z-index:1}
-.rstage img.on{clip-path:inset(0);z-index:2}
-.rstage img.was{clip-path:inset(0);transition:none}
+.rstage img,.rstage video{position:absolute;inset:0;clip-path:inset(0 100% 0 0);transition:clip-path .8s cubic-bezier(.6,0,.2,1);z-index:1}
+.rstage .on{clip-path:inset(0);z-index:2}
+.rstage .was{clip-path:inset(0);transition:none}
 .rtx>div{display:none}.rtx>div.on{display:block}
 .num{font-family:var(--disp);font-weight:500;font-size:52px;line-height:1;margin-top:20px}
 .num i{font-family:var(--kr);font-style:normal;font-size:15px;margin-left:6px}
@@ -327,3 +327,5 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 @keyframes tapp{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @media(prefers-reduced-motion:reduce){.load.ready .tap{animation:none}}
 .load.ready .lmeta .r{display:none}
+
+.rstage video,.reel video{width:100%;height:100%;object-fit:cover;display:block}
