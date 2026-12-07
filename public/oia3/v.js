@@ -42,6 +42,7 @@
   var zooms = [].slice.call(d.querySelectorAll("[data-zoom]"));
   var pins = [].slice.call(d.querySelectorAll(".pin"));
   var cols = d.querySelector(".mosaic");
+  var pimg = d.getElementById("pimg");
 
   function frame() {
     var vh = w.innerHeight;
@@ -63,6 +64,13 @@
       var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
       img.style.transform = "translateY(" + ((p - 0.5) * 60).toFixed(1) + "px) scale(" + (1.12 - p * 0.1).toFixed(3) + ")";
     });
+    if (pimg) {
+      var pr = pimg.parentElement.getBoundingClientRect();
+      if (pr.bottom > 0 && pr.top < vh) {
+        var pp = Math.min(1, Math.max(0, (vh - pr.top) / (pr.height)));
+        pimg.style.transform = "translateY(" + ((1 - pp) * 26).toFixed(1) + "%) scale(" + (0.86 + pp * 0.32).toFixed(3) + ")";
+      }
+    }
     if (cols) {
       var y = w.scrollY;
       if (y < vh * 1.2) cols.style.transform = "translate(-50%,-50%) rotate(-27deg) translateY(" + (y * -0.18).toFixed(1) + "px) scale(" + (1 + y / vh * 0.12).toFixed(3) + ")";
