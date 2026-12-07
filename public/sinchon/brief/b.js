@@ -74,7 +74,7 @@
 
   /* ── Dawn: sun with three orbits rises behind the walking family and grows until the screen is day ── */
   function Dawn(sec, cv) {
-    var c = cv.getContext("2d"), dpr = Math.min(1.5, w.devicePixelRatio || 1), CW = 0, CH = 0, G = 4, sd = "#a69171";
+    var c = cv.getContext("2d"), dpr = Math.min(1.5, w.devicePixelRatio || 1), CW = 0, CH = 0, G = 4, sd = "#a69171", wh = "#f4f0e8";
     function size() { CW = cv.clientWidth; CH = cv.clientHeight; cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr); }
     size(); w.addEventListener("resize", size);
     var dots = []; for (var i = 0; i < 46; i++) dots.push([hash(i + 1), hash(i + 60), 0.3 + hash(i + 120) * 0.7]);
@@ -92,6 +92,7 @@
         var far = CH * (0.735 - 0.045 * Math.sin(u * 3.1 + 0.6) - 0.022 * Math.sin(u * 7.3 + 1.9));
         var near = CH * (0.792 + 0.012 * Math.sin(u * 5 + 0.4));
         var ex = Math.floor((x - ex0) / ES), dx = x - cx;
+        var sky = true; c.fillStyle = wh;
         for (var ri = 0; ri < rows; ri++) {
           var y = ri * G + G / 2, dy = y - cy, dd = Math.sqrt(dx * dx + dy * dy), L;
           if (dd < R) L = 1; else L = 0.62 * Math.exp(-(dd - R) / (R * 0.85 + 30));
@@ -99,6 +100,7 @@
             var r = rs[k], rx = (dx * r.ca + dy * r.sa) / (R * r.k), ry = (-dx * r.sa + dy * r.ca) / (R * r.k * r.sq), q = Math.sqrt(rx * rx + ry * ry);
             if (q > 0.955 && q < 1.045) L = Math.max(L, 0.78);
           }
+          if (sky && y > near) { sky = false; c.fillStyle = sd; }
           if (y > near) L = L * (0.25 + 0.75 * e) + 0.1 * (1 - e) + e * 0.75;
           else if (y > far) L = L * (0.55 + 0.45 * e) + 0.07 * (1 - e);
           if (wk && ex >= 0 && ex < walk.w) {
@@ -116,9 +118,9 @@
       // drifting motes
       for (var i = 0; i < dots.length; i++) {
         var dt = dots[i], yy = ((dt[1] - t * 0.012 * dt[2]) % 1 + 1) % 1, xx = dt[0] + 0.02 * Math.sin(t * 0.5 + i);
-        c.fillStyle = e > 0.6 ? "#2a2723" : sd; c.fillRect(Math.round(xx * CW / G) * G, Math.round(yy * CH * 0.7 / G) * G, G - 1, G - 1);
+        c.fillStyle = e > 0.6 ? "#2a2723" : wh; c.fillRect(Math.round(xx * CW / G) * G, Math.round(yy * CH * 0.7 / G) * G, G - 1, G - 1);
       }
-      sec.classList.toggle("on", p > 0.04); sec.classList.toggle("day", e > 0.55);
+      sec.classList.toggle("on", p > 0.04); sec.classList.toggle("day", e > 0.25);
     };
   }
   var dawnSec = d.getElementById("dawn"), dawnC = d.getElementById("dawnc"), dawn = dawnSec && dawnC && new Dawn(dawnSec, dawnC);
