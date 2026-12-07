@@ -25,9 +25,13 @@
     });
   });
 
-  // hero tile films start at different moments so the four tiles do not move in step
-  d.querySelectorAll("video.tv").forEach(function (v, i) {
-    v.addEventListener("loadedmetadata", function () { try { v.currentTime = (i * 2.5) % (v.duration || 10); } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); }, { once: true });
+  // hero tile films: loaded only after the page has finished loading, each starting at a different moment
+  w.addEventListener("load", function () {
+    setTimeout(function () {
+      d.querySelectorAll("video.tv").forEach(function (v, i) {
+        v.addEventListener("loadedmetadata", function () { try { v.currentTime = (i * 2.5) % (v.duration || 10); } catch (e) {} }, { once: true });
+      });
+    }, 600);
   });
 
   // lazy films
