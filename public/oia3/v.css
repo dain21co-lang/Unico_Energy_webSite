@@ -148,3 +148,18 @@ figure{position:relative;overflow:hidden;background:#082525}
 .js .mk{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1)}
 .js .mk.in{clip-path:inset(0)}
 @media(prefers-reduced-motion:reduce){.col{animation:none}.js .ln b,.js .rv,.js .mk{transition:none;transform:none;clip-path:none}}
+
+/* v2: design, dine, origin, afterglow */
+.wide.tall{aspect-ratio:9/16}
+.cap.c{text-align:center;margin-top:18px}
+.spec.dk{border-top-color:rgba(22,48,44,.3)}
+.spec.dk div{border-bottom-color:rgba(22,48,44,.3)}
+.spec.dk dd{color:#35504a}
+.spec dt i{font-style:normal;font-size:.5em;margin:0 4px;vertical-align:middle}
+.spec.moods dt{font-size:27px}
+.spec.moods dd{text-align:right;max-width:48%}
+.menu a{font-size:34px}
+.glow{position:relative;background:var(--g2)}
+.glow figure{position:relative;height:92svh;min-height:560px;overflow:hidden}
+.glow figure video,.glow figure img{width:100%;height:100%;object-fit:cover;display:block}
+.glow h2{position:absolute;left:22px;bottom:70px;z-index:2;font-size:52px;font-family:var(--kr);font-weight:300;line-height:1.25}
