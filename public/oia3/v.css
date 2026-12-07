@@ -234,3 +234,12 @@ figure{position:relative;overflow:hidden;background:#082525}
 
 #leisure .cover{height:100svh}
 #leisure .cover img{object-position:50% 30%}
+
+/* v16: chapter covers — the picture stays fixed to the screen and is uncovered as the chapter scrolls up */
+.cover{height:100svh;clip-path:inset(0);overflow:visible}
+#leisure .cover{height:100svh}
+.cover img.fx{position:fixed;left:50%;top:0;width:100%;max-width:480px;height:100lvh;transform:translateX(-50%);object-fit:cover}
+#leisure .cover img.fx{object-position:50% 30%}
+.cover .cvp{position:fixed;left:50%;bottom:9svh;width:100%;max-width:480px;transform:translateX(-50%);padding:0 22px;right:auto;box-sizing:border-box}
+.cover::after{position:fixed;left:50%;top:0;width:100%;max-width:480px;height:100lvh;transform:translateX(-50%);inset:auto}
+.cover::after{left:50%;top:0}
