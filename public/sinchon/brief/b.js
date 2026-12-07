@@ -5,7 +5,7 @@
   var hash = function (n) { var x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
 
   /* ── Elephant family (three generations), drawn as vertical-line halftone from a tone map ── */
-  var SW = 200, SH = 117, NF = 111, NC = 10, FPS = 12, eleData = null, cur = null;
+  var WSW = 200, WSH = 117, SW = WSW, SH = WSH, NF = 111, NC = 10, FPS = 12, eleData = null, wcur = null;
   (function () {
     var im = new Image();
     im.onload = function () {
@@ -18,7 +18,7 @@
           for (var y = 0; y < SH; y++) for (var xx = 0; xx < SW; xx++) a[y * SW + xx] = px[((oy + y) * o.width + ox + xx) * 4];
           fs.push(a);
         }
-        eleData = fs; cur = new Float32Array(n);
+        eleData = fs; wcur = new Float32Array(n);
       } catch (e) {}
     };
     im.src = "/sinchon/brief/walk.webp";
@@ -28,16 +28,17 @@
   function pose(t) {
     if (!eleData || t === lastT) return; lastT = t;
     var f = (t * FPS) % NF, i = Math.floor(f), k = f - i, A = eleData[i], Bf = eleData[(i + 1) % NF];
-    for (var j = 0, n = cur.length; j < n; j++) cur[j] = (A[j] + (Bf[j] - A[j]) * k) / 255;
+    for (var j = 0, n = wcur.length; j < n; j++) wcur[j] = (A[j] + (Bf[j] - A[j]) * k) / 255;
   }
-  function Ele(cv, css) {
+  function Ele(cv, css, src) {
+    var SW = src ? src.w : WSW, SH = src ? src.h : WSH;
     var c = cv.getContext("2d"), dpr = Math.min(2, w.devicePixelRatio || 1), DRIP = 26;
     var W = Math.round(css * dpr), sc = W / SW, Hh = Math.round((SH + DRIP) * sc);
     cv.width = W; cv.height = Hh;
     cv.style.width = css + "px"; cv.style.height = Math.round(Hh / dpr) + "px";
-    var colw = 3 * dpr, cols = Math.floor(W / colw);
+    var colw = (src && src.col || 3) * dpr, cols = Math.floor(W / colw);
     this.draw = function (p, t, color) {
-      if (!eleData) return; pose(t);
+      var cur; if (src) { if (!src.d) return; cur = src.d; } else { if (!eleData) return; pose(t); cur = wcur; }
       c.clearRect(0, 0, W, Hh); c.fillStyle = color;
       for (var ci = 0; ci < cols; ci++) {
         var sx = Math.min(SW - 1, Math.floor((ci + 0.5) * colw / sc)), h = hash(ci + 3), ph = Math.floor(h * 7);
@@ -51,7 +52,7 @@
           if (last < 0) last = sy;
           if (L < 0.2 && ((sy + ph) % 3) !== 0) continue;
           if (L < 0.42 && ((sy + ph) % 3) === 1) continue;
-          var wd = Math.min(colw, (0.7 + L * 2.3 * br) * dpr);
+          var wd = Math.min(colw, (0.7 + L * 2.3 * br) * dpr * colw / (3 * dpr));
           c.fillRect(ci * colw + (colw - wd) / 2, sy * sc, wd, sc + 0.6);
         }
         if (last > SH * 0.93) {
@@ -62,9 +63,21 @@
     };
   }
 
+  // still tone map: the family seen from the front (closing scene)
+  var front = { w: 280, h: 217, d: null, col: 2.2 };
+  (function () {
+    var im = new Image();
+    im.onload = function () {
+      var o = d.createElement("canvas"); o.width = front.w; o.height = front.h;
+      var x = o.getContext("2d"); x.drawImage(im, 0, 0, front.w, front.h);
+      try { var px = x.getImageData(0, 0, front.w, front.h).data, a = new Float32Array(front.w * front.h); for (var i = 0; i < a.length; i++) a[i] = px[i * 4] / 255; front.d = a; } catch (e) {}
+    };
+    im.src = "/sinchon/brief/front.png";
+  })();
+
   var gold = "#d6c49c", meltEl = null, bars2 = function () {};
   var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2"), c3 = d.getElementById("orb3");
-  var orb1 = c1 && new Ele(c1, 200), orb2 = c2 && new Ele(c2, 208), orb3 = c3 && new Ele(c3, 236);
+  var orb1 = c1 && new Ele(c1, 200), orb2 = c2 && new Ele(c2, 208), orb3 = c3 && new Ele(c3, 290, front);
   function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < w.innerHeight ? r : null; }
 
   /* ── jagged stripe bands ── */
