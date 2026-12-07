@@ -412,3 +412,36 @@ html:not(.js) .dawn{display:none}
 .bld img{display:block;width:100%;height:auto;transform:translateY(calc(var(--bp,0)*34px)) scale(1.04);transform-origin:50% 100%;will-change:transform}
 .bld .ai{position:absolute;left:14px;bottom:128px;z-index:4}
 .bld .jag{height:150px}
+
+/* v13: marquee, line-drawn building, stamp card, jag-masked finale, light birds */
+.mq{margin:-70px -20px 46px;overflow:hidden;border-top:1px solid rgba(214,196,156,.3);border-bottom:1px solid rgba(214,196,156,.3);padding:11px 0}
+.mq div{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mq span{font-family:var(--kr);font-size:15px;letter-spacing:.08em;color:#d6c49c;white-space:nowrap;padding-right:.4em}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mq div{animation:none}}
+.why .ele{margin:26px auto 4px}
+.stamp{display:flex;align-items:center;gap:16px;margin:34px 6px 0;padding:18px 16px;background:var(--dk);color:#d6c49c;text-decoration:none;position:relative}
+.js .stamp.rv,.stamp.rv.in{transform:rotate(2.2deg)}
+.stamp svg{flex:none;width:96px;height:96px;animation:spin 22s linear infinite}
+.stamp svg text{fill:#d6c49c;font-size:9.5px;letter-spacing:.13em;font-family:var(--kr),var(--sans)}
+.stamp b{position:absolute;left:16px;width:96px;text-align:center;font-family:var(--kr);font-weight:500;font-size:12px;line-height:1.35}
+.stamp p{font-size:12px;line-height:1.7;word-break:keep-all}
+@keyframes spin{to{transform:rotate(360deg)}}
+.birds.lt .bird{filter:invert(1) sepia(.5) saturate(1.4) brightness(.84)}
+.faq .birds{top:0;bottom:auto;height:100%}
+.faq .qa,.faq h2{position:relative;z-index:5}
+.end{padding-bottom:0}
+.fin{position:relative;margin:44px -20px 0;height:128svh;min-height:900px;overflow:hidden;background:var(--dk)}
+.fin>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:translateY(calc(var(--bp,0)*-40px)) scale(1.1)}
+.fin .jag{height:210px}
+.fin .jag.top{top:-1px;bottom:auto;transform:scaleY(-1)}
+.fin .jag.kc i{background:var(--sd)}
+.fin .jag.kc2{height:170px}
+.fin .jag.kc2 i{background:var(--dk)}
+.fin .ai{left:14px;bottom:auto;top:230px}
+.ocbig{position:absolute;left:0;right:0;bottom:200px;text-align:center;font-family:"Arial Black","Helvetica Neue",var(--sans),sans-serif;font-weight:900;font-size:150px;line-height:1;letter-spacing:.02em;color:transparent;background:repeating-linear-gradient(90deg,#d6c49c 0 5px,transparent 5px 8px);-webkit-background-clip:text;background-clip:text;z-index:3}
+.fcard{position:absolute;left:50%;top:34%;width:226px;margin-left:-113px;background:var(--sd);color:var(--dk);padding:22px 18px 24px;text-align:center;z-index:4}
+.js .fcard.rv,.fcard.rv.in{transform:rotate(-4deg)}
+.fcard .ft1{font-family:var(--kr);font-size:19px;line-height:1.5;margin:10px 0 16px;word-break:keep-all}
+.fcard .pill{background:var(--dk);color:#d6c49c}
+.stamp svg text{font-size:13.5px;letter-spacing:.2em}
