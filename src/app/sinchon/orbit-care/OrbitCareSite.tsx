@@ -950,7 +950,7 @@ function Market() {
 /* ───────── 그늘막 오프닝 필름 (dot 모션그래픽) ───────── */
 function ShadeFilm() {
   return (
-    <section className="relative bg-[#0e1f24]">
+    <section className="relative bg-[#1b1c1e]">
       <video src="/sinchon/care/mg-shade.mp4" poster="/sinchon/care/mg-shade-poster.webp" autoPlay muted loop playsInline preload="metadata" className="block aspect-[9/16] max-h-[100svh] w-full object-cover" />
     </section>
   );
@@ -959,21 +959,21 @@ function ShadeFilm() {
 /* ───────── 도심 속 회복의 그늘막 ───────── */
 function Shade() {
   return (
-    <section id="shade" className="paper relative px-6 pb-20 pt-24">
-      <Head dark={false} kick="OUR PHILOSOPHY" a="A shade" b="for recovery." sub={<>도심 속 회복의 그늘막.</>} />
+    <section id="shade" className="relative px-6 pb-20 pt-24" style={{ background: "#222326", color: "#ece7dd" }}>
+      <Head kick="OUR PHILOSOPHY" a="A shade" b="for recovery." sub={<>도심 속 회복의 그늘막.</>} />
       <Reveal>
-        <div className="arch relative mt-8 aspect-[4/5] bg-[#ddd6c6]">
+        <div className="arch relative mt-8 aspect-[4/5] bg-[#141516]" style={{ border: "1px solid #c8b08c" }}>
           <video src="/sinchon/care/coop-hug.mp4" poster="/sinchon/care/film-coop-hug.webp" autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" />
         </div>
       </Reveal>
-      <div className="mt-8 space-y-3 text-[15.5px] leading-[1.85] text-[#1d2630]">
+      <div className="mt-8 space-y-3 text-[15.5px] leading-[1.85] text-[#d3cec3]">
         <p>골프장의 그늘막처럼, 치료와 치료 사이 잠시 쉬어 가는 자리.</p>
         <p>병원 치료 이후에도 이어져야 할 회복과 돌봄. 편안한 체류 공간과 식사, 재활, 가족의 동행까지 함께 고려한 새로운 공간을 구상합니다.</p>
-        <p className="font-bold">치료와 일상 사이, 몸과 마음이 쉬어 갈 수 있는 공간을 지향합니다.</p>
+        <p className="font-bold" style={{ color: "#e3cfa8" }}>치료와 일상 사이, 몸과 마음이 쉬어 갈 수 있는 공간을 지향합니다.</p>
       </div>
       <div className="mt-8 grid grid-cols-3 gap-2 text-center">
         {[["회복", "퇴원 후 일상 복귀까지"], ["체류", "환자와 가족이 함께"], ["지원", "식사 · 재활 · 돌봄"]].map(([a, b], i) => (
-          <Reveal key={a} delay={i * 0.08}><div className="h-full rounded-2xl px-2 py-4" style={{ background: ["#d9eef0", "#fde3dc", "#e6e9f8"][i] }}><p className="text-[17px] font-black text-[#3e6e82]">{a}</p><p className="mt-1 text-[11px] leading-snug text-[#4a4f55]">{b}</p></div></Reveal>
+          <Reveal key={a} delay={i * 0.08}><div className="h-full rounded-2xl px-2 py-4" style={{ border: "1px solid #3f4045", background: "#1b1c1e" }}><p className="text-[17px] font-black" style={{ color: "#c8b08c" }}>{a}</p><p className="mt-1 text-[11px] leading-snug text-[#a9a498]">{b}</p></div></Reveal>
         ))}
       </div>
     </section>
@@ -1166,19 +1166,19 @@ function CeoMessage() {
   preload("/sinchon/care/ceo-gown.webp", { as: "image", fetchPriority: "high" });
   const caps = ["고려대학교 의과대학·동 대학원 마취통증의학 (석사·박사)", "고려대학교 안암병원 마취통증의학과 교수", "대한의학회 정책이사", "전) 고려대학교 의과대학 교육 부학장", "전) 대한중환자의학회 부회장"];
   return (
-    <section id="ceo" className="paper relative px-6 pb-20 pt-20">
-      <Reveal><p className="kick" style={{ color: "#121212" }}>MESSAGE · 대표 인사말</p></Reveal>
+    <section id="ceo" className="relative px-6 pb-20 pt-20" style={{ background: "#1b1c1e", color: "#ece7dd" }}>
+      <Reveal><p className="kick" style={{ color: "#c8b08c" }}>MESSAGE · 대표 인사말</p></Reveal>
       <Reveal delay={0.05}>
-        <h2 className="serif mt-4 text-[40px] leading-[1.02]">혼자 짊어지지 않는<br /><em>돌봄.</em></h2>
+        <h2 className="serif mt-4 text-[40px] leading-[1.02]">혼자 짊어지지 않는<br /><em style={{ color: "#c8b08c" }}>돌봄.</em></h2>
       </Reveal>
       <Reveal delay={0.1}>
         <div className="relative mt-8">
-          <div className="absolute inset-0 translate-x-3 translate-y-3 border-[3px] border-[#121212] bg-[#8cc2d2]" />
-          <img src="/sinchon/care/ceo-gown.webp" alt="GB LABS 대표이사 임춘학" className="relative block aspect-[4/5] w-full border-[3px] border-[#121212] object-cover object-top" loading="eager" fetchPriority="high" decoding="async" />
+          <div className="absolute inset-0 translate-x-3 translate-y-3 border" style={{ borderColor: "#c8b08c" }} />
+          <img src="/sinchon/care/ceo-gown.webp" alt="GB LABS 대표이사 임춘학" className="relative block aspect-[4/5] w-full object-cover object-top" loading="eager" fetchPriority="high" decoding="async" />
         </div>
       </Reveal>
       <Reveal delay={0.15}>
-        <div className="mt-10 space-y-4 text-[15px] leading-[1.9] text-[#1d2630]">
+        <div className="mt-10 space-y-4 text-[15px] leading-[1.9] text-[#d3cec3]">
           <p>안녕하십니까, GB LABS 대표이사 임춘학입니다.</p>
           <p>마취통증의학을 전공한 의사로 오랜 시간 환자의 가장 힘든 순간을 곁에서 지켜보았습니다. 병상 옆에서 가장 아프게 마주한 것은 병 그 자체보다, 그 무게를 홀로 감당하는 환자와 가족의 얼굴이었습니다.</p>
           <p>대학병원에서 치료를 받는 동안, 많은 환자와 보호자가 머물 곳을 찾아 병원 주변을 헤맵니다. 신촌 케어하우스는 그 질문에 대한 저희의 답입니다. 치료는 대학병원에서 받고, 회복은 나를 아는 주치의와 간호 팀이 있는 이곳에서 — 가족도 같은 건물에서 곁을 지킬 수 있도록.</p>
@@ -1186,10 +1186,10 @@ function CeoMessage() {
         </div>
       </Reveal>
       <Reveal delay={0.2}>
-        <div className="mt-8 border-t-[3px] border-[#121212] pt-4">
-          <img src="/sinchon/care/gblabs-logo-dark.png" alt="GB LABS" className="h-6 w-auto" />
+        <div className="mt-8 border-t pt-4" style={{ borderColor: "#c8b08c" }}>
+          <img src="/sinchon/care/gblabs-logo-white.png" alt="GB LABS" className="h-6 w-auto" />
           <p className="mt-3 text-[14px] font-black">대표이사 임춘학</p>
-          <ul className="mt-3 space-y-1 text-[12px] leading-[1.6] text-[#4a4f55]">{caps.map((c) => <li key={c}>{c}</li>)}</ul>
+          <ul className="mt-3 space-y-1 text-[12px] leading-[1.6] text-[#a9a498]">{caps.map((c) => <li key={c}>{c}</li>)}</ul>
         </div>
       </Reveal>
     </section>
@@ -1199,12 +1199,12 @@ function CeoMessage() {
 /* ───────── 0. 첫 화면 영상 (옥상 라운지 드론 장면) ───────── */
 function HeroFilm() {
   return (
-    <section id="intro" className="relative h-[100svh] min-h-[600px] overflow-hidden" style={{ background: "#3e6e82" }}>
+    <section id="intro" className="relative h-[100svh] min-h-[600px] overflow-hidden" style={{ background: "#1b1c1e" }}>
       <video className="absolute inset-0 h-full w-full object-cover" src="/sinchon/care/intro-20261120-v7.mp4" poster="/sinchon/care/intro-20261120-v2-poster.webp" autoPlay muted loop playsInline preload="auto" />
-      <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(180deg,rgba(62,110,130,0.45) 0%,rgba(62,110,130,0) 24%,rgba(62,110,130,0) 52%,rgba(62,110,130,0.9) 100%)" }} />
+      <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(180deg,rgba(20,21,23,0.55) 0%,rgba(20,21,23,0) 24%,rgba(20,21,23,0.1) 50%,rgba(27,28,30,0.96) 100%)" }} />
       <div className="absolute inset-x-0 bottom-0 px-6 pb-14">
-        <p className="kick text-[var(--o-mint)]">신촌 평생주치의 케어하우스(가칭)</p>
-        <h1 className="mt-3 text-[36px] font-black leading-[1.2] tracking-tight">도심 속,<br /><span className="text-[var(--o-gold)]">회복의 그늘막.</span></h1>
+        <p className="kick" style={{ color: "#c8b08c" }}>신촌 평생주치의 케어하우스(가칭)</p>
+        <h1 className="mt-3 text-[36px] font-black leading-[1.2] tracking-tight">도심 속,<br /><span style={{ color: "#e3cfa8" }}>회복의 그늘막.</span></h1>
         <p className="mt-3 text-[15px] font-bold text-[var(--o-sub)]">치료는 대학병원에서, 회복은 신촌에서.<br />치료와 일상 사이, 나와 가족이 잠시 쉬어 가는 곳.</p>
         <p className="mt-2 text-[11px] font-bold tracking-[0.18em] text-white/80">SINCHON CARE · GB LABS<br />PREMIUM MEDICAL RECOVERY &amp; CARE LIVING</p>
         <p className="mt-2 text-[11px] text-white/70">입점 검토용 시안 · 이미지와 영상은 AI 예시</p>
@@ -1223,7 +1223,7 @@ export default function OrbitCareSite({ lang = "ko" }: { lang?: "ko" | "en" }) {
   return (
     <LangCtx.Provider value={en}>
     <main className="orb mx-auto min-h-screen w-full max-w-[480px]" lang={en ? "en" : "ko"}>
-      <header className="fixed inset-x-0 top-0 z-40 mx-auto flex max-w-[480px] items-center justify-between gap-3 px-5 pt-4" style={{ background: "linear-gradient(180deg,rgba(62,110,130,0.85),rgba(62,110,130,0))", paddingBottom: 18 }}>
+      <header className="fixed inset-x-0 top-0 z-40 mx-auto flex max-w-[480px] items-center justify-between gap-3 px-5 pt-4" style={{ background: "linear-gradient(180deg,rgba(24,25,27,0.82),rgba(24,25,27,0))", paddingBottom: 18 }}>
         <img src="/sinchon/care/gblabs-logo-white.png" alt="GB LABS" className="h-6 w-auto" />
         <div className="flex shrink-0 items-center gap-2">
                     <a href="#dc" className="pill glass whitespace-nowrap px-3 py-2 text-[12px] font-bold">지하 데이터실</a>
