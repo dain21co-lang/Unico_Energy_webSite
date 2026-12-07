@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
         { source: "/scprofile", destination: "/scprofile/index.html" },
         { source: "/scplan", destination: "/scplan/index.html" },
         { source: "/sinchon/haus", destination: "/sinchon/haus/index.html" },
+        { source: "/sinchon/brief", destination: "/sinchon/brief/index.html" },
         { source: "/sinchon/play", destination: "/sinchon/play/index.html" },
         { source: "/sinchon/play/en", destination: "/sinchon/play/en/index.html" },
         { source: "/dc7g2k9a", destination: "/dc7g2k9a/index.html" },
