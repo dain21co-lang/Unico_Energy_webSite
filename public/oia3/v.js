@@ -34,6 +34,27 @@
     }, 600);
   });
 
+  // typed cards: letters appear one by one, like typing, when the card comes into view
+  var typed = [].slice.call(d.querySelectorAll(".card .disp"));
+  typed.forEach(function (el) {
+    var out = d.createDocumentFragment();
+    [].slice.call(el.childNodes).forEach(function (nd) {
+      if (nd.nodeType === 3) nd.textContent.split("").forEach(function (ch) { var sp = d.createElement("span"); sp.className = "ch"; sp.textContent = ch; out.appendChild(sp); });
+      else out.appendChild(nd.cloneNode(true));
+    });
+    el.textContent = ""; el.appendChild(out); el.classList.add("ty");
+  });
+  function typeRun(el) {
+    if (el._t) return; el._t = true;
+    var cs = el.querySelectorAll(".ch"), i = 0;
+    (function step() {
+      if (i > 0) cs[i - 1].classList.remove("cur");
+      if (i >= cs.length) return;
+      cs[i].classList.add("on", "cur"); var c = cs[i].textContent; i++;
+      setTimeout(step, c === "." || c === "," ? 320 : c === " " ? 40 : 62);
+    })();
+  }
+
   // lazy films
   var vo = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
@@ -60,6 +81,7 @@
       var top = el.classList.contains("mk") ? r.top : r.top;
       if (top < vh * 0.9 && r.bottom > -300) el.classList.add("in");
     });
+    typed.forEach(function (el) { if (el._t) return; var r = el.getBoundingClientRect(); if (r.top < vh * 0.78 && r.bottom > 0) typeRun(el); });
     pars.forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.bottom < -200 || r.top > vh + 200) return;

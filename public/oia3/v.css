@@ -244,3 +244,8 @@ figure{position:relative;overflow:hidden;background:#082525}
 .cover::after{position:fixed;left:50%;top:0;width:100%;max-width:480px;height:100lvh;transform:translateX(-50%);inset:auto}
 .cover::after{left:50%;top:0}
 .state .s2{margin:34px 0 0 -22px;width:60%}
+
+/* v18: typed cards (no opacity: letters switch from transparent to ink) */
+.js .ty .ch{color:transparent}
+.js .ty .ch.on{color:inherit}
+.js .ty .ch.cur{box-shadow:2px 0 0 var(--gold)}
