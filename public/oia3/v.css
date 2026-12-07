@@ -196,3 +196,9 @@ figure{position:relative;overflow:hidden;background:#082525}
 .veil{background:linear-gradient(180deg,rgba(10,52,52,.5) 0%,rgba(14,58,56,.22) 40%,rgba(10,43,44,.7) 100%)}
 
 .col video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;flex:none}
+
+/* v8: tiles drift a little faster */
+.c1,.c3{animation:up 22s ease-in-out infinite alternate}
+.c2,.c4{animation:dn 26s ease-in-out infinite alternate}
+@keyframes up{from{transform:translateY(6%)}to{transform:translateY(-20%)}}
+@keyframes dn{from{transform:translateY(-22%)}to{transform:translateY(4%)}}
