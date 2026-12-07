@@ -254,3 +254,5 @@ figure{position:relative;overflow:hidden;background:#082525}
 
 .pimg video{width:100%;height:100%;object-fit:cover;display:block}
 .panel{background:#9ea0b9}
+
+.cover video.fx{position:fixed;left:50%;top:0;width:100%;max-width:480px;height:100lvh;transform:translateX(-50%);object-fit:cover;display:block}
