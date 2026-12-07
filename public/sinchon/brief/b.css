@@ -488,3 +488,11 @@ html:not(.js) .dawn{display:none}
 .wire .wl b{font-family:var(--disp);font-weight:400;font-size:40px;letter-spacing:0;margin-right:3px}
 .wcap{margin-top:2px;color:#d6c49c}
 .wfin{text-align:center;margin-bottom:6px}
+
+/* v16: finale — white sky, the city seen from further away */
+.fin{background:#f4f0e8;height:calc(130.2vw + 430px);min-height:0}
+.fin>img{inset:auto 0 0 0;height:auto;object-fit:contain;transform:none}
+.fin .ai{left:auto;right:14px;top:150px;color:#2a2723;border-color:rgba(42,39,35,.4);background:rgba(255,255,255,.3)}
+.fcard{top:236px}
+.ocbig{bottom:118px}
+.ocbig{bottom:26px;font-size:128px}
