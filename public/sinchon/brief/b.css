@@ -553,3 +553,13 @@ body{font-weight:400}
 .fin{height:calc(130.2vw + 462px)}
 .fcard{top:266px}
 .fin .ai{top:216px}
+
+/* v23: white birds over the comb at the top of FOR WHOM */
+.who .birds{top:0;bottom:auto;height:170px;z-index:4}
+.wb .bird{filter:invert(1) brightness(1.25)}
+.wb .w1{animation:flap .5s steps(4) infinite,wfa 12s linear infinite}
+.wb .w2{width:22px;height:12.4px;animation:flap .42s steps(4) infinite -.2s,wfb 16s linear infinite -5s}
+.wb .w3{width:38px;height:21.4px;animation:flap .58s steps(4) infinite -.1s,wfa 15s linear infinite -8s}
+.wb .w4{width:26px;height:14.6px;animation:flap .46s steps(4) infinite -.3s,wfb 19s linear infinite -12s}
+@keyframes wfa{0%{transform:translate(-50px,96px)}30%{transform:translate(28vw,52px)}55%{transform:translate(54vw,74px)}80%{transform:translate(80vw,34px)}100%{transform:translate(108vw,18px)}}
+@keyframes wfb{0%{transform:translate(108vw,30px)}35%{transform:translate(66vw,70px)}60%{transform:translate(40vw,44px)}100%{transform:translate(-60px,104px)}}
