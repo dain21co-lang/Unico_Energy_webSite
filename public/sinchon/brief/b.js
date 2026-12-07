@@ -124,6 +124,74 @@
   var dawnSec = d.getElementById("dawn"), dawnC = d.getElementById("dawnc"), dawn = dawnSec && dawnC && new Dawn(dawnSec, dawnC);
 
   var wvs = [].slice.call(d.querySelectorAll(".jag.wv"));
+  /* ── Line building from the drawing dimensions (plate, wing, core, lift; B2 + 10 floors) ── */
+  function Wire(cv, lab) {
+    var c = cv.getContext("2d"), dpr = Math.min(2, w.devicePixelRatio || 1), CW = 0, CH = 0;
+    var PLATE = [0, 0, 12.2, 10.4], WING = [12.2, 0, 26.2, 13], CORE = [3.6, 10.4, 9.5, 14], EV = [2.7, 14, 5.6, 17.6], ET = [13.5, 0, 15.4, 4.5], EL = [19.1, -4.4, 26.5, 0];
+    var H1 = 4.2, HF = 3.4, TOP = 10, CX = 9, CZ = 5.5;
+    var fy = function (k) { return k <= 1 ? 0 : H1 + (k - 2) * HF; }, fh = function (k) { return k === 1 ? H1 : HF; }, ROOF = fy(TOP + 1);
+    function loop(s, r, y) { var a = r[0], b = r[1], x = r[2], z = r[3]; s.push(a, y, b, x, y, b, x, y, b, x, y, z, x, y, z, a, y, z, a, y, z, a, y, b); }
+    function posts(s, r, y0, y1) { [[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]]].forEach(function (p) { s.push(p[0], y0, p[1], p[0], y1, p[1]); }); }
+    function mull(s, r, y0, y1, st) {
+      var nx = Math.max(1, Math.round((r[2] - r[0]) / st)), nz = Math.max(1, Math.round((r[3] - r[1]) / st)), i, v;
+      for (i = 1; i < nx; i++) { v = r[0] + (r[2] - r[0]) * i / nx; s.push(v, y0, r[1], v, y1, r[1], v, y0, r[3], v, y1, r[3]); }
+      for (i = 1; i < nz; i++) { v = r[1] + (r[3] - r[1]) * i / nz; s.push(r[0], y0, v, r[0], y1, v, r[2], y0, v, r[2], y1, v); }
+    }
+    var floors = [];
+    for (var k = 1; k <= TOP; k++) {
+      var s = [], hh = fh(k), bl = [PLATE, CORE, EV];
+      if (k <= 3) bl.push(WING); if (k === 2 || k === 3) bl.push(EL); if (k >= 4) bl.push(ET);
+      bl.forEach(function (b) { loop(s, b, 0); posts(s, b, 0, hh); });
+      mull(s, PLATE, 0.15, hh, 3.05); if (k <= 3) mull(s, WING, 0.15, hh, 3.3);
+      loop(s, PLATE, Math.min(0.95, hh * 0.3));
+      if (k === 4) { loop(s, WING, 1.1); posts(s, WING, 0, 1.1); }
+      floors.push({ k: k, s: s });
+    }
+    var roof = []; loop(roof, PLATE, 0); loop(roof, PLATE, 1.1); posts(roof, PLATE, 0, 1.1); loop(roof, CORE, 0); loop(roof, CORE, 3.6); posts(roof, CORE, 0, 3.6); loop(roof, EV, 0); loop(roof, EV, 4.4); posts(roof, EV, 0, 4.4);
+    var under = []; [-3.6, -7.2].forEach(function (y) { loop(under, [0, 0, 26.2, 13], y); }); posts(under, [0, 0, 26.2, 13], -7.2, 0);
+    var grid = []; for (var i = -5; i <= 5; i++) { grid.push(i * 4 + CX, 0, -20 + CZ, i * 4 + CX, 0, 20 + CZ, -20 + CX, 0, i * 4 + CZ, 20 + CX, 0, i * 4 + CZ); }
+    function size() { CW = cv.clientWidth; CH = cv.clientHeight; cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr); }
+    size(); w.addEventListener("resize", size);
+    var yaw = -0.62, drag = 0, vel = 0, down = false, lx = 0, sp = 0, lastT = 0;
+    cv.addEventListener("pointerdown", function (e) { down = true; lx = e.clientX; });
+    w.addEventListener("pointermove", function (e) { if (!down) return; var dx = e.clientX - lx; lx = e.clientX; drag += dx * 0.008; vel = dx * 0.008; }, { passive: true });
+    w.addEventListener("pointerup", function () { down = false; }); w.addEventListener("pointercancel", function () { down = false; });
+    var sm = function (a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+    this.draw = function (p, t) {
+      if (!CW) size();
+      var dt = Math.min(0.05, t - lastT || 0.016); lastT = t; sp += (p - sp) * Math.min(1, dt * 6);
+      if (!down) { drag += vel; vel *= 0.92; } yaw += dt * 0.14;
+      var build = sm(0, 0.62, sp) * 1.0001, ang = yaw + drag + sm(0.5, 1, sp) * 0.9, ca = Math.cos(ang), sa = Math.sin(ang), el = 0.3, ce = Math.cos(el), se = Math.sin(el);
+      var S = Math.min(CW / 46, CH / 56), D = 150, bx = CW * 0.5, by = CH * 0.8;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, CW, CH); c.lineCap = "round";
+      function path(seg, ys, y0) {
+        c.beginPath();
+        for (var i = 0; i < seg.length; i += 6) {
+          for (var j = 0; j < 2; j++) {
+            var x = seg[i + j * 3] - CX, y = seg[i + j * 3 + 1] * ys + y0, z = seg[i + j * 3 + 2] - CZ;
+            var xr = x * ca - z * sa, zr = x * sa + z * ca, dp = zr * ce + y * se, f = D / (D - dp);
+            var px = bx + xr * S * f, py = by - (y * ce - zr * se) * S * f;
+            if (j) c.lineTo(px, py); else c.moveTo(px, py);
+          }
+        }
+      }
+      function stroke(col, wd, al) { c.strokeStyle = col; c.lineWidth = wd; c.globalAlpha = al; c.stroke(); }
+      path(grid, 1, 0); stroke("#5a5141", 0.6, 0.7);
+      path(under, 1, 0); stroke("#8f8266", 0.8, 0.55 * sm(0, 0.2, sp));
+      var top = 0;
+      floors.forEach(function (f) {
+        var tk = clamp(0.35 + build * (TOP + 0.6) - (f.k - 1)); if (tk <= 0.001) return;
+        var e = tk * tk * (3 - 2 * tk); if (tk > 0.5) top = f.k;
+        path(f.s, e, fy(f.k) - (1 - e) * 1.2); stroke("#d6c49c", 5, 0.1); stroke("#e6d8b4", 1.15, 0.95);
+      });
+      var rt = clamp(0.35 + build * (TOP + 0.6) - TOP);
+      if (rt > 0.001) { path(roof, rt, ROOF); stroke("#d6c49c", 5, 0.1); stroke("#e6d8b4", 1.15, 0.95); }
+      c.globalAlpha = 1;
+      if (lab && lab._v !== top) { lab._v = top; lab.textContent = Math.max(1, top); }
+    };
+  }
+  var wireC = d.getElementById("wirec"), wire = wireC && new Wire(wireC, d.getElementById("wiref"));
+
   var gold = "#d6c49c", meltEl = null, bars2 = function () {};
   var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2"), c3 = d.getElementById("orb3");
   var orb1 = c1 && new Ele(c1, 200, walk), orb2 = c2 && new Ele(c2, 208, walk), orb3 = c3 && new Ele(c3, 290, front);
@@ -180,6 +248,10 @@
       var br2 = j.parentNode.getBoundingClientRect();
       if (br2.bottom > 0 && br2.top < w.innerHeight) { bars2(j, 1, t); j.parentNode.style.setProperty("--bp", ((br2.top + br2.height / 2) / w.innerHeight - 0.5).toFixed(3)); }
     });
+    if (wire && B.classList.contains("s2")) {
+      var wr = wireC.getBoundingClientRect(), wvh = w.innerHeight;
+      if (wr.bottom > 0 && wr.top < wvh) wire.draw(clamp((wvh * 0.92 - wr.top) / (wvh * 0.85)), t);
+    }
     if (dawn && B.classList.contains("s2")) {
       var dr = dawnSec.getBoundingClientRect(), dvh = w.innerHeight;
       if (dr.bottom > 0 && dr.top < dvh) dawn.draw(clamp(-dr.top / (dr.height - dvh)), t);
