@@ -477,3 +477,6 @@ html:not(.js) .dawn{display:none}
 .news .fine,.maker .fine{text-align:left}
 .ncard img{height:auto}.nrow{align-items:flex-start;padding-bottom:6px}
 .nrow,.cards.slide{scroll-padding-left:20px}
+
+.frame.in.wide{aspect-ratio:16/9;margin-top:28px}
+.why .frame+.fine{margin-bottom:8px}

@@ -38,7 +38,6 @@
     };
     im.src = url; return src;
   }
-  var bldTone = Still("/sinchon/brief/bld-tone.png", 230, 294, 2.4);
   var walk = Walk("/sinchon/brief/walk.webp", 200, 117, 111, 10), front = Walk("/sinchon/brief/front-walk.webp", 250, 177, 111, 10, 2.2);
   function Ele(cv, css, src) {
     var SW = src.w, SH = src.h;
@@ -126,7 +125,7 @@
 
   var wvs = [].slice.call(d.querySelectorAll(".jag.wv"));
   var gold = "#d6c49c", meltEl = null, bars2 = function () {};
-  var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2"), c3 = d.getElementById("orb3"), c4 = d.getElementById("bldc"), orb4 = c4 && new Ele(c4, 300, bldTone);
+  var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2"), c3 = d.getElementById("orb3");
   var orb1 = c1 && new Ele(c1, 200, walk), orb2 = c2 && new Ele(c2, 208, walk), orb3 = c3 && new Ele(c3, 290, front);
   function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < w.innerHeight ? r : null; }
 
@@ -189,7 +188,6 @@
       var vh = w.innerHeight, r2 = orb2 && seen(c2), r3 = orb3 && seen(c3);
       if (r2) orb2.draw(clamp((vh * 0.95 - r2.top) / (vh * 0.45)), t, gold);
       if (r3) orb3.draw(clamp((vh - r3.top) / (vh * 0.4)), t, gold);
-      var r4 = orb4 && seen(c4); if (r4) orb4.draw(clamp((vh * 0.95 - r4.top) / (vh * 0.7)), t, gold);
     }
     requestAnimationFrame(loop);
   }
