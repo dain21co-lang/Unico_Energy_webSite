@@ -496,3 +496,8 @@ html:not(.js) .dawn{display:none}
 .fcard{top:236px}
 .ocbig{bottom:118px}
 .ocbig{bottom:26px;font-size:128px}
+
+/* v17: white sky behind the close-up building, khaki comb above */
+.bld{background:#f4f0e8;padding-top:120px}
+.bld .jag.top{top:-1px;bottom:auto;transform:scaleY(-1);height:170px}
+.bld .jag.kc i{background:var(--sd)}
