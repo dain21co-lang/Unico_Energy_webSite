@@ -379,3 +379,11 @@ html,body{overflow-x:clip}main{overflow-x:clip}
 .ws-copy p:last-child{margin-top:12px;font-size:12.5px;line-height:1.85;color:#6c655c}
 .ws-st .ai{top:64px;z-index:4}
 .ws-side{right:5%;width:38%}
+
+/* 2022 proposal blocks + exterior film */
+.w22-types{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid currentColor;border-color:rgba(128,128,128,.35)}
+.w22-types li{display:flex;flex-direction:column;gap:3px;padding:11px 0;border-bottom:1px solid rgba(128,128,128,.35)}
+.w22-types strong{font-family:"Jost",system-ui,sans-serif;font-weight:400;letter-spacing:.16em;font-size:12px;text-transform:uppercase}
+.w22-types span{font-size:13px}
+.w22-note{font-size:12.5px!important;margin-top:12px}
+.wext .vb.full{max-width:none;margin:-34px -24px 26px}
