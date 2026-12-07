@@ -229,3 +229,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 /* v4: orbit object film (edges melt into the background) */
 .orbw.v{width:calc(100% + 40px);max-width:none;margin:0 -20px;aspect-ratio:750/540}
 .orbvid{width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 56% 52% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 56% 52% at 50% 50%,#000 58%,transparent 100%)}
+
+/* v5: smaller orbit object in the prologue */
+.orbw.v{width:58%;max-width:250px;margin:6px auto 4px;aspect-ratio:750/540}
+.prolog{padding-top:54px}
