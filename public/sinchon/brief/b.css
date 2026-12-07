@@ -547,3 +547,9 @@ body{font-weight:400}
 
 .frame.in.ppl{aspect-ratio:4/5;margin-top:30px;text-align:left}
 .ppl+.mcard{margin-top:-34px;position:relative;z-index:4}
+
+/* v22: striped OC sits at the top of the finale, over the comb */
+.ocbig{top:84px;bottom:auto;font-size:112px;background:repeating-linear-gradient(90deg,#2a2723 0 5px,transparent 5px 8px);-webkit-background-clip:text;background-clip:text;z-index:5}
+.fin{height:calc(130.2vw + 462px)}
+.fcard{top:266px}
+.fin .ai{top:216px}
