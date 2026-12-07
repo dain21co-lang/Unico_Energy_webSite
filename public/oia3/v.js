@@ -25,6 +25,11 @@
     });
   });
 
+  // hero tile films start at different moments so the four tiles do not move in step
+  d.querySelectorAll("video.tv").forEach(function (v, i) {
+    v.addEventListener("loadedmetadata", function () { try { v.currentTime = (i * 2.5) % (v.duration || 10); } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); }, { once: true });
+  });
+
   // lazy films
   var vo = new IntersectionObserver(function (es) {
     es.forEach(function (e) {

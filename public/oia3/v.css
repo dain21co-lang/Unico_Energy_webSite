@@ -194,3 +194,5 @@ figure{position:relative;overflow:hidden;background:#082525}
 
 /* v6: tiles share one tone, so the veil can be lighter */
 .veil{background:linear-gradient(180deg,rgba(10,52,52,.5) 0%,rgba(14,58,56,.22) 40%,rgba(10,43,44,.7) 100%)}
+
+.col video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;flex:none}
