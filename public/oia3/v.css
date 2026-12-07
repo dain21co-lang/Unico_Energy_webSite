@@ -229,3 +229,5 @@ figure{position:relative;overflow:hidden;background:#082525}
 /* v13: the floating portrait beside the statement */
 .state .s1{width:68%;aspect-ratio:4/5}
 .state .s1 img{object-position:50% 30%}
+
+.state .s3{aspect-ratio:4/5}
