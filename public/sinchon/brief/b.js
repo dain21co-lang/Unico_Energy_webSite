@@ -5,16 +5,31 @@
   var hash = function (n) { var x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
 
   /* ── Elephant family (three generations), drawn as vertical-line halftone from a tone map ── */
-  var SW = 210, SH = 145, eleData = null;
+  var SW = 200, SH = 117, NF = 111, NC = 10, FPS = 12, eleData = null, cur = null;
   (function () {
     var im = new Image();
     im.onload = function () {
-      var o = d.createElement("canvas"); o.width = SW; o.height = SH;
-      var x = o.getContext("2d"); x.drawImage(im, 0, 0, SW, SH);
-      try { eleData = x.getImageData(0, 0, SW, SH).data; } catch (e) {}
+      var o = d.createElement("canvas"); o.width = im.naturalWidth; o.height = im.naturalHeight;
+      var x = o.getContext("2d"); x.drawImage(im, 0, 0);
+      try {
+        var px = x.getImageData(0, 0, o.width, o.height).data, n = SW * SH, fs = [];
+        for (var f = 0; f < NF; f++) {
+          var a = new Uint8Array(n), ox = (f % NC) * SW, oy = Math.floor(f / NC) * SH;
+          for (var y = 0; y < SH; y++) for (var xx = 0; xx < SW; xx++) a[y * SW + xx] = px[((oy + y) * o.width + ox + xx) * 4];
+          fs.push(a);
+        }
+        eleData = fs; cur = new Float32Array(n);
+      } catch (e) {}
     };
-    im.src = "/sinchon/brief/ele.png";
+    im.src = "/sinchon/brief/walk.webp";
   })();
+  // current walking pose: two neighbouring frames blended, shared by every canvas
+  var lastT = -1;
+  function pose(t) {
+    if (!eleData || t === lastT) return; lastT = t;
+    var f = (t * FPS) % NF, i = Math.floor(f), k = f - i, A = eleData[i], Bf = eleData[(i + 1) % NF];
+    for (var j = 0, n = cur.length; j < n; j++) cur[j] = (A[j] + (Bf[j] - A[j]) * k) / 255;
+  }
   function Ele(cv, css) {
     var c = cv.getContext("2d"), dpr = Math.min(2, w.devicePixelRatio || 1), DRIP = 26;
     var W = Math.round(css * dpr), sc = W / SW, Hh = Math.round((SH + DRIP) * sc);
@@ -22,16 +37,16 @@
     cv.style.width = css + "px"; cv.style.height = Math.round(Hh / dpr) + "px";
     var colw = 3 * dpr, cols = Math.floor(W / colw);
     this.draw = function (p, t, color) {
-      if (!eleData) return;
+      if (!eleData) return; pose(t);
       c.clearRect(0, 0, W, Hh); c.fillStyle = color;
       for (var ci = 0; ci < cols; ci++) {
         var sx = Math.min(SW - 1, Math.floor((ci + 0.5) * colw / sc)), h = hash(ci + 3), ph = Math.floor(h * 7);
         // lines rise from the ground, each column at its own pace
-        var top = SH * (1 - clamp(p * 1.45 - h * 0.4)), last = -1;
+        var top = SH * (1 - clamp(p * 1.45 - h * 0.4)), last = -1, lim = SH * 0.93;
         var br = 1 + 0.16 * Math.sin(t * 1.1 + sx * 0.07);
         for (var sy = SH - 1; sy >= 0; sy--) {
           if (sy < top) break;
-          var L = eleData[(sy * SW + sx) * 4] / 255;
+          var L = cur[sy * SW + sx];
           if (L < 0.05) continue;
           if (last < 0) last = sy;
           if (L < 0.2 && ((sy + ph) % 3) !== 0) continue;
@@ -49,7 +64,7 @@
 
   var gold = "#d6c49c", meltEl = null, bars2 = function () {};
   var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2"), c3 = d.getElementById("orb3");
-  var orb1 = c1 && new Ele(c1, 236), orb2 = c2 && new Ele(c2, 250), orb3 = c3 && new Ele(c3, 300);
+  var orb1 = c1 && new Ele(c1, 200), orb2 = c2 && new Ele(c2, 208), orb3 = c3 && new Ele(c3, 236);
   function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < w.innerHeight ? r : null; }
 
   /* ── jagged stripe bands ── */
