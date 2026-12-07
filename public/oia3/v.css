@@ -243,3 +243,4 @@ figure{position:relative;overflow:hidden;background:#082525}
 .cover .cvp{position:fixed;left:50%;bottom:9svh;width:100%;max-width:480px;transform:translateX(-50%);padding:0 22px;right:auto;box-sizing:border-box}
 .cover::after{position:fixed;left:50%;top:0;width:100%;max-width:480px;height:100lvh;transform:translateX(-50%);inset:auto}
 .cover::after{left:50%;top:0}
+.state .s2{margin:34px 0 0 -22px;width:60%}
