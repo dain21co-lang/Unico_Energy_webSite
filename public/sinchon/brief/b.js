@@ -161,7 +161,7 @@
 
   /* ── scroll-driven: reveals, typed quote, stripe bands ── */
   var melt = d.querySelector(".jag.melt"); meltEl = melt; bars2 = bars;
-  var rise = d.querySelector(".jag.rise"), quote = d.querySelector(".typ[data-scroll]");
+  var rise = d.querySelector(".jag.rise"), quotes = [].slice.call(d.querySelectorAll(".typ[data-scroll]"));
   function bars(j, k, t) { [].forEach.call(j.children, function (b) { var x = parseFloat(b.dataset.x), wv = t === undefined ? 0 : 0.035 * Math.sin(t * 1.3 + x * 9) + 0.02 * Math.sin(t * 0.7 - x * 17); b.style.transform = "scaleY(" + clamp((parseFloat(b.dataset.h) + wv) * k).toFixed(3) + ")"; }); }
   function frame() {
     if (!B.classList.contains("s2")) return;
@@ -171,10 +171,13 @@
       if (r.top < vh * 0.9 && r.bottom > -300 && r.left < w.innerWidth + 200) el.classList.add("in");
     });
     if (rise) { var rr = rise.getBoundingClientRect(); bars(rise, clamp((vh - rr.top) / (vh * 0.75)) * 1.35); }
-    if (quote) {
-      var q = quote.getBoundingClientRect(), k = clamp((vh * 0.86 - q.top) / (vh * 0.5)), cs = quote.querySelectorAll(".c"), n = Math.round(cs.length * k);
+    quotes.forEach(function (quote) {
+      var q = quote.getBoundingClientRect();
+      if (q.bottom < -200 || q.top > vh + 200) return;
+      var k = clamp((vh * 0.88 - q.top) / Math.max(vh * 0.32, q.height + vh * 0.12)), cs = quote._cs || (quote._cs = quote.querySelectorAll(".c")), n = Math.round(cs.length * k);
+      if (quote._n === n) return; quote._n = n;
       for (var i = 0; i < cs.length; i++) cs[i].classList.toggle("on", i < n);
-    }
+    });
   }
   var tick = false;
   function on() { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; frame(); }); }
