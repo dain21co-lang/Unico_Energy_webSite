@@ -445,3 +445,35 @@ html:not(.js) .dawn{display:none}
 .fcard .ft1{font-family:var(--kr);font-size:19px;line-height:1.5;margin:10px 0 16px;word-break:keep-all}
 .fcard .pill{background:var(--dk);color:#d6c49c}
 .stamp svg text{font-size:13.5px;letter-spacing:.2em}
+
+/* v14: schedule, operating indicators, maker card, updates (placeholder content) */
+.sbox{background:var(--dk);color:#d6c49c;padding:22px 18px 8px;margin-top:26px}
+.syr{display:flex;align-items:center;gap:14px;font-family:var(--disp);font-size:44px;line-height:1}
+.syr b{font-weight:400}.syr i{flex:1;height:1px;background:#d6c49c}
+.sbox ul{list-style:none;margin-top:18px}
+.sbox li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(214,196,156,.28);font-size:12.5px}
+.sbox li em{font-style:normal;font-family:var(--mono),var(--sans);font-size:10.5px;letter-spacing:.06em;white-space:nowrap;color:#e6d8b4}
+.kpt{margin-top:34px;color:#d6c49c}
+.kpi{margin-top:12px;border-top:1px solid var(--line)}
+.kpi div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.kpi dt{font-size:12.5px;color:#cdbf9f;word-break:keep-all}
+.kpi dd{font-family:var(--disp);font-size:40px;line-height:1;color:#e6d8b4;white-space:nowrap}
+.kpi dd i{font-family:var(--kr);font-style:normal;font-size:13px;margin-left:4px}
+.kpi.big dd{font-size:54px}
+.maker{text-align:center}.maker .kpi{text-align:left;margin-top:44px}
+.mcard{background:var(--sd);color:var(--dk);padding:24px 20px 18px;margin:34px 14px 0;text-align:center}
+.js .mcard.rv,.mcard.rv.in{transform:rotate(-2.6deg)}
+.mtx{font-size:12.5px;line-height:1.8;margin:10px 0 22px;word-break:keep-all}
+.mlogo{font-family:"Arial Black","Helvetica Neue",var(--sans),sans-serif;font-weight:900;font-size:34px;letter-spacing:.04em;line-height:1}
+.mfoot{display:flex;justify-content:space-between;margin-top:22px;font-size:8px}
+.news{text-align:center}
+.nrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px -20px 0;padding:0 20px;scrollbar-width:none;text-align:left}
+.nrow::-webkit-scrollbar{display:none}
+.ncard{flex:none;width:72%;scroll-snap-align:start;color:#d6c49c;text-decoration:none}
+.ncard img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sd)}
+.ncard img.kb{object-position:50% 20%}
+.ncard h3{font-family:var(--kr);font-weight:500;font-size:16px;line-height:1.45;margin-top:14px;color:#e6d8b4;word-break:keep-all;border-top:1px solid rgba(214,196,156,.3);padding-top:12px}
+.ncard p{font-size:12px;line-height:1.7;margin-top:8px;color:#b3a584;word-break:keep-all}
+.news .fine,.maker .fine{text-align:left}
+.ncard img{height:auto}.nrow{align-items:flex-start;padding-bottom:6px}
+.nrow,.cards.slide{scroll-padding-left:20px}

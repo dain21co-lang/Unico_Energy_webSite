@@ -248,6 +248,7 @@
       var r = el.getBoundingClientRect();
       if (r.top < vh * 0.9 && r.bottom > -300 && r.left < w.innerWidth + 200) el.classList.add("in");
     });
+    count();
     if (mapEl) {
       var mr = mapEl.getBoundingClientRect();
       if (mr.bottom > 0 && mr.top < vh) {
@@ -262,6 +263,17 @@
       var k = clamp((vh * 0.88 - q.top) / Math.max(vh * 0.32, q.height + vh * 0.12)), cs = quote._cs || (quote._cs = quote.querySelectorAll(".c")), n = Math.round(cs.length * k);
       if (quote._n === n) return; quote._n = n;
       for (var i = 0; i < cs.length; i++) cs[i].classList.toggle("on", i < n);
+    });
+  }
+  /* ── count-up numbers ── */
+  var cnts = [].slice.call(d.querySelectorAll("[data-cnt]"));
+  cnts.forEach(function (el) { el._to = parseInt(el.dataset.cnt, 10); });
+  function count() {
+    var vh = w.innerHeight;
+    cnts.forEach(function (el) {
+      if (el._go) return; var r = el.getBoundingClientRect(); if (r.top > vh * 0.9 || r.bottom < 0) return;
+      el._go = true; var t0 = performance.now();
+      (function step(now) { var k = clamp((now - t0) / 1300); k = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(el._to * k); if (k < 1) requestAnimationFrame(step); })(t0);
     });
   }
   var tick = false;
