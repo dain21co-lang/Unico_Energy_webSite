@@ -4,73 +4,53 @@
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var hash = function (n) { var x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
 
-  /* ── The Orbit of Life: pearl, ribbon, three rings, drawn as vertical-line halftone ── */
-  function Orb(cv, css) {
-    var S = 150, off = d.createElement("canvas"); off.width = off.height = S;
-    var o = off.getContext("2d", { willReadFrequently: true }), c = cv.getContext("2d");
-    var dpr = Math.min(2, w.devicePixelRatio || 1);
-    cv.width = cv.height = Math.round(css * dpr);
-    var RINGS = [{ R: 46, ax: 1.2, ay: 0.2, sp: 0.5 }, { R: 54, ax: -0.95, ay: 1.0, sp: -0.38 }, { R: 62, ax: 0.5, ay: -1.2, sp: 0.28 }];
-    function proj(x, y, z) { var f = 1 / (1 - z / 420); return [S / 2 + x * f, S / 2 + y * f, z]; }
-    function rot(p, ax, ay) {
-      var y = p[1] * Math.cos(ax) - p[2] * Math.sin(ax), z = p[1] * Math.sin(ax) + p[2] * Math.cos(ax);
-      var x = p[0] * Math.cos(ay) + z * Math.sin(ay); z = -p[0] * Math.sin(ay) + z * Math.cos(ay);
-      return [x, y, z];
-    }
-    function seg(a, b, wd, al) { o.globalAlpha = al; o.lineWidth = wd; o.beginPath(); o.moveTo(a[0], a[1]); o.lineTo(b[0], b[1]); o.stroke(); }
-    function ring(r, k, t, front) {
-      var n = 90, end = Math.floor(n * k), prev = null;
-      for (var i = 0; i <= end; i++) {
-        var a = i / n * Math.PI * 2, p = rot([r.R * Math.cos(a), r.R * Math.sin(a), 0], r.ax, r.ay + t * r.sp), q = proj(p[0], p[1], p[2]);
-        if (prev && (q[2] >= 0) === front) { var dz = (q[2] + r.R) / (2 * r.R); seg(prev, q, 1.6 + 2.2 * dz, 0.35 + 0.65 * dz); }
-        prev = q;
-      }
-    }
-    function ribbon(k, t, front) {
-      var n = 120, end = Math.floor(n * k), prev = null;
-      for (var i = 0; i <= end; i++) {
-        var u = i / n * Math.PI * 2.5, rr = 27 + 9 * Math.sin(3 * u + t * 0.7);
-        var p = rot([rr * Math.cos(u + t * 0.35), 15 * Math.sin(2 * u - t * 0.8), rr * Math.sin(u + t * 0.35)], 0.38, 0), q = proj(p[0], p[1], p[2]);
-        if (prev && (q[2] >= 0) === front) { var dz = (q[2] + 36) / 72; seg(prev, q, 2.5 + 4.5 * Math.abs(Math.sin(u * 1.5 + t * 0.5)), 0.3 + 0.6 * dz); }
-        prev = q;
-      }
-    }
+  /* ── Elephant family (three generations), drawn as vertical-line halftone from a tone map ── */
+  var SW = 210, SH = 145, eleData = null;
+  (function () {
+    var im = new Image();
+    im.onload = function () {
+      var o = d.createElement("canvas"); o.width = SW; o.height = SH;
+      var x = o.getContext("2d"); x.drawImage(im, 0, 0, SW, SH);
+      try { eleData = x.getImageData(0, 0, SW, SH).data; } catch (e) {}
+    };
+    im.src = "/sinchon/brief/ele.png";
+  })();
+  function Ele(cv, css) {
+    var c = cv.getContext("2d"), dpr = Math.min(2, w.devicePixelRatio || 1), DRIP = 26;
+    var W = Math.round(css * dpr), sc = W / SW, Hh = Math.round((SH + DRIP) * sc);
+    cv.width = W; cv.height = Hh;
+    cv.style.width = css + "px"; cv.style.height = Math.round(Hh / dpr) + "px";
+    var colw = 3 * dpr, cols = Math.floor(W / colw);
     this.draw = function (p, t, color) {
-      o.clearRect(0, 0, S, S); o.strokeStyle = "#fff"; o.lineCap = "round";
-      var pk = clamp(p / 0.2), rk = clamp((p - 0.18) / 0.34);
-      var ks = RINGS.map(function (_, i) { return clamp((p - 0.5 - i * 0.1) / 0.22); });
-      RINGS.forEach(function (r, i) { if (ks[i] > 0) ring(r, ks[i], t, false); });
-      if (rk > 0) ribbon(rk, t, false);
-      if (pk > 0) {
-        var g = o.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, 24 * pk);
-        g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.36, "rgba(255,255,255,.95)"); g.addColorStop(0.42, "rgba(255,255,255,.3)"); g.addColorStop(1, "rgba(255,255,255,0)");
-        o.globalAlpha = 1; o.fillStyle = g; o.beginPath(); o.arc(S / 2, S / 2, 24 * pk, 0, 7); o.fill();
-      }
-      if (rk > 0) ribbon(rk, t, true);
-      RINGS.forEach(function (r, i) { if (ks[i] > 0) ring(r, ks[i], t, true); });
-      // halftone: vertical strokes per column, with a little drip under the shape
-      var im = o.getImageData(0, 0, S, S).data, W = cv.width, sc = W / S, colw = 3 * dpr, cols = Math.floor(W / colw);
-      c.clearRect(0, 0, W, W); c.fillStyle = color;
+      if (!eleData) return;
+      c.clearRect(0, 0, W, Hh); c.fillStyle = color;
       for (var ci = 0; ci < cols; ci++) {
-        var sx = Math.min(S - 1, Math.floor((ci + 0.5) * colw / sc)), last = -1, lastL = 0, h = hash(ci + 3);
-        for (var sy = 0; sy < S; sy++) {
-          var L = im[(sy * S + sx) * 4 + 3] / 255;
-          if (L < 0.14) continue;
-          if (L < 0.5 && ((sy + Math.floor(h * 7)) % 3) === 0) continue;
-          c.fillRect(ci * colw, sy * sc, (0.9 + L * 1.5) * dpr, sc + 0.6);
-          last = sy; lastL = L;
+        var sx = Math.min(SW - 1, Math.floor((ci + 0.5) * colw / sc)), h = hash(ci + 3), ph = Math.floor(h * 7);
+        // lines rise from the ground, each column at its own pace
+        var top = SH * (1 - clamp(p * 1.45 - h * 0.4)), last = -1;
+        var br = 1 + 0.16 * Math.sin(t * 1.1 + sx * 0.07);
+        for (var sy = SH - 1; sy >= 0; sy--) {
+          if (sy < top) break;
+          var L = eleData[(sy * SW + sx) * 4] / 255;
+          if (L < 0.05) continue;
+          if (last < 0) last = sy;
+          if (L < 0.2 && ((sy + ph) % 3) !== 0) continue;
+          if (L < 0.42 && ((sy + ph) % 3) === 1) continue;
+          var wd = Math.min(colw, (0.7 + L * 2.3 * br) * dpr);
+          c.fillRect(ci * colw + (colw - wd) / 2, sy * sc, wd, sc + 0.6);
         }
-        if (last > 0) {
-          var len = (4 + h * 20) * clamp(p * 1.4);
-          for (var k = 2; k < len; k += 2) c.fillRect(ci * colw, (last + k) * sc, 0.9 * dpr, sc * (h > 0.5 ? 1.2 : 0.7));
+        if (last > SH * 0.93) {
+          var len = (3 + h * 22) * clamp(p * 1.3 - 0.3);
+          for (var k = 2; k < len; k += 2) c.fillRect(ci * colw + colw / 2 - 0.45 * dpr, (last + k) * sc, 0.9 * dpr, sc * (h > 0.5 ? 1.2 : 0.7));
         }
       }
     };
   }
 
   var gold = "#d6c49c", meltEl = null, bars2 = function () {};
-  var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2");
-  var orb1 = c1 && new Orb(c1, 200), orb2 = c2 && new Orb(c2, 300);
+  var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2"), c3 = d.getElementById("orb3");
+  var orb1 = c1 && new Ele(c1, 236), orb2 = c2 && new Ele(c2, 250), orb3 = c3 && new Ele(c3, 300);
+  function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < w.innerHeight ? r : null; }
 
   /* ── jagged stripe bands ── */
   d.querySelectorAll(".jag").forEach(function (j) {
@@ -119,9 +99,10 @@
     if (!done || !B.classList.contains("s4")) { if (orb1) orb1.draw(e, t, gold); if (pctEl) pctEl.textContent = Math.round(p * 100); }
     if (p >= 1) finish();
     if (meltEl && B.classList.contains("s2") && w.scrollY < w.innerHeight * 1.4) bars2(meltEl, 1, t);
-    if (orb2 && B.classList.contains("s2")) {
-      var r = c2.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < w.innerHeight) orb2.draw(1, t, gold);
+    if (B.classList.contains("s2")) {
+      var vh = w.innerHeight, r2 = orb2 && seen(c2), r3 = orb3 && seen(c3);
+      if (r2) orb2.draw(clamp((vh * 0.95 - r2.top) / (vh * 0.45)), t, gold);
+      if (r3) orb3.draw(clamp((vh - r3.top) / (vh * 0.4)), t, gold);
     }
     requestAnimationFrame(loop);
   }

@@ -153,7 +153,7 @@ section{position:relative;padding:70px 20px 76px}
 .qa details>div{padding:0 0 18px 28px;font-size:13px;color:rgba(205,190,158,.82);word-break:keep-all}
 
 /* footer */
-.ft{text-align:center;padding:30px 20px 60px}
+.ft{position:relative;text-align:center;padding:36px 20px 60px}
 .ft .mark{margin:0 auto}
 
 /* reveal (no opacity) */
@@ -181,7 +181,7 @@ section{position:relative;padding:70px 20px 76px}
 body.s2 .lb i{transform:scaleY(0)}
 .lc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:19svh;gap:6px;color:var(--sd2);transition:clip-path .5s cubic-bezier(.6,0,.2,1)}
 body.s2 .lc{clip-path:inset(0 0 100% 0)}
-#orb1{width:200px;height:200px;transition:transform 1s cubic-bezier(.7,0,.3,1)}
+#orb1{transition:transform 1s cubic-bezier(.7,0,.3,1)}
 body.zoom #orb1{transform:scale(9)}
 .lc .pct{font-family:var(--mono);font-size:10px;letter-spacing:.14em;margin-top:6px}
 .lc .pct b{font-weight:400}
@@ -204,7 +204,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 .jag.rise i{background:var(--sd)}
 
 .prolog{padding:36px 20px 190px;text-align:center}
-#orb2{width:300px;height:300px;display:block;margin:0 auto}
+
 .prolog .dots{margin-top:6px}
 .prolog .q{font-size:21px;line-height:1.7;max-width:330px;margin-left:auto;margin-right:auto}
 .typ .c{color:rgba(205,190,158,.16)}
@@ -301,3 +301,8 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 .hero2 .ring{bottom:calc(8svh + 4px);border-color:rgba(243,234,214,.6);background:rgba(30,28,25,.3);color:#f3ead6}
 .hero2 .ring text{fill:#f3ead6}
 .prolog{margin-top:22svh}
+
+/* v7: elephant family in vertical-line halftone */
+.ele{display:block;margin:10px auto 6px}
+.ft .ele{margin:0 auto 4px}
+.ft .gen{margin-bottom:22px}
