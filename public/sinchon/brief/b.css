@@ -233,3 +233,15 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 /* v5: smaller orbit object in the prologue */
 .orbw.v{width:58%;max-width:250px;margin:6px auto 4px;aspect-ratio:750/540}
 .prolog{padding-top:54px}
+
+/* v6: diagonal comb at the foot of the hero (two-tone, moving) */
+.jag.melt{height:52svh;min-height:330px}
+.jag.melt i{margin:0;background:linear-gradient(180deg,var(--dk) 0%,var(--dk) 100%);position:relative}
+.jag.melt i::before{content:"";position:absolute;left:18%;right:18%;top:0;bottom:0;background:linear-gradient(180deg,var(--sd2) 0%,var(--sd2) 26%,rgba(214,202,172,.0) 58%)}
+.jag.melt i::after{content:"";position:absolute;left:30%;right:30%;top:var(--d1);height:var(--d2);background:var(--sd2)}
+.jag.melt i:nth-child(3n)::after{display:none}
+.hero2 .h2copy,.hero2 .ring{z-index:4}
+.hero2 .h2shade{background:linear-gradient(180deg,rgba(20,30,25,.5) 0%,rgba(20,30,25,0) 22%,rgba(20,30,25,.08) 60%,rgba(28,41,35,.4) 100%)}
+.h2copy{bottom:44svh}
+.hero2 .ring{bottom:44svh}
+.h2t{text-shadow:0 1px 16px rgba(10,18,14,.55)}

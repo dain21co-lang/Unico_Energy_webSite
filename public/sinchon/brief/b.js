@@ -68,14 +68,23 @@
     };
   }
 
-  var gold = "#d6c49c";
+  var gold = "#d6c49c", meltEl = null, bars2 = function () {};
   var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2");
   var orb1 = c1 && new Orb(c1, 200), orb2 = c2 && new Orb(c2, 300);
 
   /* ── jagged stripe bands ── */
   d.querySelectorAll(".jag").forEach(function (j) {
-    var n = parseInt(j.dataset.n, 10) || 60;
-    for (var i = 0; i < n; i++) { var b = d.createElement("i"); b.dataset.h = (0.18 + hash(i + (j.classList.contains("rise") ? 40 : 7)) * 0.82).toFixed(3); b.style.transform = "scaleY(" + b.dataset.h + ")"; j.appendChild(b); }
+    var n = parseInt(j.dataset.n, 10) || 60, up = j.classList.contains("rise");
+    for (var i = 0; i < n; i++) {
+      var b = d.createElement("i"), x = i / (n - 1);
+      // diagonal comb: tops follow a slope in small stair-steps, with a little jitter
+      var slope = up ? 0.26 + 0.62 * x : 0.92 - 0.5 * x;
+      var h = Math.round(slope / 0.035) * 0.035 + (hash(i + (up ? 40 : 7)) - 0.5) * 0.05;
+      b.dataset.h = h.toFixed(3); b.dataset.x = x.toFixed(3);
+      b.style.setProperty("--d1", (18 + hash(i + 91) * 52).toFixed(0) + "%");
+      b.style.setProperty("--d2", (4 + hash(i + 17) * 16).toFixed(0) + "%");
+      b.style.transform = "scaleY(" + b.dataset.h + ")"; j.appendChild(b);
+    }
   });
   var lb = d.querySelector(".lb");
   if (lb) for (var i = 0; i < 18; i++) { var s = d.createElement("i"); s.style.transitionDelay = ((17 - i) * 32) + "ms"; lb.appendChild(s); }
@@ -109,6 +118,7 @@
     var p = clamp((now - t0) / DUR), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, t = now / 1000;
     if (!done || !B.classList.contains("s4")) { if (orb1) orb1.draw(e, t, gold); if (pctEl) pctEl.textContent = Math.round(p * 100); }
     if (p >= 1) finish();
+    if (meltEl && B.classList.contains("s2") && w.scrollY < w.innerHeight * 1.1) bars2(meltEl, 0.62 + clamp(w.scrollY / w.innerHeight) * 0.75, t);
     if (orb2 && B.classList.contains("s2")) {
       var r = c2.getBoundingClientRect();
       if (r.bottom > 0 && r.top < w.innerHeight) orb2.draw(1, t, gold);
@@ -154,8 +164,9 @@
   d.querySelectorAll("video[data-src]").forEach(function (v) { vo.observe(v); });
 
   /* ── scroll-driven: reveals, typed quote, stripe bands ── */
-  var melt = d.querySelector(".jag.melt"), rise = d.querySelector(".jag.rise"), quote = d.querySelector(".typ[data-scroll]");
-  function bars(j, k) { [].forEach.call(j.children, function (b) { b.style.transform = "scaleY(" + clamp(parseFloat(b.dataset.h) * k).toFixed(3) + ")"; }); }
+  var melt = d.querySelector(".jag.melt"); meltEl = melt; bars2 = bars;
+  var rise = d.querySelector(".jag.rise"), quote = d.querySelector(".typ[data-scroll]");
+  function bars(j, k, t) { [].forEach.call(j.children, function (b) { var x = parseFloat(b.dataset.x), wv = t === undefined ? 0 : 0.035 * Math.sin(t * 1.3 + x * 9) + 0.02 * Math.sin(t * 0.7 - x * 17); b.style.transform = "scaleY(" + clamp((parseFloat(b.dataset.h) + wv) * k).toFixed(3) + ")"; }); }
   function frame() {
     if (!B.classList.contains("s2")) return;
     var vh = w.innerHeight;
@@ -163,7 +174,6 @@
       var r = el.getBoundingClientRect();
       if (r.top < vh * 0.9 && r.bottom > -300 && r.left < w.innerWidth + 200) el.classList.add("in");
     });
-    if (melt) bars(melt, 0.55 + clamp(w.scrollY / vh) * 1.6);
     if (rise) { var rr = rise.getBoundingClientRect(); bars(rise, clamp((vh - rr.top) / (vh * 0.75)) * 1.35); }
     if (quote) {
       var q = quote.getBoundingClientRect(), k = clamp((vh * 0.86 - q.top) / (vh * 0.5)), cs = quote.querySelectorAll(".c"), n = Math.round(cs.length * k);
