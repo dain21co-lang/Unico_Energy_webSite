@@ -219,3 +219,9 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 .js .tword.in b{transform:none}
 .js .tword.in span:nth-child(2) b{transition-delay:.12s}
 .title .by{margin-top:18px}
+
+/* v3: real orbit object in the prologue (black drops out with screen blend) */
+.orbw{width:320px;max-width:86%;margin:0 auto;aspect-ratio:1/1;position:relative}
+.orbimg{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;animation:orbfloat 9s ease-in-out infinite;will-change:transform}
+@keyframes orbfloat{0%,100%{transform:translateY(-6px) rotate(-2.5deg) scale(1)}50%{transform:translateY(8px) rotate(2.5deg) scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.orbimg{animation:none}}
