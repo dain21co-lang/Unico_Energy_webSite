@@ -115,6 +115,7 @@
   }
   var dawnSec = d.getElementById("dawn"), dawnC = d.getElementById("dawnc"), dawn = dawnSec && dawnC && new Dawn(dawnSec, dawnC);
 
+  var bldJag = d.getElementById("bldjag");
   var gold = "#d6c49c", meltEl = null, bars2 = function () {};
   var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2"), c3 = d.getElementById("orb3");
   var orb1 = c1 && new Ele(c1, 200, walk), orb2 = c2 && new Ele(c2, 208, walk), orb3 = c3 && new Ele(c3, 290, front);
@@ -167,6 +168,10 @@
     if (!done || !B.classList.contains("s4")) { if (orb1) orb1.draw(e, t, gold); if (pctEl) pctEl.textContent = Math.round(p * 100); }
     if (p >= 1 && !ready) { ready = true; if (load) load.classList.add("ready"); }
     if (meltEl && B.classList.contains("s2") && w.scrollY < w.innerHeight * 1.4) bars2(meltEl, 1, t);
+    if (bldJag && B.classList.contains("s2")) {
+      var br2 = bldJag.parentNode.getBoundingClientRect();
+      if (br2.bottom > 0 && br2.top < w.innerHeight) { bars2(bldJag, 1, t); bldJag.parentNode.style.setProperty("--bp", ((br2.top + br2.height / 2) / w.innerHeight - 0.5).toFixed(3)); }
+    }
     if (dawn && B.classList.contains("s2")) {
       var dr = dawnSec.getBoundingClientRect(), dvh = w.innerHeight;
       if (dr.bottom > 0 && dr.top < dvh) dawn.draw(clamp(-dr.top / (dr.height - dvh)), t);

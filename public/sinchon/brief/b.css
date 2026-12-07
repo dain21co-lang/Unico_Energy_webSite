@@ -406,3 +406,9 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 .dawn.on .dcap .dk1{clip-path:inset(0)}
 .dawn.day .dcap{color:#2a2723}
 html:not(.js) .dawn{display:none}
+
+/* v12: the building stands on the page ground (sky is the page colour), melting into the dark below */
+.bld{position:relative;margin:54px -20px -77px;overflow:hidden}
+.bld img{display:block;width:100%;height:auto;transform:translateY(calc(var(--bp,0)*34px)) scale(1.04);transform-origin:50% 100%;will-change:transform}
+.bld .ai{position:absolute;left:14px;bottom:128px;z-index:4}
+.bld .jag{height:150px}
