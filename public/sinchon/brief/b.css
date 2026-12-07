@@ -579,3 +579,9 @@ body{font-weight:400}
 .tag.on{clip-path:inset(-6px -90px -6px 0)}
 .t1{top:5%;--lw:34px}.t2{top:37%;--lw:14px}.t3{top:57.5%;--lw:8px}
 html:not(.js) .tag{clip-path:none}
+
+.bld{--sk:1}
+.bstage .sk{clip-path:inset(0 0 calc((1 - var(--sk))*100%) 0)}
+.js .bld{--rv:0;--sk:0}
+.rline{height:2px;background:#2a2723}
+.rline .mono{color:#2a2723;font-size:9px}

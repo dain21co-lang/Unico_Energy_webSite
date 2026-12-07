@@ -195,7 +195,7 @@
   }
   var wireC = d.getElementById("wirec"), wire = wireC && new Wire(wireC, d.getElementById("wiref"));
 
-  var bldFig = d.getElementById("bldfig"), bldTags = bldFig ? bldFig.querySelectorAll(".tag") : [];
+  var bldT0 = -1, bldFig = d.getElementById("bldfig"), bldTags = bldFig ? bldFig.querySelectorAll(".tag") : [];
   var gold = "#d6c49c", meltEl = null, bars2 = function () {};
   var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2"), c3 = d.getElementById("orb3");
   var orb1 = c1 && new Ele(c1, 200, walk), orb2 = c2 && new Ele(c2, 208, walk), orb3 = c3 && new Ele(c3, 290, front);
@@ -259,9 +259,16 @@
     if (bldFig && B.classList.contains("s2")) {
       var fr = bldFig.getBoundingClientRect(), fvh = w.innerHeight;
       if (fr.bottom > 0 && fr.top < fvh) {
-        var rv = clamp((fvh * 0.9 - fr.top) / (fr.height * 0.8));
-        bldFig.style.setProperty("--rv", rv.toFixed(3)); bldFig.classList.toggle("done", rv > 0.995 || rv < 0.005);
-        bldTags[2].classList.toggle("on", rv > 0.42); bldTags[1].classList.toggle("on", rv > 0.62); bldTags[0].classList.toggle("on", rv > 0.94);
+        if (bldT0 < 0 && fr.top < fvh * 0.62) bldT0 = t;
+        var rv = 0, sk = 0;
+        if (bldT0 >= 0) {
+          var lt = (t - bldT0) % 13.5, ez = function (x) { x = clamp(x); return x * x * (3 - 2 * x); };
+          sk = (t - bldT0) < 1.8 ? ez(lt / 1.8) : 1;                       // the sketch is drawn first, once
+          rv = lt < 1.8 ? 0 : lt < 6.3 ? ez((lt - 1.8) / 4.5) : lt < 11 ? 1 : 1 - ez((lt - 11) / 2.5);  // render up, hold, back to sketch
+        }
+        bldFig.style.setProperty("--rv", rv.toFixed(3)); bldFig.style.setProperty("--sk", sk.toFixed(3));
+        bldFig.classList.toggle("done", rv > 0.995 || rv < 0.005);
+        bldTags[2].classList.toggle("on", rv > 0.3); bldTags[1].classList.toggle("on", rv > 0.52); bldTags[0].classList.toggle("on", rv > 0.9);
       }
     }
     if (dawn && B.classList.contains("s2")) {
