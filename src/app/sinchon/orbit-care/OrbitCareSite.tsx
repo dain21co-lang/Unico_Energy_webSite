@@ -888,6 +888,65 @@ function Who() {
 
 
 
+/* ───────── 세 가지 약속 (어두운 쉬어 가는 구간) ───────── */
+const PROMISES = [
+  { n: "01", t: "수술 병원 곁", d: "회복기의 안전은 거리에서 시작됩니다. 주치의가 수술 병원의 진료 기록을 함께 보고, 필요한 순간 바로 연결합니다." },
+  { n: "02", t: "24시간 안심 확인", d: "회복실의 변화를 건물 안에서 바로 읽어 간호스테이션과 주치의 화면에 알립니다. 혼자 있는 밤에도 담당자가 곁으로 갑니다. (구상)" },
+  { n: "03", t: "가족에게 가는 회복 기록", d: "멀리 있는 가족이 식사와 재활, 컨디션의 변화를 정기적으로 받아 봅니다. 떨어져 있어도 함께 지켜보는 회복입니다. (구상)" },
+];
+function Promises() {
+  return (
+    <section id="promise" className="relative px-6 pb-20 pt-20" style={{ background: "#1b1c1e", color: "#ece7dd" }}>
+      <Reveal><p className="kick" style={{ color: "#c8b08c" }}>SIGNATURE CARE</p></Reveal>
+      <Reveal delay={0.08}>
+        <h2 className="serif mt-4 text-[46px] leading-[0.98] tracking-[-0.01em]">Three<br /><em style={{ color: "#c8b08c" }}>promises.</em></h2>
+      </Reveal>
+      <Reveal delay={0.16}><p className="mt-5 text-[15px] font-medium leading-[1.75]" style={{ color: "#cfc9bd" }}>호텔의 고요함과 병원의 안심을 한 건물에.<br />머무는 동안 지키는 세 가지입니다.</p></Reveal>
+      <div className="mt-9 border-t" style={{ borderColor: "#3a3b3f" }}>
+        {PROMISES.map((x, i) => (
+          <Reveal key={x.n} delay={i * 0.08}>
+            <div className="flex gap-5 border-b py-6" style={{ borderColor: "#3a3b3f" }}>
+              <span className="serif w-10 shrink-0 text-[32px] italic leading-none" style={{ color: "#c8b08c" }}>{x.n}</span>
+              <div>
+                <p className="text-[18px] font-black leading-snug">{x.t}</p>
+                <p className="mt-2 text-[13.5px] leading-relaxed" style={{ color: "#bdb8ad" }}>{x.d}</p>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ───────── 이미 열린 시장 (선행 사례 비교) ───────── */
+const MARKET = [
+  ["입지", "수도권 외곽", "대학병원 생활권 도심"],
+  ["대상", "만 60세 이상", "1인 가구 · 통원 환우 · 가족"],
+  ["규모", "30실", "66실"],
+  ["체류", "2주~6개월", "2~3개월 중심"],
+];
+function Market() {
+  return (
+    <section id="market" className="paper relative px-6 pb-20 pt-20">
+      <Head dark={false} kick="WHY NOW" a="An open" b="market." sub={<>병원과 집 사이의 단기 회복 레지던스는 이미 열리고 있는 시장입니다. 2026년 여름, 국내 상장 제약그룹 계열사가 수도권에 1인실 30실 규모의 단기 체류형 시설을 열었습니다. 신촌은 같은 생각을 대학병원 생활권 한가운데에서 시작합니다.</>} />
+      <Reveal delay={0.1}>
+        <div className="mt-8 overflow-hidden rounded-[22px] bg-white/80">
+          <div className="grid grid-cols-[52px_1fr_1.25fr] px-4 py-3 text-[11px] font-bold tracking-[0.06em] text-[#7a7466]" style={{ background: "rgba(62,110,130,0.08)" }}>
+            <span></span><span>국내 선행 사례</span><span className="text-[#3e6e82]">신촌 케어하우스(안)</span>
+          </div>
+          {MARKET.map(([k, a, b]) => (
+            <div key={k} className="grid grid-cols-[52px_1fr_1.25fr] items-start border-t border-[#e3ddd0] px-4 py-3.5 text-[13px] leading-snug">
+              <span className="text-[#7a7466]">{k}</span><span className="text-[#4a4f55]">{a}</span><span className="font-black text-[#3e6e82]">{b}</span>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+      <p className="mt-4 text-[11px] leading-relaxed text-[#7a7466]">선행 사례는 2026년 보도 내용 기준이며, 신촌 계획은 검토 단계의 안입니다.</p>
+    </section>
+  );
+}
+
 /* ───────── 그늘막 오프닝 필름 (dot 모션그래픽) ───────── */
 function ShadeFilm() {
   return (
@@ -1179,6 +1238,7 @@ export default function OrbitCareSite({ lang = "ko" }: { lang?: "ko" | "en" }) {
       <Who />
       <Place />
       <NearWhy />
+      <Promises />
       <Journey paused={paused} />
       <Plans />
       <Life />
@@ -1187,6 +1247,7 @@ export default function OrbitCareSite({ lang = "ko" }: { lang?: "ko" | "en" }) {
       <Smart />
       <Exterior />
       <Numbers />
+      <Market />
       <Film />
       <DcSim />
       <Docs />
