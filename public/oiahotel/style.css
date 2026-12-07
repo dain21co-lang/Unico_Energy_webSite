@@ -599,3 +599,7 @@ html[lang=en] .foot-addr,html[lang=en] .foot-note{font-family:"Cormorant Garamon
 .oia-2022-types strong{font-family:var(--lat),var(--kr);font-weight:400;letter-spacing:.14em;font-size:calc(12px*var(--tz));text-transform:uppercase}
 .oia-2022-types span{font-size:calc(12.5px*var(--tz));color:var(--sub)}
 .oia-2022-note{margin-top:12px!important;font-size:calc(12px*var(--tz))!important;color:var(--sub)!important}
+/* former main film: full-bleed, uncropped */
+.oia-exterior-full{overflow:visible}
+.oia-exterior-full .oia-feature-film{width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:0;border-radius:0}
+.oia-exterior-full .oia-feature-film video{aspect-ratio:9/16!important;width:100%;height:auto;object-fit:cover;border-radius:0}
