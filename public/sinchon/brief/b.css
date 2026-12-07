@@ -313,3 +313,5 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 .sd .typ .c{color:rgba(42,39,35,.2)}
 .sd .typ .c.on{color:#2a2723}
 .dk .bd.typ .c.on{color:#cdbf9f}
+
+.frame.in.tall{aspect-ratio:9/16}
