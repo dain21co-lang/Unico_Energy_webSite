@@ -531,3 +531,6 @@ body{font-weight:400}
 .kpi dt{font-size:13.5px;color:#e0d3b1}
 .qa summary{font-weight:500}
 .qa details>div{color:#d8cbaa;font-size:13.5px}
+
+/* v20: birds stay above the questions */
+.faq .birds{height:190px}
