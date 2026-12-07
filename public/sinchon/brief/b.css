@@ -534,3 +534,6 @@ body{font-weight:400}
 
 /* v20: birds stay above the questions */
 .faq .birds{height:190px}
+
+.frame.in.plan{aspect-ratio:4/3;margin-top:26px}
+.plan+.sbox{margin-top:10px}
