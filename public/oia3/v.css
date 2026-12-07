@@ -209,3 +209,12 @@ figure{position:relative;overflow:hidden;background:#082525}
 .panel .disp{top:96px;font-size:38px}
 .panel .cap{top:236px;margin-top:0}
 .pimg{position:relative;right:auto;bottom:auto;width:100%;aspect-ratio:900/1599;transform-origin:70% 100%;-webkit-mask-image:none;mask-image:none}
+
+/* v10: keep the four tile columns narrow on real phones (films must not widen them), tighter gaps, faster drift */
+.mosaic{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:215%}
+.col{min-width:0;gap:9px}
+.col img,.col video{width:100%;min-width:0;max-width:100%}
+.c1,.c3{animation:up 13s ease-in-out infinite alternate}
+.c2,.c4{animation:dn 16s ease-in-out infinite alternate}
+@keyframes up{from{transform:translateY(8%)}to{transform:translateY(-26%)}}
+@keyframes dn{from{transform:translateY(-28%)}to{transform:translateY(6%)}}
