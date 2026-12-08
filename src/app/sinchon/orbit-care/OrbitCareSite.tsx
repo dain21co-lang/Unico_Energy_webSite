@@ -7,7 +7,8 @@ import { preload } from "react-dom";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ROOMS, SERVICE, COLORS, LABEL, PLATE, WING, CORE, EV, ESTAIR_TYP, ESTAIR_LOW, countRooms } from "../orbit/model";
 import type { FloorKind, Rect } from "../orbit/model";
-import { ElephantGate, ElephantEnding } from "./Elephants";
+import { ElephantEnding } from "./Elephants";
+import PastelTop from "./PastelTop";
 
 /*
  * ORBIT HOUSE · 신촌 스마트호스텔(가칭) — ORBIT
@@ -1218,13 +1219,21 @@ function HeroFilm() {
 export default function OrbitCareSite({ lang = "ko" }: { lang?: "ko" | "en" }) {
   const en = lang === "en";
   const paused = useRef(false);
+  /* 파스텔 도입 구간을 지나기 전에는 위 메뉴와 일시정지 단추를 화면 밖에 둔다 */
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    const on = () => { const pb = document.querySelector(".pb") as HTMLElement | null; setPast(!pb || window.scrollY > pb.offsetHeight - 90); };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   const [isPaused, setPaused] = useState(false);
   const [info, setInfo] = useState(false);
   const toggle = () => { paused.current = !paused.current; setPaused(paused.current); };
   return (
     <LangCtx.Provider value={en}>
-      <ElephantGate en={en} />
-    <main className="orb mx-auto min-h-screen w-full max-w-[480px]" lang={en ? "en" : "ko"}>
+      <PastelTop />
+    <main className={"orb mx-auto min-h-screen w-full max-w-[480px]" + (past ? "" : " pre")} lang={en ? "en" : "ko"}>
       <header className="fixed inset-x-0 top-0 z-40 mx-auto flex max-w-[480px] items-center justify-between gap-3 px-5 pt-4" style={{ background: "linear-gradient(180deg,rgba(24,25,27,0.82),rgba(24,25,27,0))", paddingBottom: 18 }}>
         <img src="/sinchon/care/gblabs-logo-white.png" alt="GB LABS" className="h-6 w-auto" />
         <div className="flex shrink-0 items-center gap-2">

@@ -59,3 +59,8 @@
 .orb .arch { border: 3px solid #121212; }
 .orb .glass { border-width: 2px; }
 .orb #dc { scroll-margin-top: 64px; }
+
+/* 파스텔 도입 구간에서는 위 메뉴·일시정지 단추를 화면 밖으로 */
+.orb > header, .orb > button.glass { transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.orb.pre > header { transform: translateY(-140%); }
+.orb.pre > button.glass { transform: translateY(260%); }
