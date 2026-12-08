@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
         { source: "/pq7f5b79", destination: "/pq7f5b79/index.html" },
         { source: "/gasan/m4r9", destination: "/gasan/m4r9/index.html" },
         { source: "/seobu/m", destination: "/seobu/m/index.html" },
+        { source: "/pqw8nt7/m", destination: "/haeyeon/m/profile.html" },
+        { source: "/pqw8nt7/m/ir", destination: "/haeyeon/m/ir.html" },
       ],
     };
   },
