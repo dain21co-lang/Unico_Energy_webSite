@@ -43,3 +43,11 @@
 .ufaq details p{padding:0 2px 22px;font:300 14px/1.85 "Noto Sans KR",sans-serif;color:#d9c9b0}
 .unight .nt{position:relative;margin-top:26px;font:300 11.5px/1.7 "Noto Sans KR",sans-serif;color:#a99a84;text-align:center}
 .wf{padding-bottom:96px}
+/* 하루의 색: 새벽 크림 → 정오 물빛 → 노을 살구 → 해 질 녘 → 밤 남색 */
+.ud-l,.ud-d{background:linear-gradient(180deg,var(--ubg0) 0,var(--ubg) 150px)!important;border-top:0!important}
+.ud-l .ttl{color:#7d5524!important}.ud-l .sub{color:#8a6536!important}.ud-l .bd{color:#3a332b!important}.ud-l .lk{color:#2a2520!important}.ud-l .utk{color:#8a6536!important}
+.ud-l .uw span{color:rgba(58,51,43,.28)}.ud-l .uw span.on{color:#2f2923}
+.ud-d .ttl{color:#f0d7a6!important}.ud-d .sub{color:#e6cfa3!important}.ud-d .bd{color:#ece2d2!important}.ud-d .lk{color:#fff!important}.ud-d .utk{color:#e2c18d!important}
+.aw.ud-d .awl li{color:#d8cfbf!important}.aw.ud-d .awl b{color:#e2c18d!important}.aw.ud-d .awq{color:#efe6d6!important}
+.umq{background:#f3dfc8}.umq div{-webkit-text-stroke-color:#b07f45}.umq div b{color:#b07f45}
+.unight{background:linear-gradient(180deg,#12142a 0%,#0e1022 40%,#090a16 100%)}
