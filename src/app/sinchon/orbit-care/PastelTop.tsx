@@ -15,7 +15,7 @@ function PastelTopInner() {
     if (w.__pbLoaded) return;
     w.__pbLoaded = true;
     const s = document.createElement("script");
-    s.src = "/sinchon/brief/pb.js?v=3";
+    s.src = "/sinchon/brief/pb.js?v=4";
     document.body.appendChild(s);
   }, []);
   return (
@@ -25,7 +25,7 @@ function PastelTopInner() {
         precedence="default"
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Syncopate:wght@700&family=IBM+Plex+Mono:wght@400&family=Noto+Serif+KR:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap"
       />
-      <link rel="stylesheet" precedence="default" href="/sinchon/brief/pb.css?v=2" />
+      <link rel="stylesheet" precedence="default" href="/sinchon/brief/pb.css?v=3" />
       <div className="pb" suppressHydrationWarning dangerouslySetInnerHTML={HTML} />
     </>
   );

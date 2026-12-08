@@ -239,9 +239,9 @@
   function finish() {
     if (done) return; done = true;
     B.classList.add("zoom");
-    setTimeout(function () { B.classList.add("s2"); H.classList.remove("lock"); }, 420);
-    setTimeout(function () { B.classList.add("s3"); d.querySelectorAll(".typ[data-auto]").forEach(function (el) { typeAuto(el, 55); }); }, 2300);
-    setTimeout(function () { B.classList.add("s4"); if (load) load.style.display = "none"; frame(); }, 3200);
+    setTimeout(function () { B.classList.add("s2"); H.classList.remove("lock"); }, 160);
+    setTimeout(function () { B.classList.add("s3"); d.querySelectorAll(".typ[data-auto]").forEach(function (el) { typeAuto(el, 55); }); }, 950);
+    setTimeout(function () { B.classList.add("s4"); if (load) load.style.display = "none"; frame(); }, 1500);
   }
   var pctEl = d.querySelector(".pct b");
   function loop(now) {

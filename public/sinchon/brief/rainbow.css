@@ -622,3 +622,6 @@ footer,.ft{background:#fffdf8 !important;position:relative}
 .fine{color:#5a483b !important}
 .typ .c{color:rgba(58,47,39,.28)}
 .typ .c.on,.typ .c.t{color:#3a2f27}
+
+body.s2 .load{transform:translateY(-101%) !important;transition:transform .75s cubic-bezier(.7,0,.2,1) !important}
+.js .wm{transition:transform .7s cubic-bezier(.2,.7,.2,1),clip-path .45s cubic-bezier(.6,0,.2,1) !important}
