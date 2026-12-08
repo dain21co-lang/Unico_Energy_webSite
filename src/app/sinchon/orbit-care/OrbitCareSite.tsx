@@ -969,6 +969,22 @@ function Market() {
         </div>
       </Reveal>
       <p className="mt-4 text-[11px] leading-relaxed text-[#7a7466]">선행 사례는 2026년 보도 내용 기준이며, 신촌 계획은 검토 단계의 안입니다.</p>
+      <Reveal delay={0.12}>
+        <p className="kick mt-10 text-[10px] text-[#3e6e82]">CHECK POINTS · 검토 기준</p>
+        <div className="hs mt-3">
+          {[["공사 기간", "6~7", "개월", "리모델링 공사에 걸리는 예상 기간입니다."], ["2인실 요금", "20~30", "만 원 / 1일", "통상 수준을 참고한 기준이며, 확정 요금이 아닙니다."], ["관건", "B1·B2", "지하 활용", "지하 1·2층을 무엇으로, 어떻게 쓰느냐가 사업의 핵심입니다."]].map(([k, n, u, d]) => (
+            <div key={k}>
+              <div className="rounded-[20px] bg-white px-5 py-5">
+                <p className="text-[11.5px] font-bold tracking-[0.06em] text-[#7a7466]">{k}</p>
+                <p className="mt-2 flex items-baseline gap-2"><span className="serif text-[40px] italic leading-none text-[#3e6e82]">{n}</span><span className="text-[14px] font-black text-[#1b1c1e]">{u}</span></p>
+                <p className="mt-3 text-[12.5px] leading-relaxed text-[#4a4f55]">{d}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="hsn text-[#3e6e82]">옆으로 넘겨 보세요 →</p>
+        <p className="mt-3 text-[11px] leading-relaxed text-[#7a7466]">공사 기간과 요금은 예상·참고 수준이며, 설계와 수지분석을 거쳐 확정합니다.</p>
+      </Reveal>
     </section>
   );
 }
@@ -1010,7 +1026,7 @@ function Shade() {
 function Rehab() {
   return (
     <section id="rehab" className="relative px-6 pb-20 pt-24" style={{ background: "linear-gradient(180deg,#3e6e82,#5b97ac)" }}>
-      <Head kick="B1 · B2 / SPECIAL REHAB" a="A space" b="to move again." sub="회복을 위한 특별한 공간. 지하 1·2층을 활용한 재활운동, 수중 보행훈련 등 특화 프로그램을 검토합니다." />
+      <Head kick="B1 · B2 / SPECIAL REHAB" a="A space" b="to move again." sub="이 사업의 관건은 지하 1·2층을 무엇으로, 어떻게 쓰느냐입니다. 재활운동, 수중 보행훈련 등 특화 프로그램을 우선 검토합니다." />
       <div className="mt-8 grid grid-cols-2 gap-3">
         {[["/sinchon/care/rehab.webp", "B1", "재활운동 센터", "회복 단계에 맞춘 운동과 신체기능 회복"], ["/sinchon/care/aqua.webp", "B2", "수중 보행훈련", "부력으로 관절 부담을 줄이는 보행 연습"]].map(([img, f, t, d]) => (
           <Reveal key={f}>
@@ -1156,7 +1172,7 @@ function NearWhy() {
 
 /* ───────── 수익 구조 ───────── */
 const REV = [
-  { f: "2~10F", t: "회복 레지던스 체류", d: "1인·2인 회복실, 가족 체류실 — 2~3개월 단기 체류 중심. 1인실 하루 20만 원선 (서울 중급 병원 1인실 기준)" },
+  { f: "2~10F", t: "회복 레지던스 체류", d: "1인·2인 회복실, 가족 체류실 — 2~3개월 단기 체류 중심. 2인실 하루 20~30만 원 수준(참고)" },
   { f: "2F", t: "의료·간호 서비스", d: "평생주치의 진료, 방문간호, 재활 — 건강보험·장기요양·정책자금 연계 검토" },
   { f: "B1", t: "회복식 레스토랑 · 델리", d: "암 환우 맞춤 영양식을 입주자와 외래 환우·보호자에게, 포장·배달까지" },
   { f: "B2", t: "웰니스 숍 · 통원 셔틀", d: "항암 관리 용품과 웰니스 제품, 대학병원 통원 셔틀 — 주차는 별도 주차타워" },
