@@ -45,3 +45,11 @@ body.s2 .pb .load{transform:none !important}
   filter:drop-shadow(0 1px 0 rgba(80,52,8,.45)) drop-shadow(0 0 10px rgba(255,236,170,.35));
 }
 .pb .h2nums b i{-webkit-text-fill-color:transparent}
+
+/* ── 새벽 코끼리 장면(원래 어두운 판 그대로): orbit-care의 그늘막 영상 자리에 넣음 ── */
+.js .pb .dawn{display:block !important}
+.pb #dawn{background-color:#2a2723 !important;background-image:none !important}
+.pb #dawn::before{display:none}
+.pb .dawn .dcap{color:#d6c49c}
+.pb .dawn .dcap .dk1{color:#e6d8b4}
+.pb .dawn.day .dcap,.pb .dawn.day .dcap .dk1{color:#2a2723}

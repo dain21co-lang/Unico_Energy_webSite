@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ROOMS, SERVICE, COLORS, LABEL, PLATE, WING, CORE, EV, ESTAIR_TYP, ESTAIR_LOW, countRooms } from "../orbit/model";
 import type { FloorKind, Rect } from "../orbit/model";
 import { ElephantCanvas, ElephantEnding } from "./Elephants";
-import PastelTop from "./PastelTop";
+import PastelTop, { DawnScene } from "./PastelTop";
 
 /*
  * ORBIT HOUSE · 신촌 스마트호스텔(가칭) — ORBIT
@@ -1246,7 +1246,7 @@ export default function OrbitCareSite({ lang = "ko" }: { lang?: "ko" | "en" }) {
 
       <HeroFilm />
       <CeoMessage />
-      <ShadeFilm />
+      <DawnScene />
       <Shade />
       <Who />
       <Place />

@@ -73,7 +73,7 @@
 
   /* ── Dawn: sun with three orbits rises behind the walking family and grows until the screen is day ── */
   function Dawn(sec, cv) {
-    var c = cv.getContext("2d"), dpr = Math.min(1.5, w.devicePixelRatio || 1), CW = 0, CH = 0, G = 4, sd = "#62aaa0", wh = "#f4fbfa";
+    var c = cv.getContext("2d"), dpr = Math.min(1.5, w.devicePixelRatio || 1), CW = 0, CH = 0, G = 4, sd = "#a69171", wh = "#f4f0e8";
     function size() { CW = cv.clientWidth; CH = cv.clientHeight; cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr); }
     size(); w.addEventListener("resize", size);
     var dots = []; for (var i = 0; i < 46; i++) dots.push([hash(i + 1), hash(i + 60), 0.3 + hash(i + 120) * 0.7]);
@@ -105,7 +105,7 @@
           else if (y > far) L = L * (0.55 + 0.45 * e) + 0.07 * (1 - e);
           if (wk && ex >= 0 && ex < walk.w) {
             var eyy = Math.floor((y - ey0) / ES);
-            if (eyy >= 0 && eyy < walk.h) { var tn = wk[eyy * walk.w + ex]; if (tn > 0.06) { var ew = 1.2 + Math.min(1, tn * 1.15) * (G - 1.3); c.fillStyle = "#3a2f27"; c.fillRect(ci * G + (G - ew) / 2, ri * G, ew, G + 0.5); c.fillStyle = sky ? wh : sd; continue; var bk = clamp((L0 - 0.45) / 0.3); L = (1 - bk) * Math.max(L0 * 0.5, 0.25 + 0.75 * tn) + bk * (0.04 + 0.2 * (1 - tn)); } }
+            if (eyy >= 0 && eyy < walk.h) { var tn = wk[eyy * walk.w + ex]; if (tn > 0.06) { var bk = clamp((L0 - 0.45) / 0.3); L = (1 - bk) * Math.max(L0 * 0.5, 0.25 + 0.75 * tn) + bk * (0.04 + 0.2 * (1 - tn)); } }
           }
           if (L > 0.9) L = 1; else L *= 0.9 + 0.1 * Math.sin(t * 0.9 + ci * 0.31);
           if (L < 0.045) continue;
@@ -118,7 +118,7 @@
       // drifting motes
       for (var i = 0; i < dots.length; i++) {
         var dt = dots[i], yy = ((dt[1] - t * 0.012 * dt[2]) % 1 + 1) % 1, xx = dt[0] + 0.02 * Math.sin(t * 0.5 + i);
-        c.fillStyle = e > 0.6 ? "#2a2723" : "#6d5d50"; c.fillRect(Math.round(xx * CW / G) * G, Math.round(yy * CH * 0.7 / G) * G, G - 1, G - 1);
+        c.fillStyle = e > 0.6 ? "#2a2723" : wh; c.fillRect(Math.round(xx * CW / G) * G, Math.round(yy * CH * 0.7 / G) * G, G - 1, G - 1);
       }
       sec.classList.toggle("on", p > 0.04); sec.classList.toggle("day", e > 0.25);
     };

@@ -15,7 +15,7 @@ function PastelTopInner() {
     if (w.__pbLoaded) return;
     w.__pbLoaded = true;
     const s = document.createElement("script");
-    s.src = "/sinchon/brief/pb.js?v=6";
+    s.src = "/sinchon/brief/pb.js?v=7";
     document.body.appendChild(s);
   }, []);
   return (
@@ -25,7 +25,7 @@ function PastelTopInner() {
         precedence="default"
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Syncopate:wght@700&family=IBM+Plex+Mono:wght@400&family=Noto+Serif+KR:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap"
       />
-      <link rel="stylesheet" precedence="default" href="/sinchon/brief/pb.css?v=8" />
+      <link rel="stylesheet" precedence="default" href="/sinchon/brief/pb.css?v=9" />
       <div className="pb" suppressHydrationWarning dangerouslySetInnerHTML={HTML} />
     </>
   );
@@ -33,3 +33,13 @@ function PastelTopInner() {
 
 const PastelTop = memo(PastelTopInner, () => true);
 export default PastelTop;
+
+/* 새벽 장면: 해와 세 궤도가 떠오르고 코끼리 가족이 걸어가다 화면 전체가 아침이 된다 (그리기는 pb.js) */
+const DAWN = {
+  __html:
+    '<section class="dk dawn" id="dawn" aria-label="세 세대의 코끼리 가족이 떠오르는 아침 해를 향해 걷는 장면"><div class="dstage"><canvas id="dawnc" width="10" height="10"></canvas><div class="dcap"><p class="mono">• • • THE ORBIT OF LIFE • • •</p><p class="dk1">세 세대가 함께 걷는<br>회복의 아침</p></div></div></section>',
+};
+function DawnInner() {
+  return <div className="pb" suppressHydrationWarning dangerouslySetInnerHTML={DAWN} />;
+}
+export const DawnScene = memo(DawnInner, () => true);
