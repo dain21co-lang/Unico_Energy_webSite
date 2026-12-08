@@ -33,3 +33,27 @@
   function type(){var h=$(".unight h2");if(!h||h.dataset.done)return;h.dataset.done=1;var a=h.dataset.a,b=h.dataset.b,i=0,all=a+"\n"+b;
     (function step(){i++;var cur=all.slice(0,i),p=cur.split("\n");h.innerHTML=p[0]+(p.length>1?"<br><em>"+p[1]+"</em>":"")+'<span class="cur"></span>';if(i<all.length)setTimeout(step,70);})();}
 })();
+/* 푸터 여백: 밤바다 위 호텔을 금빛 세로선으로 그리고, 물에 비친 불빛이 일렁인다 */
+(function(){
+  var ft=document.querySelector(".wf");if(!ft)return;
+  var cv=document.createElement("canvas");cv.className="ufc";cv.setAttribute("role","img");cv.setAttribute("aria-label","밤바다에 비친 오이아호텔을 금빛 선으로 그린 형상");ft.insertBefore(cv,ft.firstChild);
+  var SW=148,SH=272,CSSW=178,dpr=Math.min(2,window.devicePixelRatio||1),W=Math.round(CSSW*dpr),sc=W/SW,H=Math.round(SH*sc);
+  cv.width=W;cv.height=H;cv.style.width=CSSW+"px";cv.style.height=Math.round(H/dpr)+"px";
+  var c=cv.getContext("2d"),d=null,WL=Math.round(SH*.47),col=2.4*dpr,cols=Math.floor(W/col),vis=false,p=0,raf=0;
+  var hs=function(n){var x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)};
+  var im=new Image();im.onload=function(){var o=document.createElement("canvas");o.width=SW;o.height=SH;var x=o.getContext("2d");x.drawImage(im,0,0,SW,SH);try{var px=x.getImageData(0,0,SW,SH).data;d=new Float32Array(SW*SH);for(var i=0;i<SW*SH;i++)d[i]=px[i*4]/255;}catch(e){}};im.src="/oia/foot-src.png";
+  function draw(now){raf=0;if(!vis)return;raf=requestAnimationFrame(draw);if(!c||!d)return;
+    var t=now/1000;if(p<1)p=Math.min(1,p+.012);var e=1-Math.pow(1-p,3);
+    c.clearRect(0,0,W,H);
+    for(var ci=0;ci<cols;ci++){var h=hs(ci+7),sx0=Math.min(SW-1,Math.floor(((ci+.5)*col)/sc)),top=SH*(1-Math.min(1,e*1.4-h*.35));
+      for(var sy=SH-1;sy>=0;sy--){if(sy<top)break;var sx=sx0,L;
+        if(sy>WL){var k=(sy-WL)/(SH-WL);sx=Math.max(0,Math.min(SW-1,Math.round(sx0+Math.sin(t*1.25+sy*.33)*(.6+2.2*k))));L=d[sy*SW+sx]*(.62+.38*Math.sin(t*2.1+sy*.55+h*6.28));}
+        else{L=d[sy*SW+sx];if(L>.75)L*=.9+.1*Math.sin(t*3+ci);}
+        if(L<.07)continue;if(L<.2&&(sy+ci)%3!==0)continue;if(L<.4&&(sy+ci)%3===1)continue;
+        var wd=Math.min(col*.92,(.5+L*2.3)*dpr);
+        c.fillStyle=L>.7?"#f6e2b6":L>.38?"#d9b377":"#a9834f";
+        c.fillRect(ci*col+(col-wd)/2,sy*sc,wd,sc+.5);}
+      if(h>.86){var yy=(hs(ci*3.1)*.3+.03)*H,tw=.5+.5*Math.sin(t*1.6+ci);c.fillStyle="#f6e2b6";c.fillRect(ci*col,yy,dpr*(.8+tw*.9),dpr*(.8+tw*.9));}
+    }}
+  if("IntersectionObserver" in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(draw);},{threshold:.05}).observe(cv);}else{vis=true;raf=requestAnimationFrame(draw);}
+})();

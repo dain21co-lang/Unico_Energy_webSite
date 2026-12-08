@@ -74,3 +74,7 @@
 .umqv div{position:relative;-webkit-text-stroke-color:#f6ecdd}.umqv div b{color:#f6ecdd}
 .uaer{margin:-34px -24px 26px;max-width:none}.uaer img{display:block;width:100%;height:100%;object-fit:cover}
 .ubrk img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+/* 푸터 여백의 금빛 선 형상 */
+.wf{position:relative;overflow:hidden}
+.ufc{position:absolute;right:14px;top:40px;pointer-events:none}
+.wf-logo,.wf-col,.wf-n{position:relative}
