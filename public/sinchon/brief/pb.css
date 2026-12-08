@@ -18,3 +18,12 @@ body.s2 .pb .load{transform:none !important}
 .pb .bld .jag.kc i{background:#fde8d5}
 .pb #prologue::before,.pb section.title::before{display:none}
 .pb .hero2 .jag i{background:#fde2e4 !important}
+
+/* ── 첫 구간(프롤로그): 분홍 대신 금박 빗살에 어울리는 따뜻한 아이보리 ── */
+.pb #prologue{background-color:#fbf6e8 !important}
+.pb .jag.melt i{background:#fbf6e8}
+.pb .hero2 .jag i{background:#fbf6e8 !important}
+.pb .jag.melt i::before{left:22%;right:22%;background:linear-gradient(180deg,#a9772a 0%,#f6e3a6 10%,#c9973f 22%,#fff1c4 34%,#b8893a 46%,rgba(201,151,63,0) 70%)}
+.pb .jag.melt i::after{left:32%;right:32%;background:linear-gradient(180deg,#f6e3a6,#c9973f 55%,#a9772a)}
+.pb #prologue .dots,.pb #prologue .mono{color:#a9772a !important}
+.pb #prologue .pill{border-color:#a9772a !important}
