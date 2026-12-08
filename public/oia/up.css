@@ -68,3 +68,7 @@
 .unh h2{text-shadow:0 2px 16px rgba(0,0,0,.6)}
 .unight > .st{top:auto;height:calc(100% - 100vw * 16 / 9)}
 .ufaq{margin-top:10px}
+/* 글자 띠 뒤 잔물결 */
+.umqv{position:relative;padding:92px 0 86px;background:#2f5a5e}
+.umqv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.umqv div{position:relative;-webkit-text-stroke-color:#f6ecdd}.umqv div b{color:#f6ecdd}
