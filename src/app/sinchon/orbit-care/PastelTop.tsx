@@ -25,7 +25,7 @@ function PastelTopInner() {
         precedence="default"
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Syncopate:wght@700&family=IBM+Plex+Mono:wght@400&family=Noto+Serif+KR:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap"
       />
-      <link rel="stylesheet" precedence="default" href="/sinchon/brief/pb.css?v=3" />
+      <link rel="stylesheet" precedence="default" href="/sinchon/brief/pb.css?v=5" />
       <div className="pb" suppressHydrationWarning dangerouslySetInnerHTML={HTML} />
     </>
   );

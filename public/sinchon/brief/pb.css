@@ -5,3 +5,16 @@
 /* 도입부 → 메인영상 진입을 빠르게: 터치하면 종이가 바로 위로 걷힌다 */
 body.s2 .pb .load{transform:translateY(-101%) !important;transition:transform .75s cubic-bezier(.7,0,.2,1) !important}
 .js .pb .wm{transition:transform .7s cubic-bezier(.2,.7,.2,1),clip-path .45s cubic-bezier(.6,0,.2,1) !important}
+
+/* ── 빗살(세로 막대) 연출 복원 — 파스텔 색으로 ── */
+.pb .jag{display:flex !important}
+.pb .load{background:transparent !important}
+body.s2 .pb .load{transform:none !important}
+.pb .lb i{background:#fffdf8}
+.pb .jag.melt i{background:#fde2e4}
+.pb .jag.melt i::before{background:linear-gradient(180deg,#f6c3ca 0%,#f6c3ca 26%,rgba(246,195,202,0) 58%)}
+.pb .jag.melt i::after{background:#f6c3ca}
+.pb .jag.rise i{background:#fde8d5}
+.pb .bld .jag.kc i{background:#fde8d5}
+.pb #prologue::before,.pb section.title::before{display:none}
+.pb .hero2 .jag i{background:#fde2e4 !important}
