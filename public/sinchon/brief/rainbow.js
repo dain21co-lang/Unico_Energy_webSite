@@ -106,7 +106,7 @@
           else if (y > far) L = L * (0.55 + 0.45 * e) + 0.07 * (1 - e);
           if (wk && ex >= 0 && ex < walk.w) {
             var eyy = Math.floor((y - ey0) / ES);
-            if (eyy >= 0 && eyy < walk.h) { var tn = wk[eyy * walk.w + ex]; if (tn > 0.06) { var bk = clamp((L0 - 0.45) / 0.3); L = (1 - bk) * Math.max(L0 * 0.5, 0.25 + 0.75 * tn) + bk * (0.04 + 0.2 * (1 - tn)); } }
+            if (eyy >= 0 && eyy < walk.h) { var tn = wk[eyy * walk.w + ex]; if (tn > 0.06) { var ew = 1.2 + Math.min(1, tn * 1.15) * (G - 1.3); c.fillStyle = "#3a2f27"; c.fillRect(ci * G + (G - ew) / 2, ri * G, ew, G + 0.5); c.fillStyle = sky ? wh : sd; continue; var bk = clamp((L0 - 0.45) / 0.3); L = (1 - bk) * Math.max(L0 * 0.5, 0.25 + 0.75 * tn) + bk * (0.04 + 0.2 * (1 - tn)); } }
           }
           if (L > 0.9) L = 1; else L *= 0.9 + 0.1 * Math.sin(t * 0.9 + ci * 0.31);
           if (L < 0.045) continue;
