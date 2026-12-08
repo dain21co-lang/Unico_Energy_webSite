@@ -58,3 +58,13 @@
 /* 도입부와 소개 글 사이 빈 공간 줄이기 */
 .wsh{margin-bottom:-24svh}
 .blk.intro{position:relative;z-index:4;padding-top:34px}
+/* 밤바다 영상 위에 달과 제목 */
+.unight{padding-top:0}
+.unv{position:relative;margin:0 -22px;aspect-ratio:9/16;overflow:hidden}
+.unv .vb{position:absolute;inset:0;background:#0b1026}
+.unv .vb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(11,13,28,0),#0e1022)}
+.unv .ai{top:64px}
+.unh{position:absolute;left:22px;right:22px;top:11%;z-index:2}
+.unh h2{text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.unight > .st{top:auto;height:calc(100% - 100vw * 16 / 9)}
+.ufaq{margin-top:10px}
