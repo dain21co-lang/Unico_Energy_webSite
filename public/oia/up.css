@@ -55,3 +55,6 @@
 .ucap{margin-top:12px;font:400 11px/1 "Jost","Noto Sans KR",sans-serif;letter-spacing:.14em;color:#8a6536}
 .ukit{margin-top:30px}
 .ucapo{position:absolute;left:24px;bottom:96px;z-index:3;font:400 21px/1.5 "Noto Serif KR",serif;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+/* 도입부와 소개 글 사이 빈 공간 줄이기 */
+.wsh{margin-bottom:-24svh}
+.blk.intro{position:relative;z-index:4;padding-top:34px}
