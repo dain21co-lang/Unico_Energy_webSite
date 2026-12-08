@@ -53,3 +53,13 @@ body.s2 .pb .load{transform:none !important}
 .pb .dawn .dcap{color:#d6c49c}
 .pb .dawn .dcap .dk1{color:#e6d8b4}
 .pb .dawn.day .dcap,.pb .dawn.day .dcap .dk1{color:#2a2723}
+
+/* ── 도입부 보정(12/8 저녁) ──
+   1) 스크립트가 붙기 전에도 아이보리 종이가 먼저 덮여 있어 메인영상이 잠깐 비치지 않게
+   2) 아래 ORBIT CARE 금박 글자를 잘리지 않게 온전히 올림 */
+.pb .load{display:block;position:fixed;inset:0;z-index:100;background:#fffdf8 !important}
+.pb .load:has(.lb i){background:transparent !important}
+.pb .wm{display:block;bottom:22px;font-size:11vw;transform:translate(-50%,0)}
+.js .pb .wm{transform:translate(-50%,0)}
+.pb .lmeta{bottom:calc(11vw + 46px)}
+@media(min-width:480px){.pb .wm{font-size:54px}.pb .lmeta{bottom:112px}}
