@@ -814,7 +814,10 @@ function Docs() {
 function Closing() {
   const en = useEN();
   return (
-    <section className="stage relative overflow-hidden px-6 pb-14 pt-28 text-center">
+    <section className="relative overflow-hidden text-center" style={{ background: "#050f16" }}>
+      {/* 그늘막 모션그래픽: 한 점의 빛이 그늘막을 펼친 뒤, 그 아래로 마무리 문장이 이어진다 */}
+      <video src="/sinchon/care/mg-shade.mp4" poster="/sinchon/care/mg-shade-poster.webp" autoPlay muted loop playsInline preload="metadata" className="block aspect-[9/16] max-h-[100svh] w-full object-cover" />
+      <div className="relative px-6 pb-14 pt-16" style={{ background: "linear-gradient(180deg,#050c14 0%,#0f2d36 38%,#2f5b6c 74%,#3e6e82 100%)" }}>
       <p className="kick" style={{ color: "var(--o-sub)" }}>SINCHON CARE HOUSE · GB LABS</p>
       <Reveal><h2 className="serif mt-5 text-[52px] leading-[0.96]">Space becomes<br /><em>care.</em></h2></Reveal>
       <p className="mt-6 text-[15px] font-bold">{en ? "Sinchon Care House (working title)" : "신촌 평생주치의 케어하우스(가칭)"}</p>
@@ -833,6 +836,7 @@ function Closing() {
             <p>층별 구성·운영 구조는 인허가 검토 후 확정합니다.</p>
           </>
         )}
+      </div>
       </div>
     </section>
   );
