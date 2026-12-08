@@ -117,7 +117,7 @@ export function ElephantCanvas({ kind, size, mode, onGrown, color = INK, classNa
   useEffect(() => {
     const cv = ref.current;
     if (!cv) return;
-    const src = kind === "walk" ? loadWalk("/sinchon/brief/walk.webp", 200, 117, 111, 10) : loadWalk("/sinchon/brief/front-walk.webp", 250, 177, 111, 10, 2.2);
+    const src = kind === "walk" ? loadWalk("/sinchon/brief/walk.webp", 200, 117, 111, 10) : loadWalk("/sinchon/brief/front-ink.webp", 250, 177, 111, 10, 2.2);
     const draw = makeDrawer(cv, size, src);
     const t0 = performance.now();
     let raf = 0;
