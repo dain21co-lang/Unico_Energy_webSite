@@ -335,7 +335,7 @@ function Life() {
     <section id="life" className="paper relative px-6 pb-20 pt-24">
       <Head dark={false} kick="06 / CARE IN FULL COLOUR" a="Not just a ward." b="A place to heal." sub={en ? <>The moment lines turn into the warmth of daily life.<br />Every room has a private bathroom and comes fully furnished.</> : <>공간의 선이 돌봄의 온도로 바뀌는 순간.<br />주치의·간호사·요양보호사가 한 팀으로 곁을 지킵니다.</>} />
       <div className="mt-9"><RoomCarousel /></div>
-      <div className="mt-16 space-y-10">
+      <div className="hs hs-wide mt-12">
         {LIFE.map((l, i) => (
           <Reveal key={l.t}>
             <div className={`flex items-end gap-4 ${i % 2 ? "flex-row-reverse" : ""}`}>
@@ -351,6 +351,7 @@ function Life() {
           </Reveal>
         ))}
       </div>
+      <p className="hsn">옆으로 넘겨 보세요 →</p>
       <div className="mt-14">
         <Clip src="/sinchon/care/coop-lounge.mp4" poster="care/lounge-poster" kick={en ? "COMMUNITY CARE" : "공동체가 함께 돌봅니다"} title={en ? "Care, shared by a community" : "돌봄의 무게를 혼자 지지 않도록"} />
       </div>
@@ -855,7 +856,7 @@ function Who() {
   return (
     <section id="who" className="paper relative px-6 pb-20 pt-20">
       <Head dark={false} kick="WHO WE CARE FOR" a="Between hospital" b="and home." sub={<>퇴원해도 바로 집으로 가기 어려운 분들을 위한,<br />요양원 가기 전의 고급 회복 중간집입니다.</>} />
-      <div className="mt-8 space-y-3">
+      <div className="hs mt-8">
         {WHO.map((w, i) => (
           <Reveal key={w.n} delay={i * 0.08}>
             <div className="rounded-[22px] p-5" style={{ background: TINT[i] }}>
@@ -869,6 +870,7 @@ function Who() {
           </Reveal>
         ))}
       </div>
+      <p className="hsn">옆으로 넘겨 보세요 →</p>
       <Reveal delay={0.1}>
         <div className="mt-8 rounded-[22px] border border-[#d8cdb8] bg-white/70 p-5">
           <p className="text-[11.5px] font-bold tracking-[0.18em] text-[#9a7b4a]">WHO COMES FIRST</p>
@@ -909,10 +911,10 @@ function Promises() {
         <h2 className="serif mt-4 text-[46px] leading-[0.98] tracking-[-0.01em]">Three<br /><em style={{ color: "#c8b08c" }}>promises.</em></h2>
       </Reveal>
       <Reveal delay={0.16}><p className="mt-5 text-[15px] font-medium leading-[1.75]" style={{ color: "#cfc9bd" }}>호텔의 고요함과 병원의 안심을 한 건물에.<br />머무는 동안 지키는 세 가지입니다.</p></Reveal>
-      <div className="mt-9 border-t" style={{ borderColor: "#3a3b3f" }}>
+      <div className="hs hs-card mt-9">
         {PROMISES.map((x, i) => (
           <Reveal key={x.n} delay={i * 0.08}>
-            <div className="flex gap-5 border-b py-6" style={{ borderColor: "#3a3b3f" }}>
+            <div className="flex h-full gap-4 rounded-[22px] px-5 py-6" style={{ background: "rgba(20,24,30,.16)", border: "1px solid rgba(255,255,255,.3)" }}>
               <span className="serif w-10 shrink-0 text-[32px] italic leading-none" style={{ color: "#c8b08c" }}>{x.n}</span>
               <div>
                 <p className="text-[18px] font-black leading-snug">{x.t}</p>
@@ -922,6 +924,7 @@ function Promises() {
           </Reveal>
         ))}
       </div>
+      <p className="hsn">옆으로 넘겨 보세요 →</p>
     </section>
   );
 }
@@ -1115,7 +1118,7 @@ function NearWhy() {
   return (
     <section id="near" className="relative px-6 pb-20 pt-24" style={{ background: "linear-gradient(180deg,#5b97ac,#3e6e82)" }}>
       <Head kick="WHY CLOSE TO THE HOSPITAL" a="Closer to surgery." b="Faster to heal." sub="수술 병원과 가까워야 하는 이유. 회복기의 안전은 거리에서 시작됩니다." />
-      <div className="mt-8 space-y-3">
+      <div className="hs mt-8">
         {NEAR_WHY.map((x) => (
           <Reveal key={x.k}>
             <div className="glass rounded-[20px] p-5">
@@ -1126,6 +1129,7 @@ function NearWhy() {
           </Reveal>
         ))}
       </div>
+      <p className="hsn">옆으로 넘겨 보세요 →</p>
       <div className="mt-6 flex items-center justify-between rounded-2xl bg-white/10 px-5 py-4">
         <span className="text-[14px] font-bold">세브란스병원 · 연세의료원</span>
         <span className="serif text-[22px] italic" style={{ color: "var(--o-gold)" }}>같은 생활권</span>
