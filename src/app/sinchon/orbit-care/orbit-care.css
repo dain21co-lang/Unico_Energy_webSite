@@ -93,3 +93,130 @@
 /* '세 가지 약속' 구간: 검정 바탕용이던 흐린 글자를 청록 바탕에서 읽히도록 */
 .orb > section:nth-child(9) p, .orb > section:nth-child(9) span { color: #f2f9f9 !important; }
 .orb > section:nth-child(9) h2 em, .orb > section:nth-child(9) .serif.italic { color: #fff1cf !important; }
+
+/* ── 구간 바탕 재배치(12/8): 밝은 파스텔과 중간 톤 색을 번갈아 — 연두·보라·장미·자두·살구·바다색 ── */
+.orb > section:nth-child(3){background-color:#fdf2cc !important}
+.orb > section:nth-child(6){background-color:#fde8d5 !important}
+.orb > section:nth-child(7){background-color:#e2f3d8 !important}
+.orb > section:nth-child(12){background-color:#dbeafb !important}
+.orb > section:nth-child(17){background-color:#ecdff8 !important}
+.orb > section:nth-child(18){background-color:#fde2e4 !important}
+.orb > section:nth-child(20){background-color:#e2f3d8 !important}
+.orb > section:nth-child(5){background:radial-gradient(120% 70% at 50% 30%,#b4d6bf 0%,#72a68a 48%,#4f8169 100%) !important}
+.orb > section:nth-child(5) .glass{background:rgba(20,24,30,.16);border-color:rgba(255,255,255,.3)}
+.orb > section:nth-child(5) .stage{background:radial-gradient(120% 70% at 50% 38%,#b4d6bf 0%,#72a68a 48%,#4f8169 100%)}
+.orb > section:nth-child(8){background:radial-gradient(120% 70% at 50% 30%,#b3bdea 0%,#7c89c9 48%,#5a66a3 100%) !important}
+.orb > section:nth-child(8) .glass{background:rgba(20,24,30,.16);border-color:rgba(255,255,255,.3)}
+.orb > section:nth-child(8) .stage{background:radial-gradient(120% 70% at 50% 38%,#b3bdea 0%,#7c89c9 48%,#5a66a3 100%)}
+.orb > section:nth-child(9){background:radial-gradient(120% 70% at 50% 30%,#ecb6ba 0%,#c57c85 48%,#9c5560 100%) !important}
+.orb > section:nth-child(9) .glass{background:rgba(20,24,30,.16);border-color:rgba(255,255,255,.3)}
+.orb > section:nth-child(9) .stage{background:radial-gradient(120% 70% at 50% 38%,#ecb6ba 0%,#c57c85 48%,#9c5560 100%)}
+.orb > section:nth-child(11){background:radial-gradient(120% 70% at 50% 30%,#cfb4e2 0%,#9c7cba 48%,#765a92 100%) !important}
+.orb > section:nth-child(11) .glass{background:rgba(20,24,30,.16);border-color:rgba(255,255,255,.3)}
+.orb > section:nth-child(11) .stage{background:radial-gradient(120% 70% at 50% 38%,#cfb4e2 0%,#9c7cba 48%,#765a92 100%)}
+.orb > section:nth-child(14){background:radial-gradient(120% 70% at 50% 30%,#b4d6bf 0%,#72a68a 48%,#4f8169 100%) !important}
+.orb > section:nth-child(14) .glass{background:rgba(20,24,30,.16);border-color:rgba(255,255,255,.3)}
+.orb > section:nth-child(14) .stage{background:radial-gradient(120% 70% at 50% 38%,#b4d6bf 0%,#72a68a 48%,#4f8169 100%)}
+.orb > section:nth-child(15){background:radial-gradient(120% 70% at 50% 30%,#f3c7a3 0%,#d29264 48%,#a9683f 100%) !important}
+.orb > section:nth-child(15) .glass{background:rgba(20,24,30,.16);border-color:rgba(255,255,255,.3)}
+.orb > section:nth-child(15) .stage{background:radial-gradient(120% 70% at 50% 38%,#f3c7a3 0%,#d29264 48%,#a9683f 100%)}
+.orb > section:nth-child(16){background:radial-gradient(120% 70% at 50% 30%,#b3bdea 0%,#7c89c9 48%,#5a66a3 100%) !important}
+.orb > section:nth-child(16) .glass{background:rgba(20,24,30,.16);border-color:rgba(255,255,255,.3)}
+.orb > section:nth-child(16) .stage{background:radial-gradient(120% 70% at 50% 38%,#b3bdea 0%,#7c89c9 48%,#5a66a3 100%)}
+.orb > section:nth-child(19){background:radial-gradient(120% 70% at 50% 30%,#a6cbe8 0%,#6399c6 48%,#3f729c 100%) !important}
+.orb > section:nth-child(19) .glass{background:rgba(20,24,30,.16);border-color:rgba(255,255,255,.3)}
+.orb > section:nth-child(19) .stage{background:radial-gradient(120% 70% at 50% 38%,#a6cbe8 0%,#6399c6 48%,#3f729c 100%)}
+.orb > section:nth-child(21){background:radial-gradient(120% 70% at 50% 30%,#cfb4e2 0%,#9c7cba 48%,#765a92 100%) !important}
+.orb > section:nth-child(21) .glass{background:rgba(20,24,30,.16);border-color:rgba(255,255,255,.3)}
+.orb > section:nth-child(21) .stage{background:radial-gradient(120% 70% at 50% 38%,#cfb4e2 0%,#9c7cba 48%,#765a92 100%)}
+/* 색을 바꾼 구간의 보조 글자는 아이보리로 또렷하게 */
+.orb > section:nth-child(5) [class*="text-[#c9d4de]"],
+.orb > section:nth-child(5) [class*="text-[#dfe7ee]"],
+.orb > section:nth-child(5) [class*="text-[#e4f1f3]"],
+.orb > section:nth-child(5) [class*="text-[#e6ecf2]"],
+.orb > section:nth-child(5) [class*="text-[#b9c6d2]"],
+.orb > section:nth-child(5) [class*="text-[#e2ddd0]"],
+.orb > section:nth-child(5) [class*="text-[#cfd6cc]"],
+.orb > section:nth-child(5) [class*="text-[#7f91a4]"],
+.orb > section:nth-child(5) [style*="201, 212, 222"],
+.orb > section:nth-child(5) [style*="#c9d4de"],
+.orb > section:nth-child(8) [class*="text-[#c9d4de]"],
+.orb > section:nth-child(8) [class*="text-[#dfe7ee]"],
+.orb > section:nth-child(8) [class*="text-[#e4f1f3]"],
+.orb > section:nth-child(8) [class*="text-[#e6ecf2]"],
+.orb > section:nth-child(8) [class*="text-[#b9c6d2]"],
+.orb > section:nth-child(8) [class*="text-[#e2ddd0]"],
+.orb > section:nth-child(8) [class*="text-[#cfd6cc]"],
+.orb > section:nth-child(8) [class*="text-[#7f91a4]"],
+.orb > section:nth-child(8) [style*="201, 212, 222"],
+.orb > section:nth-child(8) [style*="#c9d4de"],
+.orb > section:nth-child(9) [class*="text-[#c9d4de]"],
+.orb > section:nth-child(9) [class*="text-[#dfe7ee]"],
+.orb > section:nth-child(9) [class*="text-[#e4f1f3]"],
+.orb > section:nth-child(9) [class*="text-[#e6ecf2]"],
+.orb > section:nth-child(9) [class*="text-[#b9c6d2]"],
+.orb > section:nth-child(9) [class*="text-[#e2ddd0]"],
+.orb > section:nth-child(9) [class*="text-[#cfd6cc]"],
+.orb > section:nth-child(9) [class*="text-[#7f91a4]"],
+.orb > section:nth-child(9) [style*="201, 212, 222"],
+.orb > section:nth-child(9) [style*="#c9d4de"],
+.orb > section:nth-child(11) [class*="text-[#c9d4de]"],
+.orb > section:nth-child(11) [class*="text-[#dfe7ee]"],
+.orb > section:nth-child(11) [class*="text-[#e4f1f3]"],
+.orb > section:nth-child(11) [class*="text-[#e6ecf2]"],
+.orb > section:nth-child(11) [class*="text-[#b9c6d2]"],
+.orb > section:nth-child(11) [class*="text-[#e2ddd0]"],
+.orb > section:nth-child(11) [class*="text-[#cfd6cc]"],
+.orb > section:nth-child(11) [class*="text-[#7f91a4]"],
+.orb > section:nth-child(11) [style*="201, 212, 222"],
+.orb > section:nth-child(11) [style*="#c9d4de"],
+.orb > section:nth-child(14) [class*="text-[#c9d4de]"],
+.orb > section:nth-child(14) [class*="text-[#dfe7ee]"],
+.orb > section:nth-child(14) [class*="text-[#e4f1f3]"],
+.orb > section:nth-child(14) [class*="text-[#e6ecf2]"],
+.orb > section:nth-child(14) [class*="text-[#b9c6d2]"],
+.orb > section:nth-child(14) [class*="text-[#e2ddd0]"],
+.orb > section:nth-child(14) [class*="text-[#cfd6cc]"],
+.orb > section:nth-child(14) [class*="text-[#7f91a4]"],
+.orb > section:nth-child(14) [style*="201, 212, 222"],
+.orb > section:nth-child(14) [style*="#c9d4de"],
+.orb > section:nth-child(15) [class*="text-[#c9d4de]"],
+.orb > section:nth-child(15) [class*="text-[#dfe7ee]"],
+.orb > section:nth-child(15) [class*="text-[#e4f1f3]"],
+.orb > section:nth-child(15) [class*="text-[#e6ecf2]"],
+.orb > section:nth-child(15) [class*="text-[#b9c6d2]"],
+.orb > section:nth-child(15) [class*="text-[#e2ddd0]"],
+.orb > section:nth-child(15) [class*="text-[#cfd6cc]"],
+.orb > section:nth-child(15) [class*="text-[#7f91a4]"],
+.orb > section:nth-child(15) [style*="201, 212, 222"],
+.orb > section:nth-child(15) [style*="#c9d4de"],
+.orb > section:nth-child(16) [class*="text-[#c9d4de]"],
+.orb > section:nth-child(16) [class*="text-[#dfe7ee]"],
+.orb > section:nth-child(16) [class*="text-[#e4f1f3]"],
+.orb > section:nth-child(16) [class*="text-[#e6ecf2]"],
+.orb > section:nth-child(16) [class*="text-[#b9c6d2]"],
+.orb > section:nth-child(16) [class*="text-[#e2ddd0]"],
+.orb > section:nth-child(16) [class*="text-[#cfd6cc]"],
+.orb > section:nth-child(16) [class*="text-[#7f91a4]"],
+.orb > section:nth-child(16) [style*="201, 212, 222"],
+.orb > section:nth-child(16) [style*="#c9d4de"],
+.orb > section:nth-child(19) [class*="text-[#c9d4de]"],
+.orb > section:nth-child(19) [class*="text-[#dfe7ee]"],
+.orb > section:nth-child(19) [class*="text-[#e4f1f3]"],
+.orb > section:nth-child(19) [class*="text-[#e6ecf2]"],
+.orb > section:nth-child(19) [class*="text-[#b9c6d2]"],
+.orb > section:nth-child(19) [class*="text-[#e2ddd0]"],
+.orb > section:nth-child(19) [class*="text-[#cfd6cc]"],
+.orb > section:nth-child(19) [class*="text-[#7f91a4]"],
+.orb > section:nth-child(19) [style*="201, 212, 222"],
+.orb > section:nth-child(19) [style*="#c9d4de"],
+.orb > section:nth-child(21) [class*="text-[#c9d4de]"],
+.orb > section:nth-child(21) [class*="text-[#dfe7ee]"],
+.orb > section:nth-child(21) [class*="text-[#e4f1f3]"],
+.orb > section:nth-child(21) [class*="text-[#e6ecf2]"],
+.orb > section:nth-child(21) [class*="text-[#b9c6d2]"],
+.orb > section:nth-child(21) [class*="text-[#e2ddd0]"],
+.orb > section:nth-child(21) [class*="text-[#cfd6cc]"],
+.orb > section:nth-child(21) [class*="text-[#7f91a4]"],
+.orb > section:nth-child(21) [style*="201, 212, 222"],
+.orb > section:nth-child(21) [style*="#c9d4de"]{color:#fffaf0 !important}
