@@ -7,6 +7,7 @@ import { preload } from "react-dom";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ROOMS, SERVICE, COLORS, LABEL, PLATE, WING, CORE, EV, ESTAIR_TYP, ESTAIR_LOW, countRooms } from "../orbit/model";
 import type { FloorKind, Rect } from "../orbit/model";
+import { ElephantGate, ElephantEnding } from "./Elephants";
 
 /*
  * ORBIT HOUSE · 신촌 스마트호스텔(가칭) — ORBIT
@@ -1222,6 +1223,7 @@ export default function OrbitCareSite({ lang = "ko" }: { lang?: "ko" | "en" }) {
   const toggle = () => { paused.current = !paused.current; setPaused(paused.current); };
   return (
     <LangCtx.Provider value={en}>
+      <ElephantGate en={en} />
     <main className="orb mx-auto min-h-screen w-full max-w-[480px]" lang={en ? "en" : "ko"}>
       <header className="fixed inset-x-0 top-0 z-40 mx-auto flex max-w-[480px] items-center justify-between gap-3 px-5 pt-4" style={{ background: "linear-gradient(180deg,rgba(24,25,27,0.82),rgba(24,25,27,0))", paddingBottom: 18 }}>
         <img src="/sinchon/care/gblabs-logo-white.png" alt="GB LABS" className="h-6 w-auto" />
@@ -1252,6 +1254,7 @@ export default function OrbitCareSite({ lang = "ko" }: { lang?: "ko" | "en" }) {
       <DcSim />
       <Docs />
       <Closing />
+      <ElephantEnding en={en} />
 
       <button onClick={toggle} className="glass fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full text-[15px]" style={{ right: "max(20px, calc(50vw - 240px + 20px))" }} aria-label={isPaused ? "resume rotation" : "pause rotation"}>
         {isPaused ? "▶" : "❙❙"}
