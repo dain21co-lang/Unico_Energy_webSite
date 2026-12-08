@@ -7,7 +7,7 @@ import { preload } from "react-dom";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ROOMS, SERVICE, COLORS, LABEL, PLATE, WING, CORE, EV, ESTAIR_TYP, ESTAIR_LOW, countRooms } from "../orbit/model";
 import type { FloorKind, Rect } from "../orbit/model";
-import { ElephantEnding } from "./Elephants";
+import { ElephantCanvas, ElephantEnding } from "./Elephants";
 import PastelTop from "./PastelTop";
 
 /*
@@ -394,6 +394,7 @@ function Smart() {
   const en = useEN();
   return (
     <section id="smart" className="relative px-6 pb-20 pt-24" style={{ background: "#5b97ac" }}>
+      <ElephantCanvas kind="walk" size={150} mode="scroll" color="#fffdf8" className="mb-4 block" />
       <Head kick="07 / CARE JOURNEY" a="Five steps." b="Never alone." sub={en ? "From admission to home, care that stays connected." : "입원 상담부터 집으로 돌아간 뒤까지, 끊기지 않는 돌봄의 다섯 단계."} />
       <div className="mt-8">
         <Clip src="/sinchon/care/coop-doctor-ko.mp4" poster="care/film-coop-doctor-ko" kick={en ? "LIFELONG DOCTOR" : "평생주치의"} title={en ? "A doctor who knows you" : "나를 오래 아는 주치의가 곁에"} />
@@ -1169,6 +1170,7 @@ function CeoMessage() {
   const caps = ["고려대학교 의과대학·동 대학원 마취통증의학 (석사·박사)", "고려대학교 안암병원 마취통증의학과 교수", "대한의학회 정책이사", "전) 고려대학교 의과대학 교육 부학장", "전) 대한중환자의학회 부회장"];
   return (
     <section id="ceo" className="relative px-6 pb-20 pt-20" style={{ background: "#f8f6f1", color: "#1b1c1e" }}>
+      <ElephantCanvas kind="walk" size={150} mode="scroll" className="mb-5 block" />
       <Reveal><p className="kick" style={{ color: "#9a7b4a" }}>MESSAGE · 대표 인사말</p></Reveal>
       <Reveal delay={0.05}>
         <h2 className="serif mt-4 text-[40px] leading-[1.02]">혼자 짊어지지 않는<br /><em style={{ color: "#9a7b4a" }}>돌봄.</em></h2>

@@ -111,7 +111,7 @@ function makeDrawer(cv: HTMLCanvasElement, css: number, src: Src) {
 }
 
 /* 한 번 정한 진행값(0→1)에 따라 코끼리를 그리는 캔버스. mode "time" = 시간으로 자람, "scroll" = 화면에 들어온 만큼 자람 */
-function ElephantCanvas({ kind, size, mode, onGrown }: { kind: "walk" | "front"; size: number; mode: "time" | "scroll"; onGrown?: () => void }) {
+export function ElephantCanvas({ kind, size, mode, onGrown, color = INK, className = "mx-auto block" }: { kind: "walk" | "front"; size: number; mode: "time" | "scroll"; onGrown?: () => void; color?: string; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const grown = useRef(false);
   useEffect(() => {
@@ -131,19 +131,19 @@ function ElephantCanvas({ kind, size, mode, onGrown }: { kind: "walk" | "front";
           grown.current = true;
           onGrown?.();
         }
-        draw(p, t, INK);
+        draw(p, t, color);
       } else {
         const r = cv.getBoundingClientRect();
         const vh = window.innerHeight;
-        if (r.bottom > 0 && r.top < vh) draw(clamp((vh - r.top) / (vh * 0.4)), t, INK);
+        if (r.bottom > 0 && r.top < vh) draw(clamp((vh - r.top) / (vh * 0.4)), t, color);
       }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [kind, size, mode]);
-  return <canvas ref={ref} width={10} height={10} className="mx-auto block" role="img" aria-label="할머니, 어미, 아기 코끼리 세 마리가 함께 걸어가는 상징 형상" />;
+  }, [kind, size, mode, color]);
+  return <canvas ref={ref} width={10} height={10} className={className} role="img" aria-label="할머니, 어미, 아기 코끼리 세 마리가 함께 걸어가는 상징 형상" />;
 }
 
 /* 도입부: 코끼리 가족이 선으로 자라난 뒤, 화면을 터치하면 위로 걷히며 사이트가 열린다 */
