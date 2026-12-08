@@ -27,3 +27,10 @@ body.s2 .pb .load{transform:none !important}
 .pb .jag.melt i::after{left:32%;right:32%;background:linear-gradient(180deg,#f6e3a6,#c9973f 55%,#a9772a)}
 .pb #prologue .dots,.pb #prologue .mono{color:#a9772a !important}
 .pb #prologue .pill{border-color:#a9772a !important}
+
+/* ── 빗살을 모두 금박으로 통일, ORBIT CARE·CONCEPT 구간은 흰 바탕 ── */
+.pb .jag.rise i{background:linear-gradient(180deg,#fff1c4 0%,#e9c877 14%,#c9973f 38%,#f6e3a6 62%,#b8893a 100%)}
+.pb .jag.rise i:nth-child(3n){background:linear-gradient(180deg,#f6e3a6 0%,#b8893a 45%,#e9c877 100%)}
+.pb .bld .jag.kc i{background:linear-gradient(180deg,#a9772a 0%,#f6e3a6 30%,#c9973f 60%,#fff1c4 100%)}
+.pb section.title,.pb #concept{background-color:#ffffff !important}
+.pb section.title .mono,.pb #concept .mono{color:#a9772a}

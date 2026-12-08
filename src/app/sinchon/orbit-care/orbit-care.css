@@ -220,3 +220,5 @@
 .orb > section:nth-child(21) [class*="text-[#7f91a4]"],
 .orb > section:nth-child(21) [style*="201, 212, 222"],
 .orb > section:nth-child(21) [style*="#c9d4de"]{color:#fffaf0 !important}
+/* 흰 바탕으로 바꾼 구간(12/8): 대표 인사말, Between hospital and home, 데이터실 */
+.orb > section:nth-child(3), .orb > section:nth-child(6), .orb > section:nth-child(20) { background-color: #ffffff !important; }
