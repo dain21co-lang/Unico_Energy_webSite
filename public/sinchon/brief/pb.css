@@ -34,3 +34,14 @@ body.s2 .pb .load{transform:none !important}
 .pb .bld .jag.kc i{background:linear-gradient(180deg,#a9772a 0%,#f6e3a6 30%,#c9973f 60%,#fff1c4 100%)}
 .pb section.title,.pb #concept{background-color:#ffffff !important}
 .pb section.title .mono,.pb #concept .mono{color:#a9772a}
+
+/* ── 금박 글씨: 금빛 결이 글자 위를 흘러간다 (배경 위치만 움직임) ── */
+@keyframes pb-goldsweep{from{background-position:0 0}to{background-position:-260% 0}}
+.pb .h2wm,.pb .h2nums b,.pb .tword b,.pb .wm{
+  background-image:linear-gradient(100deg,#6f4c14 0%,#c9973f 12%,#fff3c8 20%,#d9b25a 28%,#8a6423 42%,#f3dc9b 54%,#b8893a 66%,#fff1c4 76%,#a9772a 88%,#6f4c14 100%) !important;
+  background-size:260% 100% !important;-webkit-background-clip:text !important;background-clip:text !important;
+  color:transparent !important;-webkit-text-fill-color:transparent;
+  animation:pb-goldsweep 6s linear infinite;
+  filter:drop-shadow(0 1px 0 rgba(80,52,8,.45)) drop-shadow(0 0 10px rgba(255,236,170,.35));
+}
+.pb .h2nums b i{-webkit-text-fill-color:transparent}

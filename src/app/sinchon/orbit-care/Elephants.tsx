@@ -217,7 +217,7 @@ export function ElephantEnding({ en = false }: { en?: boolean }) {
       <p className="mt-2 text-[10px] tracking-[.26em]" style={{ fontFamily: "ui-monospace,Menlo,monospace", color: "#6a5a4d" }}>
         THREE GENERATIONS · ONE LIFETIME
       </p>
-      <p className="serif mt-5 text-[40px] font-bold leading-[1.02] tracking-[.02em]">
+      <p className="serif goldfoil mt-5 text-[40px] font-bold leading-[1.02] tracking-[.02em]">
         ORBIT CARE
         <br />
         <span className="text-[30px]">SINCHON</span>
