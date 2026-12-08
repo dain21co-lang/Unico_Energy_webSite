@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
  * 코끼리 가족(할머니·어미·아기) — /sinchon/brief 파스텔 판에서 옮겨 온 도입부와 엔딩
  * 걷는 프레임을 세로 선 하프톤으로 그린다. 투명도 애니메이션 없음(위치·선 길이만 움직임)
  */
-const INK = "#3a2f27";
+const INK = "#241b15";
 const PAPER = "#fffdf8";
 const HATCH =
   "repeating-linear-gradient(118deg,rgba(58,47,39,.045) 0 1px,transparent 1px 6px),repeating-linear-gradient(28deg,rgba(58,47,39,.03) 0 1px,transparent 1px 13px)";
@@ -94,12 +94,13 @@ function makeDrawer(cv: HTMLCanvasElement, css: number, src: Src) {
       const br = 1 + 0.16 * Math.sin(t * 1.1 + sx * 0.07);
       for (let sy = SH - 1; sy >= 0; sy--) {
         if (sy < top) break;
-        const L = cur[sy * SW + sx];
-        if (L < 0.05) continue;
+        const raw = cur[sy * SW + sx];
+        if (raw < 0.05) continue;
+        const L = Math.pow(raw, 0.6); /* 옅은 부분까지 진하게 */
         if (last < 0) last = sy;
-        if (L < 0.2 && (sy + ph) % 3 !== 0) continue;
-        if (L < 0.42 && (sy + ph) % 3 === 1) continue;
-        const wd = Math.min(colw, (0.7 + L * 2.3 * br) * dpr * thick);
+        if (L < 0.14 && (sy + ph) % 3 !== 0) continue;
+        if (L < 0.26 && (sy + ph) % 3 === 1) continue;
+        const wd = Math.min(colw * 0.94, (1.15 + L * 2.9 * br) * dpr * thick);
         c.fillRect(ci * colw + (colw - wd) / 2, sy * sc, wd, sc + 0.6);
       }
       if (last > SH * 0.93) {

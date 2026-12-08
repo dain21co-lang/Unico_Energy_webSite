@@ -58,10 +58,11 @@
           if (sy < top) break;
           var L = cur[sy * SW + sx];
           if (L < 0.05) continue;
+          L = Math.pow(L, 0.6);
           if (last < 0) last = sy;
-          if (L < 0.2 && ((sy + ph) % 3) !== 0) continue;
-          if (L < 0.42 && ((sy + ph) % 3) === 1) continue;
-          var wd = Math.min(colw, (0.7 + L * 2.3 * br) * dpr * thick);
+          if (L < 0.14 && ((sy + ph) % 3) !== 0) continue;
+          if (L < 0.26 && ((sy + ph) % 3) === 1) continue;
+          var wd = Math.min(colw * 0.94, (1.15 + L * 2.9 * br) * dpr * thick);
           c.fillRect(ci * colw + (colw - wd) / 2, sy * sc, wd, sc + 0.6);
         }
         if (last > SH * 0.93) {
@@ -196,7 +197,7 @@
   var wireC = d.getElementById("wirec"), wire = wireC && new Wire(wireC, d.getElementById("wiref"));
 
   var bldT0 = -1, bldFig = d.getElementById("bldfig"), bldTags = bldFig ? bldFig.querySelectorAll(".tag") : [];
-  var gold = "#3a2f27", meltEl = null, bars2 = function () {};
+  var gold = "#241b15", meltEl = null, bars2 = function () {};
   var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2"), c3 = d.getElementById("orb3");
   var orb1 = c1 && new Ele(c1, 200, walk), orb2 = c2 && new Ele(c2, 208, walk), orb3 = c3 && new Ele(c3, 290, front);
   function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < w.innerHeight ? r : null; }
