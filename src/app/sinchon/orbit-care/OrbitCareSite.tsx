@@ -690,14 +690,14 @@ function DcSim() {
     <section id="dc" className="relative px-6 pb-16 pt-20" style={{ background: "#eaf4ef", color: "#121212" }}>
       <p className="kick text-[10px] text-[#3e6e82]">VIRTUAL SIMULATION · 가상</p>
       <h3 className="mt-3 text-[24px] font-black leading-snug">돌봄을 뒷받침하는<br />작은 데이터실</h3>
-      <p className="mt-2 text-[13.5px] leading-relaxed text-[#4a4f55]">아래로 내리면 병실 센서에서 담당자 확인까지, 그리고 지하 설비가 하나씩 켜집니다.</p>
+      <p className="mt-2 text-[13.5px] leading-relaxed text-[#4a4f55]">카드를 옆으로 넘기면 병실 센서에서 담당자 확인까지, 그리고 지하 설비가 하나씩 켜집니다.</p>
       <div className="mt-5 overflow-hidden rounded-[22px] bg-[#0e1f24]"><video src="/sinchon/care/mg-hidden.mp4" poster="/sinchon/care/mg-hidden-poster.webp" autoPlay muted loop playsInline preload="metadata" className="block aspect-video w-full object-cover" /></div>
       <motion.div className="mt-5 overflow-hidden rounded-[22px] bg-[#d9e4e2]" initial={{ y: 28, clipPath: "inset(10% 0% 0% 0% round 22px)" }} whileInView={{ y: 0, clipPath: "inset(0% 0% 0% 0% round 22px)" }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.8, ease: EASE }}>
         <img src="/sinchon/care/dc-exterior.webp" alt="고급 회복 시설 콘셉트 이미지" className="block aspect-[4/5] w-full object-cover" loading="lazy" decoding="async" />
       </motion.div>
       <p className="mt-2 text-[11px] text-[#7a7466]">콘셉트 이미지 · 실제 건물 외관과 다를 수 있습니다</p>
       <div className="relative">
-      <div id="dcsticky" className="sticky top-[60px] z-10 mt-5 rounded-[22px] bg-[#eaf4ef]/95 pb-1 pt-1 backdrop-blur">
+      <div id="dcsticky" className="relative mt-5 rounded-[22px] bg-[#eaf4ef]/95 pb-1 pt-1 backdrop-blur">
         <div className="mx-auto max-w-[360px]">
           <svg viewBox="0 0 300 300" className="h-auto w-full max-h-[44svh]">
             {/* 지면 */}
@@ -761,15 +761,30 @@ function DcSim() {
         </div>
         <div className="mt-1 flex gap-1 overflow-x-auto px-1 pb-2" style={{ scrollbarWidth: "none" }}>
           {steps.map((x, k) => (
-            <button key={k} onClick={() => { const el = document.getElementById(`dcstep-${k}`); const st = document.getElementById("dcsticky"); if (!el) return; const off = (st ? st.getBoundingClientRect().height : 0) + 72; window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off + 40, behavior: "smooth" }); }} className="shrink-0 rounded-full px-2.5 py-1.5 text-[11px] font-bold transition-colors" style={{ background: k === idx ? "#3e6e82" : k < idx ? "#cfe6ec" : "#ffffff", color: k === idx ? "#fff" : "#3e6e82" }}>
+            <button key={k} onClick={() => { const rail = document.getElementById("dcrail"); const el = document.getElementById(`dcstep-${k}`); if (rail && el) rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2, behavior: "smooth" }); }} className="shrink-0 rounded-full px-2.5 py-1.5 text-[11px] font-bold transition-colors" style={{ background: k === idx ? "#3e6e82" : k < idx ? "#cfe6ec" : "#ffffff", color: k === idx ? "#fff" : "#3e6e82" }}>
               {k + 1}. {x.t}
             </button>
           ))}
         </div>
       </div>
-      <div className="relative">
+      <div
+        id="dcrail"
+        className="hs relative mt-4"
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          const mid = el.scrollLeft + el.clientWidth / 2;
+          let best = 0;
+          let bd = 1e9;
+          for (let k = 0; k < el.children.length; k++) {
+            const ch = el.children[k] as HTMLElement;
+            const d = Math.abs(ch.offsetLeft + ch.offsetWidth / 2 - mid);
+            if (d < bd) { bd = d; best = k; }
+          }
+          if (best !== idx) setIdx(best);
+        }}
+      >
         {steps.map((x, i) => (
-          <DcStep key={x.n} i={i} set={setIdx}>
+          <div key={x.n} id={`dcstep-${i}`}><div className="flex h-full flex-col">
             <div className="w-full rounded-[20px] bg-white p-5 shadow-sm" style={{ outline: i === idx ? "2px solid #3e6e82" : "none" }}>
               <p className="text-[11px] font-bold tracking-[0.15em] text-[#5b97ac]">{x.n} · {x.tag}</p>
               <p className="mt-1 text-[19px] font-black text-[#3e6e82]">{x.t}</p>
@@ -778,11 +793,12 @@ function DcSim() {
             <motion.div className="mt-5 overflow-hidden rounded-[20px] bg-[#d9e4e2]" initial={{ y: 28, clipPath: "inset(12% 0% 0% 0% round 20px)" }} whileInView={{ y: 0, clipPath: "inset(0% 0% 0% 0% round 20px)" }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.8, ease: EASE }}>
               <img src={`/sinchon/care/${x.img}.webp`} alt={`${x.t} · 콘셉트 이미지`} className="block aspect-video w-full object-cover" loading="lazy" decoding="async" />
             </motion.div>
-          </DcStep>
+          </div></div>
         ))}
       </div>
+      <p className="hsn text-[#3e6e82]">옆으로 넘겨 보세요 →</p>
       </div>
-      <div className="mt-10 space-y-6">
+      <div className="hs mt-10">
         <div><div className="overflow-hidden rounded-[18px] bg-[#0e1f24]"><video src="/sinchon/care/mg-signal.mp4" poster="/sinchon/care/mg-signal-poster.webp" autoPlay muted loop playsInline preload="metadata" className="block aspect-[9/16] w-full object-cover" /></div><p className="mt-2 text-[15px] font-black text-[#3e6e82]">병실의 신호가 담당자에게</p></div>
         <div><div className="overflow-hidden rounded-[18px] bg-[#0e1f24]"><video src="/sinchon/care/mg-layers.mp4" poster="/sinchon/care/mg-layers-poster.webp" autoPlay muted loop playsInline preload="metadata" className="block aspect-[9/16] w-full object-cover" /></div><p className="mt-2 text-[15px] font-black text-[#3e6e82]">지하의 디지털 레이어</p></div>
       </div>
