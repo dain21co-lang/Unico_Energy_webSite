@@ -74,7 +74,7 @@
 
   /* ── Dawn: sun with three orbits rises behind the walking family and grows until the screen is day ── */
   function Dawn(sec, cv) {
-    var c = cv.getContext("2d"), dpr = Math.min(1.5, w.devicePixelRatio || 1), CW = 0, CH = 0, G = 4, sd = "#cfe0cf", wh = "#f4f0e8";
+    var c = cv.getContext("2d"), dpr = Math.min(1.5, w.devicePixelRatio || 1), CW = 0, CH = 0, G = 4, sd = "#62aaa0", wh = "#f4fbfa";
     function size() { CW = cv.clientWidth; CH = cv.clientHeight; cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr); }
     size(); w.addEventListener("resize", size);
     var dots = []; for (var i = 0; i < 46; i++) dots.push([hash(i + 1), hash(i + 60), 0.3 + hash(i + 120) * 0.7]);
@@ -119,7 +119,7 @@
       // drifting motes
       for (var i = 0; i < dots.length; i++) {
         var dt = dots[i], yy = ((dt[1] - t * 0.012 * dt[2]) % 1 + 1) % 1, xx = dt[0] + 0.02 * Math.sin(t * 0.5 + i);
-        c.fillStyle = e > 0.6 ? "#2a2723" : wh; c.fillRect(Math.round(xx * CW / G) * G, Math.round(yy * CH * 0.7 / G) * G, G - 1, G - 1);
+        c.fillStyle = e > 0.6 ? "#2a2723" : "#6d5d50"; c.fillRect(Math.round(xx * CW / G) * G, Math.round(yy * CH * 0.7 / G) * G, G - 1, G - 1);
       }
       sec.classList.toggle("on", p > 0.04); sec.classList.toggle("day", e > 0.25);
     };
@@ -179,16 +179,16 @@
         }
       }
       function stroke(col, wd, al) { c.strokeStyle = col; c.lineWidth = wd; c.globalAlpha = al; c.stroke(); }
-      path(grid, 1, 0); stroke("#5a5141", 0.6, 0.7);
-      path(under, 1, 0); stroke("#8f8266", 0.8, 0.55 * sm(0, 0.2, sp));
+      path(grid, 1, 0); stroke("#9a8b7d", 0.6, 0.8);
+      path(under, 1, 0); stroke("#6a5a4d", 0.8, 0.55 * sm(0, 0.2, sp));
       var top = 0;
       floors.forEach(function (f) {
         var tk = clamp(0.35 + build * (TOP + 0.6) - (f.k - 1)); if (tk <= 0.001) return;
         var e = tk * tk * (3 - 2 * tk); if (tk > 0.5) top = f.k;
-        path(f.s, e, fy(f.k) - (1 - e) * 1.2); stroke("#d6c49c", 5, 0.1); stroke("#e6d8b4", 1.15, 0.95);
+        path(f.s, e, fy(f.k) - (1 - e) * 1.2); stroke("#6a5a4d", 4, 0.08); stroke("#3a2f27", 1.2, 0.95);
       });
       var rt = clamp(0.35 + build * (TOP + 0.6) - TOP);
-      if (rt > 0.001) { path(roof, rt, ROOF); stroke("#d6c49c", 5, 0.1); stroke("#e6d8b4", 1.15, 0.95); }
+      if (rt > 0.001) { path(roof, rt, ROOF); stroke("#6a5a4d", 4, 0.08); stroke("#3a2f27", 1.2, 0.95); }
       c.globalAlpha = 1;
       if (lab && lab._v !== top) { lab._v = top; lab.textContent = Math.max(1, top); }
     };
@@ -196,7 +196,7 @@
   var wireC = d.getElementById("wirec"), wire = wireC && new Wire(wireC, d.getElementById("wiref"));
 
   var bldT0 = -1, bldFig = d.getElementById("bldfig"), bldTags = bldFig ? bldFig.querySelectorAll(".tag") : [];
-  var gold = "#d6c49c", meltEl = null, bars2 = function () {};
+  var gold = "#3a2f27", meltEl = null, bars2 = function () {};
   var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2"), c3 = d.getElementById("orb3");
   var orb1 = c1 && new Ele(c1, 200, walk), orb2 = c2 && new Ele(c2, 208, walk), orb3 = c3 && new Ele(c3, 290, front);
   function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < w.innerHeight ? r : null; }
