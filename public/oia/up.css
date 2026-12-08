@@ -1,0 +1,45 @@
+/* /oia 업그레이드: 하루의 시계 · 시간 표지 · 흐르는 글자 띠 · 아래 고정 띠 · 밤하늘 FAQ (투명도 애니메이션 없음) */
+.uclk{position:absolute;right:52px;top:50%;transform:translateY(-50%);font:400 14px/1 "Cormorant Garamond",serif;letter-spacing:.08em;color:#f6e2b6;font-variant-numeric:tabular-nums;pointer-events:none}
+.uclk::before{content:"";display:inline-block;width:14px;height:7px;margin-right:7px;border:1px solid #cfa266;border-bottom:0;border-radius:14px 14px 0 0;vertical-align:1px}
+.utk{display:flex;align-items:center;gap:10px;margin-top:26px;font:400 10.5px/1 "Jost",system-ui,sans-serif;letter-spacing:.22em;color:#cfa266;text-transform:uppercase}
+.utk b{font:400 15px/1 "Cormorant Garamond",serif;letter-spacing:.04em}
+.utk i{display:block;width:34px;height:1px;background:currentColor;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1) .15s}
+.utk.in i{transform:none}
+.utk em{font-style:normal;font-variant-numeric:tabular-nums}
+.utk + .ttl{margin-top:10px}
+.blk.wt .utk,.aw.wt .utk{color:#8a6536}.blk.oc .utk,.evt-in .utk{color:#fff}
+.intro .utk{justify-content:center}
+/* 스크롤에 맞춰 한 낱말씩 밝아지는 글 */
+.uw span{color:rgba(233,223,207,.3);transition:color .35s}
+.uw span.on{color:#f3e9d8}
+/* 흐르는 글자 띠 */
+.umq{overflow:hidden;background:#38322b;padding:34px 0 30px;white-space:nowrap}
+.umq div{display:inline-block;font:italic 400 58px/1 "Cormorant Garamond",serif;color:transparent;-webkit-text-stroke:1px #cfa266;will-change:transform}
+.umq div b{font-style:normal;font-weight:400;color:#cfa266;-webkit-text-stroke:0;margin:0 18px;font-size:22px;vertical-align:14px}
+/* 아래 고정 띠 */
+.ubar{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;width:calc(100% - 24px);max-width:456px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:9px 9px 9px 20px;border-radius:40px;background:#2a2520;box-shadow:0 10px 30px rgba(0,0,0,.35);color:#f3e9d8;text-decoration:none;transform:translateY(140%);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ubar.on{transform:none}
+.ubar span{font:400 19px/1.1 "Cormorant Garamond","Noto Serif KR",serif;letter-spacing:.02em}
+.ubar span small{display:block;margin-bottom:4px;font:400 9px/1 "Jost",system-ui,sans-serif;letter-spacing:.24em;color:#cfa266}
+.ubar b{padding:12px 20px;border-radius:30px;background:linear-gradient(180deg,#e2c18d,#c79a5a);color:#2a2520;font:500 12px/1 "Noto Serif KR",serif;letter-spacing:.08em}
+/* 밤하늘 FAQ */
+.unight{position:relative;overflow:hidden;padding:96px 22px 110px;background:linear-gradient(180deg,#221d1a 0%,#16131a 38%,#0e0d14 100%);color:#e9dfcf}
+.unight .st{position:absolute;inset:0;pointer-events:none}
+.unight .st i{position:absolute;width:2px;height:2px;border-radius:50%;background:#f6e2b6;animation:utw 3.2s ease-in-out infinite alternate}
+@keyframes utw{from{transform:scale(.35)}to{transform:scale(1.25)}}
+.unight .moon{position:relative;display:block;width:58px;height:58px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fff6dd,#ecd9ad 62%,#cdb47f);box-shadow:0 0 34px rgba(246,226,182,.45);transform:translateY(60px) scale(.6);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.unight.in .moon{transform:none}
+.unight .utk{justify-content:center;margin-top:38px}
+.unight h2{position:relative;margin-top:14px;text-align:center;font:400 30px/1.28 "Noto Serif KR",serif;letter-spacing:-.01em;min-height:2.56em}
+.unight h2 em{font-style:normal;color:#cfa266}
+.unight h2 .cur{display:inline-block;width:1px;height:.95em;margin-left:3px;background:#cfa266;vertical-align:-2px;animation:ucur .8s steps(1) infinite}
+@keyframes ucur{50%{transform:scaleY(0)}}
+.ufaq{position:relative;margin-top:44px;border-top:1px solid rgba(233,223,207,.22)}
+.ufaq details{border-bottom:1px solid rgba(233,223,207,.22)}
+.ufaq summary{list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 2px;font:400 16.5px/1.45 "Noto Serif KR",serif;color:#f3e9d8;cursor:pointer}
+.ufaq summary::-webkit-details-marker{display:none}
+.ufaq summary::after{content:"";flex:0 0 15px;height:15px;margin-top:5px;background:linear-gradient(#cfa266,#cfa266) center/100% 1px no-repeat,linear-gradient(#cfa266,#cfa266) center/1px 100% no-repeat;transition:transform .4s}
+.ufaq details[open] summary::after{transform:rotate(45deg)}
+.ufaq details p{padding:0 2px 22px;font:300 14px/1.85 "Noto Sans KR",sans-serif;color:#d9c9b0}
+.unight .nt{position:relative;margin-top:26px;font:300 11.5px/1.7 "Noto Sans KR",sans-serif;color:#a99a84;text-align:center}
+.wf{padding-bottom:96px}
