@@ -6,7 +6,8 @@ import { useEffect, useRef, useState } from "react";
  * 코끼리 가족(할머니·어미·아기) — /sinchon/brief 파스텔 판에서 옮겨 온 도입부와 엔딩
  * 걷는 프레임을 세로 선 하프톤으로 그린다. 투명도 애니메이션 없음(위치·선 길이만 움직임)
  */
-const INK = "#241b15";
+const INK = "#3a2f27";
+const PENCIL = "#8291b5"; /* 코끼리 소묘용 파스텔 연필색 */
 const PAPER = "#fffdf8";
 const HATCH =
   "repeating-linear-gradient(118deg,rgba(58,47,39,.045) 0 1px,transparent 1px 6px),repeating-linear-gradient(28deg,rgba(58,47,39,.03) 0 1px,transparent 1px 13px)";
@@ -76,43 +77,66 @@ function makeDrawer(cv: HTMLCanvasElement, css: number, src: Src) {
   cv.height = Hh;
   cv.style.width = css + "px";
   cv.style.height = Math.round(Hh / dpr) + "px";
-  const colw = src.col * dpr;
-  const cols = Math.floor(W / colw);
-  const thick = src.col / 3;
   return (p: number, t: number, color: string) => {
     if (!c || !src.d) return;
     src.pose(t);
     const cur = src.d;
     c.clearRect(0, 0, W, Hh);
-    c.fillStyle = color;
-    for (let ci = 0; ci < cols; ci++) {
-      const sx = Math.min(SW - 1, Math.floor(((ci + 0.5) * colw) / sc));
-      const h = hash(ci + 3);
-      const ph = Math.floor(h * 7);
+    /* 연필 소묘: 밝기에 따라 빗금을 겹쳐 긋고, 가장자리는 점선 윤곽으로 */
+    const s = Math.max(1, Math.round((2.6 * dpr) / sc));
+    const g = s * sc;
+    const A: number[][] = [[], [], []];
+    const E: number[] = [];
+    for (let sx = 0; sx < SW; sx += s) {
+      const h = hash(sx + 3);
       const top = SH * (1 - clamp(p * 1.45 - h * 0.4));
       let last = -1;
-      const br = 1 + 0.16 * Math.sin(t * 1.1 + sx * 0.07);
-      for (let sy = SH - 1; sy >= 0; sy--) {
+      for (let sy = SH - 1; sy >= 0; sy -= s) {
         if (sy < top) break;
-        const raw = cur[sy * SW + sx];
-        if (raw < 0.05) continue;
-        const L = Math.pow(raw, 0.6); /* 옅은 부분까지 진하게 */
+        const L = cur[sy * SW + sx];
+        if (L < 0.06) continue;
         if (last < 0) last = sy;
-        if (L < 0.14 && (sy + ph) % 3 !== 0) continue;
-        if (L < 0.26 && (sy + ph) % 3 === 1) continue;
-        const wd = Math.min(colw * 0.94, (1.15 + L * 2.9 * br) * dpr * thick);
-        c.fillRect(ci * colw + (colw - wd) / 2, sy * sc, wd, sc + 0.6);
+        const x = (sx + 0.5 * s) * sc + (hash(sx * 7.1 + sy * 3.3) - 0.5) * g * 0.5;
+        const y = (sy + 0.5 * s) * sc + (hash(sx * 1.7 + sy * 9.1) - 0.5) * g * 0.5;
+        const r = g * (0.55 + 0.5 * L);
+        const b = L < 0.35 ? 0 : L < 0.65 ? 1 : 2;
+        A[b].push(x - r, y + r, x + r, y - r);
+        if (L > 0.5) A[b > 0 ? b - 1 : 0].push(x - r * 0.8, y - r * 0.8, x + r * 0.8, y + r * 0.8);
+        const l = sx >= s ? cur[sy * SW + sx - s] : 0;
+        const rr = sx + s < SW ? cur[sy * SW + sx + s] : 0;
+        const u = sy >= s ? cur[(sy - s) * SW + sx] : 0;
+        const dn = sy + s < SH ? cur[(sy + s) * SW + sx] : 0;
+        if (l < 0.06 || rr < 0.06 || u < 0.06 || dn < 0.06) E.push(x, y);
       }
       if (last > SH * 0.93) {
         const len = (3 + h * 22) * clamp(p * 1.3 - 0.3);
-        for (let k = 2; k < len; k += 2) c.fillRect(ci * colw + colw / 2 - 0.45 * dpr, (last + k) * sc, 0.9 * dpr, sc * (h > 0.5 ? 1.2 : 0.7));
+        if (len > 2 && h > 0.45) A[0].push((sx + 0.5) * sc, (last + 2) * sc, (sx + 0.5) * sc, (last + len) * sc);
       }
     }
+    c.strokeStyle = color;
+    c.fillStyle = color;
+    c.lineCap = "round";
+    const al = [0.4, 0.62, 0.88];
+    const lw = [0.7, 0.85, 1];
+    for (let k = 0; k < 3; k++) {
+      c.globalAlpha = al[k];
+      c.lineWidth = lw[k] * dpr;
+      c.beginPath();
+      const a = A[k];
+      for (let i = 0; i < a.length; i += 4) {
+        c.moveTo(a[i], a[i + 1]);
+        c.lineTo(a[i + 2], a[i + 3]);
+      }
+      c.stroke();
+    }
+    c.globalAlpha = 0.95;
+    for (let i = 0; i < E.length; i += 2) c.fillRect(E[i] - 0.65 * dpr, E[i + 1] - 0.65 * dpr, 1.3 * dpr, 1.3 * dpr);
+    c.globalAlpha = 1;
   };
 }
 
 /* 한 번 정한 진행값(0→1)에 따라 코끼리를 그리는 캔버스. mode "time" = 시간으로 자람, "scroll" = 화면에 들어온 만큼 자람 */
-export function ElephantCanvas({ kind, size, mode, onGrown, color = INK, className = "mx-auto block" }: { kind: "walk" | "front"; size: number; mode: "time" | "scroll"; onGrown?: () => void; color?: string; className?: string }) {
+export function ElephantCanvas({ kind, size, mode, onGrown, color = PENCIL, className = "mx-auto block" }: { kind: "walk" | "front"; size: number; mode: "time" | "scroll"; onGrown?: () => void; color?: string; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const grown = useRef(false);
   useEffect(() => {

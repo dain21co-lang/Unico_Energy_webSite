@@ -15,7 +15,7 @@ function PastelTopInner() {
     if (w.__pbLoaded) return;
     w.__pbLoaded = true;
     const s = document.createElement("script");
-    s.src = "/sinchon/brief/pb.js?v=4";
+    s.src = "/sinchon/brief/pb.js?v=5";
     document.body.appendChild(s);
   }, []);
   return (

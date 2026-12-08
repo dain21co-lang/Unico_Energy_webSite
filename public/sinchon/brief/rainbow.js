@@ -48,28 +48,35 @@
     var colw = src.col * dpr, cols = Math.floor(W / colw), thick = src.col / 3;
     this.draw = function (p, t, color) {
       if (!src.d) return; src.pose(t); var cur = src.d;
-      c.clearRect(0, 0, W, Hh); c.fillStyle = color;
-      for (var ci = 0; ci < cols; ci++) {
-        var sx = Math.min(SW - 1, Math.floor((ci + 0.5) * colw / sc)), h = hash(ci + 3), ph = Math.floor(h * 7);
-        // lines rise from the ground, each column at its own pace
-        var top = SH * (1 - clamp(p * 1.45 - h * 0.4)), last = -1;
-        var br = 1 + 0.16 * Math.sin(t * 1.1 + sx * 0.07);
-        for (var sy = SH - 1; sy >= 0; sy--) {
+      c.clearRect(0, 0, W, Hh);
+      /* 연필 소묘: 밝기에 따라 빗금을 겹쳐 긋고, 가장자리는 점선 윤곽으로 */
+      var s = Math.max(1, Math.round(2.6 * dpr / sc)), g = s * sc, A = [[], [], []], E = [];
+      for (var sx = 0; sx < SW; sx += s) {
+        var h = hash(sx + 3), top = SH * (1 - clamp(p * 1.45 - h * 0.4)), last = -1;
+        for (var sy = SH - 1; sy >= 0; sy -= s) {
           if (sy < top) break;
           var L = cur[sy * SW + sx];
-          if (L < 0.05) continue;
-          L = Math.pow(L, 0.6);
+          if (L < 0.06) continue;
           if (last < 0) last = sy;
-          if (L < 0.14 && ((sy + ph) % 3) !== 0) continue;
-          if (L < 0.26 && ((sy + ph) % 3) === 1) continue;
-          var wd = Math.min(colw * 0.94, (1.15 + L * 2.9 * br) * dpr * thick);
-          c.fillRect(ci * colw + (colw - wd) / 2, sy * sc, wd, sc + 0.6);
+          var x = (sx + 0.5 * s) * sc + (hash(sx * 7.1 + sy * 3.3) - 0.5) * g * 0.5, y = (sy + 0.5 * s) * sc + (hash(sx * 1.7 + sy * 9.1) - 0.5) * g * 0.5, r = g * (0.55 + 0.5 * L);
+          var b = L < 0.35 ? 0 : L < 0.65 ? 1 : 2;
+          A[b].push(x - r, y + r, x + r, y - r);
+          if (L > 0.5) A[b > 0 ? b - 1 : 0].push(x - r * 0.8, y - r * 0.8, x + r * 0.8, y + r * 0.8);
+          var l = sx >= s ? cur[sy * SW + sx - s] : 0, rr = sx + s < SW ? cur[sy * SW + sx + s] : 0, u = sy >= s ? cur[(sy - s) * SW + sx] : 0, dn = sy + s < SH ? cur[(sy + s) * SW + sx] : 0;
+          if (l < 0.06 || rr < 0.06 || u < 0.06 || dn < 0.06) E.push(x, y);
         }
-        if (last > SH * 0.93) {
-          var len = (3 + h * 22) * clamp(p * 1.3 - 0.3);
-          for (var k = 2; k < len; k += 2) c.fillRect(ci * colw + colw / 2 - 0.45 * dpr, (last + k) * sc, 0.9 * dpr, sc * (h > 0.5 ? 1.2 : 0.7));
-        }
+        if (last > SH * 0.93) { var len = (3 + h * 22) * clamp(p * 1.3 - 0.3); if (len > 2 && h > 0.45) A[0].push((sx + 0.5) * sc, (last + 2) * sc, (sx + 0.5) * sc, (last + len) * sc); }
       }
+      c.strokeStyle = color; c.fillStyle = color; c.lineCap = "round";
+      var al = [0.4, 0.62, 0.88], lw = [0.7, 0.85, 1];
+      for (var k = 0; k < 3; k++) {
+        c.globalAlpha = al[k]; c.lineWidth = lw[k] * dpr; c.beginPath();
+        for (var i = 0, a = A[k]; i < a.length; i += 4) { c.moveTo(a[i], a[i + 1]); c.lineTo(a[i + 2], a[i + 3]); }
+        c.stroke();
+      }
+      c.globalAlpha = 0.95;
+      for (var e2 = 0; e2 < E.length; e2 += 2) c.fillRect(E[e2] - 0.65 * dpr, E[e2 + 1] - 0.65 * dpr, 1.3 * dpr, 1.3 * dpr);
+      c.globalAlpha = 1;
     };
   }
 
@@ -197,7 +204,7 @@
   var wireC = d.getElementById("wirec"), wire = wireC && new Wire(wireC, d.getElementById("wiref"));
 
   var bldT0 = -1, bldFig = d.getElementById("bldfig"), bldTags = bldFig ? bldFig.querySelectorAll(".tag") : [];
-  var gold = "#241b15", meltEl = null, bars2 = function () {};
+  var gold = "#8291b5", meltEl = null, bars2 = function () {};
   var c1 = d.getElementById("orb1"), c2 = d.getElementById("orb2"), c3 = d.getElementById("orb3");
   var orb1 = c1 && new Ele(c1, 200, walk), orb2 = c2 && new Ele(c2, 208, walk), orb3 = c3 && new Ele(c3, 290, front);
   function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < w.innerHeight ? r : null; }
