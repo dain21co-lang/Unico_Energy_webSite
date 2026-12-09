@@ -227,7 +227,7 @@ export function ElephantEnding({ en = false }: { en?: boolean }) {
       </p>
       <p className="mx-auto mt-6 max-w-[330px] text-[11px] leading-[1.8]" style={{ color: "#6a5a4d" }}>
         {en
-          ? "This page is a virtual scenario for review, not a confirmed plan or contract. Images and videos are AI examples and may differ from reality."
+          ? "This page is a virtual scenario for review, not a confirmed plan or contract. Images and videos are AI examples and may differ from reality. Nearby universities and hospitals are shown for location only and do not imply any official affiliation."
           : "이 화면은 검토용 가상 시뮬레이션이며, 확정된 시설 계획이나 계약 내용이 아닙니다. 이미지와 영상은 AI로 만든 예시이며 실제와 다를 수 있습니다. 인근 대학·병원은 위치 안내이며, 공식 제휴를 뜻하지 않습니다."}
       </p>
     </section>
