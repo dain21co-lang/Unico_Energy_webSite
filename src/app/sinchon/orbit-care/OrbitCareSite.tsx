@@ -657,6 +657,8 @@ function Film() {
 
 /* ───────── 8. 자료 · 마무리 ───────── */
 const DOCS = [
+  { href: "/sinchon/m/profile.html", t: "사업소개서", tE: "Business profile", d: "입지 · 건물 계획 · 운영 주체 · 다음 단계 (34장)", dE: "Location · building · operator · next steps" },
+  { href: "/sinchon/m/ir.html", t: "IR 자료", tE: "Investment review", d: "시장 · 수익 구조 · 리스크 · 진행 순서 (30장)", dE: "Market · model · risks · process" },
   { href: "https://gblabs.co.kr/ko/coop", t: "평생주치의 의료·돌봄 협동조합", tE: "Cooperative", d: "GB LABS · 필요성 · 운영 모델 · 로드맵", dE: "GB LABS cooperative page" },
   { href: "/sinchon/care", t: "케어하우스 입점 시안", tE: "Care house proposal", d: "층별 시설 · 입점 구조 · 환자·가족 안내", dE: "Floors · structure · families" },
   { href: "https://gblabs.co.kr", t: "GB LABS", tE: "GB LABS", d: "AI · 빅데이터 디지털 헬스케어", dE: "Digital health company" },
