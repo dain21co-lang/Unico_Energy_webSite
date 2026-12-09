@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { preload } from "react-dom";
 import { AnimatePresence, motion, useInView } from "framer-motion";
+import coopKo from "./coopKo";
+import coopEn from "./coopEn";
 import { ROOMS, SERVICE, COLORS, LABEL, PLATE, WING, CORE, EV, ESTAIR_TYP, ESTAIR_LOW, countRooms } from "../orbit/model";
 import type { FloorKind, Rect } from "../orbit/model";
 import { ElephantCanvas, ElephantEnding } from "./Elephants";
@@ -398,7 +400,7 @@ function Smart() {
       <ElephantCanvas kind="walk" size={150} mode="scroll" color="#fffdf8" className="mb-4 block" />
       <Head kick="07 / CARE JOURNEY" a="Five steps." b="Never alone." sub={en ? "From admission to home, care that stays connected." : "입원 상담부터 집으로 돌아간 뒤까지, 끊기지 않는 돌봄의 다섯 단계."} />
       <div className="mt-8">
-        <Clip src="/sinchon/care/coop-doctor-ko.mp4" poster="care/film-coop-doctor-ko" kick={en ? "LIFELONG DOCTOR" : "평생주치의"} title={en ? "A doctor who knows you" : "나를 오래 아는 주치의가 곁에"} />
+        <Clip src={en ? "/sinchon/coop/coop-doctor-en.mp4" : "/sinchon/care/coop-doctor-ko.mp4"} poster={en ? "coop/coop-doctor-en-poster" : "care/film-coop-doctor-ko"} kick={en ? "LIFELONG DOCTOR" : "평생주치의"} title={en ? "A doctor who knows you" : "나를 오래 아는 주치의가 곁에"} />
       </div>
       <div ref={ref} className="relative mt-10 pl-8">
         <motion.span className="absolute left-[7px] top-2 bottom-2 w-px origin-top" style={{ background: "linear-gradient(180deg,var(--o-mint),var(--o-gold))" }} initial={{ scaleY: 0 }} animate={on ? { scaleY: 1 } : {}} transition={{ duration: 1.6, ease: EASE }} />
@@ -422,6 +424,8 @@ function Smart() {
           </Reveal>
         ))}
       </div>
+      {/* 협동조합 구간: 파스텔 색 순서(nth-child)를 밀지 않도록 이 섹션 안에 넣는다 */}
+      <div className="-mx-6 -mb-20 mt-16"><CoopBlock /></div>
     </section>
   );
 }
@@ -624,7 +628,8 @@ function Film() {
   const box = useRef<HTMLDivElement>(null);
   const v = useRef<HTMLVideoElement>(null);
   const seen = useInView(box, { margin: "0px 0px -20% 0px" });
-  const f = FILMS[i];
+  const f0 = FILMS[i];
+  const f = en && f0.k === "care" ? { ...f0, src: "/sinchon/coop/coop-care-en.mp4", poster: "coop/coop-care-en-poster" } : f0;
   // 화면에 들어오면 무음으로 자동 반복, 벗어나면 멈춤
   useEffect(() => {
     const el = v.current;
@@ -1219,6 +1224,184 @@ function Revenue() {
       </div>
       <p className="mt-6 text-[11.5px] leading-[1.7] text-[#e4f1f3]">객실 수는 병원 운영 전문가 그룹이 운영 방향에 맞춰 정하며, 수익성과 지하층 매출 구성은 수지분석으로 검증한 뒤 확정합니다.</p>
     </section>
+  );
+}
+
+
+/* ───────── 의료복지사회적협동조합 (GB LABS 협동조합 페이지의 내용을 섹션으로 옮김) ───────── */
+function CoopBlock() {
+  const en = useEN();
+  const d = en ? coopEn : coopKo;
+  const HH = ({ h, c }: { h: string[]; c: string }) => (<>{h[0]}<span style={{ color: c }}>{h[1]}</span>{h[2]}</>);
+  const nums = [d.establish.rows[1], d.establish.rows[2], d.establish.rows[3]];
+  return (
+    <>
+      {/* 1. 소개 */}
+      <section id="coop" className="relative px-6 pb-16 pt-24" style={{ background: "#f8f6f1", color: "#1b1c1e" }}>
+        <Head dark={false} kick={en ? "THE COOPERATIVE · OPERATOR" : "THE COOPERATIVE · 운영 주체"} a="Care," b="owned together." sub={d.hero.subtitle} />
+        <Reveal delay={0.1}><p className="mt-5 inline-block rounded-full px-3.5 py-1.5 text-[11.5px] font-bold tracking-[0.08em]" style={{ background: "#3e6e82", color: "#fff" }}>{d.hero.eyebrow}</p></Reveal>
+        <Reveal delay={0.12}><h3 className="mt-4 text-[25px] font-black leading-[1.35]"><HH h={d.hero.heading} c="#9a7b4a" /></h3></Reveal>
+        <div className="mt-8"><Clip src="/sinchon/coop/coop-story2b.mp4" poster="coop/coop-story2b-poster" kick={d.hero.caption[0]} title={d.hero.caption[1]} /></div>
+      </section>
+
+      {/* 2. 왜 필요한가 */}
+      <section className="paper relative px-6 pb-16 pt-16">
+        <Reveal><p className="kick text-[10px] text-[#3e6e82]">{en ? "WHY" : "WHY · " + d.why.label}</p></Reveal>
+        <Reveal delay={0.06}><h3 className="mt-3 text-[24px] font-black leading-[1.35]"><HH h={d.why.heading} c="#3e6e82" /></h3></Reveal>
+        <div className="hs mt-6">
+          {d.why.cards.map((c, i) => (
+            <div key={c.title}><div className="h-full rounded-[20px] p-5" style={{ background: TINT[i] }}>
+              <span className="serif text-[28px] italic leading-none text-[#3e6e82]">0{i + 1}</span>
+              <p className="mt-2 text-[17px] font-black leading-snug">{c.title}</p>
+              <p className="mt-1 text-[13.5px] leading-relaxed text-[#4a4f55]">{c.desc}</p>
+            </div></div>
+          ))}
+        </div>
+        <p className="hsn text-[#3e6e82]">{en ? "Swipe sideways →" : "옆으로 넘겨 보세요 →"}</p>
+        <Reveal delay={0.08}>
+          <div className="mt-6 rounded-[22px] bg-[#1b1c1e] p-5 text-[#ece7dd]">
+            <p className="text-[11px] font-bold tracking-[0.18em]" style={{ color: "#c8b08c" }}>{d.fragment.questionLabel}</p>
+            <p className="mt-2 text-[19px] font-black leading-snug">{d.fragment.question}</p>
+            <div className="mt-4 flex flex-wrap gap-1.5">{d.fragment.issues.map((x) => <span key={x} className="rounded-full border border-white/25 px-3 py-1 text-[11.5px]">{x}</span>)}</div>
+          </div>
+        </Reveal>
+        <p className="mt-5 text-[14px] font-bold leading-relaxed text-[#3e6e82]">{d.why.closing}</p>
+      </section>
+
+      {/* 3. 해법 · 생애 전주기 */}
+      <section className="relative px-6 pb-16 pt-16" style={{ background: "linear-gradient(180deg,#3e6e82,#2f5b6c)" }}>
+        <Reveal><p className="kick text-[10px]" style={{ color: "var(--o-gold)" }}>{en ? "OUR ANSWER" : "OUR ANSWER · " + d.connect.label}</p></Reveal>
+        <Reveal delay={0.06}><h3 className="mt-3 text-[24px] font-black leading-[1.35]"><HH h={d.connect.heading} c="var(--o-gold)" /></h3></Reveal>
+        <Reveal delay={0.1}><p className="mt-3 text-[14.5px] leading-[1.75] text-[#dfe7ee]">{d.connect.lead}</p></Reveal>
+        <div className="relative mt-6 pl-7">
+          <span className="absolute bottom-2 left-[6px] top-2 w-px" style={{ background: "linear-gradient(180deg,var(--o-mint),var(--o-gold))" }} />
+          {d.connect.steps.map((x, i) => (
+            <Reveal key={x} delay={i * 0.06}>
+              <div className="relative pb-3.5 last:pb-0">
+                <span className="absolute -left-7 top-[5px] h-[13px] w-[13px] rounded-full border-2" style={{ borderColor: "var(--o-gold)", background: "#3e6e82" }} />
+                <p className="text-[16px] font-black">{x}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-5 text-[14px] font-bold leading-relaxed" style={{ color: "var(--o-gold)" }}>{d.connect.closing}</p>
+        <div className="mt-8 grid grid-cols-2 gap-2.5">
+          {d.lifecycle.stages.map((x, i) => (
+            <Reveal key={x.title} delay={i * 0.06}>
+              <div className="h-full rounded-2xl border border-white/15 p-4">
+                <p className="serif text-[22px] italic leading-none" style={{ color: "var(--o-gold)" }}>0{i + 1}</p>
+                <p className="mt-2 text-[14.5px] font-black leading-snug">{x.title}</p>
+                <p className="mt-1 text-[12px] leading-relaxed text-[#e4f1f3]">{x.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. 공동체가 함께 */}
+      <section className="paper relative px-6 pb-16 pt-16">
+        <Reveal><p className="kick text-[10px] text-[#3e6e82]">COMMUNITY</p></Reveal>
+        <Reveal delay={0.06}><h3 className="mt-3 text-[23px] font-black leading-[1.4]">{d.team.community.title}</h3></Reveal>
+        <Reveal delay={0.1}><p className="mt-2 text-[14px] leading-relaxed text-[#4a4f55]">{d.team.community.lead}</p></Reveal>
+        <Reveal delay={0.12}>
+          <div className="mt-6 overflow-hidden rounded-[22px] bg-[#ddd6c6]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/sinchon/coop/team-new.webp" alt={d.team.photo.alt} className="block w-full" loading="lazy" />
+          </div>
+          <p className="mt-2 text-[11px] text-[#7a7466]">{en ? "AI image · example" : "AI 이미지 · 예시"}</p>
+        </Reveal>
+        <div className="mt-5 space-y-2.5">
+          {d.team.community.items.map((x, i) => (
+            <Reveal key={x.title} delay={i * 0.06}>
+              <div className="rounded-[20px] bg-white/80 p-5">
+                <p className="text-[16.5px] font-black leading-snug text-[#3e6e82]">{x.title}</p>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-[#4a4f55]">{x.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-5 text-[14px] font-bold leading-relaxed text-[#1b1c1e]">{d.team.community.bridge}</p>
+      </section>
+
+      {/* 5. 왜 협동조합인가 · 차별성 */}
+      <section className="relative px-6 pb-16 pt-16" style={{ background: "#1b1c1e", color: "#ece7dd" }}>
+        <Reveal><p className="kick text-[10px]" style={{ color: "#c8b08c" }}>WHY A CO-OP</p></Reveal>
+        <Reveal delay={0.06}><h3 className="mt-3 text-[23px] font-black leading-[1.4]"><HH h={d.coop.heading} c="#e3cfa8" /></h3></Reveal>
+        <div className="mt-6 space-y-2.5">
+          {[d.coop.general, d.coop.ours].map((x, i) => (
+            <Reveal key={x.title} delay={i * 0.08}>
+              <div className="rounded-[20px] p-5" style={i ? { background: "#e3cfa8", color: "#1b1c1e" } : { border: "1px solid rgba(255,255,255,.25)" }}>
+                <p className="text-[17px] font-black leading-snug">{x.title}</p>
+                <p className="mt-1.5 text-[13.5px] leading-relaxed" style={{ color: i ? "#3a3326" : "#bdb8ad" }}>{x.desc}</p>
+                <div className="mt-3 flex flex-wrap gap-1.5">{x.tags.map((t) => <span key={t} className="rounded-full px-3 py-1 text-[11.5px] font-bold" style={i ? { background: "#1b1c1e", color: "#e3cfa8" } : { border: "1px solid rgba(255,255,255,.3)" }}>{t}</span>)}</div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-5 text-[14px] font-bold leading-relaxed" style={{ color: "#e3cfa8" }}>{d.coop.closing}</p>
+        <Reveal><h3 className="mt-12 text-[22px] font-black leading-[1.4]"><HH h={d.diff.heading} c="#e3cfa8" /></h3></Reveal>
+        <div className="hs hs-card mt-5">
+          {d.diff.items.map((x, i) => (
+            <div key={x.title}><div className="h-full rounded-[20px] px-5 py-5" style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.22)" }}>
+              <span className="serif text-[28px] italic leading-none" style={{ color: "#c8b08c" }}>0{i + 1}</span>
+              <p className="mt-2 text-[17px] font-black leading-snug">{x.title}</p>
+              <p className="mt-1.5 text-[13px] leading-relaxed" style={{ color: "#bdb8ad" }}>{x.desc}</p>
+            </div></div>
+          ))}
+        </div>
+        <p className="hsn">{en ? "Swipe sideways →" : "옆으로 넘겨 보세요 →"}</p>
+      </section>
+
+      {/* 6. 운영 모델 · 설립 요건 */}
+      <section className="relative px-6 pb-16 pt-16" style={{ background: "#eaf4ef", color: "#121212" }}>
+        <Reveal><p className="kick text-[10px] text-[#3e6e82]">{en ? "HOW IT RUNS" : "HOW IT RUNS · " + d.operate.label}</p></Reveal>
+        <Reveal delay={0.06}><h3 className="mt-3 text-[23px] font-black leading-[1.4]"><HH h={d.operate.heading} c="#3e6e82" /></h3></Reveal>
+        <div className="mt-6 grid grid-cols-2 gap-2.5">
+          {d.operate.steps.map((x, i) => (
+            <Reveal key={x.title} delay={i * 0.05}>
+              <div className="h-full rounded-2xl bg-white p-4">
+                <p className="serif text-[22px] italic leading-none text-[#3e6e82]">0{i + 1}</p>
+                <p className="mt-2 text-[14.5px] font-black leading-snug">{x.title}</p>
+                <p className="mt-1 text-[12px] leading-relaxed text-[#4a4f55]">{x.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal>
+          <div className="mt-6 overflow-hidden rounded-[22px] bg-[#0e1f24]">
+            <video src="/sinchon/coop/coop-teamcheer.mp4" poster="/sinchon/coop/coop-teamcheer-poster.webp" autoPlay muted loop playsInline preload="metadata" className="block aspect-video w-full object-cover" />
+          </div>
+          <p className="mt-2 text-[12.5px] leading-relaxed text-[#4a4f55]">{d.operate.film.caption}</p>
+        </Reveal>
+        <p className="kick mt-9 text-[10px] text-[#3e6e82]">{d.establish.tableHead[2]}</p>
+        <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+          {nums.map((r) => (
+            <div key={r[0]} className="rounded-2xl bg-[#3e6e82] px-2 py-4 text-white">
+              <p className="serif text-[22px] italic leading-none">{r[2]}</p>
+              <p className="mt-2 text-[10.5px] leading-snug opacity-90">{r[0]}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-[11.5px] leading-relaxed text-[#4a4f55]">{d.establish.lead}</p>
+        <p className="mt-4 text-[14px] font-bold leading-relaxed text-[#3e6e82]">{d.operate.closing}</p>
+      </section>
+
+      {/* 7. 비전 */}
+      <section className="relative px-6 pb-16 pt-16 text-center" style={{ background: "#2f4a41", color: "#f1ede3" }}>
+        <Reveal><p className="kick text-[10px]" style={{ color: "#e3cfa8" }}>{d.vision.label}</p></Reveal>
+        <Reveal delay={0.06}><p className="serif mt-5 text-[23px] italic leading-[1.5]">{d.vision.quote}</p></Reveal>
+        <div className="mt-7 space-y-2.5 text-left">
+          {[[d.vision.visionLabel, d.vision.visionText], [d.vision.missionLabel, d.vision.missionText]].map(([a, b]) => (
+            <div key={a} className="rounded-2xl p-4" style={{ border: "1px solid rgba(217,196,156,0.45)", background: "rgba(255,255,255,0.06)" }}>
+              <p className="text-[12px] font-black tracking-[0.12em]" style={{ color: "#e3cfa8" }}>{a}</p>
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#e2ddd0]">{b}</p>
+            </div>
+          ))}
+        </div>
+        <a href={en ? "https://gblabs.co.kr/en/coop" : "https://gblabs.co.kr/ko/coop"} target="_blank" rel="noreferrer" className="pill mt-8 inline-block px-6 py-3 text-[14px] font-bold">{en ? "Full cooperative page ↗" : "협동조합 전체 내용 보기 ↗"}</a>
+        <p className="mt-5 text-[11px] leading-relaxed text-[#cfd6cc]">{en ? "This section carries over the content of the GB LABS cooperative page. Images and videos are AI examples." : "이 구간은 GB LABS 협동조합 페이지의 내용을 옮긴 것입니다. 이미지와 영상은 AI 예시입니다."}</p>
+      </section>
+    </>
   );
 }
 
