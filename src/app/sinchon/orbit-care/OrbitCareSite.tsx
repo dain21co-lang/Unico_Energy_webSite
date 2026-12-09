@@ -290,14 +290,14 @@ function Plans() {
 
 /* ───────── 3. 생활 (아이보리) ───────── */
 const ROOM_CARDS = [
-  { img: "care/room-single", t: "1인 회복실", tE: "Single", size: "약 16㎡", sizeE: "approx. 16㎡", n: C.s, d: "항암 기간 감염 걱정 없이, 간호 호출과 개별 욕실.", dE: "No infection worries during chemotherapy — nurse call and a private bathroom." },
-  { img: "care/room-twin", t: "2인 회복실", tE: "Twin", size: "약 18~20㎡", sizeE: "approx. 18–20㎡", n: C.t, d: "환자와 보호자가 함께, 또는 환자 두 분이.", dE: "For a patient and a carer together, or for two patients." },
-  { img: "care/room-family", t: "가족 체류실", tE: "Family stay", size: "약 26㎡", sizeE: "approx. 26㎡", n: C.sh, d: "지방에서 올라온 보호자 가족이 치료 기간 머무는 방.", dE: "For families from out of town, staying through the treatment period." },
+  { img: "care/room-single", vid: "/sinchon/care/room-single.mp4", t: "1인 회복실", tE: "Single", size: "약 16㎡", sizeE: "approx. 16㎡", n: C.s, d: "항암 기간 감염 걱정 없이, 간호 호출과 개별 욕실.", dE: "No infection worries during chemotherapy — nurse call and a private bathroom." },
+  { img: "care/room-twin", vid: "", t: "2인 회복실", tE: "Twin", size: "약 18~20㎡", sizeE: "approx. 18–20㎡", n: C.t, d: "환자와 보호자가 함께, 또는 환자 두 분이.", dE: "For a patient and a carer together, or for two patients." },
+  { img: "care/room-family", vid: "/sinchon/care/room-family.mp4", t: "가족 체류실", tE: "Family stay", size: "약 26㎡", sizeE: "approx. 26㎡", n: C.sh, d: "지방에서 올라온 보호자 가족이 치료 기간 머무는 방.", dE: "For families from out of town, staying through the treatment period." },
 ];
 const LIFE = [
-  { img: "care/doctor", t: "나를 오래 아는 주치의", tE: "A doctor who knows you", en: "LIFELONG DOCTOR" },
-  { img: "care/rehab", t: "다시 걷는 연습", tE: "Learning to walk again", en: "REHAB" },
-  { img: "care/nutrition", t: "치료 단계에 맞춘 한 끼", tE: "Meals for every stage", en: "NUTRITION" },
+  { img: "care/doctor", vid: "", t: "나를 오래 아는 주치의", tE: "A doctor who knows you", en: "LIFELONG DOCTOR" },
+  { img: "care/rehab", vid: "", t: "다시 걷는 연습", tE: "Learning to walk again", en: "REHAB" },
+  { img: "care/nutrition", vid: "/sinchon/care/nutrition.mp4", t: "치료 단계에 맞춘 한 끼", tE: "Meals for every stage", en: "NUTRITION" },
 ];
 
 function RoomCarousel() {
@@ -311,7 +311,11 @@ function RoomCarousel() {
           <div key={r.t} className="w-[74%] shrink-0">
             <div className="arch relative aspect-[3/4.3] bg-[#ddd6c6]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={IMG(r.img)} alt={en ? `${r.tE} concept` : `${r.t} · AI 예시`} className="h-full w-full object-cover" loading="lazy" />
+              {r.vid ? (
+                <video src={r.vid} poster={IMG(r.img)} autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" aria-label={en ? `${r.tE} concept video` : `${r.t} · AI 영상 예시`} />
+              ) : (
+                <img src={IMG(r.img)} alt={en ? `${r.tE} concept` : `${r.t} · AI 예시`} className="h-full w-full object-cover" loading="lazy" />
+              )}
             </div>
             <div className="mt-3 flex items-baseline justify-between">
               <p className="text-[19px] font-black">{en ? r.tE : r.t}</p>
@@ -343,7 +347,11 @@ function Life() {
             <div className={`flex items-end gap-4 ${i % 2 ? "flex-row-reverse" : ""}`}>
               <div className="arch relative aspect-[9/14] w-[58%] shrink-0 bg-[#ddd6c6]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={IMG(l.img)} alt={en ? l.tE : l.t} className="h-full w-full object-cover" loading="lazy" />
+                {l.vid ? (
+                  <video src={l.vid} poster={IMG(l.img)} autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" aria-label={en ? l.tE : l.t} />
+                ) : (
+                  <img src={IMG(l.img)} alt={en ? l.tE : l.t} className="h-full w-full object-cover" loading="lazy" />
+                )}
               </div>
               <div className={`pb-3 ${i % 2 ? "text-right" : ""}`}>
                 <p className="kick text-[9.5px] text-[#121212]">{l.en}</p>
@@ -369,7 +377,7 @@ function Rooftop() {
     <section ref={ref} className="relative h-[92svh] overflow-hidden">
       <motion.div className="absolute inset-0" initial={{ clipPath: "inset(14% 10% 14% 10% round 28px)", scale: 1.12 }} animate={on ? { clipPath: "inset(0% 0% 0% 0% round 0px)", scale: 1 } : {}} transition={{ duration: 1.4, ease: EASE }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG("care/rooftop")} alt={en ? "Rooftop garden concept" : "하늘정원 · AI 예시"} className="h-full w-full object-cover" />
+        <video src="/sinchon/care/rooftop-4f.mp4" poster={IMG("care/rooftop")} autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" aria-label={en ? "Rooftop garden concept video" : "하늘정원 · AI 영상 예시"} />
       </motion.div>
       <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,rgba(62,110,130,0.78) 0%,rgba(62,110,130,0) 38%,rgba(62,110,130,0) 60%,rgba(62,110,130,0.85) 100%)" }} />
       <div className="absolute inset-x-6 top-20">
@@ -1048,7 +1056,7 @@ function Rehab() {
     <section id="rehab" className="relative px-6 pb-20 pt-24" style={{ background: "linear-gradient(180deg,#3e6e82,#5b97ac)" }}>
       <Head kick="B1 · B2 / SPECIAL REHAB" a="A space" b="to move again." sub={en ? "The key to this project is what the two basement floors are used for, and how. Specialised programmes such as rehab exercise and aquatic gait training are considered first." : "이 사업의 관건은 지하 1·2층을 무엇으로, 어떻게 쓰느냐입니다. 재활운동, 수중 보행훈련 등 특화 프로그램을 우선 검토합니다."} />
       <div className="mt-8 grid grid-cols-2 gap-3">
-        {(en ? [["/sinchon/care/rehab.webp", "B1", "Rehab exercise centre", "Exercise and functional recovery matched to each stage"], ["/sinchon/care/aqua.webp", "B2", "Aquatic gait training", "Walking practice where buoyancy eases the load on joints", "/sinchon/care/aqua-b2.mp4"]] : [["/sinchon/care/rehab.webp", "B1", "재활운동 센터", "회복 단계에 맞춘 운동과 신체기능 회복"], ["/sinchon/care/aqua.webp", "B2", "수중 보행훈련", "부력으로 관절 부담을 줄이는 보행 연습", "/sinchon/care/aqua-b2.mp4"]]).map(([img, f, t, d, vid]) => (
+        {(en ? [["/sinchon/care/rehab.webp", "B1", "Rehab exercise centre", "Exercise and functional recovery matched to each stage", "/sinchon/care/rehab-b1.mp4"], ["/sinchon/care/aqua.webp", "B2", "Aquatic gait training", "Walking practice where buoyancy eases the load on joints", "/sinchon/care/aqua-b2.mp4"]] : [["/sinchon/care/rehab.webp", "B1", "재활운동 센터", "회복 단계에 맞춘 운동과 신체기능 회복", "/sinchon/care/rehab-b1.mp4"], ["/sinchon/care/aqua.webp", "B2", "수중 보행훈련", "부력으로 관절 부담을 줄이는 보행 연습", "/sinchon/care/aqua-b2.mp4"]]).map(([img, f, t, d, vid]) => (
           <Reveal key={f}>
             <div>
               <div className="relative aspect-[3/4] overflow-hidden rounded-[18px] bg-[#8cc2d2]">
