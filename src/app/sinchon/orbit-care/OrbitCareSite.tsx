@@ -700,7 +700,7 @@ function DcSim() {
   const f = Math.min(idx, 2);
   const on: Record<string, boolean> = { power: idx >= 3, cool: idx >= 4, flood: idx >= 5 };
   const hi = (i: number) => (f === i ? "#f2a7a0" : "#ffffff");
-  const DC_VIDS: Record<number, string> = { 2: "/sinchon/care/dc-3-nurse.mp4" };
+  const DC_VIDS: Record<number, string> = { 0: "/sinchon/care/dc-1-room.mp4", 2: "/sinchon/care/dc-3-nurse.mp4" };
   const IMGS = ["dc-1-room", "dc-2-edge", "dc-3-nurse", "dc-4-power", "dc-5-cool", "dc-6-flood"];
   const steps = [...FLOW.map((x, i) => ({ n: `0${i + 1}`, t: en ? x.tE : x.t, d: en ? x.dE : x.d, tag: en ? "FLOW" : "흐름" })), ...INFRA.map((x, i) => ({ n: `0${i + 4}`, t: en ? x.tE : x.t, d: en ? x.dE : x.d, tag: en ? "BASEMENT SYSTEMS" : "지하 설비" }))].map((x, i) => ({ ...x, img: IMGS[i], vid: DC_VIDS[i] || "" }));
   return (
