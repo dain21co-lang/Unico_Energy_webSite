@@ -1048,12 +1048,16 @@ function Rehab() {
     <section id="rehab" className="relative px-6 pb-20 pt-24" style={{ background: "linear-gradient(180deg,#3e6e82,#5b97ac)" }}>
       <Head kick="B1 · B2 / SPECIAL REHAB" a="A space" b="to move again." sub={en ? "The key to this project is what the two basement floors are used for, and how. Specialised programmes such as rehab exercise and aquatic gait training are considered first." : "이 사업의 관건은 지하 1·2층을 무엇으로, 어떻게 쓰느냐입니다. 재활운동, 수중 보행훈련 등 특화 프로그램을 우선 검토합니다."} />
       <div className="mt-8 grid grid-cols-2 gap-3">
-        {(en ? [["/sinchon/care/rehab.webp", "B1", "Rehab exercise centre", "Exercise and functional recovery matched to each stage"], ["/sinchon/care/aqua.webp", "B2", "Aquatic gait training", "Walking practice where buoyancy eases the load on joints"]] : [["/sinchon/care/rehab.webp", "B1", "재활운동 센터", "회복 단계에 맞춘 운동과 신체기능 회복"], ["/sinchon/care/aqua.webp", "B2", "수중 보행훈련", "부력으로 관절 부담을 줄이는 보행 연습"]]).map(([img, f, t, d]) => (
+        {(en ? [["/sinchon/care/rehab.webp", "B1", "Rehab exercise centre", "Exercise and functional recovery matched to each stage"], ["/sinchon/care/aqua.webp", "B2", "Aquatic gait training", "Walking practice where buoyancy eases the load on joints", "/sinchon/care/aqua-b2.mp4"]] : [["/sinchon/care/rehab.webp", "B1", "재활운동 센터", "회복 단계에 맞춘 운동과 신체기능 회복"], ["/sinchon/care/aqua.webp", "B2", "수중 보행훈련", "부력으로 관절 부담을 줄이는 보행 연습", "/sinchon/care/aqua-b2.mp4"]]).map(([img, f, t, d, vid]) => (
           <Reveal key={f}>
             <div>
               <div className="relative aspect-[3/4] overflow-hidden rounded-[18px] bg-[#8cc2d2]">
-                <img src={img} alt={`${t} · concept`} className="h-full w-full object-cover" loading="lazy" onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/sinchon/care/stage-home.webp"; }} />
-                <span className="absolute left-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[10px] font-bold">{en ? "Concept image" : "구상 이미지"}</span>
+                {vid ? (
+                  <video src={vid} poster={img} autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" aria-label={`${t} · concept`} />
+                ) : (
+                  <img src={img} alt={`${t} · concept`} className="h-full w-full object-cover" loading="lazy" onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/sinchon/care/stage-home.webp"; }} />
+                )}
+                <span className="absolute left-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[10px] font-bold">{vid ? (en ? "AI video · concept" : "AI 영상 · 구상") : en ? "Concept image" : "구상 이미지"}</span>
               </div>
               <p className="serif mt-3 text-[22px] italic leading-none" style={{ color: "var(--o-gold)" }}>{f}</p>
               <p className="mt-1 text-[16px] font-black">{t}</p>
