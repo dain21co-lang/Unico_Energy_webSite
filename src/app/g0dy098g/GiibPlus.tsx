@@ -7,7 +7,7 @@ import { motion, AnimatePresence, useInView, animate, useScroll, useTransform, u
 import { CO, PROCESS, PRINCIPLES, IMAGES, IMG_POS, SAMPLE, RECORD_STATS, CASES, SECTORS, HERO_VIDEO, VIDEOS } from "./data";
 import { LangCtx, useLang, pick, CO_EN, PROCESS_EN, PRINCIPLES_EN, RECORD_STATS_EN, CASES_EN, SECTORS_EN, MENU_EN } from "./i18n";
 import type { Lang } from "./i18n";
-import GiibLogo, { GiibMini } from "./GiibLogo";
+import GiibLogo, { GiibMini } from "./GiibWhiteLogo";
 import { CityModelReveal, CloserLook } from "./GiibCinema";
 
 /*
@@ -1419,7 +1419,7 @@ export default function GiibPlus() {
       {wipe > 0 && (
         <motion.div key={wipe} className="pointer-events-none fixed inset-0 z-[60]" style={{ background: "var(--gi-ink)" }}
           initial={{ clipPath: "inset(0% 100% 0% 0%)" }} animate={{ clipPath: ["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)", "inset(0% 0% 0% 100%)"] }} transition={{ duration: 0.6, times: [0, 0.45, 1], ease: "easeInOut" }}>
-          <div className="flex h-full items-center justify-center"><img src="/g0dy098g/logo-mark-olive.svg" alt="" width={56} height={56} /></div>
+          <div className="flex h-full items-center justify-center"><img src="/g0dy098g/logo-mark-white-gold.svg" alt="" width={56} height={56} /></div>
         </motion.div>
       )}
       <div className="relative mx-auto w-full max-w-[480px]">
