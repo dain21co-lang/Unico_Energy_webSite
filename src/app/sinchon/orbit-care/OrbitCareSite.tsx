@@ -1406,6 +1406,18 @@ function CoopBlock() {
 }
 
 /* ───────── 머리 · 떠 있는 버튼 · 안내 ───────── */
+/* 한 · 영 전환: 지금 언어는 채워진 알약, 다른 언어는 눌러서 이동 */
+function LangToggle({ en, solid = false }: { en: boolean; solid?: boolean }) {
+  const on = { background: "#ffffff", color: "#2f5b6c" };
+  const off = { color: solid ? "#ffffff" : "#e8eef4" };
+  return (
+    <span className="inline-flex shrink-0 items-center rounded-full p-[3px] text-[12px] font-bold" style={{ background: solid ? "rgba(27,28,30,.62)" : "rgba(62,110,130,.72)", border: "1px solid rgba(255,255,255,.35)" }} role="group" aria-label="Language">
+      <a href="/sinchon/orbit-care" className="rounded-full px-2.5 py-1.5" style={en ? off : on} aria-current={en ? undefined : "true"}>한</a>
+      <a href="/sinchon/orbit-care/en" className="rounded-full px-2.5 py-1.5" style={en ? on : off} aria-current={en ? "true" : undefined}>EN</a>
+    </span>
+  );
+}
+
 
 /* ───────── 대표 인사말 (정장 프로필) ───────── */
 function CeoMessage() {
@@ -1497,10 +1509,12 @@ export default function OrbitCareSite({ lang = "ko" }: { lang?: "ko" | "en" }) {
         <div className="flex shrink-0 items-center gap-2">
                     <a href="#dc" className="pill glass whitespace-nowrap px-3 py-2 text-[12px] font-bold">{en ? "Data room" : "지하 데이터실"}</a>
           <button onClick={() => setInfo(true)} className="pill glass whitespace-nowrap px-3.5 py-2 text-[12px] font-bold">{en ? "About" : "안내"}</button>
-          <a href={en ? "/sinchon/orbit-care" : "/sinchon/orbit-care/en"} className="pill glass whitespace-nowrap px-3 py-2 text-[12px] font-bold">{en ? "한국어" : "EN"}</a>
+          <LangToggle en={en} />
         </div>
       </header>
 
+      {/* 도입 구간에서는 위 메뉴가 숨어 있으므로, 전환 단추만 왼쪽 위에 따로 띄운다 */}
+      {!past && <div className="fixed left-3 top-3 z-[9999]"><LangToggle en={en} solid /></div>}
       <HeroFilm />
       <CeoMessage />
       <DawnScene en={en} />
