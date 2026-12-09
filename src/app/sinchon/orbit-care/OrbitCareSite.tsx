@@ -295,7 +295,7 @@ const ROOM_CARDS = [
   { img: "care/room-family", vid: "/sinchon/care/room-family.mp4", t: "가족 체류실", tE: "Family stay", size: "약 26㎡", sizeE: "approx. 26㎡", n: C.sh, d: "지방에서 올라온 보호자 가족이 치료 기간 머무는 방.", dE: "For families from out of town, staying through the treatment period." },
 ];
 const LIFE = [
-  { img: "care/doctor", vid: "", t: "나를 오래 아는 주치의", tE: "A doctor who knows you", en: "LIFELONG DOCTOR" },
+  { img: "care/doctor", vid: "/sinchon/care/doctor.mp4", t: "나를 오래 아는 주치의", tE: "A doctor who knows you", en: "LIFELONG DOCTOR" },
   { img: "care/rehab", vid: "", t: "다시 걷는 연습", tE: "Learning to walk again", en: "REHAB" },
   { img: "care/nutrition", vid: "/sinchon/care/nutrition.mp4", t: "치료 단계에 맞춘 한 끼", tE: "Meals for every stage", en: "NUTRITION" },
 ];
