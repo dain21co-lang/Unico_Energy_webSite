@@ -700,8 +700,9 @@ function DcSim() {
   const f = Math.min(idx, 2);
   const on: Record<string, boolean> = { power: idx >= 3, cool: idx >= 4, flood: idx >= 5 };
   const hi = (i: number) => (f === i ? "#f2a7a0" : "#ffffff");
+  const DC_VIDS: Record<number, string> = { 2: "/sinchon/care/dc-3-nurse.mp4" };
   const IMGS = ["dc-1-room", "dc-2-edge", "dc-3-nurse", "dc-4-power", "dc-5-cool", "dc-6-flood"];
-  const steps = [...FLOW.map((x, i) => ({ n: `0${i + 1}`, t: en ? x.tE : x.t, d: en ? x.dE : x.d, tag: en ? "FLOW" : "흐름" })), ...INFRA.map((x, i) => ({ n: `0${i + 4}`, t: en ? x.tE : x.t, d: en ? x.dE : x.d, tag: en ? "BASEMENT SYSTEMS" : "지하 설비" }))].map((x, i) => ({ ...x, img: IMGS[i] }));
+  const steps = [...FLOW.map((x, i) => ({ n: `0${i + 1}`, t: en ? x.tE : x.t, d: en ? x.dE : x.d, tag: en ? "FLOW" : "흐름" })), ...INFRA.map((x, i) => ({ n: `0${i + 4}`, t: en ? x.tE : x.t, d: en ? x.dE : x.d, tag: en ? "BASEMENT SYSTEMS" : "지하 설비" }))].map((x, i) => ({ ...x, img: IMGS[i], vid: DC_VIDS[i] || "" }));
   return (
     <section id="dc" className="relative px-6 pb-16 pt-20" style={{ background: "#eaf4ef", color: "#121212" }}>
       <p className="kick text-[10px] text-[#3e6e82]">{en ? "VIRTUAL SIMULATION" : "VIRTUAL SIMULATION · 가상"}</p>
@@ -807,7 +808,11 @@ function DcSim() {
               <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#4a4f55]">{x.d}</p>
             </div>
             <motion.div className="mt-5 overflow-hidden rounded-[20px] bg-[#d9e4e2]" initial={{ y: 28, clipPath: "inset(12% 0% 0% 0% round 20px)" }} whileInView={{ y: 0, clipPath: "inset(0% 0% 0% 0% round 20px)" }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.8, ease: EASE }}>
-              <img src={`/sinchon/care/${x.img}.webp`} alt={`${x.t} · concept`} className="block aspect-video w-full object-cover" loading="lazy" decoding="async" />
+              {x.vid ? (
+                <video src={x.vid} poster={`/sinchon/care/${x.img}.webp`} autoPlay muted loop playsInline preload="metadata" className="block aspect-video w-full object-cover" aria-label={`${x.t} · concept`} />
+              ) : (
+                <img src={`/sinchon/care/${x.img}.webp`} alt={`${x.t} · concept`} className="block aspect-video w-full object-cover" loading="lazy" decoding="async" />
+              )}
             </motion.div>
           </div></div>
         ))}
