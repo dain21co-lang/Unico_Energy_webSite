@@ -1250,7 +1250,12 @@ function CoopBlock() {
             <span className="serif text-[26px] italic" style={{ color: "#e3cfa8" }}>↗</span>
           </a>
         </Reveal>
-        <div className="mt-8"><Clip src="/sinchon/coop/coop-story2b.mp4" poster="coop/coop-story2b-poster" kick={d.hero.caption[0]} title={d.hero.caption[1]} /></div>
+        <Reveal delay={0.16}>
+          <div className="mx-auto mt-8 w-full max-w-[420px] overflow-hidden rounded-[26px] bg-white">
+            <video src={en ? "/sinchon/coop/burden-en.mp4" : "/sinchon/coop/burden-kr.mp4"} poster={en ? "/sinchon/coop/burden-en-poster.webp" : "/sinchon/coop/burden-kr-poster.webp"} autoPlay muted loop playsInline preload="metadata" className="block aspect-[9/16] w-full object-cover" aria-label={en ? "A mother and child burdened with countless medical devices — now digital technology carries that weight instead." : "수많은 의료기기를 짊어진 어머니와 아이. 이제는 디지털이 대신 짊어집니다."} />
+          </div>
+          <p className="mt-2 text-[11px] text-[#7a7466]">{en ? "AI video · example" : "AI 영상 · 예시"}</p>
+        </Reveal>
       </section>
 
       {/* 2. 왜 필요한가 */}
