@@ -385,7 +385,7 @@ function Rooftop() {
         <h2 className="serif mt-3 text-[48px] leading-[0.96]">Above the city.<br /><em>Closer to healing.</em></h2>
       </div>
       <div className="absolute inset-x-6 bottom-10">
-        <p className="text-[15px] font-medium leading-[1.75] text-[#e6ecf2]">{en ? <>Open the door and feel the breeze.<br />Patients and families rest together in the 4F sky garden.</> : <>병실 문을 열고 바람을 쐬는 시간.<br />4층 하늘정원에서 환자와 가족이 함께 쉬어 갑니다.</>}</p>
+        <p className="text-[15px] font-medium leading-[1.75] text-[#e6ecf2]">{en ? <>Open the door and feel the breeze.<br />Patients and families rest together in the 4F sky garden.<br />On the rooftop: a rest area, landscaping and a pond (planned).</> : <>병실 문을 열고 바람을 쐬는 시간.<br />4층 하늘정원에서 환자와 가족이 함께 쉬어 갑니다.<br />옥상에는 휴게소와 조경, 연못을 둡니다(구상).</>}</p>
       </div>
     </section>
   );
@@ -422,7 +422,7 @@ function Smart() {
         ))}
       </div>
       <div className="mt-12 grid grid-cols-2 gap-2.5">
-        {(en ? [["1F", "Lobby · admissions", "Family cafe and pharmacy"], ["2F", "Lifelong-doctor clinic", "Hub for tele-consults and home visits"], ["B1", "Rehab exercise centre (planned)", "Exercise for each stage of recovery"], ["B2", "Aquatic gait training (planned)", "Learning to walk again, in water"]] : [["1F", "로비 · 입원 상담", "보호자 카페와 약국"], ["2F", "평생주치의 의원", "원격협진·방문진료 거점"], ["B1", "재활운동 센터 (구상)", "회복 단계별 운동"], ["B2", "수중 보행훈련 (구상)", "물속에서 다시 걷는 연습"]]).map(([f, t, d]) => (
+        {(en ? [["1F", "Lobby · admissions", "Family cafe and pharmacy"], ["2F", "Lifelong-doctor clinic", "Hub for tele-consults and home visits"], ["B1", "Care support · rehab · restaurant", "Care-support centre, rehab training, recovery-diet dining (planned)"], ["B2", "Edge data centre (planned)", "Room-sensor signals processed in the building"]] : [["1F", "로비 · 입원 상담", "보호자 카페와 약국"], ["2F", "평생주치의 의원", "원격협진·방문진료 거점"], ["B1", "돌봄 보조 · 재활훈련 · 전문식당", "의료돌봄 보조센터와 재활훈련센터, 회복식 전문식당 (구상)"], ["B2", "엣지 데이터센터 (구상)", "병실 센서 신호를 건물 안에서 처리"]]).map(([f, t, d]) => (
           <Reveal key={f}>
             <div className="h-full rounded-2xl border border-white/10 p-4">
               <p className="serif text-[26px] italic leading-none" style={{ color: "var(--o-gold)" }}>{f}</p>
@@ -740,7 +740,7 @@ function DcSim() {
             <text x={110} y={207} textAnchor="middle" fontSize={8} fontWeight={800} fill="#3e6e82">{en ? "Rehab" : "재활 공간"}</text>
             <rect x={160} y={192} width={52} height={22} rx={3} fill={hi(1)} stroke="#121212" strokeWidth={1.2} />
             <text x={186} y={206} textAnchor="middle" fontSize={7.5} fontWeight={900} fill="#121212">{en ? "Data room" : "작은 데이터실"}</text>
-            <text x={186} y={232} textAnchor="middle" fontSize={7} fill="#4a4f55">{en ? "Floor · location · size TBD" : "층 · 위치 · 규모 미정"}</text>
+            <text x={186} y={232} textAnchor="middle" fontSize={7} fill="#4a4f55">{en ? "B2 (planned) · size TBD" : "지하 2층(구상) · 규모 미정"}</text>
             {/* 흐름 선 */}
             <path d="M210 60 C 250 80, 250 180, 212 200" stroke="#5b97ac" strokeWidth={1.6} fill="none" strokeDasharray="4 4"><animate attributeName="stroke-dashoffset" from="0" to="-16" dur="0.8s" repeatCount="indefinite" /></path>
             <path d="M186 192 L186 162" stroke="#f2a7a0" strokeWidth={1.8} strokeDasharray="3 3"><animate attributeName="stroke-dashoffset" from="0" to="-12" dur="0.6s" repeatCount="indefinite" /></path>
@@ -818,7 +818,7 @@ function DcSim() {
         <div><div className="overflow-hidden rounded-[18px] bg-[#0e1f24]"><video src="/sinchon/care/mg-signal.mp4" poster="/sinchon/care/mg-signal-poster.webp" autoPlay muted loop playsInline preload="metadata" className="block aspect-[9/16] w-full object-cover" /></div><p className="mt-2 text-[15px] font-black text-[#3e6e82]">{en ? "From the room to the care team" : "병실의 신호가 담당자에게"}</p></div>
         <div><div className="overflow-hidden rounded-[18px] bg-[#0e1f24]"><video src="/sinchon/care/mg-layers.mp4" poster="/sinchon/care/mg-layers-poster.webp" autoPlay muted loop playsInline preload="metadata" className="block aspect-[9/16] w-full object-cover" /></div><p className="mt-2 text-[15px] font-black text-[#3e6e82]">{en ? "A digital layer in the basement" : "지하의 디지털 레이어"}</p></div>
       </div>
-      <div className="mt-6 rounded-2xl bg-[#3e6e82] px-4 py-3 text-[12.5px] leading-relaxed text-white">{en ? "The basement rehab concept stays as it is. The data room's floor, location and equipment size will be decided after checking the basement plans, sections, floor load and spare power capacity." : "기존 지하 재활 구상은 그대로 두고, 데이터실의 층 · 위치 · 장비 규모는 지하층 평면 · 단면 · 바닥 하중 · 수전 여유를 확인한 뒤 정합니다."}</div>
+      <div className="mt-6 rounded-2xl bg-[#3e6e82] px-4 py-3 text-[12.5px] leading-relaxed text-white">{en ? "The data centre is planned for B2. Its equipment size will be decided after checking the basement plans, sections, floor load and spare power capacity." : "데이터센터는 지하 2층에 두는 구상입니다. 장비 규모는 지하층 평면 · 단면 · 바닥 하중 · 수전 여유를 확인한 뒤 정합니다."}</div>
       <p className="mt-4 text-[11px] leading-relaxed text-[#7a7466]">{en ? "This is a virtual simulation for review, not a confirmed facility plan or contract." : "이 화면은 검토용 가상 시뮬레이션이며, 확정된 시설 계획이나 계약 내용이 아닙니다."}</p>
     </section>
   );
@@ -998,7 +998,7 @@ function Market() {
       <Reveal delay={0.12}>
         <p className="kick mt-10 text-[10px] text-[#3e6e82]">{en ? "CHECK POINTS" : "CHECK POINTS · 검토 기준"}</p>
         <div className="hs mt-3">
-          {(en ? [["Construction", "6–7", "months", "Expected duration of the remodelling works."], ["Twin room rate", "200–300K", "KRW / day", "A reference level based on typical rates, not a confirmed price."], ["The key", "B1·B2", "basement use", "What the two basement floors are used for, and how, is the heart of this project."]] : [["공사 기간", "6~7", "개월", "리모델링 공사에 걸리는 예상 기간입니다."], ["2인실 요금", "20~30", "만 원 / 1일", "통상 수준을 참고한 기준이며, 확정 요금이 아닙니다."], ["관건", "B1·B2", "지하 활용", "지하 1·2층을 무엇으로, 어떻게 쓰느냐가 사업의 핵심입니다."]]).map(([k, n, u, d]) => (
+          {(en ? [["Construction", "6–7", "months", "Expected duration of the remodelling works."], ["Daily rates (draft)", "250·350·500K", "KRW / day", "Single 250K · twin 350K · suite 500K, per day. A draft, to be confirmed."], ["The key", "B1·B2", "basement use", "What the two basement floors are used for, and how, is the heart of this project."]] : [["공사 기간", "6~7", "개월", "리모델링 공사에 걸리는 예상 기간입니다."], ["1일 요금(안)", "25·35·50", "만 원 / 1일", "1인실 25만 원 · 2인실 35만 원 · 특실 50만 원, 일일 기준 안입니다."], ["관건", "B1·B2", "지하 활용", "지하 1·2층을 무엇으로, 어떻게 쓰느냐가 사업의 핵심입니다."]]).map(([k, n, u, d]) => (
             <div key={k}>
               <div className="rounded-[20px] bg-white px-5 py-5">
                 <p className="text-[11.5px] font-bold tracking-[0.06em] text-[#7a7466]">{k}</p>
@@ -1009,7 +1009,7 @@ function Market() {
           ))}
         </div>
         <p className="hsn text-[#3e6e82]">{en ? "Swipe sideways →" : "옆으로 넘겨 보세요 →"}</p>
-        <p className="mt-3 text-[11px] leading-relaxed text-[#7a7466]">{en ? "Construction period and rates are estimates for reference; they will be fixed after design and a feasibility analysis." : "공사 기간과 요금은 예상·참고 수준이며, 설계와 수지분석을 거쳐 확정합니다."}</p>
+        <p className="mt-3 text-[11px] leading-relaxed text-[#7a7466]">{en ? "The construction period is an estimate and the rates are a per-day draft; both will be fixed after design and a feasibility analysis." : "공사 기간은 예상, 요금은 일일 기준 안이며, 설계와 수지분석을 거쳐 확정합니다."}</p>
       </Reveal>
     </section>
   );
@@ -1054,10 +1054,10 @@ function Rehab() {
   const en = useEN();
   return (
     <section id="rehab" className="relative px-6 pb-20 pt-24" style={{ background: "linear-gradient(180deg,#3e6e82,#5b97ac)" }}>
-      <Head kick="B1 · B2 / SPECIAL REHAB" a="A space" b="to move again." sub={en ? "The key to this project is what the two basement floors are used for, and how. Specialised programmes such as rehab exercise and aquatic gait training are considered first." : "이 사업의 관건은 지하 1·2층을 무엇으로, 어떻게 쓰느냐입니다. 재활운동, 수중 보행훈련 등 특화 프로그램을 우선 검토합니다."} />
+      <Head kick="B1 · B2 / BELOW GROUND" a="A space" b="to move again." sub={en ? "The key to this project is what the two basement floors are used for, and how. B1: a care-support centre, a rehab training centre and a specialised restaurant. B2: an edge data centre." : "이 사업의 관건은 지하 1·2층을 무엇으로, 어떻게 쓰느냐입니다. 지하 1층은 의료돌봄 보조센터·재활훈련센터·전문식당, 지하 2층은 엣지 데이터센터로 구상합니다."} />
       <div className="mt-8 grid grid-cols-2 gap-3">
-        {(en ? [["/sinchon/care/rehab.webp", "B1", "Rehab exercise centre", "Exercise and functional recovery matched to each stage", "/sinchon/care/rehab-b1.mp4"], ["/sinchon/care/aqua.webp", "B2", "Aquatic gait training", "Walking practice where buoyancy eases the load on joints", "/sinchon/care/aqua-b2.mp4"]] : [["/sinchon/care/rehab.webp", "B1", "재활운동 센터", "회복 단계에 맞춘 운동과 신체기능 회복", "/sinchon/care/rehab-b1.mp4"], ["/sinchon/care/aqua.webp", "B2", "수중 보행훈련", "부력으로 관절 부담을 줄이는 보행 연습", "/sinchon/care/aqua-b2.mp4"]]).map(([img, f, t, d, vid]) => (
-          <Reveal key={f}>
+        {(en ? [["/sinchon/care/rehab.webp", "B1", "Care support · rehab training", "Exercise and functional recovery matched to each stage", "/sinchon/care/rehab-b1.mp4"], ["/sinchon/care/aqua.webp", "B1", "Aquatic gait training", "An example rehab programme — walking practice in water", "/sinchon/care/aqua-b2.mp4"], ["/sinchon/care/nutrition.webp", "B1", "Specialised restaurant", "Recovery-diet dining for residents, outpatients and families", "/sinchon/care/nutrition.mp4"], ["/sinchon/care/dc-2-edge.webp", "B2", "Edge data centre", "Room-sensor signals processed inside the building", ""]] : [["/sinchon/care/rehab.webp", "B1", "의료돌봄 보조 · 재활훈련", "회복 단계에 맞춘 운동과 신체기능 회복", "/sinchon/care/rehab-b1.mp4"], ["/sinchon/care/aqua.webp", "B1", "수중 보행훈련", "재활훈련 프로그램 예시 — 물속에서 다시 걷는 연습", "/sinchon/care/aqua-b2.mp4"], ["/sinchon/care/nutrition.webp", "B1", "전문식당", "입주자와 외래 환우·보호자를 위한 회복식", "/sinchon/care/nutrition.mp4"], ["/sinchon/care/dc-2-edge.webp", "B2", "엣지 데이터센터", "병실 센서 신호를 건물 안에서 바로 처리", ""]]).map(([img, f, t, d, vid]) => (
+          <Reveal key={t}>
             <div>
               <div className="relative aspect-[3/4] overflow-hidden rounded-[18px] bg-[#8cc2d2]">
                 {vid ? (
