@@ -1241,6 +1241,15 @@ function CoopBlock() {
         <Head dark={false} kick={en ? "THE COOPERATIVE · OPERATOR" : "THE COOPERATIVE · 운영 주체"} a="Care," b="owned together." sub={d.hero.subtitle} />
         <Reveal delay={0.1}><p className="mt-5 inline-block rounded-full px-3.5 py-1.5 text-[11.5px] font-bold tracking-[0.08em]" style={{ background: "#3e6e82", color: "#fff" }}>{d.hero.eyebrow}</p></Reveal>
         <Reveal delay={0.12}><h3 className="mt-4 text-[25px] font-black leading-[1.35]"><HH h={d.hero.heading} c="#9a7b4a" /></h3></Reveal>
+        <Reveal delay={0.14}>
+          <a href={en ? "https://gblabs.co.kr/en/coop" : "https://gblabs.co.kr/ko/coop"} target="_blank" rel="noreferrer" className="mt-6 flex items-center justify-between rounded-2xl px-5 py-4 active:scale-[0.99]" style={{ background: "#3e6e82", color: "#fff" }}>
+            <span>
+              <span className="block text-[16px] font-black">{en ? "Go to the cooperative site" : "협동조합 사이트 바로가기"}</span>
+              <span className="block text-[12px]" style={{ color: "#dbeaf0" }}>gblabs.co.kr/{en ? "en" : "ko"}/coop</span>
+            </span>
+            <span className="serif text-[26px] italic" style={{ color: "#e3cfa8" }}>↗</span>
+          </a>
+        </Reveal>
         <div className="mt-8"><Clip src="/sinchon/coop/coop-story2b.mp4" poster="coop/coop-story2b-poster" kick={d.hero.caption[0]} title={d.hero.caption[1]} /></div>
       </section>
 
@@ -1461,6 +1470,7 @@ function CeoMessage() {
           <img src="/sinchon/care/gblabs-logo-dark.png" alt="GB LABS" className="h-6 w-auto" />
           <p className="mt-3 text-[14px] font-black">{en ? "Choon-Hak Lim, M.D., Ph.D. · CEO" : "대표이사 임춘학"}</p>
           <ul className="mt-3 space-y-1 text-[12px] leading-[1.6] text-[#5a5f66]">{caps.map((c) => <li key={c}>{c}</li>)}</ul>
+          <a href="#coop" className="mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-bold" style={{ border: "1px solid #9a7b4a", color: "#7a5f34" }}>{en ? "About the cooperative ↓" : "협동조합 소개 보기 ↓"}</a>
         </div>
       </Reveal>
     </section>
