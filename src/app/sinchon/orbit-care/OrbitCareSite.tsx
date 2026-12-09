@@ -291,7 +291,7 @@ function Plans() {
 /* ───────── 3. 생활 (아이보리) ───────── */
 const ROOM_CARDS = [
   { img: "care/room-single", vid: "/sinchon/care/room-single.mp4", t: "1인 회복실", tE: "Single", size: "약 16㎡", sizeE: "approx. 16㎡", n: C.s, d: "항암 기간 감염 걱정 없이, 간호 호출과 개별 욕실.", dE: "No infection worries during chemotherapy — nurse call and a private bathroom." },
-  { img: "care/room-twin", vid: "", t: "2인 회복실", tE: "Twin", size: "약 18~20㎡", sizeE: "approx. 18–20㎡", n: C.t, d: "환자와 보호자가 함께, 또는 환자 두 분이.", dE: "For a patient and a carer together, or for two patients." },
+  { img: "care/room-twin", vid: "/sinchon/care/room-twin.mp4", t: "2인 회복실", tE: "Twin", size: "약 18~20㎡", sizeE: "approx. 18–20㎡", n: C.t, d: "환자와 보호자가 함께, 또는 환자 두 분이.", dE: "For a patient and a carer together, or for two patients." },
   { img: "care/room-family", vid: "/sinchon/care/room-family.mp4", t: "가족 체류실", tE: "Family stay", size: "약 26㎡", sizeE: "approx. 26㎡", n: C.sh, d: "지방에서 올라온 보호자 가족이 치료 기간 머무는 방.", dE: "For families from out of town, staying through the treatment period." },
 ];
 const LIFE = [
