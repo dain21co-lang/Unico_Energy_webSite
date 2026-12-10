@@ -4,6 +4,7 @@ import "../haeyeon.css";
 import "../ir/ir.css";
 
 export const metadata: Metadata = {
+  other: { google: "notranslate" },
   title: "HAEYEON F&G | Food Innovation, Powered by Technology",
   description: "Meat and produce processing from a HACCP plant in Jecheon, Korea, preparing AI smart meat processing.",
   robots: { index: false, follow: false },

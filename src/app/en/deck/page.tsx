@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import DeckViewer from "@/components/DeckViewer";
 
 export const metadata: Metadata = {
+  other: { google: "notranslate" },
   title: "UNICO ENERGY GROUP Business Proposal",
   robots: { index: false, follow: false },
 };

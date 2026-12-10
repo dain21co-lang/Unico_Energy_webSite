@@ -11,6 +11,8 @@ import { EnESG } from "@/components/EnESG";
 import { EnContact } from "@/components/EnContact";
 import EnCTASection from "@/components/EnCTASection";
 import { Projects } from "@/components/Projects";
+
+export const metadata = { other: { google: "notranslate" } };
 export default function EnHome() {
   return (
     <>

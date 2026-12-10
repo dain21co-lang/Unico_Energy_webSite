@@ -3,6 +3,7 @@ import TheKSiteEn from "../TheKSiteEn";
 import "../thek.css";
 
 export const metadata: Metadata = {
+  other: { google: "notranslate" },
   title: "THE K SMART HOSTEL | Geumchon, Paju",
   description: "Stay smart, live local — an AI & IoT-run smart hostel in Geumchon, Paju, Korea (opening soon)",
   robots: { index: false, follow: false },

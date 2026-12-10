@@ -3,6 +3,7 @@ import OrbitCareSite from "../OrbitCareSite";
 import "../orbit-care.css";
 
 export const metadata: Metadata = {
+  other: { google: "notranslate" },
   title: "Sinchon Care House (working title) · GB LABS",
   description: "Treatment at the university hospital, recovery in Sinchon — a premium short-stay recovery residence (concept for review)",
   robots: { index: false, follow: false },

@@ -3,6 +3,7 @@ import GanghwaSiteEn from "../GanghwaSiteEn";
 import "../ganghwa.css";
 
 export const metadata: Metadata = {
+  other: { google: "notranslate" },
   title: "Ganghwa Mine No.1 | Feldspar · Aggregate · Infrastructure Materials",
   description: "Temporary English site for Ganghwa Mine No.1, Incheon (business plan draft · figures and timing are assumptions)",
   robots: { index: false, follow: false },

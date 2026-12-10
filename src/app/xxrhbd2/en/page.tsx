@@ -3,6 +3,7 @@ import SolumixSiteEn from "../SolumixSiteEn";
 import "../solumix.css";
 
 export const metadata: Metadata = {
+  other: { google: "notranslate" },
   title: "SOLUMIX | AI · ROBOTICS · SMART SOLUTIONS",
   description: "SOLUMIX (formerly ROBO3 AI) — serving, transport and security robots built on 20 years of self-balancing technology.",
   robots: { index: false, follow: false },
