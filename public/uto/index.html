@@ -332,6 +332,7 @@ html.pvo body>*:not(#pv){visibility:hidden}html.pvo *{animation-play-state:pause
 /* 프로젝트 도입 — 흩어진 사진이 스크롤에 따라 날아와 2열 격자에 내려앉는다 (이전 화면은 /uto/v4.html 보존) */
 .pj{overflow-x:clip}.gr{overflow:visible}
 .gr a.wp{clip-path:none!important}
+.gr a.fly.go{transition:transform 1.05s cubic-bezier(.16,.84,.24,1)!important}
 .gr a.fly{transition:none!important;pointer-events:none;box-shadow:0 26px 50px rgba(0,0,0,.5)}
 .gr a.fly.tp:before,.gr a.fly span{visibility:hidden}
 .gr a.land span{animation:grlab .7s var(--o)}
@@ -637,12 +638,14 @@ window.addEventListener('resize',function(){if(P.length)size()});
 
 /* 프로젝트 도입: 사진마다 제 차례가 오면 옆·아래·뒤에서 돌며 날아와 제자리에 내려앉는다 */
 (function(){var gr=document.querySelector('.gr'),pj=document.getElementById('projects');if(!gr||!pj)return;var ts=[].slice.call(gr.querySelectorAll('a')),tk=false,st=ts.map(function(){return -1});
+function park(t,i,W){var col=i%2,sg=col?1:-1;t.classList.remove('go','land','hi');t.classList.add('fly');
+ t.style.transform='translate3d('+(sg*(W*.78+i*10)).toFixed(1)+'px,'+(170+(i%3)*80)+'px,-420px) rotateY('+(-sg*52)+'deg) rotateX(16deg) rotate('+(sg*(13+(i%3)*6))+'deg) scale(.62)'}
+function fly(t,i){var col=i%2;t.offsetWidth;t.classList.add('go');t.style.transitionDelay=(col*110)+'ms';t.style.transform='';
+ clearTimeout(t._ft);t._ft=setTimeout(function(){if(st[i]!==1)return;t.classList.remove('fly','go');t.style.transitionDelay='';t.classList.add('land')},1150+col*110)}
 function upd(){tk=false;if(document.documentElement.classList.contains('pvl'))return;var vh=innerHeight,W=gr.clientWidth,base=gr.getBoundingClientRect().top;
- ts.forEach(function(t,i){var col=i%2,top=base+t.offsetTop,p=(vh*1.12-top)/(vh*.4)-col*.08-(i>>1)%2*.03;p=p<0?0:p>1?1:p;
-  if(p>=1){if(st[i]!==1){st[i]=1;t.style.transform='';t.classList.remove('fly');t.classList.add('land')}return}
-  if(top>vh*1.6&&st[i]===0)return;
-  var e=1-Math.pow(1-p,3),k=1-e,sg=col?1:-1;st[i]=0;t.classList.add('fly');t.classList.remove('land','hi');
-  t.style.transform='translate3d('+(sg*(W*.62+i*8)*k).toFixed(1)+'px,'+((150+(i%3)*70)*k).toFixed(1)+'px,'+(-340*k).toFixed(1)+'px) rotateY('+(-sg*46*k).toFixed(1)+'deg) rotateX('+(14*k).toFixed(1)+'deg) rotate('+(sg*(11+(i%3)*5)*k).toFixed(1)+'deg) scale('+(.7+.3*e).toFixed(3)+')'})}
+ ts.forEach(function(t,i){var top=base+t.offsetTop;
+  if(st[i]!==1){if(st[i]===-1){st[i]=0;park(t,i,W)}if(top<vh*.84){st[i]=1;fly(t,i)}}
+  else if(top>vh*1.12){st[i]=0;clearTimeout(t._ft);t.style.transitionDelay='';park(t,i,W)}})}
 function on(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);upd();
 })();
