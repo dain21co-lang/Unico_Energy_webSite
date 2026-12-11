@@ -328,6 +328,13 @@ html.pvo body>*:not(#pv){visibility:hidden}html.pvo *{animation-play-state:pause
 .dcc span{position:absolute;left:14px;right:14px;bottom:44px;z-index:2;text-align:left}
 .dcc small{display:block;font-size:8.5px;letter-spacing:.2em;color:var(--br)}.dcc i{display:block;font-style:italic;font-size:21px;line-height:1.1;color:#fff;margin-top:6px}.dcc em{display:block;font-style:normal;font-size:12.5px;color:var(--iv);margin-top:5px}
 .dcc b{position:absolute;left:14px;bottom:14px;z-index:2;font-size:10.5px;font-weight:500;letter-spacing:.1em;color:#1c1c1e;background:var(--iv);border-radius:30px;padding:6px 12px}
+/* 프로젝트 도입 — 흩어진 사진이 스크롤에 따라 날아와 2열 격자에 내려앉는다 (이전 화면은 /uto/v4.html 보존) */
+.pj{overflow-x:clip}.gr{overflow:visible}
+.gr a.wp{clip-path:none!important}
+.gr a.fly{transition:none!important;pointer-events:none;box-shadow:0 26px 50px rgba(0,0,0,.5)}
+.gr a.fly.tp:before,.gr a.fly span{visibility:hidden}
+.gr a.land span{animation:grlab .7s var(--o)}
+@keyframes grlab{from{clip-path:inset(0 0 100% 0);transform:translateY(10px)}to{clip-path:inset(-20%);transform:none}}
 </style></head><body class="lock">
 <div id="intro"><div class="iw"><svg class="lg " viewBox="0 0 120 44" aria-label="UTO"><g fill="none" stroke="currentColor" stroke-width="2.3"><path class="lu" d="M6 6V24a12 12 0 0 0 24 0V6"/><path class="lt1" d="M42 7H74"/><path class="lt2" d="M58 7V37"/><circle class="lo" cx="98" cy="21" r="15" transform="rotate(-90 98 21)"/></g><circle class="ld" r="3.1" fill="#d8bd84"><animateMotion id="ma" dur="2.3s" begin="0.25s" fill="freeze" calcMode="linear" path="M6 6V24a12 12 0 0 0 24 0V6M42 7H74M98 6"/><animateMotion dur="9s" begin="ma.end" repeatCount="indefinite" path="M98 6a15 15 0 1 1 -.01 0"/></circle></svg></div><div class="il"><span>Loading</span><b id="lc">0%</b></div><h1 class="it en"><span>Places</span><span>that</span><span>Last,</span><span>Lived&nbsp;in.</span></h1></div>
 <div id="stage"><div class="th"><video muted loop playsinline autoplay poster="/uto/p-hero.webp" src="/uto/hero-loop.mp4"></video><img src="/uto/p-oia.webp" alt=""><img src="/uto/p-js.webp" alt=""><img src="/uto/p-sc.webp" alt=""></div></div>
@@ -608,7 +615,7 @@ var vis=false,tk=false,k=-1,tm=null,order=[0,3,1,2,5,4,6,7];
 function par(){tk=false;var vh=innerHeight;ts.forEach(function(t,i){var r=t.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)return;var p=((r.top+r.height/2)-vh/2)/vh;p=Math.max(-1,Math.min(1,p));im[i].style.transform='translate3d(0,'+(p*-20).toFixed(1)+'px,0) scale(1.11)'})}
 function onS(){if(vis&&!tk){tk=true;requestAnimationFrame(par)}}
 function next(){ts.forEach(function(t){t.classList.remove('hi')});if(!vis||document.documentElement.classList.contains('pvl'))return;var vh=innerHeight;
- for(var n=0;n<ts.length;n++){k=(k+1)%order.length;var t=ts[order[k]],r=t.getBoundingClientRect();if(r.top>40&&r.bottom<vh-50){t.classList.add('hi');break}}}
+ for(var n=0;n<ts.length;n++){k=(k+1)%order.length;var t=ts[order[k]],r=t.getBoundingClientRect();if(!t.classList.contains('fly')&&r.top>40&&r.bottom<vh-50){t.classList.add('hi');break}}}
 new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){par();if(!tm){next();tm=setInterval(next,1700)}}else{clearInterval(tm);tm=null;ts.forEach(function(t){t.classList.remove('hi')})}},{threshold:.05}).observe(gr);
 window.addEventListener('scroll',onS,{passive:true});
 })();
@@ -624,5 +631,17 @@ function frame(t){if(!run)return;if(document.documentElement.classList.contains(
  requestAnimationFrame(frame)}
 new IntersectionObserver(function(es){var on=es[0].isIntersecting;if(on){if(!P.length){size();for(var i=0;i<N;i++){var p={};born(p,true);P.push(p)}}if(!run){run=true;requestAnimationFrame(frame)}}else run=false},{threshold:.05}).observe(w);
 window.addEventListener('resize',function(){if(P.length)size()});
+})();
+
+/* 프로젝트 도입: 사진마다 제 차례가 오면 옆·아래·뒤에서 돌며 날아와 제자리에 내려앉는다 */
+(function(){var gr=document.querySelector('.gr'),pj=document.getElementById('projects');if(!gr||!pj)return;var ts=[].slice.call(gr.querySelectorAll('a')),tk=false,st=ts.map(function(){return -1});
+function upd(){tk=false;if(document.documentElement.classList.contains('pvl'))return;var vh=innerHeight,W=gr.clientWidth,base=gr.getBoundingClientRect().top;
+ ts.forEach(function(t,i){var col=i%2,top=base+t.offsetTop,p=(vh*1.12-top)/(vh*.62)-col*.1-(i>>1)%2*.03;p=p<0?0:p>1?1:p;
+  if(p>=1){if(st[i]!==1){st[i]=1;t.style.transform='';t.classList.remove('fly');t.classList.add('land')}return}
+  if(top>vh*1.6&&st[i]===0)return;
+  var e=1-Math.pow(1-p,3),k=1-e,sg=col?1:-1;st[i]=0;t.classList.add('fly');t.classList.remove('land','hi');
+  t.style.transform='translate3d('+(sg*(W*.62+i*8)*k).toFixed(1)+'px,'+((150+(i%3)*70)*k).toFixed(1)+'px,'+(-340*k).toFixed(1)+'px) rotateY('+(-sg*46*k).toFixed(1)+'deg) rotateX('+(14*k).toFixed(1)+'deg) rotate('+(sg*(11+(i%3)*5)*k).toFixed(1)+'deg) scale('+(.7+.3*e).toFixed(3)+')'})}
+function on(){if(!tk){tk=true;requestAnimationFrame(upd)}}
+window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);upd();
 })();
 </script></body></html>
