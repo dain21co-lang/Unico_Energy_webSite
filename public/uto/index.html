@@ -636,7 +636,7 @@ window.addEventListener('resize',function(){if(P.length)size()});
 /* 프로젝트 도입: 사진마다 제 차례가 오면 옆·아래·뒤에서 돌며 날아와 제자리에 내려앉는다 */
 (function(){var gr=document.querySelector('.gr'),pj=document.getElementById('projects');if(!gr||!pj)return;var ts=[].slice.call(gr.querySelectorAll('a')),tk=false,st=ts.map(function(){return -1});
 function upd(){tk=false;if(document.documentElement.classList.contains('pvl'))return;var vh=innerHeight,W=gr.clientWidth,base=gr.getBoundingClientRect().top;
- ts.forEach(function(t,i){var col=i%2,top=base+t.offsetTop,p=(vh*1.12-top)/(vh*.62)-col*.1-(i>>1)%2*.03;p=p<0?0:p>1?1:p;
+ ts.forEach(function(t,i){var col=i%2,top=base+t.offsetTop,p=(vh*1.12-top)/(vh*.4)-col*.08-(i>>1)%2*.03;p=p<0?0:p>1?1:p;
   if(p>=1){if(st[i]!==1){st[i]=1;t.style.transform='';t.classList.remove('fly');t.classList.add('land')}return}
   if(top>vh*1.6&&st[i]===0)return;
   var e=1-Math.pow(1-p,3),k=1-e,sg=col?1:-1;st[i]=0;t.classList.add('fly');t.classList.remove('land','hi');
