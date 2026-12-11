@@ -268,6 +268,14 @@ html.pvl{overflow:hidden}
 .nv{position:absolute!important;inset:0;overflow:hidden}.nv video{width:100%;height:100%;object-fit:cover;display:block}
 .nv:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#242426 0%,rgba(28,28,30,.8) 14%,rgba(28,28,30,.74) 80%,#1c1c1e 100%)}
 .nm .ng small,.nm .nt{text-shadow:0 1px 6px rgba(0,0,0,.7)}.nm .nt{color:#a9a59d}
+/* 반딧불 장면 — 상징 모션과 회사 소개 사이 */
+.ff{position:relative;height:92svh;min-height:580px;padding:0;overflow:hidden;background:#141416}
+.ffv{position:absolute;inset:0}.ffv video{width:100%;height:100%;object-fit:cover;display:block}
+.ff:before{content:'';position:absolute;left:0;right:0;top:0;height:22%;z-index:1;background:linear-gradient(180deg,#141416,rgba(20,20,22,0))}
+.ff:after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;z-index:1;background:linear-gradient(180deg,rgba(36,36,38,0),rgba(36,36,38,.82) 62%,var(--bg2))}
+.fft{position:absolute;left:0;right:0;bottom:96px;z-index:2;text-align:center;padding:0 24px}
+.fft .en{font-style:italic;font-size:25px;line-height:1.25;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.fft .ko{font-size:12.5px;letter-spacing:.08em;color:var(--br);margin-top:12px}
 </style></head><body class="lock">
 <div id="intro"><div class="iw"><svg class="lg " viewBox="0 0 120 44" aria-label="UTO"><g fill="none" stroke="currentColor" stroke-width="2.3"><path class="lu" d="M6 6V24a12 12 0 0 0 24 0V6"/><path class="lt1" d="M42 7H74"/><path class="lt2" d="M58 7V37"/><circle class="lo" cx="98" cy="21" r="15" transform="rotate(-90 98 21)"/></g><circle class="ld" r="3.1" fill="#d8bd84"><animateMotion id="ma" dur="2.3s" begin="0.25s" fill="freeze" calcMode="linear" path="M6 6V24a12 12 0 0 0 24 0V6M42 7H74M98 6"/><animateMotion dur="9s" begin="ma.end" repeatCount="indefinite" path="M98 6a15 15 0 1 1 -.01 0"/></circle></svg></div><div class="il"><span>Loading</span><b id="lc">0%</b></div><h1 class="it en"><span>Places</span><span>that</span><span>Last,</span><span>Lived&nbsp;in.</span></h1></div>
 <div id="stage"><div class="th"><video muted loop playsinline autoplay poster="/uto/p-hero.webp" src="/uto/hero-loop.mp4"></video><img src="/uto/p-oia.webp" alt=""><img src="/uto/p-js.webp" alt=""><img src="/uto/p-sc.webp" alt=""></div></div>
@@ -279,6 +287,9 @@ html.pvl{overflow:hidden}
 
 <section class="sym io" id="symbol"><canvas aria-label="빛의 점들이 모여 집, 나무, UTO 로고로 바뀌는 그림"></canvas>
 <div class="syt"><div class="lab"><span>Our symbol</span></div><h2 class="rv">빛이 모여,<br>자리가 됩니다</h2><p class="syl"><b>01</b><span>LIGHT · 흩어진 빛</span></p><p class="syh">화면을 쓸어 보세요</p></div></section>
+
+<section class="ff io"><div class="ffv wp"><video muted loop playsinline preload="none" poster="/uto/p-fire.webp" data-src="/uto/v-fire.mp4"></video></div><b class="ai" style="top:14px">AI 영상 · 예시</b>
+<div class="fft"><p class="en rv">Where light gathers,<br>a place takes root.</p><p class="ko rv" style="--d:.2s">빛이 모이는 곳에, 자리가 뿌리내립니다</p></div></section>
 
 <section class="lt io" id="about"><div class="lab"><span>About us</span><i class="ln"></i></div>
 <h2 class="rv">기획에서 운영까지,<br>한 흐름으로</h2>
