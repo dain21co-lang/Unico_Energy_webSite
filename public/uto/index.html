@@ -313,6 +313,10 @@ html.pvl{overflow:hidden}
 .gr a.tp:before{transition:transform .5s var(--o),background .5s}
 .gr a.hi.tp:before{transform:scale(1.25);background:var(--br);color:#1c1c1e;border-color:var(--br)}
 .gr{overflow:hidden}
+/* 세 가지 일 — 연기 대신 금박 가루: 정지 그림을 천천히 당기고, 모형 위로 금빛 가루가 피어오른다 */
+.vw2 img.kbz{width:100%;height:100%;object-fit:cover;display:block;transform-origin:55% 42%;animation:kbz 16s ease-in-out infinite alternate}
+@keyframes kbz{from{transform:scale(1)}to{transform:scale(1.09)}}
+.vw2 .gd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 </style></head><body class="lock">
 <div id="intro"><div class="iw"><svg class="lg " viewBox="0 0 120 44" aria-label="UTO"><g fill="none" stroke="currentColor" stroke-width="2.3"><path class="lu" d="M6 6V24a12 12 0 0 0 24 0V6"/><path class="lt1" d="M42 7H74"/><path class="lt2" d="M58 7V37"/><circle class="lo" cx="98" cy="21" r="15" transform="rotate(-90 98 21)"/></g><circle class="ld" r="3.1" fill="#d8bd84"><animateMotion id="ma" dur="2.3s" begin="0.25s" fill="freeze" calcMode="linear" path="M6 6V24a12 12 0 0 0 24 0V6M42 7H74M98 6"/><animateMotion dur="9s" begin="ma.end" repeatCount="indefinite" path="M98 6a15 15 0 1 1 -.01 0"/></circle></svg></div><div class="il"><span>Loading</span><b id="lc">0%</b></div><h1 class="it en"><span>Places</span><span>that</span><span>Last,</span><span>Lived&nbsp;in.</span></h1></div>
 <div id="stage"><div class="th"><video muted loop playsinline autoplay poster="/uto/p-hero.webp" src="/uto/hero-loop.mp4"></video><img src="/uto/p-oia.webp" alt=""><img src="/uto/p-js.webp" alt=""><img src="/uto/p-sc.webp" alt=""></div></div>
@@ -335,7 +339,7 @@ html.pvl{overflow:hidden}
 <p class="bd rv" style="--d:.15s">주식회사 유토컴퍼니는 2024년 서울 서초에서 출발한 부동산 개발·자문 회사입니다. 자산을 고르는 눈, 사업 구조를 짜는 손, 문을 연 뒤의 운영까지를 한 팀의 일로 봅니다.</p>
 <div class="fc"><div class="rv" style="--d:.3s"><small>EST.</small><b>2024</b></div><div class="rv" style="--d:.4s"><small>HQ</small><b><span>서울 서초</span></b></div><div class="rv" style="--d:.5s"><small>CAPITAL</small><b>9<span>억 원</span></b></div></div></section>
 
-<section class="io hv" id="work"><div class="bgm"><i class="bl b1"></i><i class="bl b2"></i><svg class="fl" viewBox="0 0 390 260" preserveAspectRatio="none"><path id="f1" d="M-20 210 C 90 70, 240 280, 410 50"/><circle r="3" fill="#c9a36b"><animateMotion dur="8s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle><circle r="2.5" fill="#f2eadf"><animateMotion dur="8s" begin="3s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle></svg></div><div class="vw2 wp"><video muted loop playsinline preload="none" poster="/uto/p-work.webp" data-src="/uto/v-work.mp4"></video><b class="ai" style="top:14px">AI 영상 · 예시</b></div>
+<section class="io hv" id="work"><div class="bgm"><i class="bl b1"></i><i class="bl b2"></i><svg class="fl" viewBox="0 0 390 260" preserveAspectRatio="none"><path id="f1" d="M-20 210 C 90 70, 240 280, 410 50"/><circle r="3" fill="#c9a36b"><animateMotion dur="8s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle><circle r="2.5" fill="#f2eadf"><animateMotion dur="8s" begin="3s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle></svg></div><div class="vw2 wp gdw"><img class="kbz" src="/uto/i-work.webp" alt="" loading="lazy"><canvas class="gd"></canvas><b class="ai" style="top:14px">AI 이미지 · 예시</b></div>
 <div class="lab" style="position:relative"><span>What we do</span><i class="ln"></i></div>
 <h2 class="rv" style="position:relative">세 가지 일을,<br>하나의 기준으로</h2>
 <ul class="wd"><li class="rv" style="--d:.1s"><i>01</i><b>개발 기획</b><span>리모델링과 신축의 방향을 잡고, 그 자리에 맞는 쓰임과 상품 구성을 설계합니다.</span></li>
@@ -590,5 +594,18 @@ function next(){ts.forEach(function(t){t.classList.remove('hi')});if(!vis||docum
  for(var n=0;n<ts.length;n++){k=(k+1)%order.length;var t=ts[order[k]],r=t.getBoundingClientRect();if(r.top>40&&r.bottom<vh-50){t.classList.add('hi');break}}}
 new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){par();if(!tm){next();tm=setInterval(next,1700)}}else{clearInterval(tm);tm=null;ts.forEach(function(t){t.classList.remove('hi')})}},{threshold:.05}).observe(gr);
 window.addEventListener('scroll',onS,{passive:true});
+})();
+
+/* 금박 가루 */
+(function(){var w=document.querySelector('.gdw');if(!w)return;var cv=w.querySelector('.gd'),c=cv.getContext('2d'),P=[],W=0,H=0,D=1,run=false,N=150;
+function size(){var r=cv.getBoundingClientRect();D=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*D);cv.height=Math.round(H*D);c.setTransform(D,0,0,D,0,0)}
+function born(p,first){var a=Math.random()*6.283,r=Math.sqrt(Math.random());p.x=W*.55+Math.cos(a)*r*W*.2;p.y=H*.44+Math.sin(a)*r*H*.14;p.vx=(Math.random()-.5)*.25;p.vy=-(.18+Math.random()*.5);p.s=.7+Math.random()*1.9;p.l=0;p.m=160+Math.random()*220;p.p=Math.random()*6.28;p.g=Math.random();if(first)p.l=Math.random()*p.m}
+function frame(t){if(!run)return;c.clearRect(0,0,W,H);for(var i=0;i<N;i++){var p=P[i];p.l++;if(p.l>p.m)born(p);p.vx+=Math.sin(t*.0012+p.p)*.006;p.x+=p.vx;p.y+=p.vy;
+  var k=p.l/p.m,e=Math.sin(Math.PI*k),tw=.55+.45*Math.sin(t*.006+p.p*3),s=p.s*(.5+e*.8);
+  c.fillStyle=p.g<.6?'rgba(232,200,128,'+(e*tw).toFixed(2)+')':p.g<.88?'rgba(255,236,190,'+(e*tw).toFixed(2)+')':'rgba(255,255,255,'+(e*tw*.9).toFixed(2)+')';
+  c.beginPath();c.arc(p.x,p.y,s,0,6.283);c.fill();if(p.s>2){c.fillStyle='rgba(232,200,128,'+(e*tw*.16).toFixed(2)+')';c.beginPath();c.arc(p.x,p.y,s*3.2,0,6.283);c.fill()}}
+ requestAnimationFrame(frame)}
+new IntersectionObserver(function(es){var on=es[0].isIntersecting;if(on){if(!P.length){size();for(var i=0;i<N;i++){var p={};born(p,true);P.push(p)}}if(!run){run=true;requestAnimationFrame(frame)}}else run=false},{threshold:.05}).observe(w);
+window.addEventListener('resize',function(){if(P.length)size()});
 })();
 </script></body></html>
