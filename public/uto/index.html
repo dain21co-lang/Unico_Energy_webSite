@@ -164,11 +164,24 @@ footer{text-align:center}footer dl div{text-align:left}
 .bb.show{transform:translate(-50%,0)}
 .bb a{display:block;text-align:center;font-size:12.5px;padding:12px 0;border-radius:40px;background:#2b2b2e;color:var(--iv)}.bb a.pr{background:#f3f0ea;color:#1c1c1e;font-weight:500}
 [id]{scroll-margin-top:56px}
+
+/* 로고 — 한 줄로 그려지는 U·T·O, 금빛 점이 글자를 따라 달린 뒤 O의 궤도를 돈다 (투명도 없이 선 길이·이동만) */
+.lg{display:block;width:104px;height:auto;overflow:visible;color:#fff}
+.lg .lu{stroke-dasharray:73.7;stroke-dashoffset:73.7;animation:lgd 1.1s .25s var(--e) forwards}
+.lg .lt1{stroke-dasharray:32;stroke-dashoffset:32;animation:lgd .6s 1.3s var(--e) forwards}
+.lg .lt2{stroke-dasharray:30;stroke-dashoffset:30;animation:lgd .6s 1.6s var(--e) forwards}
+.lg .lo{stroke-dasharray:94.3;stroke-dashoffset:94.3;animation:lgd 1.2s 2.1s var(--e) forwards}
+@keyframes lgd{to{stroke-dashoffset:0}}
+.lg.sm{width:56px}.lg.sm g{stroke-width:2.8}
+#intro .iw{top:calc(44svh - 26px);letter-spacing:0}
+.top .wm{padding-left:0;display:block}
+footer .wm{letter-spacing:0}footer .wm .lg{width:132px;margin:0 auto;color:var(--iv)}
+footer .wm small{display:block;margin-top:12px;font-size:10px;letter-spacing:.5em;padding-left:.5em;color:var(--mu)}
 </style></head><body class="lock">
-<div id="intro"><div class="iw en">UTO COMPANY</div><div class="il"><span>Loading</span><b id="lc">0%</b></div><h1 class="it en"><span>Places</span><span>that</span><span>Last,</span><span>Lived&nbsp;in.</span></h1></div>
+<div id="intro"><div class="iw"><svg class="lg " viewBox="0 0 120 44" aria-label="UTO"><g fill="none" stroke="currentColor" stroke-width="2.3"><path class="lu" d="M6 6V24a12 12 0 0 0 24 0V6"/><path class="lt1" d="M42 7H74"/><path class="lt2" d="M58 7V37"/><circle class="lo" cx="98" cy="21" r="15" transform="rotate(-90 98 21)"/></g><circle class="ld" r="3.1" fill="#d8bd84"><animateMotion id="ma" dur="2.3s" begin="0.25s" fill="freeze" calcMode="linear" path="M6 6V24a12 12 0 0 0 24 0V6M42 7H74M98 6"/><animateMotion dur="9s" begin="ma.end" repeatCount="indefinite" path="M98 6a15 15 0 1 1 -.01 0"/></circle></svg></div><div class="il"><span>Loading</span><b id="lc">0%</b></div><h1 class="it en"><span>Places</span><span>that</span><span>Last,</span><span>Lived&nbsp;in.</span></h1></div>
 <div id="stage"><div class="th"><video muted loop playsinline autoplay poster="/uto/p-hero.webp" src="/uto/hero-loop.mp4"></video><img src="/uto/p-oia.webp" alt=""><img src="/uto/p-js.webp" alt=""><img src="/uto/p-sc.webp" alt=""></div></div>
 <div class="pg"><i></i></div>
-<div class="top"><a class="mn" href="#projects">PROJECTS</a><a class="wm en" href="#top">UTO</a><span class="tm" id="tm">SEOUL</span></div>
+<div class="top"><a class="mn" href="#projects">PROJECTS</a><a class="wm" href="#top"><svg class="lg sm" viewBox="0 0 120 44" aria-label="UTO"><g fill="none" stroke="currentColor" stroke-width="2.3"><path class="lu" d="M6 6V24a12 12 0 0 0 24 0V6"/><path class="lt1" d="M42 7H74"/><path class="lt2" d="M58 7V37"/><circle class="lo" cx="98" cy="21" r="15" transform="rotate(-90 98 21)"/></g><circle class="ld" r="3.1" fill="#d8bd84"><animateMotion id="mb" dur="2.3s" begin="0.25s" fill="freeze" calcMode="linear" path="M6 6V24a12 12 0 0 0 24 0V6M42 7H74M98 6"/><animateMotion dur="9s" begin="mb.end" repeatCount="indefinite" path="M98 6a15 15 0 1 1 -.01 0"/></circle></svg></a><span class="tm" id="tm">SEOUL</span></div>
 
 <header class="hero io" id="top"><video muted loop playsinline autoplay poster="/uto/p-hero.webp" src="/uto/hero-loop.mp4"></video><div class="sh"></div><b class="ai">AI 영상 · 예시</b>
 <div class="in"><p class="ey rv" style="--d:.5s">REAL ESTATE DEVELOPMENT · ADVISORY</p><h1 class="rv" style="--d:.7s">오래 머무는 자리를<br>만듭니다</h1><p class="ld rv" style="--d:1s">유토컴퍼니는 도시의 오래된 건물과 비어 있는 자리를 다시 읽고, 사람이 머무는 공간으로 바꾸는 일을 기획합니다.</p><div class="cue rv" style="--d:1.3s"><i></i>SCROLL</div></div></header>
@@ -229,7 +242,7 @@ footer{text-align:center}footer dl div{text-align:left}
 
 <section class="qt io"><blockquote class="rv">좋은 자리는<br>숫자보다 먼저,<br>머무는 사람의 하루에서<br>시작됩니다.</blockquote><span class="en rv" style="--d:.2s">Every place begins with a day<br>someone will spend there.</span></section>
 
-<footer class="io" id="contact"><div class="wm en">UTO</div>
+<footer class="io" id="contact"><div class="wm"><svg class="lg " viewBox="0 0 120 44" aria-label="UTO"><g fill="none" stroke="currentColor" stroke-width="2.3"><path class="lu" d="M6 6V24a12 12 0 0 0 24 0V6"/><path class="lt1" d="M42 7H74"/><path class="lt2" d="M58 7V37"/><circle class="lo" cx="98" cy="21" r="15" transform="rotate(-90 98 21)"/></g><circle class="ld" r="3.1" fill="#d8bd84"><animateMotion id="mc" dur="2.3s" begin="0.25s" fill="freeze" calcMode="linear" path="M6 6V24a12 12 0 0 0 24 0V6M42 7H74M98 6"/><animateMotion dur="9s" begin="mc.end" repeatCount="indefinite" path="M98 6a15 15 0 1 1 -.01 0"/></circle></svg><small>COMPANY</small></div>
 <dl><div><dt>상호</dt><dd>주식회사 유토컴퍼니 (UtoCompany Co., Ltd.)</dd></div><div><dt>설립</dt><dd>2024년 4월</dd></div><div><dt>본사</dt><dd>서울특별시 서초구 법원로3길 19, 2층</dd></div><div><dt>사업자등록</dt><dd>443-86-03023</dd></div><div><dt>사업 분야</dt><dd>부동산 개발·임대·관리, 경영·금융 컨설팅</dd></div></dl>
 <p>본 사이트는 사업 소개를 위한 임시 자료입니다. 소개된 프로젝트는 각 자산 보유사와 협의하여 기획·검토하는 단계이며, 규모와 일정은 바뀔 수 있습니다. 영상은 AI로 만든 예시로 실제와 다를 수 있습니다. 본 자료는 투자 권유를 목적으로 하지 않습니다.</p>
 <a class="totop" href="#top">BACK TO TOP ↑</a></footer>
@@ -248,7 +261,7 @@ function finish(){if(done)return;done=true;T.forEach(clearTimeout);try{hv.curren
  intro.style.display='none';stage.style.display='none';document.body.classList.remove('lock');hero.classList.add('on');topb.classList.add('show');document.querySelector('.bb').classList.add('show')}
 /* 1) 단어가 올라오고 2) 로딩 숫자와 함께 벌어지고 3) 흩어지며 사진이 열렸다 닫히고 4) 다시 모인 줄 사이에서 영상이 자라 화면을 채운다 */
 ws.forEach(function(w,i){at(120+i*130,function(){w.classList.add('in')})});
-at(900,function(){il.classList.add('on');iw.style.transform='translate('+(W()/2-20-iw.offsetWidth/2)+'px,'+(-H()*.44+18)+'px)';flip(function(){it.classList.add('wide')});
+at(900,function(){il.classList.add('on');iw.style.transform='translate('+(W()/2-20-iw.offsetWidth/2)+'px,'+(-H()*.44+36)+'px)';flip(function(){it.classList.add('wide')});
  var t0=null;function lf(t){if(done)return;if(!t0)t0=t;var k=Math.min(1,(t-t0)/2500),e=1-Math.pow(1-k,2);lc.textContent=Math.round(e*100)+'%';il.style.transform='translateY('+(-e*H()*.46)+'px)';if(k<1)requestAnimationFrame(lf)}requestAnimationFrame(lf)});
 at(1750,function(){flip(function(){off=[[0,-H()*.07],[0,0],[W()*.06,H()*.17],[0,-H()*.2]]});th.style.transform='translate('+(W()*.1)+'px,'+(-H()*.02)+'px) scale(.26,.006)';imgs[0].classList.add('v')});
 at(2100,function(){th.style.transform='translate('+(W()*.1)+'px,'+(-H()*.02)+'px) scale(.26,.2)'});
