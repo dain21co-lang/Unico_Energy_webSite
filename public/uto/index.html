@@ -296,6 +296,23 @@ html.pvl{overflow:hidden}
 .f1{left:9%;animation-duration:8s}.f2{left:24%;animation-delay:2.2s;animation-duration:6.4s}.f3{left:71%;animation-delay:1.1s}.f4{left:88%;animation-delay:3.6s;animation-duration:9s}.f5{left:52%;animation-delay:4.8s;animation-duration:7.6s}
 @keyframes kfly{0%{transform:translate(0,0) scale(.4)}20%{transform:translate(8px,-36px) scale(1)}60%{transform:translate(-10px,-110px) scale(1)}100%{transform:translate(6px,-190px) scale(0)}}
 #about{padding-top:54px}
+/* 사진 격자를 살아 있게 — 스크롤 시차, 차례로 떠오르는 강조, 빛 스침, 물결 고리 */
+.grh{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 18px;padding:0 16px;font-size:11.5px;letter-spacing:.04em;color:var(--br)}
+.grh i{position:relative;width:9px;height:9px;border-radius:50%;background:var(--br)}
+.grh i:after{content:'';position:absolute;inset:-1px;border-radius:50%;border:1.5px solid var(--br);animation:grping 1.8s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes grping{0%{transform:scale(1);border-width:1.5px}100%{transform:scale(2.3);border-width:0}}
+.gr.on img{transition:transform .35s linear}
+.gr a{will-change:transform}
+.gr a.hi{transform:translateZ(34px);z-index:2;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.gr a .sw{position:absolute;top:-10%;bottom:-10%;left:0;width:38%;z-index:2;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.2),rgba(255,255,255,0));transform:translateX(-140%) skewX(-14deg)}
+.gr a.hi .sw{animation:grsw 1.25s var(--e) .15s}
+@keyframes grsw{to{transform:translateX(330%) skewX(-14deg)}}
+.gr a .rp{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;z-index:2;pointer-events:none;border:0 solid var(--br)}
+.gr a.hi .rp{animation:grrp 1.3s cubic-bezier(.2,.6,.3,1) 2}
+@keyframes grrp{0%{transform:scale(1);border-width:2px}100%{transform:scale(4.2);border-width:0}}
+.gr a.tp:before{transition:transform .5s var(--o),background .5s}
+.gr a.hi.tp:before{transform:scale(1.25);background:var(--br);color:#1c1c1e;border-color:var(--br)}
+.gr{overflow:hidden}
 </style></head><body class="lock">
 <div id="intro"><div class="iw"><svg class="lg " viewBox="0 0 120 44" aria-label="UTO"><g fill="none" stroke="currentColor" stroke-width="2.3"><path class="lu" d="M6 6V24a12 12 0 0 0 24 0V6"/><path class="lt1" d="M42 7H74"/><path class="lt2" d="M58 7V37"/><circle class="lo" cx="98" cy="21" r="15" transform="rotate(-90 98 21)"/></g><circle class="ld" r="3.1" fill="#d8bd84"><animateMotion id="ma" dur="2.3s" begin="0.25s" fill="freeze" calcMode="linear" path="M6 6V24a12 12 0 0 0 24 0V6M42 7H74M98 6"/><animateMotion dur="9s" begin="ma.end" repeatCount="indefinite" path="M98 6a15 15 0 1 1 -.01 0"/></circle></svg></div><div class="il"><span>Loading</span><b id="lc">0%</b></div><h1 class="it en"><span>Places</span><span>that</span><span>Last,</span><span>Lived&nbsp;in.</span></h1></div>
 <div id="stage"><div class="th"><video muted loop playsinline autoplay poster="/uto/p-hero.webp" src="/uto/hero-loop.mp4"></video><img src="/uto/p-oia.webp" alt=""><img src="/uto/p-js.webp" alt=""><img src="/uto/p-sc.webp" alt=""></div></div>
@@ -330,6 +347,7 @@ html.pvl{overflow:hidden}
 
 <section class="pj" id="projects"><div class="io"><div class="vw2 wp pjv"><video muted loop playsinline preload="none" poster="/uto/p-city.webp" data-src="/uto/v-city.mp4"></video><b class="ai" style="top:14px">AI 영상 · 예시</b></div></div><div class="hd io"><div class="lab"><span>Selected projects</span><i class="ln"></i></div><h2 class="rv">여덟 개의 자리</h2><p class="bd rv" style="--d:.15s">서울에서 부산까지, 지금 기획하고 검토하는 프로젝트입니다.</p></div>
 
+<p class="grh io"><i></i><span class="rv">사진을 눌러 보세요 · 그 자리가 화면 가득 펼쳐집니다</span></p>
 <div class="gr io"><a class="wp" style="--d:0.00s" href="#p1"><img src="/uto/f-thek.webp" alt="" loading="lazy"><span><i class="en">The K Hostel</i><small>PAJU · 금촌</small></span></a><a class="wp" style="--d:0.07s" href="#p2"><img src="/uto/p-theho.webp" alt="" loading="lazy"><span><i class="en">The Ho</i><small>DONGTAN · CHEONGJU</small></span></a><a class="wp" style="--d:0.14s" href="#p3"><img src="/uto/f-oia.webp" alt="" loading="lazy"><span><i class="en">OIA Hotel</i><small>BUSAN · 명지</small></span></a><a class="wp" style="--d:0.21s" href="#p4"><img src="/uto/f-hf.webp" alt="" loading="lazy"><span><i class="en">Heritage Forêt</i><small>SEOUL · 서대문</small></span></a><a class="wp" style="--d:0.28s" href="#p5"><img src="/uto/f-sc.webp" alt="" loading="lazy"><span><i class="en">Orbit Care</i><small>SEOUL · 신촌</small></span></a><a class="wp" style="--d:0.35s" href="#p6"><img src="/uto/f-js.webp" alt="" loading="lazy"><span><i class="en">Jeongseon Hotel</i><small>GANGWON · 정선</small></span></a><a class="wp" style="--d:0.42s" href="#p7"><img src="/uto/f-daon.webp" alt="" loading="lazy"><span><i class="en">Daonvill</i><small>HWASEONG · 남양</small></span></a><a class="wp" style="--d:0.49s" href="#p8"><img src="/uto/p-oksu.webp" alt="" loading="lazy"><span><i class="en">Oksu Complex</i><small>WANJU · 봉동</small></span></a></div>
 <article class="card io" id="p1"><div class="vw wp"><span class="no"><b>01</b> / 08</span><b class="ai" style="top:16px">AI 영상 · 예시</b><video muted loop playsinline preload="none" poster="/uto/p-thek.webp" data-src="/thek/video/hero.mp4"></video></div>
 <div class="tx"><p class="lo rv">PAJU · 파주 금촌</p><h3 class="rv" style="--d:.1s">The K Smart Hostel<small>더케이 스마트호스텔 (가칭)</small></h3><p class="rv" style="--d:.2s">AI·IoT 무인 운영으로 여는, 장기 체류에 맞춘 프리미엄 스마트호스텔.</p><div class="kv rv" style="--d:.3s"><span>1단계 40실 (안)</span><span>무인 체크인</span><span>오픈 준비 중</span></div><a class="more" href="/thek">VIEW PROJECT</a></div></article>
@@ -483,7 +501,7 @@ function load(i){loaded=false;var my=++tok;pv.classList.add('ld');fr.onload=func
 function open(i){if(busy||cur>=0)return;if(!gl){location.href=PJ[i][2];return}busy=true;cur=i;settled=false;
  var a=PJ[i][3],b=null;tex(a,go2);
  function go2(){size();label(i);S.al=0;S.m0=null;S.m1=null;S.a=a;S.b=b;S.mx=b?1:0;S.r0=tileRect(i);S.r1=[0,0,W,H];S.e=0;S.c=1.35;S.tilt=0;S.lift=0;S.rev=0;cv.style.visibility='visible';pf.classList.remove('show');pf.style.transform='';
-  pv.classList.add('open');document.documentElement.classList.add('pvl');draw();tiles[i].classList.add('sel');push(i);bb.classList.remove('show');topb.classList.remove('show');
+  pv.classList.add('open');document.documentElement.classList.add('pvl');draw();tiles.forEach(function(t){t.classList.remove('hi')});tiles[i].classList.add('sel');push(i);bb.classList.remove('show');topb.classList.remove('show');
   load(i);try{history.pushState({pv:1},'')}catch(e){}
   anim(1250,function(k){var e=1-Math.pow(1-k,3.4);S.e=e;S.tilt=-.2*Math.sin(Math.PI*e);S.lift=90*Math.sin(Math.PI*Math.min(1,k/.45))*(1-e)},
    function(){S.e=1;S.lift=0;S.tilt=0;draw();settled=true;pv.classList.add('nav');reveal();if(!loaded)busy=false})}}
@@ -562,4 +580,15 @@ window.addEventListener('resize',function(){if(P.length){size();set(ph,performan
 /* 한글 워드마크: 왼쪽에서 오른쪽으로 그려졌다가, 같은 방향으로 지워지기를 되풀이한다 */
 (function(){var k=document.querySelector('.kw');if(!k)return;var ls=k.querySelectorAll('.kl');[].forEach.call(ls,function(p){var L=p.getTotalLength?p.getTotalLength():100;p.style.setProperty('--D',L);p.style.setProperty('--G',L+8);p.style.setProperty('--L',L+3);p.style.setProperty('--N',-(L+3))});
 new IntersectionObserver(function(es){k.classList.toggle('run',es[0].isIntersecting)},{threshold:.2}).observe(k)})();
+
+/* 사진 격자: 스크롤하면 사진이 따로 흘러 움직이고, 한 장씩 차례로 떠오른다 */
+(function(){var gr=document.querySelector('.gr');if(!gr)return;var ts=[].slice.call(gr.querySelectorAll('a')),im=ts.map(function(t){['sw','rp'].forEach(function(c){var e=document.createElement('i');e.className=c;t.appendChild(e)});return t.querySelector('img')});
+var vis=false,tk=false,k=-1,tm=null,order=[0,3,1,2,5,4,6,7];
+function par(){tk=false;var vh=innerHeight;ts.forEach(function(t,i){var r=t.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)return;var p=((r.top+r.height/2)-vh/2)/vh;p=Math.max(-1,Math.min(1,p));im[i].style.transform='translate3d(0,'+(p*-20).toFixed(1)+'px,0) scale(1.11)'})}
+function onS(){if(vis&&!tk){tk=true;requestAnimationFrame(par)}}
+function next(){ts.forEach(function(t){t.classList.remove('hi')});if(!vis||document.documentElement.classList.contains('pvl'))return;var vh=innerHeight;
+ for(var n=0;n<ts.length;n++){k=(k+1)%order.length;var t=ts[order[k]],r=t.getBoundingClientRect();if(r.top>40&&r.bottom<vh-50){t.classList.add('hi');break}}}
+new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){par();if(!tm){next();tm=setInterval(next,1700)}}else{clearInterval(tm);tm=null;ts.forEach(function(t){t.classList.remove('hi')})}},{threshold:.05}).observe(gr);
+window.addEventListener('scroll',onS,{passive:true});
+})();
 </script></body></html>
