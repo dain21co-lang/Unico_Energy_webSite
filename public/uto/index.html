@@ -306,7 +306,7 @@ html.pvl{overflow:hidden}
 <div class="in"><p class="ey rv" style="--d:.5s">REAL ESTATE DEVELOPMENT · ADVISORY</p><h1 aria-label="오래 머무는 자리를 만듭니다"><span class="l"><span class="ch" style="--i:0">오</span><span class="ch" style="--i:1">래</span> <span class="ch" style="--i:2">머</span><span class="ch" style="--i:3">무</span><span class="ch" style="--i:4">는</span> <span class="ch" style="--i:5">자</span><span class="ch" style="--i:6">리</span><span class="ch" style="--i:7">를</span></span><span class="l"><span class="ch" style="--i:8">만</span><span class="ch" style="--i:9">듭</span><span class="ch" style="--i:10">니</span><span class="ch" style="--i:11">다</span></span></h1><i class="hl"><b></b></i><p class="ld"><span class="wd2" style="--i:0">유토컴퍼니는</span> <span class="wd2" style="--i:1">도시의</span> <span class="wd2" style="--i:2">오래된</span> <span class="wd2" style="--i:3">건물과</span> <span class="wd2" style="--i:4">비어</span> <span class="wd2" style="--i:5">있는</span> <span class="wd2" style="--i:6">자리를</span> <span class="wd2" style="--i:7">다시</span> <span class="wd2" style="--i:8">읽고,</span> <span class="wd2" style="--i:9">사람이</span> <span class="wd2" style="--i:10">머무는</span> <span class="wd2" style="--i:11">공간으로</span> <span class="wd2" style="--i:12">바꾸는</span> <span class="wd2" style="--i:13">일을</span> <span class="wd2" style="--i:14">기획합니다.</span></p><div class="cue rv" style="--d:1.3s"><i></i>SCROLL</div></div></header>
 
 <section class="sym io" id="symbol"><canvas aria-label="빛의 점들이 모여 집, 나무, UTO 로고로 바뀌는 그림"></canvas>
-<div class="syt"><div class="lab"><span>Our symbol</span></div><h2 class="rv">빛이 모여,<br>자리가 됩니다</h2><p class="syl"><b>01</b><span>LIGHT · 흩어진 빛</span></p><p class="syh">화면을 쓸어 보세요</p></div></section>
+<div class="syt"><div class="lab"><span>Our symbol</span></div><h2 class="rv">빛이 모여,<br>자리가 됩니다</h2><p class="syl"><b>01</b><span>LIGHT · 흩어진 빛</span></p><p class="syh">누르면 다음 모양 · 쓸면 빛이 흩어집니다</p></div></section>
 
 <section class="ff io"><div class="ffv wp"><video muted loop playsinline preload="none" poster="/uto/p-fire.webp" data-src="/uto/v-fire.mp4"></video></div><b class="ai" style="top:14px">AI 영상 · 예시</b>
 <div class="fft"><p class="en rv">Where light gathers,<br>a place takes root.</p><p class="ko rv" style="--d:.2s">빛이 모이는 곳에, 자리가 뿌리내립니다</p></div></section>
@@ -519,7 +519,7 @@ window.__pv={open:open,go:go,close:close,gl:!!gl};
 (function(){
 var sec=document.getElementById('symbol');if(!sec)return;var cv=sec.querySelector('canvas'),cx=cv.getContext('2d'),lab=sec.querySelector('.syl'),lb=lab.querySelector('b'),ls=lab.querySelector('span');
 var N=1500,P=[],W=0,H=0,D=1,run=false,t0=0,ph=-1,phT=0,ang=0,ptr=null;
-var NAMES=[['01','LIGHT · 흩어진 빛',1700],['02','HOME · 머무는 집',4300],['03','TIME · 오래 자라는 나무',4300],['04','UTO · 오래 머무는 자리',5200]];
+var NAMES=[['01','LIGHT · 흩어진 빛',800],['02','HOME · 머무는 집',2300],['03','TIME · 오래 자라는 나무',2300],['04','UTO · 오래 머무는 자리',3400]];
 function sample(draw){var c=document.createElement('canvas');c.width=240;c.height=300;var g=c.getContext('2d');g.strokeStyle='#fff';g.fillStyle='#fff';g.lineCap='round';g.lineJoin='round';draw(g);
  var d=g.getImageData(0,0,240,300).data,pts=[];for(var y=0;y<300;y+=2)for(var x=0;x<240;x+=2){if(d[(y*240+x)*4+3]>110)pts.push([x,y])}
  for(var i=pts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),q=pts[i];pts[i]=pts[j];pts[j]=q}return pts}
@@ -538,19 +538,22 @@ function init(){size();for(var i=0;i<N;i++){P.push({x:Math.random()*W,y:Math.ran
 function set(k,now){ph=k;phT=now;var pts=SH[k],sc=Math.min(W*.8/240,H*.5/300),ox=W/2-120*sc,oy=H*.36-150*sc;
  P.forEach(function(p,i){if(pts){var q=pts[i%pts.length];p.nx=ox+q[0]*sc+(Math.random()-.5)*1.6;p.ny=oy+q[1]*sc+(Math.random()-.5)*1.6;p.nz=(Math.random()-.5)*(k===3?16:46)}
   else{p.nx=Math.random()*W;p.ny=Math.random()*H*.72+H*.02;p.nz=(Math.random()-.5)*340}
-  p.dl=now+Math.random()*900;var a=Math.random()*6.28;p.vx+=Math.cos(a)*2.2;p.vy+=Math.sin(a)*2.2});
+  p.dl=now+Math.random()*320;var a=Math.random()*6.28;p.vx+=Math.cos(a)*2.2;p.vy+=Math.sin(a)*2.2});
  lb.textContent=NAMES[k][0];ls.textContent=NAMES[k][1];lab.classList.remove('sw');lab.offsetWidth;lab.classList.add('sw')}
 function frame(now){if(!run)return;if(!t0){t0=now;phT=now}if(now-phT>NAMES[ph][2])set((ph+1)%4,now);
  ang=.42*Math.sin(now*.00045);var ca=Math.cos(ang),sa=Math.sin(ang),mx=W/2,my=H*.36;
  cx.fillStyle='rgba(20,20,22,.34)';cx.fillRect(0,0,W,H);
  for(var i=0;i<N;i++){var p=P[i];if(now>=p.dl){p.tx=p.nx;p.ty=p.ny;p.tz=p.nz}
-  p.vx+=(p.tx-p.x)*.014;p.vy+=(p.ty-p.y)*.014;p.vz+=(p.tz-p.z)*.014;
+  p.vx+=(p.tx-p.x)*.034;p.vy+=(p.ty-p.y)*.034;p.vz+=(p.tz-p.z)*.034;
   if(ptr){var dx=p.x-ptr[0],dy=p.y-ptr[1],d2=dx*dx+dy*dy;if(d2<6400&&d2>1){var f=(1-d2/6400)*2.6,d=Math.sqrt(d2);p.vx+=dx/d*f;p.vy+=dy/d*f;p.vz+=(Math.random()-.5)*f*3}}
-  p.vx*=.87;p.vy*=.87;p.vz*=.87;p.x+=p.vx;p.y+=p.vy;p.z+=p.vz;
+  p.vx*=.8;p.vy*=.8;p.vz*=.8;p.x+=p.vx;p.y+=p.vy;p.z+=p.vz;
   var rx=(p.x-mx)*ca-p.z*sa,rz=(p.x-mx)*sa+p.z*ca,k=640/(640-rz),sx=mx+rx*k,sy=my+(p.y-my)*k,s=p.s*k*(.75+.35*Math.sin(now*.003+p.p));
   cx.fillStyle=p.g?'#d8bd84':'#f3f0ea';cx.fillRect(sx-s/2,sy-s/2,s,s)}
  requestAnimationFrame(frame)}
 function pt(e){var r=cv.getBoundingClientRect();ptr=[e.clientX-r.left,e.clientY-r.top]}
+var dn=null;cv.addEventListener('pointerdown',function(e){dn=[e.clientX,e.clientY,performance.now()]});
+/* 가볍게 누르면 바로 다음 모양으로 넘어간다 */
+cv.addEventListener('pointerup',function(e){if(dn&&P.length&&Math.abs(e.clientX-dn[0])<10&&Math.abs(e.clientY-dn[1])<10&&performance.now()-dn[2]<400){set(ph===3?1:(ph+1)%4,performance.now())}dn=null});
 cv.addEventListener('pointerdown',pt);cv.addEventListener('pointermove',pt);['pointerup','pointerleave','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){ptr=null})});
 new IntersectionObserver(function(es){var on=es[0].isIntersecting;if(on&&!P.length)init();if(on&&!run){run=true;t0=0;requestAnimationFrame(frame)}else if(!on)run=false},{threshold:.15}).observe(sec);
 window.addEventListener('resize',function(){if(P.length){size();set(ph,performance.now())}});
