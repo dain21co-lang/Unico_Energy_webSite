@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>UTO COMPANY · 유토컴퍼니</title><meta property="og:title" content="UTO COMPANY · 유토컴퍼니"><meta property="og:description" content="오래 머무는 자리를 만듭니다 — 부동산 개발 기획 · 자산 운영 · 금융 구조 자문"><meta property="og:image" content="https://www.unicoenergygroup.com/uto/og.jpg?v=1"><meta name="theme-color" content="#1a1411">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 유토컴퍼니 임시 사이트 — 모바일 전용. 투명도 애니메이션 없음(clip-path·transform만) */
+:root{--bg:#1a1411;--bg2:#241c18;--iv:#f2eadf;--iv2:#e7dccd;--tx:#cdbfae;--mu:#94877a;--br:#c9a36b;--ink:#231a15;--ln:rgba(242,234,223,.16);--e:cubic-bezier(.7,0,.2,1);--o:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0f0b09;scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',-apple-system,sans-serif;color:var(--iv);background:var(--bg);max-width:480px;margin:0 auto;overflow-x:hidden;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.en{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:.01em}
+.sf{font-family:'Noto Serif KR',serif}
+a{color:inherit;text-decoration:none}
+/* 등장 */
+.rv{clip-path:inset(0 0 100% 0);transform:translateY(18px);transition:clip-path 1.1s var(--e) var(--d,0s),transform 1.1s var(--o) var(--d,0s)}
+.on .rv{clip-path:inset(-12% -4% -14% -4%);transform:none}
+.ln{display:block;height:1px;background:var(--br);transform:scaleX(0);transform-origin:left;transition:transform 1.3s var(--e) var(--d,0s)}
+.on .ln{transform:scaleX(1)}
+.wp{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--e) var(--d,0s)}
+.on .wp{clip-path:inset(0)}
+/* 로더 */
+#ld{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:26px 24px 34px;max-width:480px;margin:0 auto;transition:transform 1.1s var(--e)}
+#ld.go{transform:translateY(-101%)}
+#ld .wm{font-size:15px;letter-spacing:.42em}
+#ld .ct{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);letter-spacing:.08em}
+#ld h1{font-size:34px;line-height:1.15;font-weight:400;display:flex;gap:.28em;flex-wrap:wrap}
+#ld h1 span{display:inline-block;clip-path:inset(0 0 100% 0);transform:translateY(60%);animation:up 1s var(--o) forwards}
+#ld h1 span:nth-child(2){animation-delay:.15s}#ld h1 span:nth-child(3){animation-delay:.3s}#ld h1 span:nth-child(4){animation-delay:.45s}
+@keyframes up{to{clip-path:inset(-10% -4%);transform:none}}
+#ld .br{height:1px;background:var(--ln);margin-top:10px;overflow:hidden}#ld .br i{display:block;height:100%;background:var(--br);transform:scaleX(0);transform-origin:left}
+/* 상단 */
+.top{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(480px,100%);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;mix-blend-mode:normal}
+.top:before{content:'';position:absolute;inset:0;background:rgba(26,20,17,.94);border-bottom:1px solid var(--ln);transform:translateY(-101%);transition:transform .5s var(--o)}
+.top.sc:before{transform:none}
+.top>*{position:relative}
+.top .wm{font-size:17px;letter-spacing:.38em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.top a.mn{font-size:10.5px;letter-spacing:.16em;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:30px;padding:7px 13px;background:rgba(26,20,17,.45)}
+.pg{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(480px,100%);height:2px;z-index:60}.pg i{display:block;height:100%;background:var(--br);transform-origin:left;transform:scaleX(0)}
+/* 표지 */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,20,17,.5) 0%,rgba(26,20,17,0) 22%,rgba(26,20,17,0) 44%,rgba(26,20,17,.72) 74%,var(--bg) 100%)}
+.hero .in{position:relative;padding:0 24px 44px}
+.ey{font-size:10.5px;letter-spacing:.22em;color:var(--br);font-weight:500}
+.hero h1{font-family:'Noto Serif KR',serif;font-weight:600;font-size:36px;line-height:1.34;letter-spacing:-.04em;margin-top:12px}
+.hero p.ld{font-size:14.5px;line-height:1.8;color:var(--iv2);margin-top:14px}
+.cue{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:10.5px;letter-spacing:.2em;color:var(--tx)}
+.cue i{display:block;width:1px;height:34px;background:var(--ln);position:relative;overflow:hidden}.cue i:after{content:'';position:absolute;left:0;top:0;width:1px;height:14px;background:var(--br);animation:drop 1.8s var(--e) infinite}
+@keyframes drop{0%{transform:translateY(-16px)}100%{transform:translateY(36px)}}
+.ai{position:absolute;right:14px;top:60px;font-size:9px;letter-spacing:.06em;color:#fff;background:rgba(26,20,17,.55);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 9px;z-index:3}
+/* 구획 공통 */
+section{position:relative;padding:76px 24px}
+.lab{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.22em;color:var(--br)}.lab .ln{flex:1}
+h2{font-family:'Noto Serif KR',serif;font-weight:600;font-size:28px;line-height:1.42;letter-spacing:-.04em;margin-top:18px}
+h2 .en{font-size:1.18em;font-style:italic;font-weight:500;letter-spacing:0}
+p.bd{font-size:14.5px;line-height:1.9;color:var(--tx);margin-top:16px}
+/* 밝은 구획 */
+.lt{background:var(--iv);color:var(--ink)}.lt p.bd{color:#5d4f45}.lt .lab{color:#9a7440}.lt .ln{background:#9a7440}
+.fc{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border-top:1px solid rgba(35,26,21,.18)}
+.fc div{padding:16px 6px 0 0}.fc div+div{padding-left:14px;border-left:1px solid rgba(35,26,21,.18)}
+.fc small{display:block;font-size:10px;letter-spacing:.14em;color:#9a7440}
+.fc b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;line-height:1.1;margin-top:6px}
+.fc b span{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:600}
+/* 하는 일 */
+.bgm{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bl{position:absolute;border-radius:46% 54% 60% 40%/50% 42% 58% 50%;animation:drift 24s ease-in-out infinite alternate}
+.b1{width:320px;height:320px;left:-160px;top:8%;background:#2a201b}.b2{width:300px;height:360px;right:-170px;top:46%;background:#33261d;animation-duration:29s;animation-direction:alternate-reverse}
+@keyframes drift{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(20px,-18px) rotate(16deg) scale(1.06)}100%{transform:translate(-12px,22px) rotate(34deg) scale(.97)}}
+.fl{position:absolute;left:0;right:0;bottom:8%;width:100%;height:260px;overflow:visible}
+.fl path{fill:none;stroke:rgba(201,163,107,.34);stroke-width:1;stroke-dasharray:3 7;animation:dash 16s linear infinite}@keyframes dash{to{stroke-dashoffset:-200}}
+.wd{position:relative;margin-top:30px}
+.wd li{list-style:none;display:grid;grid-template-columns:46px 1fr;gap:6px 14px;padding:22px 0;border-top:1px solid var(--ln)}
+.wd li:last-child{border-bottom:1px solid var(--ln)}
+.wd i{font-style:normal;font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--br);line-height:1}
+.wd b{font-family:'Noto Serif KR',serif;font-weight:600;font-size:19px;letter-spacing:-.03em}
+.wd span{grid-column:2;font-size:13.5px;line-height:1.75;color:var(--tx)}
+/* 스케치 */
+.sk{padding:0;background:#efe7db;color:var(--ink)}
+.sk .vw{position:relative;height:66svh;min-height:420px;overflow:hidden}.sk video{width:100%;height:100%;object-fit:cover;display:block}
+.sk .tx{padding:34px 24px 70px}.sk .ai{top:14px;color:#fff}
+.sk p.bd{color:#5d4f45}
+/* 프로젝트 */
+.pj{padding:0 0 10px}
+.pj .hd{padding:76px 24px 26px}
+.card{position:relative;margin-bottom:44px}
+.card .vw{position:relative;height:62svh;min-height:400px;overflow:hidden}
+.card video{width:100%;height:100%;object-fit:cover;display:block}
+.card .vw:after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(26,20,17,0),var(--bg))}
+.card .no{position:absolute;left:20px;top:16px;z-index:3;font-family:'Cormorant Garamond',serif;font-size:15px;color:#fff;letter-spacing:.08em;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.card .no b{font-size:34px;font-weight:500}
+.card .tx{padding:4px 24px 0}
+.card .lo{font-size:10.5px;letter-spacing:.2em;color:var(--br)}
+.card h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:32px;line-height:1.12;margin-top:8px}
+.card h3 small{display:block;font-family:'Noto Serif KR',serif;font-size:15px;font-weight:600;color:var(--iv2);margin-top:8px;letter-spacing:-.02em}
+.card p{font-size:13.5px;line-height:1.8;color:var(--tx);margin-top:10px}
+.kv{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.kv span{font-size:11.5px;color:var(--iv);border:1px solid var(--ln);border-radius:30px;padding:6px 12px;background:rgba(242,234,223,.05)}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:11px;letter-spacing:.2em;color:var(--iv);border-bottom:1px solid var(--br);padding-bottom:6px}
+.more:after{content:'↗';color:var(--br)}
+/* 지도 */
+.mp svg{display:block;width:88%;max-width:340px;margin:30px auto 0;overflow:visible}
+.mp .land{fill:rgba(242,234,223,.05);stroke:rgba(201,163,107,.5);stroke-width:1}
+.mp .rt{fill:none;stroke:rgba(201,163,107,.55);stroke-width:1;stroke-dasharray:2 5}
+.mp text{font:500 10.5px 'Noto Sans KR',sans-serif;fill:var(--iv)}
+.mp .hq text{fill:var(--br);font-weight:700}
+.pin{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .8s cubic-bezier(.2,.9,.3,1.3) var(--d,0s)}
+.on .pin{transform:scale(1)}
+.pls{transform-box:fill-box;transform-origin:center;animation:ring 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes ring{0%{transform:scale(1);stroke-width:1.5}100%{transform:scale(3.2);stroke-width:0}}
+/* 숫자 */
+.nm{background:var(--bg2)}
+.ng{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border-top:1px solid var(--ln)}
+.ng div{padding:22px 0 20px;border-bottom:1px solid var(--ln)}.ng div:nth-child(odd){border-right:1px solid var(--ln);padding-right:14px}.ng div:nth-child(even){padding-left:18px}
+.ng b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:54px;line-height:1;color:var(--iv)}
+.ng b em{font-style:normal;font-family:'Noto Serif KR',serif;font-size:16px;font-weight:600;color:var(--br);margin-left:4px}
+.ng small{display:block;font-size:12px;color:var(--tx);margin-top:10px;line-height:1.5}
+.nt{font-size:10.5px;line-height:1.7;color:var(--mu);margin-top:16px}
+/* 인용 */
+.qt{background:var(--iv);color:var(--ink);padding:90px 26px}
+.qt blockquote{font-family:'Noto Serif KR',serif;font-weight:600;font-size:25px;line-height:1.6;letter-spacing:-.04em}
+.qt .en{display:block;font-size:17px;font-style:italic;color:#9a7440;margin-top:22px;line-height:1.5}
+/* 끝 */
+footer{padding:64px 24px 56px;background:#120d0b}
+footer .wm{font-size:26px;letter-spacing:.4em}
+footer dl{margin-top:26px;border-top:1px solid var(--ln)}
+footer dl div{display:grid;grid-template-columns:86px 1fr;padding:12px 0;border-bottom:1px solid var(--ln);font-size:12.5px;line-height:1.6}
+footer dt{color:var(--mu);letter-spacing:.06em}footer dd{color:var(--iv2)}
+footer p{font-size:10.5px;line-height:1.8;color:var(--mu);margin-top:22px}
+.totop{display:inline-block;margin-top:26px;font-size:10.5px;letter-spacing:.2em;border:1px solid var(--ln);border-radius:30px;padding:10px 18px;color:var(--iv)}
+</style></head><body>
+<div id="ld"><div class="wm en">UTO COMPANY</div><h1 class="en"><span>Places</span><span>that</span><span>Last,</span><span>Lived&nbsp;in.</span></h1><div><div class="ct"><span>Loading</span><span id="lc">0%</span></div><div class="br"><i id="lb"></i></div></div></div>
+<div class="pg"><i></i></div>
+<div class="top"><a class="wm en" href="#top">UTO</a><a class="mn" href="#projects">PROJECTS</a></div>
+
+<header class="hero io" id="top"><video muted loop playsinline autoplay poster="/uto/p-hero.webp" src="/hforet/assets/hf-aerial.mp4"></video><div class="sh"></div><b class="ai">AI 영상 · 예시</b>
+<div class="in"><p class="ey rv" style="--d:1.5s">REAL ESTATE DEVELOPMENT · ADVISORY</p><h1 class="rv" style="--d:1.7s">오래 머무는 자리를<br>만듭니다</h1><p class="ld rv" style="--d:2s">유토컴퍼니는 도시의 오래된 건물과 비어 있는 자리를 다시 읽고, 사람이 머무는 공간으로 바꾸는 일을 기획합니다.</p><div class="cue rv" style="--d:2.3s"><i></i>SCROLL</div></div></header>
+
+<section class="lt io" id="about"><div class="lab"><span>ABOUT</span><i class="ln"></i></div>
+<h2 class="rv">기획에서 운영까지,<br>한 흐름으로</h2>
+<p class="bd rv" style="--d:.15s">주식회사 유토컴퍼니는 2024년 서울 서초에서 출발한 부동산 개발·자문 회사입니다. 자산을 고르는 눈, 사업 구조를 짜는 손, 문을 연 뒤의 운영까지를 한 팀의 일로 봅니다.</p>
+<div class="fc"><div class="rv" style="--d:.3s"><small>EST.</small><b>2024</b></div><div class="rv" style="--d:.4s"><small>HQ</small><b><span>서울 서초</span></b></div><div class="rv" style="--d:.5s"><small>CAPITAL</small><b>9<span>억 원</span></b></div></div></section>
+
+<section class="io" id="work"><div class="bgm"><i class="bl b1"></i><i class="bl b2"></i><svg class="fl" viewBox="0 0 390 260" preserveAspectRatio="none"><path id="f1" d="M-20 210 C 90 70, 240 280, 410 50"/><circle r="3" fill="#c9a36b"><animateMotion dur="8s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle><circle r="2.5" fill="#f2eadf"><animateMotion dur="8s" begin="3s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle></svg></div>
+<div class="lab" style="position:relative"><span>WHAT WE DO</span><i class="ln"></i></div>
+<h2 class="rv" style="position:relative">세 가지 일을,<br>하나의 기준으로</h2>
+<ul class="wd"><li class="rv" style="--d:.1s"><i>01</i><b>개발 기획</b><span>리모델링과 신축의 방향을 잡고, 그 자리에 맞는 쓰임과 상품 구성을 설계합니다.</span></li>
+<li class="rv" style="--d:.25s"><i>02</i><b>자산 관리 · 운영</b><span>임대와 숙박 운영을 맡고, 무인 체크인 같은 AI·IoT 운영 방식을 현장에 맞게 접목합니다.</span></li>
+<li class="rv" style="--d:.4s"><i>03</i><b>금융 구조 자문</b><span>사업 단계마다 필요한 자금의 성격을 나누고, 그에 맞는 조달 구조를 함께 짭니다.</span></li></ul></section>
+
+<section class="sk io"><div class="vw wp"><video muted loop playsinline preload="none" poster="/uto/p-sketch.webp" data-src="/theho/img/hero-main.mp4"></video><b class="ai">AI 영상 · 예시</b></div>
+<div class="tx"><div class="lab"><span>APPROACH</span><i class="ln"></i></div><h2 class="rv">선 하나에서<br>시작합니다</h2><p class="bd rv" style="--d:.15s">좋은 건물은 도면보다 먼저, 그곳에서 보낼 하루를 그려 보는 데서 시작합니다. 첫 선을 긋는 순간부터 불이 켜지는 저녁까지를 함께 봅니다.</p></div></section>
+
+<section class="pj" id="projects"><div class="hd io"><div class="lab"><span>PROJECTS</span><i class="ln"></i></div><h2 class="rv">다섯 개의 자리</h2><p class="bd rv" style="--d:.15s">서울에서 부산까지, 지금 기획하고 검토하는 프로젝트입니다.</p></div>
+
+<article class="card io"><div class="vw wp"><span class="no"><b>01</b> / 05</span><b class="ai" style="top:16px">AI 영상 · 예시</b><video muted loop playsinline preload="none" poster="/uto/p-hf.webp" data-src="/hforet/assets/hf-exterior.mp4"></video></div>
+<div class="tx"><p class="lo rv">SEOUL · 서울 서대문</p><h3 class="rv" style="--d:.1s">Heritage Forêt Seoul<small>헤리티지포레 — 레지던스형 아파트</small></h3><p class="rv" style="--d:.2s">북한산과 불광천 사이, 리테일과 옥상 정원을 품은 도심 레지던스.</p><div class="kv rv" style="--d:.3s"><span>110세대</span><span>지상 12층</span><span>증산역 200m</span></div><a class="more" href="/heritage">VIEW PROJECT</a></div></article>
+
+<article class="card io"><div class="vw wp"><span class="no"><b>02</b> / 05</span><b class="ai" style="top:16px">AI 영상 · 예시</b><video muted loop playsinline preload="none" poster="/uto/p-oia.webp" data-src="/oia/ext-sunrise.mp4"></video></div>
+<div class="tx"><p class="lo rv">BUSAN · 부산 명지</p><h3 class="rv" style="--d:.1s">OIA Hotel Myeongji<small>오이아호텔 명지 — 부티크 호텔 리모델링</small></h3><p class="rv" style="--d:.2s">남해바다 곁의 호텔을 새로 다듬고, 테라스 파티룸과 옥상 글램핑을 더하는 계획.</p><div class="kv rv" style="--d:.3s"><span>51실 → 104실 (계획)</span><span>6층 파티룸</span><span>10층 글램핑</span></div><a class="more" href="/oia">VIEW PROJECT</a></div></article>
+
+<article class="card io"><div class="vw wp"><span class="no"><b>03</b> / 05</span><b class="ai" style="top:16px">AI 영상 · 예시</b><video muted loop playsinline preload="none" poster="/uto/p-thek.webp" data-src="/thek/video/hero.mp4"></video></div>
+<div class="tx"><p class="lo rv">PAJU · 파주 금촌</p><h3 class="rv" style="--d:.1s">The K Smart Hostel<small>더케이 스마트호스텔 (가칭)</small></h3><p class="rv" style="--d:.2s">AI·IoT 무인 운영으로 여는, 장기 체류에 맞춘 프리미엄 스마트호스텔.</p><div class="kv rv" style="--d:.3s"><span>1단계 40실 (안)</span><span>무인 체크인</span><span>오픈 준비 중</span></div><a class="more" href="/thek">VIEW PROJECT</a></div></article>
+
+<article class="card io"><div class="vw wp"><span class="no"><b>04</b> / 05</span><b class="ai" style="top:16px">AI 영상 · 예시</b><video muted loop playsinline preload="none" poster="/uto/p-theho.webp" data-src="/theho/img/cj-day.mp4"></video></div>
+<div class="tx"><p class="lo rv">DONGTAN · CHEONGJU · 동탄 · 청주</p><h3 class="rv" style="--d:.1s">The Ho Residences<small>더호 레지던스 — 신축 주거 4동</small></h3><p class="rv" style="--d:.2s">벽돌과 석재로 지은 동탄 상가주택 두 동, 청주 다가구주택 두 동.</p><div class="kv rv" style="--d:.3s"><span>신축 4동</span><span>20가구</span><span>근린상가 2</span></div><a class="more" href="/theho">VIEW PROJECT</a></div></article>
+
+<article class="card io"><div class="vw wp"><span class="no"><b>05</b> / 05</span><b class="ai" style="top:16px">AI 영상 · 예시</b><video muted loop playsinline preload="none" poster="/uto/p-js.webp" data-src="/jeongseon/video/hero.mp4"></video></div>
+<div class="tx"><p class="lo rv">JEONGSEON · 강원 정선</p><h3 class="rv" style="--d:.1s">Jeongseon Hotel<small>정선 관광호텔 — AI 스마트호텔</small></h3><p class="rv" style="--d:.2s">조양강 곁의 관광호텔을 리모델링과 함께 무인·스마트 운영으로 다시 여는 계획.</p><div class="kv rv" style="--d:.3s"><span>31실</span><span>조양강 150m</span><span>AI 기반 운영</span></div><a class="more" href="/jeongseon">VIEW PROJECT</a></div></article></section>
+
+<section class="mp io"><div class="lab"><span>LOCATIONS</span><i class="ln"></i></div><h2 class="rv">여섯 도시,<br>하나의 기준</h2>
+<svg viewBox="0 0 320 460"><path class="land" d="M56.8 108.0 L76.3 88.4 L103.6 54.1 L158.2 51.2 L201.1 24.7 L224.5 63.9 L255.7 117.8 L279.1 171.7 L286.9 240.3 L283.0 279.5 L294.7 289.3 L275.2 348.1 L251.8 372.6 L220.6 372.6 L205.0 392.2 L173.8 387.3 L142.6 402.0 L119.2 426.5 L88.0 431.4 L56.8 441.2 L41.2 416.7 L49.0 377.5 L52.9 318.7 L72.4 284.4 L56.8 240.3 L41.2 220.7 L56.8 186.4 L84.1 186.4 L72.4 161.9 L64.6 132.5Z"/>
+<g><path class="rt" id="r1" d="M96.6 133.5 Q150 110 225.3 144.3"/><path class="rt" id="r2" d="M96.6 133.5 Q210 220 244.8 368.7"/><path class="rt" id="r3" d="M96.6 133.5 Q130 170 134 216.8"/>
+<circle r="2.6" fill="#f2eadf"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle><circle r="2.6" fill="#f2eadf"><animateMotion dur="4.4s" begin=".8s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle><circle r="2.6" fill="#f2eadf"><animateMotion dur="2.6s" begin="1.4s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle></g>
+<g class="hq"><circle class="pls" cx="96.6" cy="133.5" r="5" fill="none" stroke="#c9a36b"/><circle class="pin" cx="96.6" cy="133.5" r="5.5" fill="#c9a36b"/><text x="106" y="137">본사 · 서울 서초</text></g>
+<g><circle class="pin" style="--d:.2s" cx="77.9" cy="107" r="4" fill="#f2eadf"/><text x="70" y="97" text-anchor="end">파주 금촌</text></g>
+<g><circle class="pin" style="--d:.3s" cx="88.8" cy="124.7" r="4" fill="#f2eadf"/><text x="80" y="124" text-anchor="end">서울 서대문</text></g>
+<g><circle class="pin" style="--d:.4s" cx="103.6" cy="161.9" r="4" fill="#f2eadf"/><text x="96" y="176" text-anchor="end">화성 동탄</text></g>
+<g><circle class="pin" style="--d:.5s" cx="134" cy="216.8" r="4" fill="#f2eadf"/><text x="143" y="221">청주</text></g>
+<g><circle class="pin" style="--d:.6s" cx="225.3" cy="144.3" r="4" fill="#f2eadf"/><text x="225" y="133" text-anchor="middle">정선</text></g>
+<g><circle class="pin" style="--d:.7s" cx="244.8" cy="368.7" r="4" fill="#f2eadf"/><text x="236" y="360" text-anchor="end">부산 명지</text></g></svg>
+<p class="nt" style="text-align:center">위치를 단순화한 개략도입니다.</p></section>
+
+<section class="nm io"><div class="lab"><span>AT A GLANCE</span><i class="ln"></i></div><h2 class="rv">숫자로 보는<br>지금</h2>
+<div class="ng"><div><b><span class="cnt" data-v="5">5</span><em>개</em></b><small>기획 · 검토 중인<br>프로젝트</small></div><div><b><span class="cnt" data-v="6">6</span><em>곳</em></b><small>프로젝트가 놓인<br>도시</small></div><div><b><span class="cnt" data-v="175">175</span><em>실</em></b><small>호텔 · 호스텔 객실<br>(계획 · 안 기준 합계)</small></div><div><b><span class="cnt" data-v="130">130</span><em>세대</em></b><small>주거 세대 · 가구<br>(계획 기준 합계)</small></div></div>
+<p class="nt">객실 104 + 31 + 40실, 주거 110세대 + 20가구를 더한 값입니다. 계획과 안(案) 단계의 수치이며 설계·인허가 과정에서 바뀔 수 있습니다.</p></section>
+
+<section class="qt io"><blockquote class="rv">좋은 자리는<br>숫자보다 먼저,<br>머무는 사람의 하루에서<br>시작됩니다.</blockquote><span class="en rv" style="--d:.2s">Every place begins with a day<br>someone will spend there.</span></section>
+
+<footer class="io" id="contact"><div class="wm en">UTO</div>
+<dl><div><dt>상호</dt><dd>주식회사 유토컴퍼니 (UtoCompany Co., Ltd.)</dd></div><div><dt>설립</dt><dd>2024년 4월</dd></div><div><dt>본사</dt><dd>서울특별시 서초구 법원로3길 19, 2층</dd></div><div><dt>사업자등록</dt><dd>443-86-03023</dd></div><div><dt>사업 분야</dt><dd>부동산 개발·임대·관리, 경영·금융 컨설팅</dd></div></dl>
+<p>본 사이트는 사업 소개를 위한 임시 자료입니다. 소개된 프로젝트는 각 자산 보유사와 협의하여 기획·검토하는 단계이며, 규모와 일정은 바뀔 수 있습니다. 영상은 AI로 만든 예시로 실제와 다를 수 있습니다. 본 자료는 투자 권유를 목적으로 하지 않습니다.</p>
+<a class="totop" href="#top">BACK TO TOP ↑</a></footer>
+
+<script>
+(function(){
+var ld=document.getElementById('ld'),lc=document.getElementById('lc'),lb=document.getElementById('lb'),t0=null,dur=1700;
+function lf(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);lc.textContent=Math.round(e*100)+'%';lb.style.transform='scaleX('+e+')';if(k<1)requestAnimationFrame(lf);else{ld.classList.add('go');document.getElementById('top').classList.add('on');setTimeout(function(){ld.style.display='none'},1300)}}
+requestAnimationFrame(lf);
+function count(el){if(el.dataset.done)return;el.dataset.done=1;var v=+el.dataset.v,s=null;function f(t){if(!s)s=t;var k=Math.min(1,(t-s)/1500),e=1-Math.pow(1-k,3);el.textContent=Math.round(v*e);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.target.id!=='top'){e.target.classList.add('on');[].forEach.call(e.target.querySelectorAll('.cnt'),count)}})},{threshold:.18});
+[].forEach.call(document.querySelectorAll('.io'),function(s){io.observe(s)});
+var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.dataset.src&&!v.src){v.src=v.dataset.src}var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused){v.pause()}})},{threshold:.25});
+[].forEach.call(document.querySelectorAll('video'),function(v){vo.observe(v)});
+var bar=document.querySelector('.pg i'),tp=document.querySelector('.top');
+window.addEventListener('scroll',function(){var h=document.documentElement,k=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);bar.style.transform='scaleX('+k+')';tp.classList.toggle('sc',h.scrollTop>innerHeight*.7)},{passive:true});
+})();
+</script></body></html>

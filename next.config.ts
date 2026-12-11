@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
         { source: "/oiahotel", destination: "/oiahotel/index.html" },
         { source: "/oia3", destination: "/oia3/index.html" },
         { source: "/gbcoop", destination: "/gbcoop/index.html" },
+      { source: "/uto", destination: "/uto/index.html" },
         { source: "/oiahotel/en", destination: "/oiahotel/en.html" },
         { source: "/dongtan", destination: "/dongtan/index.html" },
         { source: "/cheongju", destination: "/cheongju/index.html" },
