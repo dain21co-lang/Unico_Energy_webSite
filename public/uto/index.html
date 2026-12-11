@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
-<title>UTO COMPANY · 유토컴퍼니</title><meta property="og:title" content="UTO COMPANY · 유토컴퍼니"><meta property="og:description" content="오래 머무는 자리를 만듭니다 — 부동산 개발 기획 · 자산 운영 · 금융 구조 자문"><meta property="og:image" content="https://www.unicoenergygroup.com/uto/og.jpg?v=1"><meta name="theme-color" content="#1a1411">
+<title>UTO COMPANY · 유토컴퍼니</title><meta property="og:title" content="UTO COMPANY · 유토컴퍼니"><meta property="og:description" content="오래 머무는 자리를 만듭니다 — 부동산 개발 기획 · 자산 운영 · 금융 구조 자문"><meta property="og:image" content="https://www.unicoenergygroup.com/uto/og.jpg?v=1"><meta name="theme-color" content="#081C39">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* 유토컴퍼니 임시 사이트 — 모바일 전용. 투명도 애니메이션 없음(clip-path·transform만) */
@@ -17,32 +17,44 @@ a{color:inherit;text-decoration:none}
 .on .ln{transform:scaleX(1)}
 .wp{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--e) var(--d,0s)}
 .on .wp{clip-path:inset(0)}
-/* 로더 */
-#ld{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:26px 24px 34px;max-width:480px;margin:0 auto;transition:transform 1.1s var(--e)}
-#ld.go{transform:translateY(-101%)}
-#ld .wm{font-size:15px;letter-spacing:.42em}
-#ld .ct{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);letter-spacing:.08em}
-#ld h1{font-size:34px;line-height:1.15;font-weight:400;display:flex;gap:.28em;flex-wrap:wrap}
-#ld h1 span{display:inline-block;clip-path:inset(0 0 100% 0);transform:translateY(60%);animation:up 1s var(--o) forwards}
-#ld h1 span:nth-child(2){animation-delay:.15s}#ld h1 span:nth-child(3){animation-delay:.3s}#ld h1 span:nth-child(4){animation-delay:.45s}
-@keyframes up{to{clip-path:inset(-10% -4%);transform:none}}
-#ld .br{height:1px;background:var(--ln);margin-top:10px;overflow:hidden}#ld .br i{display:block;height:100%;background:var(--br);transform:scaleX(0);transform-origin:left}
+/* 도입부(인트로) — 참고 사이트의 동작을 블루 톤으로. 투명도 없이 transform·clip-path만 */
+:root{--nv:#081C39;--nv2:#0E2A47;--nv3:#163A63;--gd:#d8bd84}
+body.lock{overflow:hidden;height:100svh}
+#intro{position:fixed;inset:0;z-index:80;background:var(--nv);max-width:480px;margin:0 auto;overflow:hidden}
+#intro .iw{position:absolute;left:20px;top:44svh;font-size:15px;letter-spacing:.42em;color:#fff;transition:transform 1.1s var(--e)}
+#intro .il{position:absolute;left:20px;top:58svh;display:flex;gap:34px;font-size:9.5px;letter-spacing:.06em;color:rgba(255,255,255,.72);clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--e)}
+#intro .il.on{clip-path:inset(0)}
+#intro .it{position:absolute;left:20px;right:20px;top:calc(44svh + 34px);display:flex;justify-content:flex-start;gap:.3em;font-size:27px;line-height:1.2;font-weight:400;color:#fff;white-space:nowrap}
+#intro .it.wide{justify-content:space-between;gap:0}
+#intro .it span{display:inline-block;clip-path:inset(0 0 100% 0);will-change:transform}
+#intro .it span.in{clip-path:inset(-20% -6%);transition:clip-path .9s var(--o),transform 1s var(--e)}
+#intro .it span.out{clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--e),transform 1s var(--e)}
+#stage{position:fixed;inset:0;z-index:85;max-width:480px;margin:0 auto;pointer-events:none;overflow:hidden}
+#stage .th{position:absolute;inset:0;transform:scale(.26,0);transform-origin:50% 50%;transition:transform .9s var(--e);overflow:hidden;background:var(--nv2)}
+#stage .th video,#stage .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#stage .th img{visibility:hidden}#stage .th img.v{visibility:visible}
 /* 상단 */
-.top{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(480px,100%);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;mix-blend-mode:normal}
+.top{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(480px,100%);z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 18px;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--e)}
+.top.show{clip-path:inset(0)}
 .top:before{content:'';position:absolute;inset:0;background:rgba(26,20,17,.94);border-bottom:1px solid var(--ln);transform:translateY(-101%);transition:transform .5s var(--o)}
 .top.sc:before{transform:none}
 .top>*{position:relative}
-.top .wm{font-size:17px;letter-spacing:.38em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
-.top a.mn{font-size:10.5px;letter-spacing:.16em;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:30px;padding:7px 13px;background:rgba(26,20,17,.45)}
+.top .wm{font-size:19px;letter-spacing:.42em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5);padding-left:.42em}
+.top a.mn{justify-self:start;font-size:10px;letter-spacing:.18em;color:#fff;display:flex;align-items:center}
+.top a.mn:before{content:'';width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:9px 0 0 #fff;margin-right:18px}
+.top .tm{justify-self:end;font-size:9.5px;letter-spacing:.14em;color:#fff;font-variant-numeric:tabular-nums}
 .pg{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(480px,100%);height:2px;z-index:60}.pg i{display:block;height:100%;background:var(--br);transform-origin:left;transform:scaleX(0)}
 /* 표지 */
-.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:var(--nv)}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,20,17,.5) 0%,rgba(26,20,17,0) 22%,rgba(26,20,17,0) 44%,rgba(26,20,17,.72) 74%,var(--bg) 100%)}
-.hero .in{position:relative;padding:0 24px 44px}
+.hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,28,57,.6) 0%,rgba(8,28,57,.1) 26%,rgba(8,28,57,.18) 52%,rgba(8,28,57,.82) 82%,#081C39 100%);clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--e)}
+.hero.on .sh{clip-path:inset(0)}
+.hero .in{position:relative;padding:0 22px 40px}
 .ey{font-size:10.5px;letter-spacing:.22em;color:var(--br);font-weight:500}
-.hero h1{font-family:'Noto Serif KR',serif;font-weight:600;font-size:36px;line-height:1.34;letter-spacing:-.04em;margin-top:12px}
-.hero p.ld{font-size:14.5px;line-height:1.8;color:var(--iv2);margin-top:14px}
+.hero .ey{color:var(--gd)}
+.hero h1{font-family:'Noto Serif KR',serif;font-weight:600;font-size:38px;line-height:1.3;letter-spacing:-.045em;margin-top:12px;color:#fff}
+.hero p.ld{font-size:14.5px;line-height:1.8;color:#dbe4f0;margin-top:14px}
+.hero .cue{color:#c3d0e2}.hero .cue i{background:rgba(255,255,255,.22)}.hero .cue i:after{background:var(--gd)}
 .cue{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:10.5px;letter-spacing:.2em;color:var(--tx)}
 .cue i{display:block;width:1px;height:34px;background:var(--ln);position:relative;overflow:hidden}.cue i:after{content:'';position:absolute;left:0;top:0;width:1px;height:14px;background:var(--br);animation:drop 1.8s var(--e) infinite}
 @keyframes drop{0%{transform:translateY(-16px)}100%{transform:translateY(36px)}}
@@ -125,13 +137,14 @@ footer dl div{display:grid;grid-template-columns:86px 1fr;padding:12px 0;border-
 footer dt{color:var(--mu);letter-spacing:.06em}footer dd{color:var(--iv2)}
 footer p{font-size:10.5px;line-height:1.8;color:var(--mu);margin-top:22px}
 .totop{display:inline-block;margin-top:26px;font-size:10.5px;letter-spacing:.2em;border:1px solid var(--ln);border-radius:30px;padding:10px 18px;color:var(--iv)}
-</style></head><body>
-<div id="ld"><div class="wm en">UTO COMPANY</div><h1 class="en"><span>Places</span><span>that</span><span>Last,</span><span>Lived&nbsp;in.</span></h1><div><div class="ct"><span>Loading</span><span id="lc">0%</span></div><div class="br"><i id="lb"></i></div></div></div>
+</style></head><body class="lock">
+<div id="intro"><div class="iw en">UTO COMPANY</div><div class="il"><span>Loading</span><b id="lc">0%</b></div><h1 class="it en"><span>Places</span><span>that</span><span>Last,</span><span>Lived&nbsp;in.</span></h1></div>
+<div id="stage"><div class="th"><video muted loop playsinline autoplay poster="/uto/p-hero.webp" src="/uto/hero-loop.mp4"></video><img src="/uto/p-oia.webp" alt=""><img src="/uto/p-js.webp" alt=""><img src="/uto/p-sc.webp" alt=""></div></div>
 <div class="pg"><i></i></div>
-<div class="top"><a class="wm en" href="#top">UTO</a><a class="mn" href="#projects">PROJECTS</a></div>
+<div class="top"><a class="mn" href="#projects">PROJECTS</a><a class="wm en" href="#top">UTO</a><span class="tm" id="tm">SEOUL</span></div>
 
-<header class="hero io" id="top"><video muted loop playsinline autoplay poster="/uto/p-hero.webp" src="/hforet/assets/hf-aerial.mp4"></video><div class="sh"></div><b class="ai">AI 영상 · 예시</b>
-<div class="in"><p class="ey rv" style="--d:1.5s">REAL ESTATE DEVELOPMENT · ADVISORY</p><h1 class="rv" style="--d:1.7s">오래 머무는 자리를<br>만듭니다</h1><p class="ld rv" style="--d:2s">유토컴퍼니는 도시의 오래된 건물과 비어 있는 자리를 다시 읽고, 사람이 머무는 공간으로 바꾸는 일을 기획합니다.</p><div class="cue rv" style="--d:2.3s"><i></i>SCROLL</div></div></header>
+<header class="hero io" id="top"><video muted loop playsinline autoplay poster="/uto/p-hero.webp" src="/uto/hero-loop.mp4"></video><div class="sh"></div><b class="ai">AI 영상 · 예시</b>
+<div class="in"><p class="ey rv" style="--d:.5s">REAL ESTATE DEVELOPMENT · ADVISORY</p><h1 class="rv" style="--d:.7s">오래 머무는 자리를<br>만듭니다</h1><p class="ld rv" style="--d:1s">유토컴퍼니는 도시의 오래된 건물과 비어 있는 자리를 다시 읽고, 사람이 머무는 공간으로 바꾸는 일을 기획합니다.</p><div class="cue rv" style="--d:1.3s"><i></i>SCROLL</div></div></header>
 
 <section class="lt io" id="about"><div class="lab"><span>ABOUT</span><i class="ln"></i></div>
 <h2 class="rv">기획에서 운영까지,<br>한 흐름으로</h2>
@@ -195,9 +208,31 @@ footer p{font-size:10.5px;line-height:1.8;color:var(--mu);margin-top:22px}
 
 <script>
 (function(){
-var ld=document.getElementById('ld'),lc=document.getElementById('lc'),lb=document.getElementById('lb'),t0=null,dur=1700;
-function lf(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);lc.textContent=Math.round(e*100)+'%';lb.style.transform='scaleX('+e+')';if(k<1)requestAnimationFrame(lf);else{ld.classList.add('go');document.getElementById('top').classList.add('on');setTimeout(function(){ld.style.display='none'},1300)}}
-requestAnimationFrame(lf);
+var intro=document.getElementById('intro'),stage=document.getElementById('stage'),th=stage.querySelector('.th'),sv=th.querySelector('video'),imgs=th.querySelectorAll('img'),iw=intro.querySelector('.iw'),il=intro.querySelector('.il'),it=intro.querySelector('.it'),ws=[].slice.call(it.children),lc=document.getElementById('lc'),hero=document.getElementById('top'),hv=hero.querySelector('video'),topb=document.querySelector('.top'),done=false,T=[];
+var off=ws.map(function(){return[0,0]});
+function put(i){ws[i].style.transform='translate('+off[i][0]+'px,'+off[i][1]+'px)'}
+function flip(fn){var a=ws.map(function(w){return w.getBoundingClientRect()});fn();ws.forEach(function(w,i){w.style.transition='none';put(i)});var b=ws.map(function(w){return w.getBoundingClientRect()});
+ ws.forEach(function(w,i){w.style.transform='translate('+(off[i][0]+a[i].left-b[i].left)+'px,'+(off[i][1]+a[i].top-b[i].top)+'px)'});it.offsetWidth;ws.forEach(function(w,i){w.style.transition='';put(i)})}
+function at(ms,fn){T.push(setTimeout(function(){if(!done)fn()},ms))}
+function H(){return intro.clientHeight}function W(){return intro.clientWidth}
+function finish(){if(done)return;done=true;T.forEach(clearTimeout);try{hv.currentTime=sv.currentTime||0}catch(e){}var p=hv.play();if(p&&p.catch)p.catch(function(){});
+ intro.style.display='none';stage.style.display='none';document.body.classList.remove('lock');hero.classList.add('on');topb.classList.add('show')}
+/* 1) 단어가 올라오고 2) 로딩 숫자와 함께 벌어지고 3) 흩어지며 사진이 열렸다 닫히고 4) 다시 모인 줄 사이에서 영상이 자라 화면을 채운다 */
+ws.forEach(function(w,i){at(120+i*130,function(){w.classList.add('in')})});
+at(900,function(){il.classList.add('on');iw.style.transform='translate('+(W()/2-20-iw.offsetWidth/2)+'px,'+(-H()*.44+18)+'px)';flip(function(){it.classList.add('wide')});
+ var t0=null;function lf(t){if(done)return;if(!t0)t0=t;var k=Math.min(1,(t-t0)/2500),e=1-Math.pow(1-k,2);lc.textContent=Math.round(e*100)+'%';il.style.transform='translateY('+(-e*H()*.46)+'px)';if(k<1)requestAnimationFrame(lf)}requestAnimationFrame(lf)});
+at(1750,function(){flip(function(){off=[[0,-H()*.07],[0,0],[W()*.06,H()*.17],[0,-H()*.2]]});th.style.transform='translate('+(W()*.1)+'px,'+(-H()*.02)+'px) scale(.26,.006)';imgs[0].classList.add('v')});
+at(2100,function(){th.style.transform='translate('+(W()*.1)+'px,'+(-H()*.02)+'px) scale(.26,.2)'});
+at(2550,function(){imgs[0].classList.remove('v');imgs[1].classList.add('v')});
+at(2900,function(){imgs[1].classList.remove('v');imgs[2].classList.add('v')});
+at(3250,function(){th.style.transform='translate('+(W()*.1)+'px,'+(-H()*.02)+'px) scale(.26,0)'});
+at(3500,function(){flip(function(){off=off.map(function(){return[0,0]})})});
+at(4050,function(){imgs[2].classList.remove('v');var r2=ws[1].getBoundingClientRect(),r3=ws[2].getBoundingClientRect(),ir=intro.getBoundingClientRect(),cx=(r2.right+r3.left)/2-ir.left-W()/2,cy=(r2.top+r2.bottom)/2-ir.top-H()/2;th.dataset.cx=cx;th.dataset.cy=cy;th.style.transition='none';th.style.transform='translate('+cx+'px,'+cy+'px) scale(.09,0)';th.offsetWidth;th.style.transition='';th.style.transform='translate('+cx+'px,'+cy+'px) scale(.09,.022)'});
+at(4600,function(){th.style.transform='translate('+th.dataset.cx+'px,'+th.dataset.cy+'px) scale(.2,.16)'});
+at(5250,function(){th.style.transition='transform 1.15s cubic-bezier(.7,0,.2,1)';th.style.transform='none';ws.forEach(function(w){w.classList.remove('in');w.classList.add('out')});il.classList.remove('on')});
+at(6450,finish);
+intro.addEventListener('click',finish);
+var tm=document.getElementById('tm');function clock(){try{tm.textContent='SEOUL '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'})}catch(e){}}clock();setInterval(clock,20000);
 function count(el){if(el.dataset.done)return;el.dataset.done=1;var v=+el.dataset.v,s=null;function f(t){if(!s)s=t;var k=Math.min(1,(t-s)/1500),e=1-Math.pow(1-k,3);el.textContent=Math.round(v*e);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.target.id!=='top'){e.target.classList.add('on');[].forEach.call(e.target.querySelectorAll('.cnt'),count)}})},{threshold:.18});
 [].forEach.call(document.querySelectorAll('.io'),function(s){io.observe(s)});
