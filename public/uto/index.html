@@ -317,6 +317,7 @@ html.pvl{overflow:hidden}
 .vw2 img.kbz{width:100%;height:100%;object-fit:cover;display:block;transform-origin:55% 42%;animation:kbz 16s ease-in-out infinite alternate}
 @keyframes kbz{from{transform:scale(1)}to{transform:scale(1.09)}}
 .vw2 .gd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+html.pvo body>*:not(#pv){visibility:hidden}html.pvo *{animation-play-state:paused!important}html.pvo #pv,html.pvo #pv *{animation-play-state:running!important}
 </style></head><body class="lock">
 <div id="intro"><div class="iw"><svg class="lg " viewBox="0 0 120 44" aria-label="UTO"><g fill="none" stroke="currentColor" stroke-width="2.3"><path class="lu" d="M6 6V24a12 12 0 0 0 24 0V6"/><path class="lt1" d="M42 7H74"/><path class="lt2" d="M58 7V37"/><circle class="lo" cx="98" cy="21" r="15" transform="rotate(-90 98 21)"/></g><circle class="ld" r="3.1" fill="#d8bd84"><animateMotion id="ma" dur="2.3s" begin="0.25s" fill="freeze" calcMode="linear" path="M6 6V24a12 12 0 0 0 24 0V6M42 7H74M98 6"/><animateMotion dur="9s" begin="ma.end" repeatCount="indefinite" path="M98 6a15 15 0 1 1 -.01 0"/></circle></svg></div><div class="il"><span>Loading</span><b id="lc">0%</b></div><h1 class="it en"><span>Places</span><span>that</span><span>Last,</span><span>Lived&nbsp;in.</span></h1></div>
 <div id="stage"><div class="th"><video muted loop playsinline autoplay poster="/uto/p-hero.webp" src="/uto/hero-loop.mp4"></video><img src="/uto/p-oia.webp" alt=""><img src="/uto/p-js.webp" alt=""><img src="/uto/p-sc.webp" alt=""></div></div>
@@ -494,8 +495,10 @@ function io3(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2}
 function vrect(){var v=hv();if(!v)return null;var r=v.getBoundingClientRect();if(!r.width||!r.height)return null;var o=[.5,.5];try{var m=getComputedStyle(v).objectPosition.split(' ');if(m.length===2&&m[0].indexOf('%')>0&&m[1].indexOf('%')>0)o=[parseFloat(m[0])/100,parseFloat(m[1])/100]}catch(e){}
  var x0=Math.max(0,r.left),y0=Math.max(0,r.top),x1=Math.min(W,r.right),y1=Math.min(H,r.bottom),vis=Math.max(0,x1-x0)*Math.max(0,y1-y0)/(r.width*r.height);
  return{r:[r.left/W,r.top/H,r.width/W,r.height/H],o:o,vis:vis,full:Math.abs(r.left)<6&&Math.abs(r.top)<6&&Math.abs(r.width-W)<12&&Math.abs(r.height-H)<12}}
+var held=[];function rest(on){var h=document.documentElement;if(on){if(h.classList.contains('pvo'))return;held=[].filter.call(document.querySelectorAll('video'),function(v){return !v.paused});held.forEach(function(v){v.pause()});h.classList.add('pvo')}
+ else{h.classList.remove('pvo');held.forEach(function(v){var p=v.play();if(p&&p.catch)p.catch(function(){})});held=[]}}
 function reveal(){if(!(loaded&&settled))return;pv.classList.remove('ld');pf.classList.add('show');var mt=PJ[cur]&&PJ[cur][4],vi=mt?vrect():null;
- function wipe(){anim(vi?560:700,function(k){S.rev=io3(k)},function(){cv.style.visibility='hidden';S.al=0;if(mt){var v=hv();if(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}}busy=false})}
+ function wipe(){anim(vi?560:700,function(k){S.rev=io3(k)},function(){cv.style.visibility='hidden';S.al=0;rest(true);if(mt){var v=hv();if(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}}busy=false})}
  if(vi&&!vi.full&&vi.vis>.6){S.vr=vi.r;S.op=vi.o;anim(480,function(k){S.al=io3(k)},wipe)}else{S.vr=[0,0,1,1];S.op=[.5,.5];S.al=0;wipe()}}
 /* 기록에 남지 않게 바꿔 끼운다: 뒤로가기 한 번에 바로 닫히도록 */
 function nav(u){try{fr.contentWindow.location.replace(u)}catch(e){fr.src=u}}
@@ -517,7 +520,7 @@ function go(dir){if(busy||cur<0||!gl)return;busy=true;settled=false;var n=(cur+d
 function live(){try{var v=hv();if(!v||v.readyState<2||!v.videoWidth)return false;if(Math.abs(v.videoWidth/v.videoHeight-.5625)>.02)return false;
  var o=TX._live||(TX._live={ok:true,q:[],t:gl.createTexture()});gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return true}catch(e){return false}}
-function close(fromPop){if(cur<0||(busy&&!settled)||!gl)return;busy=true;tok++;pv.classList.remove('ld','nav');var i=cur,a=PJ[i][3];
+function close(fromPop){if(cur<0||(busy&&!settled)||!gl)return;busy=true;tok++;rest(false);pv.classList.remove('ld','nav');var i=cur,a=PJ[i][3];
  tex(a,function(){size();var had=pf.classList.contains('show'),vi=had&&PJ[i][4]?vrect():null,lv=!!(vi&&vi.vis>.6&&live());
   S.a=a;S.b=lv?'_live':null;S.mx=lv?1:0;S.m0=0;S.m1=.2;S.r0=[0,0,W,H];S.r1=[0,0,W,H];S.e=1;S.c=0;S.tilt=0;S.lift=0;
   if(lv){S.vr=vi.r;S.op=vi.o;S.al=vi.full?0:1;S.rev=0}else{S.vr=[0,0,1,1];S.op=[.5,.5];S.al=0;S.rev=had?1:0}
@@ -562,7 +565,7 @@ function set(k,now){ph=k;phT=now;var pts=SH[k],sc=Math.min(W*.8/240,H*.5/300),ox
   else{p.nx=Math.random()*W;p.ny=Math.random()*H*.72+H*.02;p.nz=(Math.random()-.5)*340}
   p.dl=now+Math.random()*320;var a=Math.random()*6.28;p.vx+=Math.cos(a)*2.2;p.vy+=Math.sin(a)*2.2});
  lb.textContent=NAMES[k][0];ls.textContent=NAMES[k][1];lab.classList.remove('sw');lab.offsetWidth;lab.classList.add('sw')}
-function frame(now){if(!run)return;if(!t0){t0=now;phT=now}if(now-phT>NAMES[ph][2])set((ph+1)%4,now);
+function frame(now){if(!run)return;if(document.documentElement.classList.contains('pvo')){requestAnimationFrame(frame);return}if(!t0){t0=now;phT=now}if(now-phT>NAMES[ph][2])set((ph+1)%4,now);
  ang=.42*Math.sin(now*.00045);var ca=Math.cos(ang),sa=Math.sin(ang),mx=W/2,my=H*.36;
  cx.fillStyle='rgba(20,20,22,.34)';cx.fillRect(0,0,W,H);
  for(var i=0;i<N;i++){var p=P[i];if(now>=p.dl){p.tx=p.nx;p.ty=p.ny;p.tz=p.nz}
@@ -600,7 +603,7 @@ window.addEventListener('scroll',onS,{passive:true});
 (function(){var w=document.querySelector('.gdw');if(!w)return;var cv=w.querySelector('.gd'),c=cv.getContext('2d'),P=[],W=0,H=0,D=1,run=false,N=150;
 function size(){var r=cv.getBoundingClientRect();D=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*D);cv.height=Math.round(H*D);c.setTransform(D,0,0,D,0,0)}
 function born(p,first){var a=Math.random()*6.283,r=Math.sqrt(Math.random());p.x=W*.55+Math.cos(a)*r*W*.2;p.y=H*.44+Math.sin(a)*r*H*.14;p.vx=(Math.random()-.5)*.25;p.vy=-(.18+Math.random()*.5);p.s=.7+Math.random()*1.9;p.l=0;p.m=160+Math.random()*220;p.p=Math.random()*6.28;p.g=Math.random();if(first)p.l=Math.random()*p.m}
-function frame(t){if(!run)return;c.clearRect(0,0,W,H);for(var i=0;i<N;i++){var p=P[i];p.l++;if(p.l>p.m)born(p);p.vx+=Math.sin(t*.0012+p.p)*.006;p.x+=p.vx;p.y+=p.vy;
+function frame(t){if(!run)return;if(document.documentElement.classList.contains('pvo')){requestAnimationFrame(frame);return}c.clearRect(0,0,W,H);for(var i=0;i<N;i++){var p=P[i];p.l++;if(p.l>p.m)born(p);p.vx+=Math.sin(t*.0012+p.p)*.006;p.x+=p.vx;p.y+=p.vy;
   var k=p.l/p.m,e=Math.sin(Math.PI*k),tw=.55+.45*Math.sin(t*.006+p.p*3),s=p.s*(.5+e*.8);
   c.fillStyle=p.g<.6?'rgba(232,200,128,'+(e*tw).toFixed(2)+')':p.g<.88?'rgba(255,236,190,'+(e*tw).toFixed(2)+')':'rgba(255,255,255,'+(e*tw*.9).toFixed(2)+')';
   c.beginPath();c.arc(p.x,p.y,s,0,6.283);c.fill();if(p.s>2){c.fillStyle='rgba(232,200,128,'+(e*tw*.16).toFixed(2)+')';c.beginPath();c.arc(p.x,p.y,s*3.2,0,6.283);c.fill()}}
