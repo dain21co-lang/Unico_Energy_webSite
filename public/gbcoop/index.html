@@ -237,6 +237,8 @@ main.book .s.unflip{animation:bkflip .75s cubic-bezier(.55,.06,.25,1) reverse bo
 .s.bare .in{margin-bottom:128px}
 .s.lt .in{background:rgba(var(--pb,255,250,248),.46);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 8px 22px rgba(0,0,0,.14)}
 .lt .in h2,.lt .in .ey,.lt .in .ld,.lt .in .qt,.lt .in .nt,.lt .chain b,.lt .chain i,.lt .bars span,.lt .bars b{text-shadow:0 0 8px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9)}
+.curlw{position:absolute;inset:0;z-index:5;pointer-events:none;display:none;filter:drop-shadow(10px 0 14px rgba(30,10,16,.38))}
+.curl{position:absolute;inset:0}
 @media (max-height:640px){h2{font-size:24px}.card small,.st small{font-size:11.200px}}
 </style></head><body><div class="prog"><i></i></div><main><section class="s on cover hasph" data-t="0"><div class="ph"><video class="pi" muted loop playsinline preload="none" poster="/gbcoop/v_bldg.webp" src="/gbcoop/v_bldg.mp4" style="object-position:50% 50%"></video><i></i><b class="ai">AI 생성 영상</b></div><div class="in"><div class="cv"><img class="gb pop" style="--d:.2s" src="/gbcoop/gb-mark.png" alt="GB">
 <p class="org rv" style="--d:.5s">의료복지사회적협동조합 설립 안내</p>
@@ -305,11 +307,25 @@ function prog(){bar.style.transform='scaleX('+(n>1?cur/(n-1):1)+')'}
 function fmt(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
 function done(el,fn){var ok=false;function f(e){if(e&&e.target!==el)return;if(ok)return;ok=true;el.removeEventListener('animationend',f);fn()}el.addEventListener('animationend',f);setTimeout(f,1200)}
 function seek(i){if(!au.paused){try{au.currentTime=T[i]+0.05}catch(e){}}}
+var cw=document.createElement('div');cw.className='curlw';var cf=document.createElement('div');cf.className='curl';cw.appendChild(cf);m.appendChild(cw);
+function ease(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2}
+function curlAt(el,p){var W=m.clientWidth,H=m.clientHeight,N=14,X=W*(1-p)-W*.04*p,k=.62*Math.sin(Math.PI*Math.pow(p,.8)),a=[],b=[],j,y,x;
+ for(j=0;j<=N;j++){y=H*j/N;x=X+k*W*Math.pow(1-j/N,1.7);if(x>W)x=W;a.push([x,y])}
+ var pg='0px 0px';for(j=0;j<=N;j++)pg+=','+a[j][0].toFixed(1)+'px '+a[j][1].toFixed(1)+'px';pg+=',0px '+H+'px';
+ el.style.clipPath=el.style.webkitClipPath='polygon('+pg+')';
+ var fl='';for(j=0;j<=N;j++)fl+=(j?',':'')+a[j][0].toFixed(1)+'px '+a[j][1].toFixed(1)+'px';
+ for(j=N;j>=0;j--){x=2*a[j][0]-W;fl+=','+x.toFixed(1)+'px '+a[j][1].toFixed(1)+'px'}
+ cf.style.clipPath=cf.style.webkitClipPath='polygon('+fl+')';
+ var xm=a[N][0],x0=2*xm-W,w=Math.max(8,xm-x0);
+ cf.style.background='linear-gradient(90deg,#e9d8d2 '+x0.toFixed(0)+'px,#fffaf6 '+(x0+w*.45).toFixed(0)+'px,#f1e2dc '+(xm-w*.18).toFixed(0)+'px,#bfa9a3 '+xm.toFixed(0)+'px)'}
+function curl(el,from,to,cb){var t0=null,dur=950;cw.style.display='block';
+ function f(t){if(!t0)t0=t;var q=Math.min(1,(t-t0)/dur),p=from+(to-from)*ease(q);curlAt(el,p);if(q<1)requestAnimationFrame(f);else{el.style.clipPath=el.style.webkitClipPath='';cw.style.display='none';cb()}}
+ curlAt(el,from);requestAnimationFrame(f)}
 function turn(i,fromAudio){if(busy||i===cur||i<0||i>=n)return;
- if(i===cur+1){busy=true;var s=ss[cur];show(i);cast.className='bkcast go';s.classList.add('flip');if(!fromAudio)seek(i);
-  done(s,function(){cur=i;lay();s.classList.remove('flip');cast.className='bkcast';prog();busy=false})}
- else if(i===cur-1){busy=true;var p=ss[i],c=ss[cur],x=ss[cur+1];if(x)x.classList.remove('nxt');c.classList.remove('cur');c.classList.add('nxt');p.classList.add('cur','unflip');cast.className='bkcast back';show(i);if(!fromAudio)seek(i);
-  done(p,function(){p.classList.remove('unflip');cast.className='bkcast';cur=i;lay();prog();busy=false})}
+ if(i===cur+1){busy=true;var s=ss[cur];show(i);if(!fromAudio)seek(i);
+  curl(s,0,1,function(){cur=i;lay();prog();busy=false})}
+ else if(i===cur-1){busy=true;var p=ss[i],c=ss[cur],x=ss[cur+1];if(x)x.classList.remove('nxt');c.classList.remove('cur');c.classList.add('nxt');curlAt(p,1);p.classList.add('cur');show(i);if(!fromAudio)seek(i);
+  curl(p,1,0,function(){cur=i;lay();prog();busy=false})}
  else{cur=i;lay();show(i);prog();if(!fromAudio)seek(i)}}
 var sx=0,sy=0,t0=0,lastTouch=0;
 function act(x,target){if(target&&target.closest&&target.closest('a,button,input,label,.np'))return;
