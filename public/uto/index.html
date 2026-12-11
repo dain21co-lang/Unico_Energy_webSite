@@ -206,6 +206,35 @@ section.hv{padding-top:0}
 .qt.qb blockquote,.qt.qb .en{position:relative;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .pt{background:var(--bg2);padding-bottom:70px}.pt .vw2:after{background:linear-gradient(180deg,rgba(36,36,38,0),var(--bg2))}
 .tg{position:absolute;left:14px;top:14px;z-index:3;font-size:10px;letter-spacing:.12em;color:#1c1c1e;background:var(--br);border-radius:20px;padding:4px 11px;font-weight:500}
+
+/* 프로젝트 바로보기 — 카드가 곡면으로 휘며 화면을 채우고, 그 자리에 개별 사이트가 열린다 (투명도 없이 위치·휨·가림만) */
+html.pvl{overflow:hidden}
+.gr{perspective:900px}
+.gr a{transition:transform .7s var(--e),clip-path 1.4s var(--e) var(--d,0s)}
+.gr.away a{transform:translateZ(-260px) scale(.8)}
+.gr a.sel{visibility:hidden}
+.gr a.tp:before{content:'바로보기';position:absolute;right:8px;top:8px;z-index:3;font-size:9px;letter-spacing:.08em;color:#1c1c1e;background:var(--br);border-radius:20px;padding:3px 9px}
+#pv{position:fixed;inset:0;z-index:90;max-width:480px;margin:0 auto;visibility:hidden;pointer-events:none;overflow:hidden;perspective:1100px}
+#pv.open{visibility:visible;pointer-events:auto}
+.pvb{position:absolute;inset:0;background:#141416;clip-path:circle(0 at 50% 50%)}
+.pvf{position:absolute;inset:0;visibility:hidden;background:#141416;transform-origin:50% 50%}
+.pvf.show{visibility:visible}
+.pvf iframe{display:block;width:100%;height:100%;border:0;background:#141416}
+.fly{position:absolute;inset:0;perspective:1000px;pointer-events:none;clip-path:inset(0)}
+.fly.wipe{transition:clip-path .55s var(--e)}
+.fly .fl{position:absolute;transform-style:preserve-3d;will-change:transform}
+.fly .st{position:absolute;top:0;height:100%;background-repeat:no-repeat;backface-visibility:hidden}
+.pvn{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;display:grid;grid-template-columns:44px 1fr 44px 44px;align-items:center;gap:6px;padding:6px;border-radius:40px;background:rgba(20,20,22,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);transform:translateY(160%);transition:transform .6s var(--o)}
+#pv.nav .pvn{transform:none}
+.pvn button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:17px;line-height:1;font-family:inherit}
+.pvn button.x{background:#f3f0ea;color:#1c1c1e}
+.pvn .nm{text-align:center;overflow:hidden}
+.pvn .nm b{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:19px;color:#fff;white-space:nowrap;line-height:1.1}
+.pvn .nm small{display:block;font-size:9px;letter-spacing:.16em;color:#cdb98f;margin-top:3px}
+.pvl2{position:absolute;left:24px;right:24px;top:0;height:2px;overflow:hidden;visibility:hidden}
+#pv.ld .pvl2{visibility:visible}
+.pvl2 i{display:block;width:40%;height:100%;background:var(--br);animation:pvrun 1.1s var(--e) infinite}
+@keyframes pvrun{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
 </style></head><body class="lock">
 <div id="intro"><div class="iw"><svg class="lg " viewBox="0 0 120 44" aria-label="UTO"><g fill="none" stroke="currentColor" stroke-width="2.3"><path class="lu" d="M6 6V24a12 12 0 0 0 24 0V6"/><path class="lt1" d="M42 7H74"/><path class="lt2" d="M58 7V37"/><circle class="lo" cx="98" cy="21" r="15" transform="rotate(-90 98 21)"/></g><circle class="ld" r="3.1" fill="#d8bd84"><animateMotion id="ma" dur="2.3s" begin="0.25s" fill="freeze" calcMode="linear" path="M6 6V24a12 12 0 0 0 24 0V6M42 7H74M98 6"/><animateMotion dur="9s" begin="ma.end" repeatCount="indefinite" path="M98 6a15 15 0 1 1 -.01 0"/></circle></svg></div><div class="il"><span>Loading</span><b id="lc">0%</b></div><h1 class="it en"><span>Places</span><span>that</span><span>Last,</span><span>Lived&nbsp;in.</span></h1></div>
 <div id="stage"><div class="th"><video muted loop playsinline autoplay poster="/uto/p-hero.webp" src="/uto/hero-loop.mp4"></video><img src="/uto/p-oia.webp" alt=""><img src="/uto/p-js.webp" alt=""><img src="/uto/p-sc.webp" alt=""></div></div>
@@ -279,6 +308,8 @@ section.hv{padding-top:0}
 <p>본 사이트는 사업 소개를 위한 임시 자료입니다. 소개된 프로젝트는 각 자산 보유사와 협의하여 기획·검토하는 단계이며, 규모와 일정은 바뀔 수 있습니다. 영상은 AI로 만든 예시로 실제와 다를 수 있습니다. 본 자료는 투자 권유를 목적으로 하지 않습니다.</p>
 <a class="totop" href="#top">BACK TO TOP ↑</a></footer>
 
+<div id="pv"><div class="pvb"></div><div class="pvf"><iframe title="프로젝트 사이트" allow="autoplay"></iframe></div><div class="fly"><div class="fl"></div></div>
+<nav class="pvn"><i class="pvl2"><i></i></i><button class="pp" aria-label="이전 프로젝트">←</button><div class="nm"><b></b><small></small></div><button class="nn" aria-label="다음 프로젝트">→</button><button class="x" aria-label="닫기">✕</button></nav></div>
 <nav class="bb"><a href="#about">회사 개요</a><a class="pr" href="#projects">프로젝트 보기</a></nav>
 <script>
 (function(){
@@ -314,5 +345,58 @@ var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 [].forEach.call(document.querySelectorAll('video'),function(v){vo.observe(v)});
 var bar=document.querySelector('.pg i'),tp=document.querySelector('.top');
 window.addEventListener('scroll',function(){var h=document.documentElement,k=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);bar.style.transform='scaleX('+k+')';tp.classList.toggle('sc',h.scrollTop>innerHeight*.7)},{passive:true});
+})();
+
+/* 프로젝트 바로보기 */
+(function(){
+var PJ=[["The K Smart Hostel","PAJU · 금촌","/thek","p-thek"],["The Ho Residences","DONGTAN · CHEONGJU","/theho","p-theho"],["OIA Hotel Myeongji","BUSAN · 명지","/oia","p-oia"],["Heritage Forêt Seoul","SEOUL · 서대문","/heritage","p-hf"],["Orbit Care Sinchon","SEOUL · 신촌","/sinchon/orbit-care","p-sc"],["Jeongseon Hotel","GANGWON · 정선","/jeongseon","p-js"],["Daonvill Musong","HWASEONG · 남양","/daonvill","p-daon"],["Oksu Circular Complex","WANJU · 봉동","/oksu","p-oksu"]];
+var TEST=[2]; /* 시험 적용: 오이아 카드만 터치로 연다. 확인 뒤 전체로 넓힌다 */
+var pv=document.getElementById('pv');if(!pv)return;
+var gr=document.querySelector('.gr'),tiles=[].slice.call(gr.querySelectorAll('a')),bk=pv.querySelector('.pvb'),pf=pv.querySelector('.pvf'),fr=pf.querySelector('iframe'),fly=pv.querySelector('.fly'),fl=fly.querySelector('.fl'),nmB=pv.querySelector('.nm b'),nmS=pv.querySelector('.nm small'),bb=document.querySelector('.bb'),topb=document.querySelector('.top');
+var N=12,st=[],cur=-1,busy=false,loaded=false,settled=false,tok=0,IA=540/960;
+for(var i=0;i<N;i++){var d=document.createElement('i');d.className='st';fl.appendChild(d);st.push(d)}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function anim(ms,fn,done){var t0=null;function f(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/ms);fn(k,ease(k));if(k<1)requestAnimationFrame(f);else if(done)done()}requestAnimationFrame(f)}
+function img(i){var u='url(/uto/'+PJ[i][3]+'.webp)';st.forEach(function(s){s.style.backgroundImage=u})}
+/* 사진을 세로 띠 12장으로 나눠 원통 면에 붙인다: c=휜 정도(라디안), tilt=전체 기울기(도) */
+function draw(x,y,w,h,c,tilt){
+ fl.style.left=x+'px';fl.style.top=y+'px';fl.style.width=w+'px';fl.style.height=h+'px';fl.style.transform='rotateY('+tilt+'deg)';
+ var bw,bh;if(w/h>IA){bw=w;bh=w/IA}else{bh=h;bw=h*IA}
+ var sw=w/N,ox=(bw-w)/2,oy=(bh-h)/2;
+ for(var i=0;i<N;i++){var a=((i+.5)/N-.5)*c,px,pz;if(Math.abs(c)<.002){px=(i+.5)*sw-w/2;pz=0}else{var R=w/c;px=R*Math.sin(a);pz=R*(Math.cos(a)-1)}
+  var s=st[i].style;s.width=(sw+1.2)+'px';s.backgroundSize=bw+'px '+bh+'px';s.backgroundPosition=(-(i*sw+ox))+'px '+(-oy)+'px';
+  s.transform='translate3d('+(px+w/2-sw/2)+'px,0,'+pz+'px) rotateY('+a+'rad)'}}
+function box(){return pv.getBoundingClientRect()}
+function tileRect(i){var r=tiles[i].getBoundingClientRect(),b=box();return{x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height}}
+function label(i){nmB.textContent=PJ[i][0];nmS.textContent=PJ[i][1]}
+function reveal(){if(!(loaded&&settled))return;pv.classList.remove('ld');pf.classList.add('show');fly.classList.add('wipe');fly.offsetWidth;fly.style.clipPath='inset(0 0 100% 0)';setTimeout(function(){busy=false},560)}
+function load(i){loaded=false;var my=++tok;pv.classList.add('ld');fr.onload=function(){if(my!==tok)return;loaded=true;reveal()};fr.src=PJ[i][2];setTimeout(function(){if(my===tok&&!loaded){loaded=true;reveal()}},7000)}
+function cover(){fly.classList.remove('wipe');fly.style.clipPath='inset(0)'}
+function open(i){if(busy||cur>=0)return;busy=true;cur=i;settled=false;var b=box(),W=b.width,H=b.height,r=tileRect(i);
+ img(i);label(i);cover();draw(r.x,r.y,r.w,r.h,0,0);pf.classList.remove('show');pf.style.transform='';
+ pv.classList.add('open');document.documentElement.classList.add('pvl');gr.classList.add('away');tiles[i].classList.add('sel');
+ bb.classList.remove('show');topb.classList.remove('show');
+ var cx=r.x+r.w/2,cy=r.y+r.h/2;load(i);try{history.pushState({pv:1},'')}catch(e){}
+ anim(1050,function(k,e){var m=Math.sin(Math.PI*k);draw(r.x*(1-e),r.y*(1-e),r.w+(W-r.w)*e,r.h+(H-r.h)*e,1.5*m,-15*m);bk.style.clipPath='circle('+(e*160)+'% at '+cx+'px '+cy+'px)'},
+  function(){draw(0,0,W,H,0,0);settled=true;pv.classList.add('nav');reveal();if(!loaded)busy=false})}
+function go(dir){if(busy||cur<0)return;busy=true;settled=false;var b=box(),W=b.width,H=b.height,n=(cur+dir+PJ.length)%PJ.length;cur=n;
+ img(n);label(n);cover();draw(dir*W*1.15,0,W,H,1.7,dir*-38);tok++;pv.classList.remove('ld');
+ anim(900,function(k,e){var m=Math.sin(Math.PI*k);draw(dir*W*1.15*(1-e),H*.06*m,W,H*(1-.12*m),1.7*(1-e)+.9*m,dir*-38*(1-e));
+   pf.style.transform='translateX('+(-dir*e*112)+'%) translateZ('+(-220*m)+'px) rotateY('+(dir*34*e)+'deg)'},
+  function(){draw(0,0,W,H,0,0);pf.classList.remove('show');pf.style.transform='';settled=true;load(n);if(!loaded)busy=false})}
+function close(fromPop){if(cur<0||busy&&!settled)return;busy=true;tok++;pv.classList.remove('ld','nav');var i=cur,b=box(),W=b.width,H=b.height;
+ fly.classList.add('wipe');draw(0,0,W,H,0,0);fly.offsetWidth;fly.style.clipPath='inset(0)';
+ setTimeout(function(){pf.classList.remove('show');fr.onload=null;fr.src='about:blank';fly.classList.remove('wipe');
+  document.documentElement.classList.remove('pvl');tiles.forEach(function(t){t.classList.remove('sel')});
+  var tr=tiles[i].getBoundingClientRect();if(tr.top<70||tr.bottom>innerHeight-90){window.scrollTo({top:tr.top+scrollY-innerHeight*.3,behavior:'instant'})}
+  tiles[i].classList.add('sel');var r=tileRect(i),cx=r.x+r.w/2,cy=r.y+r.h/2;gr.classList.remove('away');
+  anim(950,function(k,e){var m=Math.sin(Math.PI*k);draw(r.x*e,r.y*e,W+(r.w-W)*e,H+(r.h-H)*e,1.5*m,15*m);bk.style.clipPath='circle('+((1-e)*160)+'% at '+cx+'px '+cy+'px)'},
+   function(){pv.classList.remove('open');tiles[i].classList.remove('sel');bb.classList.add('show');topb.classList.add('show');cur=-1;busy=false})},fly.style.clipPath&&pf.classList.contains('show')?330:0);
+ if(!fromPop){try{if(history.state&&history.state.pv)history.back()}catch(e){}}}
+TEST.forEach(function(i){tiles[i].classList.add('tp');tiles[i].addEventListener('click',function(e){e.preventDefault();open(i)})});
+pv.querySelector('.pp').addEventListener('click',function(){go(-1)});pv.querySelector('.nn').addEventListener('click',function(){go(1)});
+pv.querySelector('.x').addEventListener('click',function(){close(false)});
+window.addEventListener('popstate',function(){if(cur>=0)close(true)});
+window.__pv={open:open,go:go,close:close};
 })();
 </script></body></html>
