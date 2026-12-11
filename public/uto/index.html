@@ -398,7 +398,9 @@ function push(i){var a=tiles[i].getBoundingClientRect(),g=gr.getBoundingClientRe
   t.style.transform='translate3d('+(nx*90)+'px,'+(ny*60)+'px,-380px) rotateY('+(-nx*22)+'deg) rotateX('+(ny*10)+'deg)'})}
 function pull(){tiles.forEach(function(t){t.style.transform=''})}
 function reveal(){if(!(loaded&&settled))return;pv.classList.remove('ld');pf.classList.add('show');anim(620,function(k){S.rev=out4(k)},function(){cv.style.visibility='hidden';busy=false})}
-function load(i){loaded=false;var my=++tok;pv.classList.add('ld');fr.onload=function(){if(my!==tok)return;setTimeout(function(){if(my!==tok)return;loaded=true;reveal()},120)};fr.src=PJ[i][2];setTimeout(function(){if(my===tok&&!loaded){loaded=true;reveal()}},7000)}
+/* 기록에 남지 않게 바꿔 끼운다: 뒤로가기 한 번에 바로 닫히도록 */
+function nav(u){try{fr.contentWindow.location.replace(u)}catch(e){fr.src=u}}
+function load(i){loaded=false;var my=++tok;pv.classList.add('ld');fr.onload=function(){if(my!==tok)return;setTimeout(function(){if(my!==tok)return;loaded=true;reveal()},120)};nav(PJ[i][2]);setTimeout(function(){if(my===tok&&!loaded){loaded=true;reveal()}},7000)}
 function open(i){if(busy||cur>=0)return;if(!gl){location.href=PJ[i][2];return}busy=true;cur=i;settled=false;
  var a=PJ[i][3],b=PJ[i][4]||null;tex(a,function(){if(b)tex(b,go2);else go2()});
  function go2(){size();label(i);S.a=a;S.b=b;S.mx=b?1:0;S.r0=tileRect(i);S.r1=[0,0,W,H];S.e=0;S.c=1.9;S.tilt=0;S.lift=0;S.rev=0;cv.style.visibility='visible';pf.classList.remove('show');pf.style.transform='';
@@ -414,7 +416,7 @@ function go(dir){if(busy||cur<0||!gl)return;busy=true;settled=false;var n=(cur+d
 function close(fromPop){if(cur<0||(busy&&!settled)||!gl)return;busy=true;tok++;pv.classList.remove('ld','nav');var i=cur,a=PJ[i][3],b=PJ[i][4]||null;
  tex(a,function(){size();S.a=a;S.b=b;S.mx=b?1:0;S.r0=[0,0,W,H];S.r1=[0,0,W,H];S.e=1;S.c=0;S.tilt=0;S.lift=0;cv.style.visibility='visible';
   var had=pf.classList.contains('show');S.rev=had?1:0;
-  anim(had?320:1,function(k){S.rev=had?1-k:0},function(){pf.classList.remove('show');fr.onload=null;fr.src='about:blank';
+  anim(had?320:1,function(k){S.rev=had?1-k:0},function(){pf.classList.remove('show');fr.onload=null;nav('about:blank');
    document.documentElement.classList.remove('pvl');tiles.forEach(function(t){t.classList.remove('sel')});pull();
    var tr=tiles[i].getBoundingClientRect();if(tr.top<70||tr.bottom>innerHeight-90){window.scrollTo({top:tr.top+scrollY-innerHeight*.3,behavior:'instant'})}
    tiles.forEach(function(t){t.style.transition='none'});push(i);gr.offsetWidth;tiles.forEach(function(t){t.style.transition=''});
