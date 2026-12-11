@@ -235,6 +235,25 @@ html.pvl{overflow:hidden}
 #pv.ld .pvl2{visibility:visible}
 .pvl2 i{display:block;width:40%;height:100%;background:var(--br);animation:pvrun 1.1s var(--e) infinite}
 @keyframes pvrun{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+
+/* 숫자 구획 모션 — 고리가 그려지고 점이 돌며, 뒤에서 큰 원과 흐름선이 천천히 움직인다 (투명도 없음) */
+.nm{overflow:hidden}.nm>*{position:relative}
+.nbg{position:absolute!important;inset:0;width:100%;height:100%;pointer-events:none}
+.nbg circle{fill:none}.nbg g circle{stroke:rgba(255,255,255,.07);stroke-width:1;stroke-dasharray:2 9}
+.nb1{transform-origin:330px 120px;animation:nspin 90s linear infinite}.nb2{transform-origin:40px 610px;animation:nspin 120s linear infinite reverse}
+@keyframes nspin{to{transform:rotate(360deg)}}
+.nbg path{fill:none;stroke:rgba(205,185,143,.3);stroke-width:1;stroke-dasharray:3 8;animation:dash 18s linear infinite}
+.ng .nc{position:relative;padding:20px 0 22px}
+.ng .nc b{display:flex;align-items:center;justify-content:center;height:136px;font-size:42px;position:relative;transform:scale(.6);transition:transform 1.2s var(--o) var(--d,0s)}
+.on .ng .nc b{transform:none}
+.ng .nc b em{font-size:13px;align-self:center;margin-top:10px}
+.ng .nc small{margin-top:14px}
+.rg{position:absolute;left:50%;top:20px;width:136px;height:136px;margin-left:-68px;overflow:visible;transform:rotate(calc(-90deg + var(--r,0deg)))}
+.rg circle{fill:none}.rg circle[fill]{fill:#f3f0ea}
+.rb{stroke:rgba(255,255,255,.12);stroke-width:1}
+.rt{stroke:rgba(205,185,143,.45);stroke-width:1;stroke-dasharray:1 8;transform-origin:60px 60px;animation:nspin 40s linear infinite}
+.rf{stroke:var(--br);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 2s var(--e) var(--d,0s)}
+.on .rf{stroke-dashoffset:var(--o)}
 </style></head><body class="lock">
 <div id="intro"><div class="iw"><svg class="lg " viewBox="0 0 120 44" aria-label="UTO"><g fill="none" stroke="currentColor" stroke-width="2.3"><path class="lu" d="M6 6V24a12 12 0 0 0 24 0V6"/><path class="lt1" d="M42 7H74"/><path class="lt2" d="M58 7V37"/><circle class="lo" cx="98" cy="21" r="15" transform="rotate(-90 98 21)"/></g><circle class="ld" r="3.1" fill="#d8bd84"><animateMotion id="ma" dur="2.3s" begin="0.25s" fill="freeze" calcMode="linear" path="M6 6V24a12 12 0 0 0 24 0V6M42 7H74M98 6"/><animateMotion dur="9s" begin="ma.end" repeatCount="indefinite" path="M98 6a15 15 0 1 1 -.01 0"/></circle></svg></div><div class="il"><span>Loading</span><b id="lc">0%</b></div><h1 class="it en"><span>Places</span><span>that</span><span>Last,</span><span>Lived&nbsp;in.</span></h1></div>
 <div id="stage"><div class="th"><video muted loop playsinline autoplay poster="/uto/p-hero.webp" src="/uto/hero-loop.mp4"></video><img src="/uto/p-oia.webp" alt=""><img src="/uto/p-js.webp" alt=""><img src="/uto/p-sc.webp" alt=""></div></div>
@@ -297,8 +316,9 @@ html.pvl{overflow:hidden}
 <g><circle class="pin" style="--d:.7s" cx="244.8" cy="368.7" r="4" fill="#f2eadf"/><text x="236" y="360" text-anchor="end">부산 명지</text></g></svg>
 <p class="nt" style="text-align:center">위치를 단순화한 개략도입니다.</p></section>
 
-<section class="nm io"><div class="lab"><span>At a glance</span><i class="ln"></i></div><h2 class="rv">숫자로 보는<br>지금</h2>
-<div class="ng"><div><b><span class="cnt" data-v="8">8</span><em>개</em></b><small>기획 · 검토 중인<br>프로젝트</small></div><div><b><span class="cnt" data-v="7">7</span><em>곳</em></b><small>프로젝트가 놓인<br>도시</small></div><div><b><span class="cnt" data-v="241">241</span><em>실</em></b><small>호텔 · 호스텔 · 케어 객실<br>(계획 · 안 기준 합계)</small></div><div><b><span class="cnt" data-v="136">136</span><em>세대</em></b><small>주거 세대 · 가구<br>(계획 기준 합계)</small></div></div>
+<section class="nm io"><svg class="nbg" viewBox="0 0 390 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="nb1"><circle cx="330" cy="120" r="150"/><circle cx="330" cy="120" r="210"/></g><g class="nb2"><circle cx="40" cy="610" r="170"/><circle cx="40" cy="610" r="240"/></g>
+<path id="nfl" d="M-20 520 C 90 380, 150 470, 230 330 S 360 150, 420 190"/><circle r="3" fill="#cdb98f"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#nfl"/></animateMotion></circle><circle r="2.2" fill="#f3f0ea"><animateMotion dur="9s" begin="3s" repeatCount="indefinite"><mpath href="#nfl"/></animateMotion></circle><circle r="2.2" fill="#cdb98f"><animateMotion dur="9s" begin="6s" repeatCount="indefinite"><mpath href="#nfl"/></animateMotion></circle></svg><div class="lab"><span>At a glance</span><i class="ln"></i></div><h2 class="rv">숫자로 보는<br>지금</h2>
+<div class="ng"><div class="nc" style="--r:0deg"><svg class="rg" viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="58.5"/><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" cx="60" cy="60" r="52" style="--o:0;--d:0.00s"/><circle r="2.6" fill="#f3f0ea"><animateMotion dur="9s" begin="0.0s" repeatCount="indefinite" path="M60 8a52 52 0 1 1 -.01 0"/></circle></svg><b><span class="cnt" data-v="8">8</span><em>개</em></b><small>기획 · 검토 중인<br>프로젝트</small></div><div class="nc" style="--r:70deg"><svg class="rg" viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="58.5"/><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" cx="60" cy="60" r="52" style="--o:42;--d:0.15s"/><circle r="2.6" fill="#f3f0ea"><animateMotion dur="11s" begin="0.7s" repeatCount="indefinite" path="M60 8a52 52 0 1 1 -.01 0"/></circle></svg><b><span class="cnt" data-v="7">7</span><em>곳</em></b><small>프로젝트가 놓인<br>도시</small></div><div class="nc" style="--r:140deg"><svg class="rg" viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="58.5"/><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" cx="60" cy="60" r="52" style="--o:96;--d:0.30s"/><circle r="2.6" fill="#f3f0ea"><animateMotion dur="13s" begin="1.4s" repeatCount="indefinite" path="M60 8a52 52 0 1 1 -.01 0"/></circle></svg><b><span class="cnt" data-v="241">241</span><em>실</em></b><small>호텔 · 호스텔 · 케어 객실<br>(계획 · 안 기준 합계)</small></div><div class="nc" style="--r:210deg"><svg class="rg" viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="58.5"/><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" cx="60" cy="60" r="52" style="--o:150;--d:0.45s"/><circle r="2.6" fill="#f3f0ea"><animateMotion dur="15s" begin="2.1s" repeatCount="indefinite" path="M60 8a52 52 0 1 1 -.01 0"/></circle></svg><b><span class="cnt" data-v="136">136</span><em>세대</em></b><small>주거 세대 · 가구<br>(계획 기준 합계)</small></div></div>
 <p class="nt">객실 104 + 31 + 40 + 66실, 주거 110세대 + 20가구 + 6세대를 더한 값입니다. 계획과 안(案) 단계의 수치이며 설계·인허가 과정에서 바뀔 수 있습니다.</p></section>
 
 <section class="qt qb io"><div class="qv"><video muted loop playsinline preload="none" poster="/uto/p-quote.webp" data-src="/uto/v-quote.mp4"></video></div><b class="ai" style="top:70px">AI 영상 · 예시</b><blockquote class="rv">좋은 자리는<br>숫자보다 먼저,<br>머무는 사람의 하루에서<br>시작됩니다.</blockquote><span class="en rv" style="--d:.2s">Every place begins with a day<br>someone will spend there.</span></section>
