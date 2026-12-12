@@ -35,6 +35,7 @@ const nextConfig: NextConfig = {
       { source: "/uto", destination: "/uto/index.html" },
         { source: "/uto/ir", destination: "/uto/ir.html" },
         { source: "/uto/profile", destination: "/uto/profile.html" },
+        { source: "/uto/profile-pc", destination: "/uto/profile-wide.html" },
         { source: "/oiahotel/en", destination: "/oiahotel/en.html" },
         { source: "/dongtan", destination: "/dongtan/index.html" },
         { source: "/cheongju", destination: "/cheongju/index.html" },
