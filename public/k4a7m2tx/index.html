@@ -29,11 +29,26 @@ h2 span:nth-child(2) i{transition-delay:.1s}
 .rv{clip-path:inset(0 0 100% 0);transform:translateY(22px);transition:clip-path .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms + 150ms)}
 .on .rv{clip-path:inset(-4px);transform:none}
 
+/* photo backgrounds + glass */
+.bg{position:absolute;left:0;right:0;top:0;height:100%;max-height:calc(min(100vw,480px)*16/9);z-index:0;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;inset:0;background-size:cover;background-position:50% 0;transform:scale(1.16);transition:transform 2.8s cubic-bezier(.2,.6,.2,1)}
+.bg.flip i{transform:scale(-1.16,1.16)}
+.on .bg i,.go .bg i{transform:none}.on .bg.flip i{transform:scaleX(-1)}
+.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,16,20,.12) 0,rgba(12,16,20,.2) 20%,rgba(12,16,20,.74) 40%,rgba(12,16,20,.9) 70%,var(--bg) 97%)}
+.hero .bg:after{background:linear-gradient(180deg,rgba(12,16,20,.35) 0,rgba(12,16,20,.05) 18%,rgba(12,16,20,.3) 42%,rgba(12,16,20,.86) 62%,var(--bg) 96%)}
+section.ph{padding-top:calc(min(100vw,480px)*.56);overflow:hidden}
+section>*:not(.bg):not(.ai),.hero>h1,.hero>p,.hero>.trio{position:relative;z-index:1}
+.hero .brand,.hero .cue{position:absolute;z-index:2}
+.ai{position:absolute;right:12px;top:12px;z-index:2;font-size:10px;letter-spacing:0;color:#dfe6ec;background:rgba(10,14,18,.55);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:2px 9px}
+.hero .ai{top:70px;right:14px}
+.gl{background:rgba(15,21,27,.56);-webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25);border:1px solid rgba(255,255,255,.13);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.gl{background:rgba(15,21,27,.82)}}
+
 /* hero */
 .hero{min-height:100svh;padding:0 22px 34px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(120% 70% at 70% 12%,#232d38 0,#10161c 55%,var(--bg) 100%);overflow:hidden}
 .brand{position:absolute;left:22px;top:22px;font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:var(--al)}
 .brand small{display:block;margin-top:7px;font-weight:500;color:var(--al2);letter-spacing:.14em;font-size:10px}
-.stack{position:absolute;left:0;right:0;top:11%;height:46%;display:grid;place-items:center}
+.stack{display:none}
 .stack svg{width:min(88%,380px);height:auto;overflow:visible}
 .ing{transform:translateY(-140%);transition:transform .9s cubic-bezier(.2,.9,.25,1.08)}
 .go .ing{transform:none}
@@ -62,14 +77,15 @@ h2 span:nth-child(2) i{transition-delay:.1s}
 @keyframes cue{0%{transform:translateY(0)}60%{transform:translateY(11px)}100%{transform:translateY(0)}}
 
 /* summary */
-.rows{margin-top:22px;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.rows{margin-top:22px;padding:2px 16px}
+.row{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14.5px}
+.row:last-child{border-bottom:0}
 .row dt{color:var(--al2);font-size:12.5px;padding-top:2px}
 .row dd b{color:var(--hot2);font-weight:700}
 .tag{display:inline-block;font-size:10.5px;color:var(--hot);border:1px solid #5a3a22;border-radius:20px;padding:1px 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
 
 /* route */
-.map{margin:24px -4px 0;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 10px 12px;overflow:hidden}
+.map{margin:24px -4px 0;padding:16px 10px 12px;overflow:hidden}
 .map svg{width:100%;height:auto;display:block}
 .sea{stroke:var(--hot);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3.2s .4s cubic-bezier(.45,0,.2,1)}
 .on .sea{stroke-dashoffset:0}
@@ -80,14 +96,14 @@ h2 span:nth-child(2) i{transition-delay:.1s}
 .lbl{font:700 12px "Pretendard","Apple SD Gothic Neo",sans-serif;fill:var(--ink)}
 .lbl2{font:500 10px "Pretendard","Apple SD Gothic Neo",sans-serif;fill:var(--sub)}
 .cap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.cap div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.cap div{padding:12px 14px;font-size:13.5px;border-radius:12px}
 .cap small{display:block;color:var(--al2);font-size:11px;margin-bottom:3px}
 
 /* parties */
 .chain{position:relative;margin-top:24px;padding-left:26px}
 .chain:before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--hot),var(--al2));transform:scaleY(0);transform-origin:50% 0;transition:transform 1.6s .3s cubic-bezier(.3,0,.2,1)}
 .on .chain:before{transform:none}
-.pt{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.pt{position:relative;padding:16px;margin-bottom:12px}
 .pt:before{content:"";position:absolute;left:-23px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--hot)}
 .pt small{font:600 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--hot)}
 .pt h3{font-size:18px;margin:8px 0 6px;letter-spacing:-.03em}
@@ -95,8 +111,9 @@ h2 span:nth-child(2) i{transition-delay:.1s}
 .pt li:before{content:"";position:absolute;left:0;top:.72em;width:5px;height:1px;background:var(--al2)}
 
 /* steps */
-.steps{margin-top:22px;counter-reset:s}
-.st{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line)}
+.steps{margin-top:22px;padding:4px 14px}
+.st{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.st:last-child{border-bottom:0}
 .st i{font:800 20px/1 ui-monospace,Menlo,monospace;font-style:normal;color:var(--bg);background:var(--al);width:38px;height:38px;border-radius:10px;display:grid;place-items:center;transform:scale(0) rotate(-40deg);transition:transform .6s cubic-bezier(.2,1.3,.4,1);transition-delay:calc(var(--d,0)*110ms + 200ms)}
 .on .st i{transform:none}
 .st.hot i{background:var(--hot)}
@@ -104,9 +121,9 @@ h2 span:nth-child(2) i{transition-delay:.1s}
 .st span{display:block;color:var(--sub);font-size:13px;margin-top:2px}
 
 /* quality */
-.q{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;margin-top:22px}
+.q{display:grid;grid-template-columns:124px 1fr;gap:14px;align-items:center;margin-top:22px;padding:16px 14px}
 .ring{position:relative}
-.ring svg{width:132px;height:132px;transform:rotate(-90deg)}
+.ring svg{width:124px;height:124px;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:9}
 .ring .t{stroke:var(--line)}
 .ring .v{stroke:url(#g);stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 2s .3s cubic-bezier(.3,0,.2,1)}
@@ -119,16 +136,16 @@ h2 span:nth-child(2) i{transition-delay:.1s}
 .meter u{display:block;height:6px;border-radius:4px;background:var(--line);overflow:hidden;text-decoration:none}
 .meter u i{display:block;height:100%;background:linear-gradient(90deg,var(--al2),var(--al));transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s .6s cubic-bezier(.3,0,.2,1)}
 .on .meter u i{transform:scaleX(var(--w,1))}
-.note{margin-top:18px;background:var(--bg2);border-left:3px solid var(--hot);border-radius:0 12px 12px 0;padding:13px 15px;font-size:13.5px;color:var(--al)}
+.note{margin-top:14px;border-left:3px solid var(--hot);border-radius:0 12px 12px 0;padding:13px 15px;font-size:13.5px;color:var(--al)}
 
 /* docs */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chips span{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 13px;font-size:13px;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--d,0)*70ms + 200ms)}
+.chips span{background:rgba(15,21,27,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:8px 13px;font-size:13px;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--d,0)*70ms + 200ms)}
 .on .chips span{transform:none}
 .chips span.k{border-color:#5a3a22;color:var(--hot2)}
 
 /* packs */
-.pk{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.pk{margin-top:14px;padding:15px 16px;border-radius:14px}
 .pk h3{font-size:14px;display:flex;align-items:center;gap:8px}
 .pk h3 i{width:8px;height:8px;border-radius:50%;background:var(--al)}
 .pk.b h3 i{background:var(--hot)}.pk.c h3 i{background:none;border:1.5px solid var(--al2)}
@@ -140,7 +157,7 @@ h2 span:nth-child(2) i{transition-delay:.1s}
 .dl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;height:48px;border-radius:12px;background:var(--hot);color:#1a0f06;font-weight:800;font-size:15px;text-decoration:none}
 footer{padding:30px 22px calc(40px + env(safe-area-inset-bottom));color:#6f7c88;font-size:11.5px;line-height:1.7}
 footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-monospace,Menlo,monospace;margin-bottom:10px}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.rv,.hero p,.trio div{clip-path:none!important;transform:none!important}h2 span i,.hero h1 i,.ing,.glow,.pin,.st i,.chips span{transform:none!important}.sea,.ring .v{stroke-dashoffset:0!important}.kick:after,.chain:before{transform:none!important}.meter u i{transform:scaleX(var(--w,1))!important}.ship{offset-distance:100%!important}.sheen{display:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.rv,.hero p,.trio div{clip-path:none!important;transform:none!important}h2 span i,.hero h1 i,.ing,.glow,.pin,.st i,.chips span{transform:none!important}.sea,.ring .v{stroke-dashoffset:0!important}.kick:after,.chain:before{transform:none!important}.meter u i{transform:scaleX(var(--w,1))!important}.ship{offset-distance:100%!important}.bg i{transform:none!important}.bg.flip i{transform:scaleX(-1)!important}}
 </style>
 </head>
 <body>
@@ -149,27 +166,7 @@ footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-
 <header class="hero" id="hero">
  <div class="brand">UNICO ENERGY GROUP<small>TRIAL SHIPMENT BRIEF · 2026.12</small></div>
  <span class="cue" aria-hidden="true"></span>
- <div class="stack" aria-hidden="true">
-  <svg viewBox="0 0 380 300">
-   <defs>
-    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7f9"/><stop offset="1" stop-color="#b9c4cd"/></linearGradient>
-    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93a0ab"/><stop offset="1" stop-color="#5d6974"/></linearGradient>
-    <linearGradient id="end" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#77838e"/><stop offset="1" stop-color="#4b5660"/></linearGradient>
-    <radialGradient id="heat" cx=".5" cy="1" r=".8"><stop offset="0" stop-color="#ff9a4a" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></radialGradient>
-    <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <clipPath id="cp"><rect x="30" y="40" width="320" height="230"/></clipPath>
-    <g id="bar1"><polygon points="0,18 118,0 150,12 32,30" fill="url(#top)"/><polygon points="0,18 32,30 30,52 4,42" fill="url(#end)"/><polygon points="32,30 150,12 146,34 30,52" fill="url(#side)"/></g>
-   </defs>
-   <ellipse class="glow" cx="190" cy="262" rx="170" ry="60" fill="url(#heat)"/>
-   <g class="ing" style="transition-delay:.05s"><use href="#bar1" x="40" y="196"/></g>
-   <g class="ing" style="transition-delay:.15s"><use href="#bar1" x="190" y="196"/></g>
-   <g class="ing" style="transition-delay:.25s"><use href="#bar1" x="115" y="218"/></g>
-   <g class="ing" style="transition-delay:.4s"><use href="#bar1" x="78" y="150"/></g>
-   <g class="ing" style="transition-delay:.5s"><use href="#bar1" x="160" y="162"/></g>
-   <g class="ing" style="transition-delay:.68s"><use href="#bar1" x="118" y="106"/></g>
-   <g clip-path="url(#cp)"><rect class="sheen" x="30" y="40" width="150" height="230" fill="url(#sh)" transform-origin="0 0" style="transform-box:view-box"/></g>
-  </svg>
- </div>
+ <div class="bg"><i style="background-image:url(/k4a7m2tx/b1.webp)"></i></div><span class="ai">AI 이미지 · 예시</span>
  <h1><span><i>1차 알루미늄 잉곳 <em>A7</em></i></span><span><i>시범 거래 개요</i></span></h1>
  <p>카메룬산 1차 알루미늄 · 부산항 도착 · 신용장 거래</p>
  <div class="trio">
@@ -179,11 +176,12 @@ footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-
  </div>
 </header>
 
-<section data-r>
+<section data-r class="ph">
+ <div class="bg"><i style="background-image:url(/k4a7m2tx/b2.webp)"></i></div><span class="ai">AI 이미지 · 예시</span>
  <div class="kick">01 <b>SUMMARY</b></div>
  <h2><span><i>한 번의 시범 선적,</i></span><span><i>조건은 이렇습니다</i></span></h2>
  <p class="lead rv">유니코에너지그룹이 추진하는 첫 시범 거래입니다. 신용장 개설을 검토하시는 데 필요한 사항만 담았습니다.</p>
- <dl class="rows">
+ <dl class="rows gl">
   <div class="row rv" style="--d:1"><dt>품목</dt><dd>1차 알루미늄 잉곳, A7 등급<br>알루미늄 99.70% 이상 · 잉곳 한 개 20~25kg</dd></div>
   <div class="row rv" style="--d:2"><dt>원산지 · 생산</dt><dd>카메룬 · ALUCAM 제련소(에데아)</dd></div>
   <div class="row rv" style="--d:3"><dt>시범 물량</dt><dd><b>400톤</b> · 컨테이너 선적</dd></div>
@@ -195,10 +193,11 @@ footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-
  </dl>
 </section>
 
-<section data-r>
+<section data-r class="ph">
+ <div class="bg"><i style="background-image:url(/k4a7m2tx/b3.webp)"></i></div><span class="ai">AI 이미지 · 예시</span>
  <div class="kick">02 <b>ROUTE</b></div>
  <h2><span><i>카메룬에서 싣고,</i></span><span><i>부산에서 받습니다</i></span></h2>
- <div class="map rv">
+ <div class="map rv gl">
   <svg viewBox="0 0 420 290" role="img" aria-label="카메룬에서 부산까지의 해상 운송 경로">
    <g fill="#1d2630" stroke="#2f3a46" stroke-width="1">
     <path d="M20 60 q30 -22 62 -8 q22 10 30 34 q6 24 -8 48 q-10 22 -8 50 q0 34 -22 52 q-14 4 -18 -14 q-6 -30 -18 -52 q-26 -20 -30 -52 q-4 -34 12 -58z"/>
@@ -214,25 +213,27 @@ footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-
   </svg>
  </div>
  <div class="cap">
-  <div class="rv" style="--d:2"><small>선적 전</small>국제 검사기관(SGS 등)이 분석하고 성적서를 냅니다</div>
-  <div class="rv" style="--d:3"><small>도착 후</small>부산에서 다시 검사한 뒤 국내 수요처에 공급합니다</div>
+  <div class="rv gl" style="--d:2"><small>선적 전</small>국제 검사기관(SGS 등)이 분석하고 성적서를 냅니다</div>
+  <div class="rv gl" style="--d:3"><small>도착 후</small>부산에서 다시 검사한 뒤 국내 수요처에 공급합니다</div>
  </div>
 </section>
 
-<section data-r>
+<section data-r class="ph">
+ <div class="bg flip"><i style="background-image:url(/k4a7m2tx/b2.webp)"></i></div><span class="ai">AI 이미지 · 예시</span>
  <div class="kick">03 <b>PARTIES</b></div>
  <h2><span><i>누가 만들고,</i></span><span><i>누가 팔고, 누가 삽니까</i></span></h2>
  <div class="chain">
-  <div class="pt rv" style="--d:1"><small>PRODUCER · 생산자</small><h3>ALUCAM</h3><ul><li>카메룬 정부가 대주주인 국영 알루미늄 제련소</li><li>1957년 가동, 연간 생산능력 10만 톤 (ASI 공개 자료)</li><li>ASI 성과 표준 인증 제388호 · 2027년 8월 11일까지 유효</li></ul></div>
-  <div class="pt rv" style="--d:3"><small>SELLER · 판매자</small><h3>Futuretend (Pty) Ltd</h3><ul><li>남아프리카공화국 프리토리아, 2019년 설립</li><li>남아공 세관 수출입 등록 업체 · 거래은행 Investec Bank</li><li>생산자로부터 물량을 받아 판매하는 상사형 판매자, 신용장 수익자</li></ul></div>
-  <div class="pt rv" style="--d:5"><small>BUYER · 구매자</small><h3>유니코에너지그룹</h3><ul><li>서울 강남구 삼성동 트레이드타워</li><li>에너지 · 비철금속 무역</li></ul></div>
+  <div class="pt rv gl" style="--d:1"><small>PRODUCER · 생산자</small><h3>ALUCAM</h3><ul><li>카메룬 정부가 대주주인 국영 알루미늄 제련소</li><li>1957년 가동, 연간 생산능력 10만 톤 (ASI 공개 자료)</li><li>ASI 성과 표준 인증 제388호 · 2027년 8월 11일까지 유효</li></ul></div>
+  <div class="pt rv gl" style="--d:3"><small>SELLER · 판매자</small><h3>Futuretend (Pty) Ltd</h3><ul><li>남아프리카공화국 프리토리아, 2019년 설립</li><li>남아공 세관 수출입 등록 업체 · 거래은행 Investec Bank</li><li>생산자로부터 물량을 받아 판매하는 상사형 판매자, 신용장 수익자</li></ul></div>
+  <div class="pt rv gl" style="--d:5"><small>BUYER · 구매자</small><h3>유니코에너지그룹</h3><ul><li>서울 강남구 삼성동 트레이드타워</li><li>에너지 · 비철금속 무역</li></ul></div>
  </div>
 </section>
 
-<section data-r>
+<section data-r class="ph">
+ <div class="bg"><i style="background-image:url(/k4a7m2tx/b4.webp)"></i></div><span class="ai">AI 이미지 · 예시</span>
  <div class="kick">04 <b>PROCESS</b></div>
  <h2><span><i>여섯 단계로</i></span><span><i>진행합니다</i></span></h2>
- <div class="steps">
+ <div class="steps gl">
   <div class="st" style="--d:0"><i>1</i><div><b>계약 확정</b><span>시범 계약서 확정, 신용장 문언 협의</span></div></div>
   <div class="st hot" style="--d:1"><i>2</i><div><b>신용장 개설</b><span>2027년 1월 10일~13일경 예정</span></div></div>
   <div class="st" style="--d:2"><i>3</i><div><b>선적 전 검사</b><span>독립 검사기관이 로트별로 분석, 성적서(COA) 발행</span></div></div>
@@ -242,10 +243,11 @@ footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-
  </div>
 </section>
 
-<section data-r>
+<section data-r class="ph">
+ <div class="bg"><i style="background-image:url(/k4a7m2tx/b5.webp)"></i></div><span class="ai">AI 이미지 · 예시</span>
  <div class="kick">05 <b>QUALITY</b></div>
  <h2><span><i>재생 원료를 섞지 않은</i></span><span><i>1차 알루미늄</i></span></h2>
- <div class="q">
+ <div class="q gl">
   <div class="ring"><svg viewBox="0 0 132 132"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf8a"/><stop offset="1" stop-color="#ff9a4a"/></linearGradient></defs><circle class="t" cx="66" cy="66" r="54"/><circle class="v" cx="66" cy="66" r="54"/></svg><div><p><b><span data-n="99.70" data-f="2">0</span>%</b><small>알루미늄 이상</small></p></div></div>
   <div>
    <div class="meter"><b>알루미늄(Al) 99.70% 이상</b><u><i style="--w:.997"></i></u></div>
@@ -253,10 +255,11 @@ footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-
    <div class="meter" style="margin:0">그 밖의 원소 한도는 선적 전에 서면으로 정합니다.</div>
   </div>
  </div>
- <p class="note rv" style="--d:2">LME 등록 브랜드로 표시하는 제품은 아닙니다. 품질은 로트별 독립 검사 성적서로 확인합니다.</p>
+ <p class="note rv gl" style="--d:2">LME 등록 브랜드로 표시하는 제품은 아닙니다. 품질은 로트별 독립 검사 성적서로 확인합니다.</p>
 </section>
 
-<section data-r>
+<section data-r class="ph">
+ <div class="bg flip"><i style="background-image:url(/k4a7m2tx/b3.webp)"></i></div><span class="ai">AI 이미지 · 예시</span>
  <div class="kick">06 <b>DOCUMENTS</b></div>
  <h2><span><i>선적 서류는</i></span><span><i>이렇게 갖춥니다</i></span></h2>
  <div class="chips">
@@ -268,9 +271,9 @@ footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-
 <section data-r>
  <div class="kick">07 <b>DATA ROOM</b></div>
  <h2><span><i>드릴 수 있는 자료</i></span></h2>
- <div class="pk rv" style="--d:1"><h3><i></i>지금 드릴 수 있는 것</h3><p>판매자 회사 소개서 · 판매자 법인 등록과 세관 수출입 등록 서류 · 생산자 ASI 인증 공개 자료</p></div>
- <div class="pk b rv" style="--d:2"><h3><i></i>심사 단계에서 제출</h3><p>판매자 거래은행의 계좌 확인서 · 판매자 대표자 신원 확인 서류</p></div>
- <div class="pk c rv" style="--d:3"><h3><i></i>준비 중</h3><p>시범 거래 계약서 최종본 · 생산자의 물량 배정 확인 서류</p></div>
+ <div class="pk gl rv" style="--d:1"><h3><i></i>지금 드릴 수 있는 것</h3><p>판매자 회사 소개서 · 판매자 법인 등록과 세관 수출입 등록 서류 · 생산자 ASI 인증 공개 자료</p></div>
+ <div class="pk b gl rv" style="--d:2"><h3><i></i>심사 단계에서 제출</h3><p>판매자 거래은행의 계좌 확인서 · 판매자 대표자 신원 확인 서류</p></div>
+ <div class="pk c gl rv" style="--d:3"><h3><i></i>준비 중</h3><p>시범 거래 계약서 최종본 · 생산자의 물량 배정 확인 서류</p></div>
 </section>
 
 <div class="next" data-r>
@@ -281,7 +284,7 @@ footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-
 
 <footer>
  <b>UNICO ENERGY GROUP</b>
- 이 자료는 검토를 위한 개요입니다. 확정 조건은 시범 거래 계약서와 신용장 문언을 따릅니다. 예정·협의 중으로 적은 항목은 바뀔 수 있습니다. 화면의 그림과 항로는 이해를 돕기 위한 도식입니다.
+ 이 자료는 검토를 위한 개요입니다. 확정 조건은 시범 거래 계약서와 신용장 문언을 따릅니다. 예정·협의 중으로 적은 항목은 바뀔 수 있습니다. 화면의 사진은 AI로 만든 예시 이미지이며 실제 공장·항만·선박과 다릅니다. 항로 그림은 이해를 돕기 위한 도식입니다.
 </footer>
 
 <script>
