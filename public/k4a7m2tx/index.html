@@ -56,6 +56,8 @@ section>*:not(.bg):not(.ai),.hero>h1,.hero>p,.hero>.trio{position:relative;z-ind
 .go .sheen{transform:translateX(160%)}
 .glow{transform:scale(.2);transform-origin:50% 100%;transition:transform 1.4s .9s cubic-bezier(.2,.7,.2,1)}
 .go .glow{transform:none}
+.hero .en{position:relative;z-index:1;font:700 11.5px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--hot2);margin-bottom:10px;clip-path:inset(0 100% 0 0);transition:clip-path .9s .85s cubic-bezier(.2,.7,.2,1)}
+.go .en{clip-path:inset(0)}
 .hero h1{font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.045em}
 .hero h1 span{display:block;overflow:hidden}
 .hero h1 i{display:block;font-style:normal;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -95,7 +97,7 @@ section>*:not(.bg):not(.ai),.hero>h1,.hero>p,.hero>.trio{position:relative;z-ind
 .on .ship{offset-distance:100%}
 .lbl{font:700 12px "Pretendard","Apple SD Gothic Neo",sans-serif;fill:var(--ink)}
 .lbl2{font:500 10px "Pretendard","Apple SD Gothic Neo",sans-serif;fill:var(--sub)}
-.cap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cap{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
 .cap div{padding:12px 14px;font-size:13.5px;border-radius:12px}
 .cap small{display:block;color:var(--al2);font-size:11px;margin-bottom:3px}
 
@@ -157,7 +159,7 @@ section>*:not(.bg):not(.ai),.hero>h1,.hero>p,.hero>.trio{position:relative;z-ind
 .dl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;height:48px;border-radius:12px;background:var(--hot);color:#fff;font-weight:800;font-size:15px;text-decoration:none}
 footer{padding:30px 22px calc(40px + env(safe-area-inset-bottom));color:#65727e;font-size:11.5px;line-height:1.7}
 footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-monospace,Menlo,monospace;margin-bottom:10px}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.rv,.hero p,.trio div{clip-path:none!important;transform:none!important}h2 span i,.hero h1 i,.ing,.glow,.pin,.st i,.chips span{transform:none!important}.sea,.ring .v{stroke-dashoffset:0!important}.kick:after,.chain:before{transform:none!important}.meter u i{transform:scaleX(var(--w,1))!important}.ship{offset-distance:100%!important}.bg i{transform:none!important}.bg.flip i{transform:scaleX(-1)!important}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.rv,.hero p,.hero .en,.trio div{clip-path:none!important;transform:none!important}h2 span i,.hero h1 i,.ing,.glow,.pin,.st i,.chips span{transform:none!important}.sea,.ring .v{stroke-dashoffset:0!important}.kick:after,.chain:before{transform:none!important}.meter u i{transform:scaleX(var(--w,1))!important}.ship{offset-distance:100%!important}.bg i{transform:none!important}.bg.flip i{transform:scaleX(-1)!important}}
 </style>
 </head>
 <body>
@@ -167,6 +169,7 @@ footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-
  <div class="brand">UNICO ENERGY GROUP<small>TRIAL SHIPMENT BRIEF · 2026.12</small></div>
  <span class="cue" aria-hidden="true"></span>
  <div class="bg"><i style="background-image:url(/k4a7m2tx/b1.webp)"></i></div><span class="ai">AI 이미지 · 예시</span>
+ <div class="en">PRIMARY ALUMINIUM INGOTS A7<br>PURITY ≥ 99.70%</div>
  <h1><span><i>1차 알루미늄 잉곳 <em>A7</em></i></span><span><i>시범 거래 개요</i></span></h1>
  <p>카메룬산 1차 알루미늄 · 부산항 도착 · 신용장 거래</p>
  <div class="trio">
@@ -213,7 +216,7 @@ footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-
   </svg>
  </div>
  <div class="cap">
-  <div class="rv gl" style="--d:2"><small>선적 전</small>국제 검사기관(SGS 등)이 분석하고 성적서를 냅니다</div>
+  <div class="rv gl" style="--d:2"><small>선적 전</small>ALUCAM 공장에서 구매자가 SGS와 함께 물품을 검사하고, 컨테이너를 봉인한 뒤 부산으로 선적합니다</div>
   <div class="rv gl" style="--d:3"><small>도착 후</small>부산에서 다시 검사한 뒤 국내 수요처에 공급합니다</div>
  </div>
 </section>
@@ -223,8 +226,8 @@ footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-
  <div class="kick">03 <b>PARTIES</b></div>
  <h2><span><i>누가 만들고,</i></span><span><i>누가 팔고, 누가 삽니까</i></span></h2>
  <div class="chain">
-  <div class="pt rv gl" style="--d:1"><small>PRODUCER · 생산자</small><h3>ALUCAM</h3><ul><li>카메룬 정부가 대주주인 국영 알루미늄 제련소</li><li>1957년 가동, 연간 생산능력 10만 톤 (ASI 공개 자료)</li><li>ASI 성과 표준 인증 제388호 · 2027년 8월 11일까지 유효</li></ul></div>
-  <div class="pt rv gl" style="--d:3"><small>SELLER · 판매자</small><h3>Futuretend (Pty) Ltd</h3><ul><li>남아프리카공화국 프리토리아, 2019년 설립</li><li>남아공 세관 수출입 등록 업체 · 거래은행 Investec Bank</li><li>생산자로부터 물량을 받아 판매하는 상사형 판매자, 신용장 수익자</li></ul></div>
+  <div class="pt rv gl" style="--d:1"><small>PRODUCER · 생산자</small><h3>ALUCAM</h3><ul><li>카메룬 정부가 지분 93.3%를 보유한 국영 알루미늄 제련소 (ASI 공개 자료)</li><li>중부 아프리카(CEMAC) 유일의 1차 알루미늄 생산업체</li><li>1957년 가동, 연간 생산능력 10만 톤 (ASI 공개 자료)</li><li>ASI 성과 표준 인증 제388호 · 2027년 8월 11일까지 유효</li></ul></div>
+  <div class="pt rv gl" style="--d:3"><small>SELLER · 판매자</small><h3>Futuretend (Pty) Ltd</h3><ul><li>남아프리카공화국 프리토리아, 2019년 설립</li><li>남아공 세관 수출입 등록 업체 · AEO(수출입 안전관리 우수업체) 등록 절차 진행 중</li><li>대표자 아프리카 100대 여성 리더 선정 (2024, 회사 소개서 기준)</li><li>거래은행 Investec Bank</li><li>생산자로부터 물량을 받아 판매하는 상사형 판매자, 신용장 수익자</li></ul></div>
   <div class="pt rv gl" style="--d:5"><small>BUYER · 구매자</small><h3>유니코에너지그룹</h3><ul><li>서울 강남구 삼성동 트레이드타워</li><li>에너지 · 비철금속 무역</li></ul></div>
  </div>
 </section>
@@ -235,18 +238,18 @@ footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-
  <h2><span><i>여섯 단계로</i></span><span><i>진행합니다</i></span></h2>
  <div class="steps gl">
   <div class="st" style="--d:0"><i>1</i><div><b>계약 확정</b><span>시범 계약서 확정, 신용장 문언 협의</span></div></div>
-  <div class="st hot" style="--d:1"><i>2</i><div><b>신용장 개설</b><span>2027년 1월 10일~13일경 예정</span></div></div>
-  <div class="st" style="--d:2"><i>3</i><div><b>선적 전 검사</b><span>독립 검사기관이 로트별로 분석, 성적서(COA) 발행</span></div></div>
+  <div class="st hot" style="--d:1"><i>2</i><div><b>신용장 개설</b><span>CIF 부산 조건 · 2027년 1월 10일~13일경 예정</span></div></div>
+  <div class="st" style="--d:2"><i>3</i><div><b>선적 전 검사</b><span>ALUCAM 공장에서 구매자가 SGS와 함께 검사 · SGS 검사서 첨부</span></div></div>
   <div class="st" style="--d:3"><i>4</i><div><b>선적 · 결제</b><span>카메룬 선적, 선적 서류 제시와 신용장 결제</span></div></div>
   <div class="st" style="--d:4"><i>5</i><div><b>부산 도착</b><span>도착지 검사</span></div></div>
-  <div class="st" style="--d:5"><i>6</i><div><b>국내 공급</b><span>국내 수요처 공급 (공급처 협의 중)</span></div></div>
+  <div class="st" style="--d:5"><i>6</i><div><b>국내 공급</b><span>삼아알미늄 · 조일알미늄 등 국내 수요처와 공급 협의</span></div></div>
  </div>
 </section>
 
 <section data-r class="ph">
  <div class="bg"><i style="background-image:url(/k4a7m2tx/b5.webp)"></i></div><span class="ai">AI 이미지 · 예시</span>
  <div class="kick">05 <b>QUALITY</b></div>
- <h2><span><i>재생 원료를 섞지 않은</i></span><span><i>1차 알루미늄</i></span></h2>
+ <h2><span><i>재생 원료를 섞지 않은</i></span><span><i>1차(Primary) 알루미늄</i></span></h2>
  <div class="q gl">
   <div class="ring"><svg viewBox="0 0 132 132"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7b06a"/><stop offset="1" stop-color="#e8742a"/></linearGradient></defs><circle class="t" cx="66" cy="66" r="54"/><circle class="v" cx="66" cy="66" r="54"/></svg><div><p><b><span data-n="99.70" data-f="2">0</span>%</b><small>알루미늄 이상</small></p></div></div>
   <div>
@@ -255,7 +258,7 @@ footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-
    <div class="meter" style="margin:0">그 밖의 원소 한도는 선적 전에 서면으로 정합니다.</div>
   </div>
  </div>
- <p class="note rv gl" style="--d:2">LME 등록 브랜드로 표시하는 제품은 아닙니다. 품질은 로트별 독립 검사 성적서로 확인합니다.</p>
+ <p class="note rv gl" style="--d:2">품질은 로트별 독립 SGS 검사 성적서로 확인합니다.</p>
 </section>
 
 <section data-r class="ph">
@@ -273,7 +276,7 @@ footer b{display:block;color:var(--al2);letter-spacing:.16em;font:700 11px/1 ui-
  <h2><span><i>드릴 수 있는 자료</i></span></h2>
  <div class="pk gl rv" style="--d:1"><h3><i></i>지금 드릴 수 있는 것</h3><p>판매자 회사 소개서 · 판매자 법인 등록과 세관 수출입 등록 서류 · 생산자 ASI 인증 공개 자료</p></div>
  <div class="pk b gl rv" style="--d:2"><h3><i></i>심사 단계에서 제출</h3><p>판매자 거래은행의 계좌 확인서 · 판매자 대표자 신원 확인 서류</p></div>
- <div class="pk c gl rv" style="--d:3"><h3><i></i>준비 중</h3><p>시범 거래 계약서 최종본 · 생산자의 물량 배정 확인 서류</p></div>
+ <div class="pk gl rv" style="--d:3"><h3><i></i>확보 · 요청 시 제출</h3><p>시범 거래 계약서 최종본 · 생산자의 물량 배정 확인 서류</p></div>
 </section>
 
 <div class="next" data-r>
