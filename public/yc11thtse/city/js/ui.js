@@ -6,7 +6,8 @@ export async function start(rows,orbit,modal){
  const projects=projectsFor(rows),d=el('town'),canvas=el('view'),map=el('map'),place=el('place'),hint=el('hint'),stick=el('stick'),stop=el('go'),card=el('site'),sun=el('sun'),marker=el('you');
  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const soft=!canvas.getContext('webgl2',{antialias:matchMedia('(pointer:coarse)').matches||innerWidth<1024,alpha:false,stencil:false,powerPreference:'high-performance'});
- const lite=soft||matchMedia('(pointer:coarse)').matches||innerWidth<1024;
+ const phone=matchMedia('(pointer:coarse)').matches||innerWidth<1024;
+ const lite=soft;/* V48: 휴대폰도 그림자·빛 번짐·질감 켬 */
  const hud=el('hud'),hover=el('hover'),ruler=el('ruler').firstChild;
  let timer,dragId=null,visible=null;
  ruler.innerHTML=Array.from({length:13},(_,i)=>'<span>'+['N','E','S','W'][i%4]+'</span>').join('');
@@ -47,7 +48,7 @@ export async function start(rows,orbit,modal){
   else if(s===town.street.sunset)showHint('해를 누르면 기억의 우주가 열립니다',6000)
  }
  function onHover(s){hover.hidden=!s||!!visible||town.walking;if(!hover.hidden)hover.textContent=s.project.name}
- const town=await createTown({canvas,base:'./city/',projects,street:{title:'Frozen City'},soft,lite,reduced,xmas:!!window.JUNK_XMAS,antialias:lite,
+ const town=await createTown({canvas,base:'./city/',projects,street:{title:'Frozen City'},soft,lite,phone,reduced,xmas:!!window.JUNK_XMAS,antialias:false,
   onView,onNear:near,onArrive,onHover,
   onProgress:k=>{el('wait').textContent='마을에 불을 켜는 중  '+Math.round(k*100)+'%'},
   onLost:()=>{

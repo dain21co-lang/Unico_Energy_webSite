@@ -12,9 +12,12 @@ void main(){ vec3 c = texture2D(tMap, vUv).rgb * 0.227027; vec2 o1 = dir * 1.384
   c += (texture2D(tMap, vUv + o1).rgb + texture2D(tMap, vUv - o1).rgb) * 0.316216; c += (texture2D(tMap, vUv + o2).rgb + texture2D(tMap, vUv - o2).rgb) * 0.070270; gl_FragColor = vec4(c, 1.0); }`;
 const MIX = `#include <tonemapping_pars_fragment>
 uniform sampler2D tMap; uniform sampler2D tGlowA; uniform sampler2D tGlowB; uniform float glow; varying vec2 vUv;
+float h21(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main(){ vec3 c = texture2D(tMap, vUv).rgb + (texture2D(tGlowA, vUv).rgb * 0.55 + texture2D(tGlowB, vUv).rgb * 0.9) * glow;
   vec2 q = vUv - 0.5; c *= 1.0 - dot(q, q) * 0.42;                                   // vignette
   c = AgXToneMapping(c); c = mix(c, c * vec3(1.03, 1.0, 0.95), 0.6);                 // a touch of warmth
+  float lu = dot(c, vec3(0.299, 0.587, 0.114)); c = mix(vec3(lu), c, 0.9);           // V48: 색을 살짝 눌러 사진 느낌
+  c = (c - 0.5) * 1.07 + 0.5; c += (h21(vUv * 913.0) - 0.5) * 0.035;                 // 대비 + 필름 입자
   gl_FragColor = sRGBTransferOETF(vec4(clamp(c, 0.0, 1.0), 1.0)); }`;
 const FXAA = `uniform sampler2D tMap; uniform vec2 px; varying vec2 vUv;
 float lum(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
@@ -35,7 +38,7 @@ export function makePost(renderer) {
   const mat = (frag, uniforms) => new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: frag, uniforms, depthTest: false, depthWrite: false, toneMapped: false });
   const bright = mat(BRIGHT, { tMap: { value: scene.texture }, threshold: { value: .92 } });
   const blur = mat(BLUR, { tMap: { value: null }, dir: { value: new THREE.Vector2() } });
-  const mixM = mat(MIX, { tMap: { value: scene.texture }, tGlowA: { value: a2.texture }, tGlowB: { value: b2.texture }, glow: { value: .27 }, toneMappingExposure: { value: 1 } });
+  const mixM = mat(MIX, { tMap: { value: scene.texture }, tGlowA: { value: a2.texture }, tGlowB: { value: b2.texture }, glow: { value: .34 }, toneMappingExposure: { value: 1 } });
   const fxaa = mat(FXAA, { tMap: { value: out.texture }, px: { value: new THREE.Vector2() } });
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bright), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad.frustumCulled = false;
   const pass = (m, target) => { quad.material = m; renderer.setRenderTarget(target); renderer.render(quad, cam); };

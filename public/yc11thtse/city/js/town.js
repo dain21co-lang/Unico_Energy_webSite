@@ -23,8 +23,8 @@ export async function createTown(o) {
 
   /* ---------- renderer ---------- */
   const soft = o.soft, renderer = soft ? null : new THREE.WebGLRenderer({ canvas, antialias: !!o.antialias, powerPreference: 'high-performance', stencil: false });      // phones smooth edges in the canvas itself; desktops use the FXAA pass in post.js
-  let dpr = Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 1.75);
-  if(!soft){renderer.setPixelRatio(dpr); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.02;
+  let dpr = Math.min(window.devicePixelRatio || 1, (lite || o.phone) ? 1.5 : 1.75);
+  if(!soft){renderer.setPixelRatio(dpr); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.12;
   renderer.shadowMap.enabled = !lite;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;}
   const scene = new THREE.Scene(); scene.background = new THREE.Color(FOG); scene.fog = new THREE.FogExp2(FOG, .0062);
   const camera = new THREE.PerspectiveCamera(66, 1, .08, 900); camera.rotation.order = 'YXZ';
@@ -60,7 +60,7 @@ export async function createTown(o) {
   const sun = new THREE.DirectionalLight('#ffb478', 2.5); sun.position.copy(mid).addScaledVector(sunDir, 140); sun.target.position.copy(mid); scene.add(sun, sun.target);
   const fill = new THREE.DirectionalLight('#ffdcc6', .6); fill.position.set(-sunFlat.x * 60 + 20, 55, -sunFlat.z * 60); scene.add(fill);
   if (!lite) {
-    sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; sun.updateMatrixWorld(); sun.target.updateMatrixWorld();
+    sun.castShadow = true; sun.shadow.mapSize.set(o.phone ? 1536 : 2048, o.phone ? 1536 : 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; sun.updateMatrixWorld(); sun.target.updateMatrixWorld();
     const view = new THREE.Matrix4().lookAt(sun.position, mid, new THREE.Vector3(0, 1, 0)).setPosition(sun.position).invert(), b = new THREE.Box3(), v = new THREE.Vector3(), x = 46, z0 = APRON + 3, z1 = -st.len - st.plaza.r * 2 - 2;
     for (const cx of [-x, x]) for (const cy of [0, 15]) for (const cz of [z0, z1]) b.expandByPoint(v.set(cx, cy, cz).applyMatrix4(view));
     const c = sun.shadow.camera; c.left = b.min.x; c.right = b.max.x; c.bottom = b.min.y; c.top = b.max.y; c.near = Math.max(1, -b.max.z - 5); c.far = -b.min.z + 5; c.updateProjectionMatrix();
