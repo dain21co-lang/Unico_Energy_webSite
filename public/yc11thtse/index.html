@@ -2787,7 +2787,7 @@ function snow(host,count){const cv=document.createElement('canvas');cv.className
  function size(){const r=Math.min(devicePixelRatio||1,1.5);W=cv.width=Math.max(1,cv.clientWidth*r);Hh=cv.height=Math.max(1,cv.clientHeight*r);fl=Array.from({length:count},()=>({x:Math.random()*W,y:Math.random()*Hh,r:(Math.random()*2+.7)*r,s:(Math.random()*.55+.3)*r,w:Math.random()*6.28}))}
  function tick(){raf=0;if(document.hidden||!cv.isConnected||!cv.clientWidth){raf=setTimeout(()=>{raf=requestAnimationFrame(tick)},500);return}if(cv.width!==Math.round(cv.clientWidth*Math.min(devicePixelRatio||1,1.5)))size();x.clearRect(0,0,W,Hh);x.fillStyle='#fff';x.shadowColor='#5a6b7a';x.shadowBlur=3;for(const f of fl){f.y+=f.s;f.w+=.011;f.x+=Math.sin(f.w)*.4;if(f.y>Hh+4){f.y=-4;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}raf=requestAnimationFrame(tick)}
  size();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tick()}
-snow(book,46);const town=document.getElementById('town43');if(town)snow(town,60);
+/* 눈은 도입부에만 (감독님 결정) */
 // 3) 표지·엔딩 손글씨
 const cc=document.querySelector('#cover .cover-copy');if(cc)cc.insertAdjacentHTML('beforeend','<p class="hand47">메리크리스마스!</p>');
 const ec=document.querySelector('#ending>.copy');if(ec)ec.insertAdjacentHTML('beforeend','<p class="hand47">사랑한다… 그리고 고맙다</p>');
