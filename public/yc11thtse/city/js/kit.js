@@ -164,6 +164,7 @@ export function makeMats(T, lite) {
     cut: (tex, glow = .0) => { const m = std({ map: tex, transparent: true, alphaTest: .35, roughness: .6, emissiveMap: glow ? tex : null, emissive: glow ? '#ffffff' : '#000000', emissiveIntensity: glow, side: THREE.DoubleSide }); m.userData.noShadow = true; return m; },
     cloth: (tex) => { const m = std({ map: tex, roughness: .95, side: THREE.DoubleSide }); return m; },
     leaf: () => get('leaf', () => std({ vertexColors: true, roughness: 1 })),
+    leafCard: () => get('leafCard', () => { const m = std({ map: leafTex(), vertexColors: true, roughness: .86, alphaTest: .45, side: THREE.DoubleSide }); m.userData.noShadow = true; return m; }),
     flower: () => get('flower', () => std({ vertexColors: true, roughness: .8 })),
     pool: (color = '#ffb866', o = .5) => get('pool' + color + o, () => { const m = new THREE.MeshBasicMaterial({ map: glowTex(), color, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); m.userData.noShadow = true; m.userData.order = 2; return m; }),
   };
@@ -188,13 +189,32 @@ export function leafBall(rr, r, { hue = .27, detail = 2, squash = .86, sat = .42
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g;
 }
+/* V48: 잎 그림(가운데 잎맥이 있는 잎 한 장) */
+let _leaf; export function leafTex() { return _leaf || (_leaf = canvasTex(canvas(64, 64, (x, W) => { x.clearRect(0, 0, W, W); x.translate(W / 2, W / 2); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(0, -30); x.bezierCurveTo(22, -16, 20, 14, 0, 30); x.bezierCurveTo(-20, 14, -22, -16, 0, -30); x.fill(); x.strokeStyle = 'rgba(120,120,120,.9)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, -26); x.lineTo(0, 28); x.stroke(); }))); }
+/* V48: 잎 뭉치 — 덩어리 겉에 작은 잎 수백 장을 붙인다 */
+export function leafCards(clumps, r, { hue = .27, sat = .5, light = .2, per = 70, size = .2 } = {}) {
+  const N = clumps.length * per, pos = new Float32Array(N * 18), nor = new Float32Array(N * 18), uv = new Float32Array(N * 12), col = new Float32Array(N * 18), c = new THREE.Color();
+  const Q = [[-1, -1, 0, 0], [1, -1, 1, 0], [1, 1, 1, 1], [-1, -1, 0, 0], [1, 1, 1, 1], [-1, 1, 0, 1]]; let o = 0, u = 0;
+  for (const [cx, cy, cz, rr, sq] of clumps) for (let i = 0; i < per; i++) {
+    const a = r() * 6.283, cz1 = r() * 2 - 1, sn = Math.sqrt(1 - cz1 * cz1), nx = Math.cos(a) * sn, ny = cz1, nz = Math.sin(a) * sn, R = rr * (.8 + r() * .36);
+    const px = cx + nx * R, py = cy + ny * R * sq, pz = cz + nz * R, s = size * (.75 + r() * .6);
+    // 잎이 바깥을 비스듬히 향하게: 법선에 흔들림을 섞은 두 축
+    let tx = r() - .5, ty = r() - .5, tz = r() - .5; const d = tx * nx + ty * ny + tz * nz; tx -= d * nx * .6; ty -= d * ny * .6; tz -= d * nz * .6; let L = Math.hypot(tx, ty, tz) || 1; tx /= L; ty /= L; tz /= L;
+    let bx = ny * tz - nz * ty + (r() - .5) * .8, by = nz * tx - nx * tz + (r() - .5) * .8, bz = nx * ty - ny * tx + (r() - .5) * .8; L = Math.hypot(bx, by, bz) || 1; bx /= L; by /= L; bz /= L;
+    c.setHSL(hue + (r() - .5) * .05, sat + (r() - .5) * .14, Math.max(.06, light + ny * .09 + (r() - .5) * .1));
+    for (const [qx, qy, qu, qv] of Q) { pos[o] = px + (tx * qx * .62 + bx * qy) * s; pos[o + 1] = py + (ty * qx * .62 + by * qy) * s; pos[o + 2] = pz + (tz * qx * .62 + bz * qy) * s; nor[o] = nx; nor[o + 1] = ny * .8 + .2; nor[o + 2] = nz; col[o] = c.r; col[o + 1] = c.g; col[o + 2] = c.b; o += 3; uv[u++] = qu; uv[u++] = qv; }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g;
+}
 /* a tree: a tapering trunk, two boughs, a crown of leafy clumps */
-export function tree(B, M, x, z, r, { h = 5.4, crown = 2.1, hue = .27, y = 0, detail = 1 } = {}) {
+export function tree(B, M, x, z, r, { h = 5.4, crown = 2.1, hue = .27, y = 0, detail = 1, leaves = false } = {}) {
   const th = h * .62, bark = M.paint('#3f3128', 1), warm = hue < .2, o = { hue: warm ? hue * .72 : hue, detail, sat: warm ? .82 : .5, light: warm ? .29 : .16 };
   B.cyl(bark, .1, .2, th, x, y, z, 8); for (const k of [-1, 1]) B.cyl(bark, .05, .09, h * .3, x + k * .32, y + th - .25, z + k * .12, 6, { rz: -k * .7 });
   const n = 6 + (r() * 3 | 0), top = y + th + crown * .42;
-  B.push(M.leaf(), leafBall(crown * .78, r, o), x, top, z);
-  for (let i = 0; i < n; i++) { const a = i / n * 6.283 + r() * .6, d = crown * (.5 + r() * .28), rr = crown * (.42 + r() * .2); B.push(M.leaf(), leafBall(rr, r, o), x + Math.cos(a) * d, top + (r() - .45) * crown * .55, z + Math.sin(a) * d); }
+  const cl = [[x, top, z, crown * .78, .86]], k = leaves ? .9 : 1, oo = leaves ? { ...o, light: o.light * .72 } : o;
+  B.push(M.leaf(), leafBall(crown * .78 * k, r, oo), x, top, z);
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283 + r() * .6, d = crown * (.5 + r() * .28), rr = crown * (.42 + r() * .2), px = x + Math.cos(a) * d, py = top + (r() - .45) * crown * .55, pz = z + Math.sin(a) * d; B.push(M.leaf(), leafBall(rr * k, r, oo), px, py, pz); cl.push([px, py, pz, rr, .86]); }
+  if (leaves) B.push(M.leafCard(), leafCards(cl, r, { hue: o.hue, sat: o.sat, light: o.light * 1.08, per: leaves === true ? 80 : leaves, size: crown * .082 }));
 }
 /* a tub of flowers */
 export function flowers(B, M, x, y, z, w, d, r, tones = ['#e8485f', '#f2b705', '#fff4e0', '#c95fd0']) {

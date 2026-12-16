@@ -47,7 +47,7 @@ function bench(B, M, blocks, x, z, ry) {
 function planter(B, M, blocks, x, z, w, d, r, tones) { B.box(M.stone('#bfb6a8'), w, .46, d, x, 0, z, { tile: 1.4 }); B.box(M.soil, w - .14, .03, d - .14, x, .44, z); flowers(B, M, x, .47, z, w - .2, d - .2, r, tones); blocks.push({ x, z, r: Math.max(w, d) * .55 }); }
 function streetTree(B, G, M, blocks, x, z, r, y = 0) {
   G.sheet(M.metal('#2a2c2f', .7), 1.25, 1.25, x, .012, z);
-  tree(B, M, x, z, r, { h: 5 + r() * 1.2, crown: 1.7 + r() * .4, hue: [.11, .085, .27, .14, .3][(r() * 5) | 0], y }); blocks.push({ x, z, r: .32 });
+  tree(B, M, x, z, r, { h: 5 + r() * 1.2, crown: 1.7 + r() * .4, hue: [.11, .085, .27, .14, .3][(r() * 5) | 0], y, leaves: lite47 ? false : 230 }); blocks.push({ x, z, r: .32 });
 }
 function bike(B, M, blocks, x, z, ry, color) {
   const g = new Batch(), fr = M.paint(color, .4), tyre = M.paint('#1b1b1d', .9);
@@ -60,7 +60,9 @@ function bike(B, M, blocks, x, z, ry, color) {
   blocks.push({ x, z, r: .55 });
 }
 
+let lite47 = false;
 export function buildStreet({ scene, M, S, T, projects, street, lite }) {
+  lite47 = !!lite;
   const plan = planStreet(projects.slice(0,6)), { len, plaza } = plan, r = rng(20261201), B = new Batch(), G = new Batch(), halos = [], blocks = [], sites = [];
   const root = new THREE.Group(); scene.add(root);
 
