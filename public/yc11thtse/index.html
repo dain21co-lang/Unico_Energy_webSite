@@ -2748,7 +2748,7 @@ d.querySelector('.go').onclick=close;d.querySelector('.skip').onclick=close;
 }
 /* 메인: 북극곰 입구를 누르면 인사 장면 → 표지. 엔딩: 이글루·북극곰 장면에 처음 닿으면 한 번 더 */
 const gate=document.getElementById('gate');if(gate)gate.remove();show('기억 열기');
-let endSeen=false;const en=document.getElementById('ending');if(en)new IntersectionObserver(es=>{if(!endSeen&&es[0].isIntersecting&&!document.getElementById('gate')){endSeen=true;setTimeout(()=>show('닫기'),5000)}},{threshold:.7}).observe(en);
+
 })();
 </script>
 <script>/* V40 입구 */
