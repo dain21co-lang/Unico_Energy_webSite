@@ -2716,15 +2716,15 @@ window.addEventListener("DOMContentLoaded",init,{once:true})</script>
 
 <style>
 @font-face{font-family:XPen;src:url(./media/xmas-pen.woff2) format("woff2");font-display:block}
-#xmas47{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#dfe7ec;color:#16293a;transition:transform .95s cubic-bezier(.7,0,.25,1);touch-action:none}
+#xmas47{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#bcacab;color:#1d2433;transition:transform .95s cubic-bezier(.7,0,.25,1);touch-action:none}
 #xmas47.out{transform:translate3d(0,-104%,0)}
-#xmas47 .bg{position:absolute;inset:0;background:url(./infinite/family.webp) center 62%/cover no-repeat;transform:scale(1.1);animation:x47zoom 16s ease-out forwards}
-#xmas47 .veil{position:absolute;inset:0;background:linear-gradient(180deg,#e3ecf2f2 0%,#e3ecf2e0 38%,#e3ecf280 52%,#e3ecf200 64%)}
+#xmas47 .bg{position:absolute;inset:0;background:#bcacab url(./media/xmas-home.webp) center bottom/100% auto no-repeat;transform-origin:50% 100%;transform:scale(1.08);animation:x47zoom 16s ease-out forwards}
+#xmas47 .veil{position:absolute;inset:0;background:linear-gradient(180deg,#e0d9d9f5 0%,#e0d9d9e6 30%,#e0d9d999 40%,#e0d9d900 50%)}
 #xmas47 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #xmas47 .card{position:absolute;left:0;right:0;top:max(26px,env(safe-area-inset-top));padding:0 26px;text-align:center}
-#xmas47 .tag{font:600 11px/1 Inter,sans-serif;letter-spacing:.32em;color:#2f5a6b;margin:14px 0 16px}
-#xmas47 .xl{font-family:XPen,"Nanum Pen Script",cursive;font-size:clamp(25px,7vw,31px);line-height:1.22;margin:0 0 4px;letter-spacing:0;clip-path:inset(0 100% 0 0);transform:translate3d(0,5px,0);animation:x47write 1.25s cubic-bezier(.3,.6,.3,1) forwards;animation-delay:calc(.8s + var(--i) * 1.35s)}
-#xmas47 .mc{font-family:XPen,cursive;font-size:clamp(44px,12.5vw,56px);color:#a3232c;margin:14px 0 0;line-height:1;clip-path:inset(0 100% 0 0);transform:translate3d(0,8px,0) scale(.96);animation:x47write 1.5s cubic-bezier(.3,.6,.3,1) forwards;animation-delay:9.2s}
+#xmas47 .tag{font:600 11px/1 Inter,sans-serif;letter-spacing:.32em;color:#2f5a6b;margin:12px 0 10px}
+#xmas47 .xl{font-family:XPen,"Nanum Pen Script",cursive;font-size:clamp(22px,6.1vw,27px);line-height:1.16;margin:0 0 2px;letter-spacing:0;clip-path:inset(0 100% 0 0);transform:translate3d(0,5px,0);animation:x47write 1.25s cubic-bezier(.3,.6,.3,1) forwards;animation-delay:calc(.8s + var(--i) * 1.35s)}
+#xmas47 .mc{font-family:XPen,cursive;font-size:clamp(38px,10.6vw,48px);color:#a3232c;margin:7px 0 0;line-height:1;clip-path:inset(0 100% 0 0);transform:translate3d(0,8px,0) scale(.96);animation:x47write 1.5s cubic-bezier(.3,.6,.3,1) forwards;animation-delay:9.2s}
 #xmas47 .go{position:absolute;left:50%;bottom:max(30px,calc(env(safe-area-inset-bottom) + 22px));transform:translate3d(-50%,140px,0);animation:x47btn .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:10.6s;border:0;border-radius:999px;padding:15px 26px;font:700 15px Inter,"Noto Sans KR",sans-serif;color:#13202c;background:#ffffffe8;box-shadow:0 10px 30px #0b1a2a40;display:flex;gap:10px;align-items:center;white-space:nowrap}
 #xmas47 .go i{font-style:normal;color:#a3232c}
 #xmas47 .skip{position:absolute;right:14px;top:max(12px,env(safe-area-inset-top));border:0;background:#ffffffb0;border-radius:999px;font:600 12px Inter,sans-serif;color:#41505e;padding:8px 13px}
