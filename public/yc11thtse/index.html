@@ -2750,12 +2750,13 @@ function close(){try{if(typeof setSound==='function'&&typeof windOn!=='undefined
 d.querySelector('.go').onclick=close;d.querySelector('.skip').onclick=close;
 }
 /* 메인: 북극곰 입구를 누르면 인사 장면 → 표지. 엔딩: 이글루·북극곰 장면에 처음 닿으면 한 번 더 */
-const gate=document.getElementById('gate');if(gate)gate.addEventListener('click',()=>show('기억 열기'),{once:true});else show('기억 열기');
+const gate=document.getElementById('gate');if(gate)gate.remove();show('기억 열기');
 let endSeen=false;const en=document.getElementById('ending');if(en)new IntersectionObserver(es=>{if(!endSeen&&es[0].isIntersecting&&!document.getElementById('gate')){endSeen=true;setTimeout(()=>show('닫기'),5000)}},{threshold:.7}).observe(en);
 })();
 </script>
 <script>/* V40 입구 */
 (function(){
+ if(!document.getElementById('gate'))return;
   const WALK="./media/b87eb1d45dee29d1.webp",SW=300,SH=114,NF=37,NC=10,FPS=17,COL=3,DRIP=22;
  const gate=document.getElementById('gate'),cv=document.getElementById('gatec'),c=cv.getContext('2d'),cz=v=>v<0?0:v>1?1:v,hs=n=>{const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)};
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
