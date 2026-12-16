@@ -32,11 +32,11 @@ h2 span:nth-child(2) i{transition-delay:.1s}
 /* photo backgrounds + glass */
 .bg{position:absolute;left:0;right:0;top:0;height:100%;max-height:calc(min(100vw,480px)*16/9);z-index:0;overflow:hidden;pointer-events:none}
 .bg i{position:absolute;inset:0;background-size:cover;background-position:50% 0;filter:saturate(1.06) contrast(1.1) brightness(.94);transform:scale(1.16);transition:transform 2.8s cubic-bezier(.2,.6,.2,1)}
-.bg.s i{filter:saturate(1.02) contrast(1.08) brightness(.96)}.bg.m i{filter:saturate(.94) contrast(1.06) brightness(1.02)}
+.bg.s i{filter:saturate(1.02) contrast(1.08) brightness(.96)}.bg.m i{filter:saturate(.96) contrast(1.04) brightness(1.02)}
 .bg.flip i{transform:scale(-1.16,1.16)}
 .on .bg i,.go .bg i{transform:none}.on .bg.flip i{transform:scaleX(-1)}
 .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(236,239,242,0) 0,rgba(236,239,242,.04) 38%,rgba(236,239,242,.76) 56%,rgba(236,239,242,.93) 76%,var(--bg) 98%)}
-.hero .bg:after{background:linear-gradient(180deg,rgba(236,239,242,.12) 0,rgba(236,239,242,.02) 15%,rgba(236,239,242,.04) 50%,rgba(236,239,242,.86) 66%,var(--bg) 96%)}
+.hero .bg:after{background:linear-gradient(180deg,rgba(236,239,242,0) 0,rgba(236,239,242,0) 46%,rgba(236,239,242,.55) 58%,rgba(236,239,242,.93) 68%,var(--bg) 92%)}
 section.ph{padding-top:calc(min(100vw,480px)*.94);overflow:hidden}
 section>*:not(.bg):not(.ai),.hero>h1,.hero>p,.hero>.trio{position:relative;z-index:1}
 .hero .brand,.hero .cue{position:absolute;z-index:2}
@@ -47,8 +47,8 @@ section>*:not(.bg):not(.ai),.hero>h1,.hero>p,.hero>.trio{position:relative;z-ind
 
 /* hero */
 .hero{min-height:100svh;padding:0 22px 34px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--bg);overflow:hidden}
-.brand{position:absolute;left:22px;top:22px;font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:var(--al)}
-.brand small{display:block;margin-top:7px;font-weight:600;color:var(--al);letter-spacing:.14em;font-size:10px}
+.brand{position:absolute;left:22px;top:22px;font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.brand small{display:block;margin-top:7px;font-weight:600;color:rgba(255,255,255,.88);letter-spacing:.14em;font-size:10px}
 .stack{display:none}
 .stack svg{width:min(88%,380px);height:auto;overflow:visible}
 .ing{transform:translateY(-140%);transition:transform .9s cubic-bezier(.2,.9,.25,1.08)}
