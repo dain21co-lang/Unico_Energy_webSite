@@ -2751,6 +2751,53 @@ const gate=document.getElementById('gate');if(gate)gate.remove();show('기억 �
 
 })();
 </script>
+<style>/* V48 · 크리스마스 옷 (JUNK_XMAS일 때만 html.xmas47) */
+html.xmas47{--archive-paper:#e6dccf;--print:#1f2d27;--secondary:#4a5a50;--accent:#9c2029;--hair:#6b3a2a40;--signal-rgb:176,38,48;--ice-rgb:190,150,70}
+html.xmas47 #brand svg{color:#9c2029!important}
+html.xmas47 .solid{background:#9c2029!important;color:#fff6ea!important;box-shadow:0 6px 18px #6b141a40,inset 0 1px #ffffff40!important}
+html.xmas47 .solid svg{stroke:#ffe9b8}
+html.xmas47 .eyebrow{color:#1f5a3f!important}
+html.xmas47 h1 span,html.xmas47 h2 span:not(.gap):not(.period){color:#9c2029}
+#garland47{position:absolute;left:0;top:0;width:100%;height:30px;z-index:11;pointer-events:none;overflow:visible}
+#garland47 path{fill:none;stroke:#23382d;stroke-width:1.4}
+#garland47 circle{transform-box:fill-box;transform-origin:center;animation:g47 2.4s ease-in-out infinite}
+#garland47 circle:nth-of-type(3n){animation-delay:.8s}#garland47 circle:nth-of-type(3n+1){animation-delay:1.6s}
+@keyframes g47{0%,100%{transform:scale(.72)}50%{transform:scale(1.28)}}
+.snow47{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#town43 .snow47{position:fixed;z-index:3}
+.hand47{font-family:XPen,cursive;color:#9c2029;letter-spacing:0;line-height:1.05;margin:10px 0 0!important;font-size:clamp(30px,8.6vw,40px)!important;transform-origin:0 50%;transform:rotate(-3deg)}
+.cover-copy .hand47{color:#9c2029}
+html.xmas47 #shelf a.tile .bow47{position:absolute;inset:0;z-index:2;pointer-events:none}html.xmas47 #shelf a.tile>span:not(.bow47),html.xmas47 #shelf a.tile>small{z-index:4}html.xmas47 #shelf a.tile .bow47:before{bottom:24%}
+html.xmas47 #shelf a.tile .bow47:before{content:"";position:absolute;left:22%;top:0;bottom:0;width:13px;background:linear-gradient(90deg,#8d1b23,#c43a44 45%,#8d1b23);box-shadow:0 0 6px #0006}
+html.xmas47 #shelf a.tile .bow47:after{content:"";position:absolute;left:0;right:0;top:16%;height:13px;background:linear-gradient(#8d1b23,#c43a44 45%,#8d1b23);box-shadow:0 0 6px #0006}
+html.xmas47 #shelf a.tile .bow47 i{position:absolute;left:calc(22% + 6.5px);top:calc(16% + 6.5px);width:46px;height:30px;transform:translate(-50%,-50%);background:radial-gradient(circle at 50% 50%,#e8c36a 0 5px,transparent 6px),radial-gradient(ellipse 14px 10px at 22% 42%,#d8444e 0 98%,transparent),radial-gradient(ellipse 14px 10px at 78% 42%,#d8444e 0 98%,transparent);z-index:1;filter:drop-shadow(0 2px 3px #0007)}
+#wreath47{position:absolute;left:50%;top:9%;width:58px;height:58px;transform:translateX(-50%);z-index:4;pointer-events:none;filter:drop-shadow(0 3px 5px #0005)}
+#lift{overflow:visible}
+@media (prefers-reduced-motion:reduce){#garland47 circle{animation:none}}
+</style>
+<script>/* V48 · 크리스마스 옷 입히기 */
+(()=>{if(!window.JUNK_XMAS)return;const H=document.documentElement;H.classList.add('xmas47');
+const book=document.getElementById('book');if(!book)return;
+// 1) 전구 줄
+const W=400,n=9,cols=['#d8323e','#f0c24f','#2f8f5b','#fff3d6','#d8323e','#f0c24f','#2f8f5b'];let p='M-4 3',c='';
+for(let i=0;i<n;i++){const x0=i*W/n,x1=(i+1)*W/n,mx=(x0+x1)/2;p+=' Q'+mx+' 24 '+x1+' 3';for(const t of [.28,.5,.72]){const x=x0+(x1-x0)*t,y=3+21*2*t*(1-t)*1.0+3;c+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.1" fill="'+cols[(i*3+Math.round(t*10))%cols.length]+'"/>'}}
+book.insertAdjacentHTML('beforeend','<svg id="garland47" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="'+p+'"/>'+c+'</svg>');
+// 2) 눈
+function snow(host,count){const cv=document.createElement('canvas');cv.className='snow47';cv.setAttribute('aria-hidden','true');host.append(cv);const x=cv.getContext('2d');let W,Hh,fl=[],raf=0;
+ function size(){const r=Math.min(devicePixelRatio||1,1.5);W=cv.width=Math.max(1,cv.clientWidth*r);Hh=cv.height=Math.max(1,cv.clientHeight*r);fl=Array.from({length:count},()=>({x:Math.random()*W,y:Math.random()*Hh,r:(Math.random()*2+.7)*r,s:(Math.random()*.55+.3)*r,w:Math.random()*6.28}))}
+ function tick(){raf=0;if(document.hidden||!cv.isConnected||!cv.clientWidth){raf=setTimeout(()=>{raf=requestAnimationFrame(tick)},500);return}if(cv.width!==Math.round(cv.clientWidth*Math.min(devicePixelRatio||1,1.5)))size();x.clearRect(0,0,W,Hh);x.fillStyle='#fff';x.shadowColor='#5a6b7a';x.shadowBlur=3;for(const f of fl){f.y+=f.s;f.w+=.011;f.x+=Math.sin(f.w)*.4;if(f.y>Hh+4){f.y=-4;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}raf=requestAnimationFrame(tick)}
+ size();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tick()}
+snow(book,46);const town=document.getElementById('town43');if(town)snow(town,60);
+// 3) 표지·엔딩 손글씨
+const cc=document.querySelector('#cover .cover-copy');if(cc)cc.insertAdjacentHTML('beforeend','<p class="hand47">메리크리스마스!</p>');
+const ec=document.querySelector('#ending>.copy');if(ec)ec.insertAdjacentHTML('beforeend','<p class="hand47">사랑한다… 그리고 고맙다</p>');
+// 4) 보관함 카드 = 선물 상자
+const wrap=()=>document.querySelectorAll('#shelf a.tile').forEach(t=>{if(!t.querySelector('.bow47'))t.insertAdjacentHTML('beforeend','<span class="bow47"><i></i></span>')});wrap();setTimeout(wrap,1500);
+const lp=document.querySelector('#library .lib47');if(lp)lp.innerHTML='직접 만들고 다듬어 온 <b>17</b>개의 선물 상자.';
+// 5) 지하 문 위 리스
+const lift=document.getElementById('lift');if(lift){let s='<svg id="wreath47" viewBox="0 0 64 64" aria-hidden="true">';for(let i=0;i<18;i++){const a=i/18*6.283,x=32+Math.cos(a)*21,y=32+Math.sin(a)*21;s+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="8.5" ry="5" fill="'+(i%2?'#1f5a3f':'#2c7350')+'" transform="rotate('+(a*57.3+35).toFixed(0)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>'}for(const a of [.6,2.3,3.9,5.3]){s+='<circle cx="'+(32+Math.cos(a)*21).toFixed(1)+'" cy="'+(32+Math.sin(a)*21).toFixed(1)+'" r="2.6" fill="#d8323e"/>'}s+='<path d="M32 49l-9 9 9-3 9 3z" fill="#b3262e"/><circle cx="32" cy="50" r="3.2" fill="#e8c36a"/></svg>';lift.insertAdjacentHTML('beforeend',s)}
+})();
+</script>
 <script>/* V40 입구 */
 (function(){
  if(!document.getElementById('gate'))return;
