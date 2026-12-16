@@ -1380,8 +1380,18 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 .ir-plastic{background:linear-gradient(124deg,#d8ddde,#a9b3b9 18%,#dde1e4 39%,#aeb7bb 78%,#eceeed);box-shadow:0 .026em .05em -.016em #1827324d,0 .007em .006em #273d5077,0 0 0 .002em #8c999e,inset .002em .002em .003em #ffffff9c}
 .ir-disc:before{opacity:.51}
 </style>
-</head>
-<body>
+<style>/* V47 엔딩 전환 단추 */#ending #new45{width:auto!important;height:38px!important;padding:0 14px 0 11px!important;border-radius:999px!important;display:inline-flex;align-items:center;gap:6px;font:700 12px/1 Inter,"Noto Sans KR",sans-serif;letter-spacing:-.01em;white-space:nowrap}#ending #new45 svg{width:14px;height:14px}</style><style>/* V40: 입구 — 선으로 그려지는 북극곰 가족. 투명도 애니메이션 없음(위로 걷힘). */
+#gate{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;background-color:#98a0ab;background-image:repeating-linear-gradient(118deg,rgba(255,255,255,.07) 0 1px,transparent 1px 6px),repeating-linear-gradient(28deg,rgba(255,255,255,.045) 0 1px,transparent 1px 13px);color:#f6fbff;transition:transform 1s cubic-bezier(.7,0,.2,1);cursor:pointer;touch-action:none}
+#gate.leaving{transform:translateY(-101%)}
+#gate canvas{display:block}
+#gate .g1{margin:14px 0 0;font:11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.24em;text-shadow:0 1px 8px #2b364355}
+#gate .g2{margin:16px 0 0;border:1.4px solid #f6fbff;border-radius:100px;padding:11px 22px;font:10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.26em;transform:scale(0);transition:transform .5s cubic-bezier(.2,.9,.3,1.3)}
+#gate.ready .g2{transform:scale(1)}
+#gate .g3{position:absolute;left:24px;bottom:max(30px,calc(18px + env(safe-area-inset-bottom)));font:10px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#eef4fb;text-align:left}
+#gate .g4{position:absolute;right:24px;top:26px;font:10px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#eef4fb;text-align:right}
+@media(prefers-reduced-motion:reduce){#gate,#gate .g2{transition:none}}
+</style></head>
+<body><div id="gate" role="button" tabindex="0" aria-label="화면을 터치하면 시작합니다"><div class="g4">JUNK.<br>FROZEN ARCHIVE</div><canvas id="gatec" width="10" height="10" role="img" aria-label="엄마 북극곰과 아들, 두 딸이 함께 걸어가는 모습"></canvas><p class="g1" id="gatemsg">화면을 터치하세요</p><p class="g2" aria-hidden="true">TOUCH TO ENTER</p><p class="g3">PERSONAL ARCHIVE<br>잡동사니 · 2026</p></div>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <filter id="iceLight" x="-85%" y="-85%" width="270%" height="270%" color-interpolation-filters="sRGB">
@@ -1584,7 +1594,7 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
   <button data-family><span class="g44-screen"><img alt="" loading="lazy" src="./media/a62e7cdbb6959b58.jpg"><svg aria-hidden="true"><use href="#play"/></svg></span><span>곰 가족 이야기<small>00:20</small></span></button>
  </div>
 </div>
-<button id="new45" class="circle" aria-label="엔딩 선택으로 돌아가기"><svg aria-hidden="true"><use href="#close"/></svg></button>
+<button id="new45" class="circle" aria-label="기억에는 끝이 없다 · 무한 확대 보기"><svg aria-hidden="true"><use href="#play"/></svg><span>무한 확대</span></button>
 <div class="frontispiece"><video class="moving" data-reel="8"  muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" poster="./media/still-8.jpg"></video></div><canvas class="full tundra" id="snowend" aria-hidden="true"></canvas>
 <div class="copy"><div class="eyebrow">08<i class="dash"></i>EPILOGUE</div><h2>JUNK<span class="period">.</span></h2><p>기억은 얼음 속에 남았지만,<br>우리의 이야기는 아직 끝나지 않았다.</p></div>
 <div class="under"><button class="sub" id="endReplay"><svg aria-hidden="true"><use href="#again"/></svg> 엔딩 다시 보기</button><button class="solid" data-family><svg aria-hidden="true"><use href="#play"/></svg> 곰 가족 이야기</button></div>
@@ -2074,7 +2084,7 @@ function replayIntro40(s){
 function beginScene40(i){
  const s=scenes[i];
  if(i===1||i===9){
-  s.classList.toggle('artwork',reduced);
+  s.classList.toggle('artwork',true);/* V47: 이글루·북극곰 장면 바로 */
   const v=one('.moving',s);
   delete v.dataset.manual;
   if(v.readyState>0)v.currentTime=0;
@@ -2315,7 +2325,7 @@ function activate(i){
  beginScene40(i);
  if(i===4)$('lane46').loading='eager';
  if(i===5)loadGarden44();
- if(i===9){$('ending').classList.remove('old45','artwork');$('poster45').hidden=false;prepare45()}
+ if(i===9){$('ending').classList.add('old45','artwork');$('poster45').hidden=true;prepare45()}
  for(const [n,scene] of scenes.entries()){
   if(Math.abs(i-n)>2)for(const c of all('canvas.full, .frame canvas',scene)){if(c.width>2)c.width=c.height=2}
  }
@@ -2577,7 +2587,7 @@ function landscape(t,final){
  if(Math.cos(orbit)>.45&&gather>.7){ctx.globalAlpha=(gather-.7)/.3;glow(pos[0],pos[1],sr*.48,'#ffa455e3');glow(pos[0],pos[1]+sr*.13,sr*.35,'#ffc57adb',.24)}
  ctx.restore();
  if(bearCv){
- let phase=reduced?.2:((t-began+6300)/23500%1),sx=(1.28-phase*1.62)*W,bw=Math.min(W*.39,H*.235),yy=cy+sr*.985;
+ let phase=reduced?.2:((t-began+6300)/23500%1),sx=(1.42-phase*1.9)*W,bw=Math.min(W*.58,H*.34),yy=cy+sr*1.0;
  if(!isTall){sx=cx+(.64-phase*1.33)*W*.74;bw=Math.min(W*.22,H*.27);yy=cy+sr*.91}
  for(let j=0;j<11;j++){let x=sx+bw*(.48+.105*j);ctx.fillStyle='rgba(4,28,52,'+(.52-j*.044)+')';ctx.beginPath();ctx.ellipse(x,yy-(j%2===0?2:6),bw*.018,bw*.009,0,0,2*pi);ctx.fill()}
  glow(sx,yy-2,bw*.57,'#05192ccc',.10);bear(ctx,t,sx,yy,bw)
@@ -2735,8 +2745,33 @@ const cv=d.querySelector('canvas'),cx=cv.getContext('2d');let W,H,fl=[],raf=0,al
 function size(){const r=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*r;H=cv.height=innerHeight*r;cx.setTransform(1,0,0,1,0,0);fl=Array.from({length:innerWidth<500?90:140},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.4+.8)*r,s:(Math.random()*.6+.35)*r,w:Math.random()*6.28,a:Math.random()*.5+.45}))}
 function tick(){if(!alive)return;cx.clearRect(0,0,W,H);for(const f of fl){f.y+=f.s;f.w+=.012;f.x+=Math.sin(f.w)*.45;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}cx.fillStyle='rgba(255,255,255,'+f.a+')';cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}raf=requestAnimationFrame(tick)}
 size();addEventListener('resize',size);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tick();
-function close(){d.classList.add('out');setTimeout(()=>{alive=false;cancelAnimationFrame(raf);d.remove()},1000)}
+function close(){try{if(typeof setSound==='function'&&typeof windOn!=='undefined'&&!windOn)setSound(true)}catch(e){}d.classList.add('out');setTimeout(()=>{alive=false;cancelAnimationFrame(raf);d.remove()},1000)}
 d.querySelector('.go').onclick=close;d.querySelector('.skip').onclick=close;
+})();
+</script>
+<script>/* V40 입구 */
+(function(){
+ if(window.JUNK_XMAS){const g=document.getElementById('gate');if(g)g.remove();return}
+ const WALK="./media/b87eb1d45dee29d1.webp",SW=300,SH=114,NF=37,NC=10,FPS=17,COL=3,DRIP=22;
+ const gate=document.getElementById('gate'),cv=document.getElementById('gatec'),c=cv.getContext('2d'),cz=v=>v<0?0:v>1?1:v,hs=n=>{const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)};
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const css=Math.min(360,Math.round(innerWidth*.88)),dp=Math.min(2,devicePixelRatio||1),Wc=Math.round(css*dp),sc=Wc/SW,Hc=Math.round((SH+DRIP)*sc);
+ cv.width=Wc;cv.height=Hc;cv.style.width=css+'px';cv.style.height=Math.round(Hc/dp)+'px';
+ const colw=COL*dp,cols=Math.floor(Wc/colw);let frames=null,cur=new Float32Array(SW*SH),leaving=false,raf=0;
+ const im=new Image();im.onload=()=>{try{const o=document.createElement('canvas');o.width=im.naturalWidth;o.height=im.naturalHeight;const x=o.getContext('2d');x.drawImage(im,0,0);const px=x.getImageData(0,0,o.width,o.height).data,fs=[];for(let f=0;f<NF;f++){const a=new Uint8Array(SW*SH),ox=(f%NC)*SW,oy=Math.floor(f/NC)*SH;for(let y=0;y<SH;y++)for(let xx=0;xx<SW;xx++)a[y*SW+xx]=px[((oy+y)*o.width+ox+xx)*4];fs.push(a)}frames=fs}catch(e){}};im.src=WALK;
+ function draw(p,t){if(!frames)return;const f=(t*FPS)%NF,i=Math.floor(f),k=f-i,A=frames[i],B=frames[(i+1)%NF];for(let j=0;j<cur.length;j++)cur[j]=(A[j]+(B[j]-A[j])*k)/255;
+  c.clearRect(0,0,Wc,Hc);c.fillStyle=gateInk;
+  for(let ci=0;ci<cols;ci++){const sx=Math.min(SW-1,Math.floor(((ci+.5)*colw)/sc)),h=hs(ci+3),ph=Math.floor(h*7),top=SH*(1-cz(p*1.45-h*.4));let last=-1;const br=1+.16*Math.sin(t*1.1+sx*.07);
+   for(let sy=SH-1;sy>=0;sy--){if(sy<top)break;const L=cur[sy*SW+sx];if(L<.05)continue;if(last<0)last=sy;if(L<.2&&(sy+ph)%3!==0)continue;if(L<.42&&(sy+ph)%3===1)continue;const wd=Math.min(colw,(.9+L*2.5*br)*dp);c.fillRect(ci*colw+(colw-wd)/2,sy*sc,wd,sc+.6)}
+   if(last>SH*.93){const len=(3+h*22)*cz(p*1.3-.3);for(let k2=2;k2<len;k2+=2)c.fillRect(ci*colw+colw/2-.45*dp,(last+k2)*sc,.9*dp,sc*(h>.5?1.2:.7))}}}
+ const gateInk=c.createLinearGradient(0,0,0,Hc);gateInk.addColorStop(0,'#e3f3ff');gateInk.addColorStop(.55,'#b5dcfb');gateInk.addColorStop(1,'#8cc6f5');
+ const t0=performance.now();
+ function tick(now){const k=still?1:cz((now-t0)/2200),p=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;draw(p,now/1000);raf=requestAnimationFrame(tick)}
+ raf=requestAnimationFrame(tick);gate.classList.add('ready');
+ function enter(){if(leaving)return;leaving=true;gate.classList.add('leaving');
+  try{if(typeof setSound==='function'&&typeof windOn!=='undefined'&&!windOn)setSound(true)}catch(e){}
+  setTimeout(()=>{cancelAnimationFrame(raf);gate.remove();try{if(typeof syncMedia==='function')syncMedia()}catch(e){}},still?0:1080)}
+ gate.addEventListener('click',enter);gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')enter()});
 })();
 </script>
 <script>/* V47 · 마을 미리 데우기: 공작소 앞 장면에 오면 3D 마을 파일을 미리 받아 둠 */
