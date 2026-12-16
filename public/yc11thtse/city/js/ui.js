@@ -19,7 +19,7 @@ export async function start(rows,orbit,modal){
   hover.hidden=true;clearTimeout(timer);hint.hidden=true;
   const p=s.project;
   card.querySelector('img').src=p.poster;card.querySelector('b').textContent=p.name;
-  card.querySelector('span').textContent=p.detail;card.querySelector('a').href=p.url
+  card.querySelector('span').textContent=p.detail;const A=card.querySelector('a');if(p.play){A.removeAttribute('target');A.href='#';A.textContent='영상 보기';A.onclick=e=>{e.preventDefault();town.pause(true);p.play()}}else{A.href=p.url;A.onclick=null}
  }
  function onView(player,st,camera,dest,current){
   if(!d.open)return;
@@ -82,8 +82,9 @@ export async function start(rows,orbit,modal){
   item.innerHTML='<button><span>'+num(p.index)+'</span><img alt=""><div><b></b><small></small></div></button><a target="_blank" rel="noreferrer noopener">열기</a>';
   item.querySelector('b').textContent=p.name;item.querySelector('small').textContent=(s.wing?s.wing<0?'서쪽길':'동쪽길':'중앙길')+' · 걸어가기';
   item.querySelector('button').onclick=()=>walk(s);item.querySelector('img').src=p.poster;
-  item.querySelector('a').href=p.url;item.querySelector('a').setAttribute('aria-label',p.name+' 새 창에서 열기');el('addresses').append(item)
+  {const A=item.querySelector('a');if(p.play){A.removeAttribute('target');A.href='#';A.textContent='보기';A.onclick=e=>{e.preventDefault();map.close();town.pause(true);p.play()}}else{A.href=p.url;A.setAttribute('aria-label',p.name+' 새 창에서 열기')}}el('addresses').append(item)
  }
+ {const th=document.getElementById('theater');if(th)th.addEventListener('close',()=>{if(d.open&&canMove()){town.pause(false);canvas.focus({preventScroll:true})}})}
  const cosmos=document.getElementById('cosmos');
  sun.onclick=()=>{town.pause(true);orbit()};
  cosmos.addEventListener('close',()=>{if(d.open){town.pause(false);canvas.focus({preventScroll:true})}});
