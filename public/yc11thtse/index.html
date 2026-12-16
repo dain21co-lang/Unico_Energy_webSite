@@ -2084,7 +2084,7 @@ function replayIntro40(s){
 function beginScene40(i){
  const s=scenes[i];
  if(i===1||i===9){
-  s.classList.toggle('artwork',true);/* V47: 이글루·북극곰 장면 바로 */
+  s.classList.toggle('artwork',i===9||reduced);/* V47: 저장소는 얼음시계 영상 뒤 이글루, 엔딩은 이글루 바로 */
   const v=one('.moving',s);
   delete v.dataset.manual;
   if(v.readyState>0)v.currentTime=0;
