@@ -32,7 +32,7 @@ h2 span:nth-child(2) i{transition-delay:.1s}
 /* photo backgrounds + glass */
 .bg{position:absolute;left:0;right:0;top:0;height:100%;max-height:calc(min(100vw,480px)*16/9);z-index:0;overflow:hidden;pointer-events:none}
 .bg i{position:absolute;inset:0;background-size:cover;background-position:50% 0;filter:saturate(1.06) contrast(1.1) brightness(.94);transform:scale(1.16);transition:transform 2.8s cubic-bezier(.2,.6,.2,1)}
-.bg.s i{filter:saturate(1.02) contrast(1.08) brightness(.96)}.bg.m i{filter:saturate(.86) contrast(1.16) brightness(1.07)}
+.bg.s i{filter:saturate(1.02) contrast(1.08) brightness(.96)}.bg.m i{filter:saturate(.94) contrast(1.06) brightness(1.02)}
 .bg.flip i{transform:scale(-1.16,1.16)}
 .on .bg i,.go .bg i{transform:none}.on .bg.flip i{transform:scaleX(-1)}
 .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(236,239,242,0) 0,rgba(236,239,242,.04) 38%,rgba(236,239,242,.76) 56%,rgba(236,239,242,.93) 76%,var(--bg) 98%)}
