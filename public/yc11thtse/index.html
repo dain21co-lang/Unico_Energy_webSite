@@ -2738,21 +2738,25 @@ window.addEventListener("DOMContentLoaded",init,{once:true})</script>
 <script>/* V47 · 크리스마스 장면: 12월 24~25일(한국 시간)에만, 또는 주소 끝 ?xmas 로 미리보기 */
 (()=>{const k=new Date(Date.now()+9*36e5),day=k.getUTCMonth()===11&&(k.getUTCDate()===24||k.getUTCDate()===25);
 window.JUNK_XMAS=/[?&]xmas\b/.test(location.search)||day;if(!window.JUNK_XMAS)return;
+function show(label){if(document.getElementById('xmas47'))return;
 const d=document.createElement('div');d.id='xmas47';d.setAttribute('role','dialog');d.setAttribute('aria-label','크리스마스 인사');
 d.innerHTML='<div class="bg"></div><div class="veil"></div><canvas aria-hidden="true"></canvas><div class="card"><div class="tag">✻ MERRY CHRISTMAS · 2026 ✻</div><p class="xl" style="--i:0">살아보니 그렇더라</p><p class="xl" style="--i:1">세상에 버릴 것은 참 많았지만…</p><p class="xl" style="--i:2">끝까지 간직하고 싶은 건<br>너희들이더라…</p><p class="xl" style="--i:3">내 인생에서 가장 잘한 일은</p><p class="xl" style="--i:4">너희들의 가족이 된 일이야!</p><p class="xl" style="--i:5">사랑한다… 그리고 고맙다</p><p class="mc">메리크리스마스!</p></div><button class="skip" type="button">건너뛰기</button><button class="go" type="button">기억 열기 <i>❄</i></button>';
-document.body.append(d);
+d.querySelector('.go').firstChild.textContent=label+' ';const g0=document.getElementById('gate');if(g0)document.body.insertBefore(d,g0);else document.body.append(d);
 const cv=d.querySelector('canvas'),cx=cv.getContext('2d');let W,H,fl=[],raf=0,alive=true;
 function size(){const r=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*r;H=cv.height=innerHeight*r;cx.setTransform(1,0,0,1,0,0);fl=Array.from({length:innerWidth<500?90:140},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.4+.8)*r,s:(Math.random()*.6+.35)*r,w:Math.random()*6.28,a:Math.random()*.5+.45}))}
 function tick(){if(!alive)return;cx.clearRect(0,0,W,H);for(const f of fl){f.y+=f.s;f.w+=.012;f.x+=Math.sin(f.w)*.45;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}cx.fillStyle='rgba(255,255,255,'+f.a+')';cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}raf=requestAnimationFrame(tick)}
 size();addEventListener('resize',size);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tick();
 function close(){try{if(typeof setSound==='function'&&typeof windOn!=='undefined'&&!windOn)setSound(true)}catch(e){}d.classList.add('out');setTimeout(()=>{alive=false;cancelAnimationFrame(raf);d.remove()},1000)}
 d.querySelector('.go').onclick=close;d.querySelector('.skip').onclick=close;
+}
+/* 메인: 북극곰 입구를 누르면 인사 장면 → 표지. 엔딩: 이글루·북극곰 장면에 처음 닿으면 한 번 더 */
+const gate=document.getElementById('gate');if(gate)gate.addEventListener('click',()=>show('기억 열기'),{once:true});else show('기억 열기');
+let endSeen=false;const en=document.getElementById('ending');if(en)new IntersectionObserver(es=>{if(!endSeen&&es[0].isIntersecting&&!document.getElementById('gate')){endSeen=true;setTimeout(()=>show('닫기'),5000)}},{threshold:.7}).observe(en);
 })();
 </script>
 <script>/* V40 입구 */
 (function(){
- if(window.JUNK_XMAS){const g=document.getElementById('gate');if(g)g.remove();return}
- const WALK="./media/b87eb1d45dee29d1.webp",SW=300,SH=114,NF=37,NC=10,FPS=17,COL=3,DRIP=22;
+  const WALK="./media/b87eb1d45dee29d1.webp",SW=300,SH=114,NF=37,NC=10,FPS=17,COL=3,DRIP=22;
  const gate=document.getElementById('gate'),cv=document.getElementById('gatec'),c=cv.getContext('2d'),cz=v=>v<0?0:v>1?1:v,hs=n=>{const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)};
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const css=Math.min(360,Math.round(innerWidth*.88)),dp=Math.min(2,devicePixelRatio||1),Wc=Math.round(css*dp),sc=Wc/SW,Hc=Math.round((SH+DRIP)*sc);
