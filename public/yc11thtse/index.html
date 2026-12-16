@@ -1132,7 +1132,7 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 #irJackets:before{content:"";position:absolute;bottom:-.115em;left:-.29em;right:-.39em;height:.18em;pointer-events:none;background:radial-gradient(ellipse,#11304455,transparent 69%);filter:blur(.023em)}
 .ir-item{position:absolute;inset:0;transition:transform .68s var(--case-ease),opacity .4s;transform:translate(var(--slide,0px),0) rotateY(var(--turn,0deg)) rotate(2.5deg);transform-style:preserve-3d;z-index:3}
 .ir-item[data-slot="1"]{transform:translate(-17%,0) rotate(-10deg) scale(.94);z-index:2}
-.ir-item[data-slot="2"]{transform:translate(-31%,3%) rotate(-22deg) scale(.84);z-index:1}
+.ir-item[data-slot="2"]{transform:translate(-31%,3%) rotate(-22deg) scale(.84);z-index:1} .ir-item[data-slot="3"]{transform:translate(-42%,8%) rotate(-33deg) scale(.74);z-index:0}
 #irJackets.dragging .ir-item{transition:none}
 .ir-item button{display:block;position:absolute;inset:0;text-align:left;letter-spacing:0;border-radius:.016em}
 .ir-plastic{background:linear-gradient(111deg,#fcffffed,#91a7b8 15%,#f6ffff 34%,#aebdc7 72%,#ffffff 82%,#94a9b4);box-shadow:0 .035em .058em -.019em #14273463,0 .007em .005em #273d5090,0 0 0 .002em #7e909f, inset .002em .003em .003em white,inset -.002em -.003em .003em #ffffffc9}
@@ -1473,12 +1473,15 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
     <div class="ir-halo" aria-hidden="true"></div>
     <div id="irJackets">
      <div class="ir-item" data-slot="0">
-      <video class="moving" data-reel="2" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" poster="./media/still-2.jpg"></video>
+      <img class="moving" src="./media/justdoit-cover.jpg" alt="둘이 카메라를 가리키며 웃는 모습" draggable="false" decoding="async">
      </div>
      <div class="ir-item" data-slot="1">
-      <img class="moving" src="./media/monologue-moon.webp" alt="가로등 아래에서 보름달을 올려다보는 모습" draggable="false" decoding="async">
+      <video class="moving" data-reel="2" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" poster="./media/still-2.jpg"></video>
      </div>
      <div class="ir-item" data-slot="2">
+      <img class="moving" src="./media/monologue-moon.webp" alt="가로등 아래에서 보름달을 올려다보는 모습" draggable="false" decoding="async">
+     </div>
+     <div class="ir-item" data-slot="3">
       <video class="moving" data-reel="12" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" poster="./media/joseon-poster.jpg"></video>
      </div>
     </div>
@@ -1497,7 +1500,7 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
   </div>
   <div class="ir-actions">
    <button class="solid" id="irWatch"><svg aria-hidden="true"><use href="#play"/></svg>영상 재생</button>
-   <button id="playPair"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h16M2 10h11M2 15h7M15 13l6 4-6 4Z"/></svg>세 곡 이어보기</button>
+   <button id="playPair"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h16M2 10h11M2 15h7M15 13l6 4-6 4Z"/></svg>네 곡 이어보기</button>
   </div>
  </div>
 </section>
@@ -1881,11 +1884,11 @@ const collection40=[edition40,...gallery,oldDoor40];
 const editionInfo40={name:'열 장의 표지',desc:'표지 영상 열 편을 이어 봅니다.',poster:works[edition40].poster,dur:'01:52'};
 let artwork40=[],current40=-1;
 // Works in V40 keep their existing keys, including the ten cover films.
-const irFilms=[1,2,works.push({id:411,name:'이래도 지랄 저래도 지랄',desc:'조선힙합 · 1차 편집본',dur:'02:12',poster:irArt(2)})-1];
-const irNames=['살아보니\n그렇더라','독백','이래도 지랄\n저래도 지랄'];
-const irNotes=['얼음 속에 남겨 둔 어느 날의 노래.','밤과 아침, 그리고 다시 찾아오는 고독.','그래도 난 내 맘대로 산다.'];
-const irPaper=['길 위에서 다시 만난\n나의 시간.','밤과 아침,\n그리고 다시 찾아오는 고독.','남 눈치 안 본다.\n그래도 난 내 맘대로 산다.'];
-const irWaves=[[7, 8, 6, 10, 6, 14, 14, 18, 14, 15, 14, 16, 14, 16, 16, 11, 14, 17, 16, 15, 14, 12, 16, 17, 18, 17, 15, 17, 18, 17, 16, 17, 14, 14, 16, 15, 16, 16, 13, 16, 16, 15, 15, 18, 16, 16, 14, 18, 18, 16, 18, 17, 17, 17, 17, 17, 16, 17, 14, 14, 17, 16, 17, 17, 15, 17, 18, 18, 17, 17, 16, 18, 17, 17, 16, 15, 17, 18, 13, 13, 19, 16, 14, 19, 13, 4], [9, 12, 14, 9, 8, 13, 11, 13, 14, 14, 11, 15, 10, 13, 12, 11, 8, 14, 15, 6, 11, 11, 11, 10, 10, 9, 10, 10, 8, 9, 9, 9, 14, 11, 11, 12, 9, 8, 11, 10, 11, 12, 6, 10, 10, 13, 12, 6, 9, 8, 11, 9, 13, 12, 11, 13, 11, 19, 12, 11, 11, 14, 15, 11, 15, 14, 13, 10, 13, 9, 13, 11, 13, 14, 12, 11, 9, 9, 11, 11, 10, 9, 9, 15, 10, 6], [14, 14, 15, 14, 15, 14, 13, 12, 15, 14, 14, 16, 12, 15, 15, 16, 16, 17, 16, 16, 13, 14, 15, 16, 14, 16, 15, 14, 15, 15, 17, 15, 17, 16, 15, 15, 17, 17, 16, 17, 17, 17, 16, 15, 13, 13, 14, 14, 17, 14, 17, 14, 17, 15, 17, 15, 15, 15, 14, 17, 15, 17, 16, 16, 16, 15, 18, 16, 17, 18, 17, 16, 18, 19, 17, 19, 18, 19, 17, 17, 10, 8, 9, 14, 18, 16]];
+const irFilms=[works.push({id:413,name:'그냥 해',desc:'계획왕과 그냥 할매.',dur:'04:01',poster:irArt(0)})-1,1,2,works.push({id:411,name:'이래도 지랄 저래도 지랄',desc:'조선힙합 · 1차 편집본',dur:'02:12',poster:irArt(3)})-1];
+const irNames=['그냥 해','살아보니\n그렇더라','독백','이래도 지랄\n저래도 지랄'];
+const irNotes=['계획은 그만, 일단 한 발.','얼음 속에 남겨 둔 어느 날의 노래.','밤과 아침, 그리고 다시 찾아오는 고독.','그래도 난 내 맘대로 산다.'];
+const irPaper=['계획왕과 그냥 할매.\n생각은 그만, 일단 한 발.','길 위에서 다시 만난\n나의 시간.','밤과 아침,\n그리고 다시 찾아오는 고독.','남 눈치 안 본다.\n그래도 난 내 맘대로 산다.'];
+const irWaves=[[9, 13, 12, 14, 13, 14, 14, 15, 15, 15, 17, 15, 15, 14, 15, 17, 16, 16, 17, 16, 18, 16, 16, 17, 15, 15, 14, 15, 15, 16, 16, 16, 15, 16, 15, 16, 16, 16, 16, 16, 16, 17, 17, 16, 17, 16, 16, 17, 12, 12, 16, 16, 18, 14, 11, 12, 18, 18, 18, 16, 17, 18, 18, 19, 19, 17, 17, 17, 17, 17, 17, 17, 18, 17, 18, 17, 17, 17, 17, 10, 14, 13, 15, 13, 11, 13], [7, 8, 6, 10, 6, 14, 14, 18, 14, 15, 14, 16, 14, 16, 16, 11, 14, 17, 16, 15, 14, 12, 16, 17, 18, 17, 15, 17, 18, 17, 16, 17, 14, 14, 16, 15, 16, 16, 13, 16, 16, 15, 15, 18, 16, 16, 14, 18, 18, 16, 18, 17, 17, 17, 17, 17, 16, 17, 14, 14, 17, 16, 17, 17, 15, 17, 18, 18, 17, 17, 16, 18, 17, 17, 16, 15, 17, 18, 13, 13, 19, 16, 14, 19, 13, 4], [9, 12, 14, 9, 8, 13, 11, 13, 14, 14, 11, 15, 10, 13, 12, 11, 8, 14, 15, 6, 11, 11, 11, 10, 10, 9, 10, 10, 8, 9, 9, 9, 14, 11, 11, 12, 9, 8, 11, 10, 11, 12, 6, 10, 10, 13, 12, 6, 9, 8, 11, 9, 13, 12, 11, 13, 11, 19, 12, 11, 11, 14, 15, 11, 15, 14, 13, 10, 13, 9, 13, 11, 13, 14, 12, 11, 9, 9, 11, 11, 10, 9, 9, 15, 10, 6], [14, 14, 15, 14, 15, 14, 13, 12, 15, 14, 14, 16, 12, 15, 15, 16, 16, 17, 16, 16, 13, 14, 15, 16, 14, 16, 15, 14, 15, 15, 17, 15, 17, 16, 15, 15, 17, 17, 16, 17, 17, 17, 16, 15, 13, 13, 14, 14, 17, 14, 17, 14, 17, 15, 17, 15, 15, 15, 14, 17, 15, 17, 16, 16, 16, 15, 18, 16, 17, 18, 17, 16, 18, 19, 17, 19, 18, 19, 17, 17, 10, 8, 9, 14, 18, 16]];
 const irParts=all('.ir-item'), irStack=$('irStack'),irShelf=$('irShelf'),irJackets=$('irJackets');
 const irIndex=n=>irFilms.indexOf(n);
 const irDialog=$('theater');
@@ -1911,15 +1914,15 @@ function irPaint(){
  one('span',$('irFlip')).textContent=act;
  $('irFlip').setAttribute('aria-expanded',String(irOpen));
  $('irTrack').textContent='TRACK '+pad(irPos+1);
- $('irTrack').dataset.no=pad(irPos+1)+' / 03';
+ $('irTrack').dataset.no=pad(irPos+1)+' / 04';
  $('irTime').textContent=w.dur;
  $('irName').textContent=w.name;
- $('irVersion').hidden=irPos!==2;
+ $('irVersion').hidden=irPos!==3;
  $('irCaption').textContent=irNotes[irPos];
  $('irWatch').setAttribute('aria-label',w.name+' 영상 재생');
  irParts.forEach((el,k)=>{
   const selected=k===irPos, other=works[irFilms[k]],lid=one('.ir-lid',el),cd=one('.ir-disk',el);
-  el.dataset.slot=(k+3-irPos)%3;
+  el.dataset.slot=(k+4-irPos)%4;
   lid.tabIndex=selected?0:-1;cd.tabIndex=selected&&irOpen?0:-1;
   lid.setAttribute('aria-label',other.name+' '+(selected?act:'선택'));
   lid.setAttribute('aria-expanded',String(selected&&irOpen));
@@ -1930,7 +1933,7 @@ function irPaint(){
  if(irStack.closest('.live'))syncArt40();
 }
 function irPick(i,refresh=true){
- irPos=(i+3)%3;irOpen=false;irShelf.hidden=true;irStack.hidden=false;
+ irPos=(i+4)%4;irOpen=false;irShelf.hidden=true;irStack.hidden=false;
  irPaint();
  if(!reduced&&refresh&&$('irLine').animate)$('irLine').animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:340,easing:'ease-out'});
 }
@@ -1943,7 +1946,7 @@ function irWatchAll(allSongs){
  watch(irFilms[irPos],allSongs?irFilms.slice(1):[]);
 }
 function irNextVideo(d){
- const next=(irPos+3+d)%3;
+ const next=(irPos+4+d)%4;
  if(queue.length)queue=irFilms.slice(next+1);
  changeFilm(irFilms[next],true)
 }
@@ -1961,9 +1964,9 @@ function irReveal(i){
  const x=r.left-box.left+(r.width-w)/2,y=r.top-box.top+(r.height-h)/2;
  photo.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
  picture.src=irArt(i);
- const gat=i===2;
+ const gat=i===3;
  if(gat){photo.append(picture);layer.append(photo)}
- cap.className='ir-fly '+(gat?'gat':i===1?'moon':'silver');
+ cap.className='ir-fly '+(gat?'gat':i===2?'moon':'silver');
  cap.style.fontSize=w+'px';
  const disk=one('.ir-disc',irParts[i]).cloneNode(true);
  one('svg',disk)?.remove();cap.append(disk);layer.append(cap);
@@ -1992,11 +1995,11 @@ function irInit(){
   one('.ir-disk',el).onclick=()=>{if(i===irPos)irWatchAll(false)};
   const row=document.createElement('button');
   row.className='ir-row';row.type='button';
-  row.style.setProperty('--art','url("'+irArt(i)+'")');row.style.setProperty('--focus',['39%','2%','9%'][i]);
-  row.innerHTML='<span class="ir-thumb"></span><span><small>IR–0'+pad(i+1)+' · '+w.dur+(i===2?' · 1차 편집본':'')+'</small><strong>'+w.name+'</strong></span><span class="ir-tick"></span>';
+  row.style.setProperty('--art','url("'+irArt(i)+'")');row.style.setProperty('--focus',['12%','39%','2%','9%'][i]);
+  row.innerHTML='<span class="ir-thumb"></span><span><small>IR–0'+pad(i+1)+' · '+w.dur+(i===3?' · 1차 편집본':'')+'</small><strong>'+w.name+'</strong></span><span class="ir-tick"></span>';
   row.onclick=()=>{irPick(i);$('irWatch').focus({preventScroll:true})};irShelf.append(row);
  });
- irShelf.insertAdjacentHTML('beforeend','<div class="ir-row ir-seal"><span class="ir-thumb">'+icon('flake')+'</span><span><small>IR–004</small><strong>다음 음반 · 미공개</strong></span></div><button id="toStudio" data-go="4" type="button">사이트 공작소 '+icon('external38')+'</button>');
+ irShelf.insertAdjacentHTML('beforeend','<div class="ir-row ir-seal"><span class="ir-thumb">'+icon('flake')+'</span><span><small>IR–005</small><strong>다음 음반 · 미공개</strong></span></div><button id="toStudio" data-go="6" type="button">밤새 뚝딱 공작소 '+icon('external38')+'</button>');
  $('irMode').onclick=()=>irDisplay(irShelf.hidden);
  $('irPrev').onclick=()=>irPick(irPos-1);$('irNext').onclick=()=>irPick(irPos+1);
  $('irFlip').onclick=irToggle;
