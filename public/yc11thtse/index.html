@@ -1390,7 +1390,7 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 #gate .g3{position:absolute;left:24px;bottom:max(30px,calc(18px + env(safe-area-inset-bottom)));font:10px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#eef4fb;text-align:left}
 #gate .g4{position:absolute;right:24px;top:26px;font:10px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#eef4fb;text-align:right}
 @media(prefers-reduced-motion:reduce){#gate,#gate .g2{transition:none}}
-</style><style>/* V47 보관함 사이트 카드 */#shelf a.tile{display:flex;text-decoration:none;color:#fff}#shelf a.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}#shelf a.tile span svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}</style><style>/* V48: 마을(영상) 섹션에서는 사이트 목록 단추 숨김 */#studio .studioBar{display:none!important}</style></head>
+</style><style>/* V47 보관함 사이트 카드 */#shelf a.tile{display:flex;text-decoration:none;color:#fff}#shelf a.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}#shelf a.tile span svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}</style><style>/* V48: 마을(영상) 섹션에서는 사이트 목록 단추 숨김 */#studio .studioBar{display:none!important}</style><style>/* V48 얼음 통로(ChatGPT 시연본) */#passage47{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071726}#passage47 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#passage47 #leave47{position:absolute;right:14px;top:max(58px,calc(env(safe-area-inset-top) + 50px));z-index:2;background:#0b2035c8;color:#f6fbff;border:1px solid #c2edff55}#house .copy #enter47{pointer-events:auto;margin-top:14px;padding:9px 14px 9px 10px;border:1px solid var(--hair,#23495848);border-radius:999px;background:#ffffff66;font-weight:700;font-size:13px}#house .copy #enter47 svg{width:15px;height:15px;transform:rotate(-90deg)}</style></head>
 <body><div id="gate" role="button" tabindex="0" aria-label="화면을 터치하면 시작합니다"><div class="g4">JUNK.<br>FROZEN ARCHIVE</div><canvas id="gatec" width="10" height="10" role="img" aria-label="엄마 북극곰과 아들, 두 딸이 함께 걸어가는 모습"></canvas><p class="g1" id="gatemsg">화면을 터치하세요</p><p class="g2" aria-hidden="true">TOUCH TO ENTER</p><p class="g3">PERSONAL ARCHIVE<br>잡동사니 · 2026</p></div>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -1442,7 +1442,7 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 <section class="scene exhibit" id="house" aria-label="기억 저장소">
 <div class="frontispiece"><video class="moving" data-reel="6"  muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" poster="./media/still-6.jpg"></video></div><canvas class="full tundra" id="snowland" aria-label="북극광 아래 영상이 흐르는 이글루"></canvas>
 <div class="copy"><div class="eyebrow">00<i class="dash"></i>THE FROZEN ARCHIVE</div><h2>기억의<br><span class="gap"> </span>저장소.</h2>
-<p>눈밭을 건너온 발자국이<br>작은 집 앞에서 멈췄다.</p></div>
+<p>눈밭을 건너온 발자국이<br>작은 집 앞에서 멈췄다.</p><button type="button" class="sub" id="enter47" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#arrow"/></svg> 이글루 안으로 들어가기</button></div>
 <div class="under"><button class="sub" id="rebuild"><svg aria-hidden="true"><use href="#again"/></svg> <span id="title40">이글루 조립</span><span id="titleReplay40">조립 다시 보기</span></button><button class="solid" data-go="2" id="toBirth">얼음인간 <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
 <div class="hint"><svg aria-hidden="true"><use href="#spin"/></svg> 좌우로 돌려보기</div>
 </section>
@@ -1602,6 +1602,7 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 </main>
 <footer hidden><button class="labelbtn" id="index" aria-label="목차 열기"><b id="chapterNo"></b><span id="chapter"></span></button><div id="track"></div><button class="circle up" id="prev" aria-label="이전 장면"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button class="circle down" id="next" aria-label="다음 장면"><svg aria-hidden="true"><use href="#arrow"/></svg></button></footer>
 </div>
+<dialog id="passage47" aria-label="얼음 통로 · 이글루 안으로"><iframe title="얼음 통로" allow="autoplay"></iframe><button class="circle" id="leave47" aria-label="닫기"><svg aria-hidden="true"><use href="#close"/></svg></button></dialog>
 <dialog id="chapters" aria-label="장면 목차"><div class="modalbar"><span>JUNK. &nbsp; / &nbsp; INDEX</span><button class="circle" data-close aria-label="목차 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button></div><nav></nav></dialog>
 
 <dialog id="infinite45" aria-label="기억에는 끝이 없다">
@@ -2823,6 +2824,7 @@ const lift=document.getElementById('lift');if(lift){let s='<svg id="wreath47" vi
  gate.addEventListener('click',enter);gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')enter()});
 })();
 </script>
+<script>/* V48 얼음 통로 열고 닫기 */(()=>{const d=document.getElementById('passage47'),b=document.getElementById('enter47');if(!d||!b)return;const f=d.querySelector('iframe');b.onclick=()=>{f.src='./igloo/passage.html';d.showModal();try{syncMedia()}catch(e){}};const off=()=>{f.removeAttribute('src');try{syncMedia()}catch(e){}};document.getElementById('leave47').onclick=()=>d.close();d.addEventListener('close',off)})();</script>
 <script>/* V47 · 마을 미리 데우기: 공작소 앞 장면에 오면 3D 마을 파일을 미리 받아 둠 */
 (()=>{let done=false;const lite=matchMedia('(pointer:coarse)').matches||innerWidth<1024;
 function warm(){if(done)return;done=true;const H=document.head,add=(rel,href,as)=>{const l=document.createElement('link');l.rel=rel;l.href=href;if(as)l.as=as;H.append(l)};
