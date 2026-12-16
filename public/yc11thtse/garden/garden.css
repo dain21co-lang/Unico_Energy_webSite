@@ -1,0 +1,100 @@
+/* JUNK 44 · 기억의 정원 */
+#seasons .feature{max-width:min(92vw,80vh,760px);gap:clamp(14px,2.9vh,38px)}
+#seasons .heading38 h2{font-size:min(10vw,5.5vh);line-height:1.17;letter-spacing:-.073em;margin:12px 0 0 -.045em}
+#seasons .heading38 p{font-size:clamp(14px,3.4vw,18px);letter-spacing:-.035em;margin-top:9px}
+.g44-frame,#meadow44{background:#183746 url(lake.webp) 56% 48%/cover no-repeat}
+.g44-frame{position:relative;display:flex;width:100%;min-height:0;flex:1 1 440px;max-height:54vh;isolation:isolate;overflow:hidden;border-radius:12px;box-shadow:0 13px 24px -12px #0d2c40a6,0 0 0 1px #f5ffffa6;touch-action:pan-y}
+#glade44{display:block;width:100%;height:100%;position:absolute;inset:0;outline:0;pointer-events:none}
+.g44-frame:after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(transparent 62%,#06192878)}
+.g44-enter{color:#122e3a;position:absolute;bottom:6.8%;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;z-index:1;background:#f4fcffef;backdrop-filter:blur(10px);border-radius:40px;box-shadow:0 5px 22px #102f4855;padding:0 19px;height:46px;white-space:nowrap;font-size:15px;font-weight:700}
+.g44-enter svg{width:18px;height:18px;stroke-width:2}
+.g44-films{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g44-films button{justify-content:flex-start;text-align:left;gap:9px;font-weight:700;font-size:clamp(13px,3.44vw,17px);line-height:1.3;letter-spacing:-.045em}
+.g44-films small{display:block;color:var(--secondary);margin-top:5px;letter-spacing:.04em;font:12px/1.15 var(--mono)}
+.g44-screen{flex:none;position:relative;height:min(7.3vh,68px);width:clamp(39px,11.5vw,62px);border-radius:6px;overflow:hidden;isolation:isolate;background:#142d3a;box-shadow:0 4px 13px #21374425}
+#seasons .g44-screen .moving,.g44-screen img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;z-index:0}
+.g44-screen svg{position:absolute;inset:0;margin:auto;padding:5px;width:26px;height:26px;border-radius:50%;background:#071c2f7a;stroke:none;color:white;box-shadow:0 0 0 1px #fffa}
+@media(min-aspect-ratio:1001/1000){
+ #seasons .feature{display:grid;max-width:1460px;grid-template-columns:39% 1fr;grid-template-rows:auto auto;align-content:center;column-gap:4%;row-gap:clamp(20px,5vh,62px)}
+ #seasons .heading38{grid-column:1;align-self:end}
+ #seasons .heading38 h2{font-size:min(5.55vw,8.7vh);max-width:5em;line-height:1.08;margin:22px 0}
+ #seasons .heading38 p{font-size:clamp(14px,1.46vw,21px)}
+ .g44-frame{grid-column:2;grid-row:1/3;height:min(68vh,66vw,790px);max-height:calc(100dvh - var(--top) - var(--safe) - 144px);align-self:center}
+ .g44-films{grid-template-columns:1fr;align-self:start;gap:14px}
+ .g44-films button{gap:14px;font-size:clamp(14px,1.47vw,20px)}
+ .g44-screen{width:min(8vw,78px);height:clamp(44px,8.5vh,82px)}
+ #seasons .g44-screen .moving{object-position:50% 40%}
+}
+@media(max-height:660px){
+ #seasons .feature{gap:12px}
+ #seasons .heading38 h2{margin-block:7px}
+ #seasons .heading38 p{margin-top:5px;font-size:13px}
+ .g44-enter{height:38px;font-size:14px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #seasons .feature{inset:52px var(--pad) 54px}
+ #seasons .heading38 h2{max-width:none;font-size:min(5.1vw,8.5vh)}
+ #seasons .heading38 p{display:none}
+ .g44-films{gap:7px}
+ .g44-screen{height:36px;width:38px}
+ .g44-films small{display:none}
+ .g44-frame{max-height:calc(100dvh - 122px)}
+}
+@media(max-width:356px){.g44-films{gap:6px}.g44-films button{gap:6px;font-size:12px}.g44-screen{width:34px}}
+#garden44{--gr-pad:max(env(safe-area-inset-left),clamp(16px,3vw,50px));--gr-top:max(env(safe-area-inset-top),clamp(16px,3.2vh,33px));--gr-bottom:max(env(safe-area-inset-bottom),clamp(15px,3.5vh,36px));position:fixed;inset:0;width:100%;height:100dvh;max-height:none;max-width:none;color:#f7fcff;background:#153245;overscroll-behavior:none;overflow:hidden;border:0;padding:0;margin:0}
+#garden44[open]{animation:g44-arrive .6s var(--ease) both}
+@keyframes g44-arrive{from{opacity:.3;transform:scale(.985)}to{opacity:1;transform:none}}
+#meadow44,.g44-panel,#photo44{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none}
+#meadow44 #glade44{pointer-events:auto;touch-action:none;cursor:grab}
+#meadow44 #glade44:active{cursor:grabbing}
+.g44-panel{pointer-events:none;background:linear-gradient(180deg,#05182b68,transparent 27%,transparent 72%,#03111fc2)}
+.g44-panel button,#gardenStatus44,.g44-panel a{pointer-events:auto}
+.g44-top,.g44-tools,.g44-options,.g44-bottom,#months44{display:flex;align-items:center;gap:10px}
+.g44-top{position:absolute;top:var(--gr-top);left:var(--gr-pad);right:var(--gr-pad)}
+.g44-title{font-size:clamp(16px,2vw,20px);letter-spacing:-.045em;font-weight:650;text-shadow:0 2px 9px #001b2d75}
+.g44-tools{margin-left:auto}
+#garden44 button,#garden44 a{outline-offset:3px;white-space:nowrap}
+#garden44 :focus-visible{outline:2px solid white}
+.g44-round,#months44,#photo44 a,#photo44 button{border:1px solid #dbf6ff69;background:#1027366e;backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);box-shadow:inset 0 1px 1px #ffffff19,0 4px 16px #04122212}
+.g44-round{width:44px;height:44px;border-radius:50%}
+.g44-round svg{width:21px;height:21px}
+.g44-round[aria-pressed=true] .g44-off,.g44-round:not([aria-pressed=true]) .g44-on{display:none}
+#sound44[aria-pressed=true],#lens44[aria-pressed=true],#gust44[data-mode="2"]{background:#d6faffde;color:#0c3d50}
+.g44-subtitle{position:absolute;left:var(--gr-pad);top:calc(var(--gr-top) + clamp(73px,10vh,128px));text-shadow:0 2px 16px #0620348c;transition:opacity .4s}
+#seasonName44{display:block;font-weight:700;letter-spacing:-.075em;line-height:1.18;font-size:clamp(36px,min(10vw,6vh),69px)}
+#seasonPoem44{margin-top:7px;letter-spacing:-.03em;font-size:clamp(14px,3.8vw,19px);font-weight:500}
+.g44-options{position:absolute;top:calc(var(--gr-top) + 56px);right:var(--gr-pad);flex-direction:column;gap:9px}
+.g44-bottom{position:absolute;bottom:var(--gr-bottom);inset-inline:0;flex-direction:column;justify-content:center;gap:15px}
+#tip44{margin:0;min-height:1.3em;max-width:94vw;font-size:clamp(14px,3.5vw,16px);text-align:center;text-shadow:0 1px 4px #061a2b,0 2px 9px #061a2b;font-weight:550;letter-spacing:-.025em;transition:opacity .45s}
+#months44{width:min(440px,100% - var(--gr-pad) * 2);border-radius:40px;gap:0;padding:5px;background:#0b2232ab}
+#months44 button{flex:1;padding:0;gap:6px;min-height:45px;border-radius:34px;font-size:15px;font-weight:600;transition:background .44s,color .44s}
+#months44 button[aria-pressed=true]{background:#eefaff;color:#173440;box-shadow:0 2px 14px #04152726}
+#months44 button svg{width:19px;height:19px}
+#hearth44{position:absolute;transform:translate(-50%,-50%);width:54px;height:50px;border-radius:50%;pointer-events:none}
+#flowerKeys44{position:absolute;left:0;top:40%;display:flex;flex-direction:column;z-index:3}
+#flowerKeys44 button{opacity:0;position:absolute;width:1px;height:1px;overflow:hidden;pointer-events:none}
+#flowerKeys44 button:focus-visible{position:relative;opacity:1;background:#143341;color:white;height:auto;width:auto;padding:16px}
+#gardenStatus44{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;border-radius:40px;background:#071e34b9;font-size:15px;padding:14px 18px}
+#garden44.zoom44 .g44-subtitle{opacity:0}
+#photo44{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#041623c9;backdrop-filter:blur(12px);z-index:3;padding:var(--gr-top) var(--gr-pad) var(--gr-bottom);gap:18px}
+#photo44 img{position:relative;flex:1 1 auto;min-height:0;max-height:78vh;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 32px #061621ac);-webkit-touch-callout:default;user-select:auto}
+#photo44>div{display:flex;gap:12px;align-items:center}
+#photo44 button,#photo44 a{display:inline-grid;place-items:center;border-radius:28px;font-size:15px;min-height:46px;padding:0 21px}
+#photo44 a{color:#092632;background:#eefcff;text-decoration:none;font-weight:bold}
+@media(max-height:590px){
+ .g44-subtitle{top:calc(var(--gr-top) + 57px)}
+ #seasonName44{font-size:28px}
+ #seasonPoem44{display:none}
+ #tip44{font-size:13px}
+ .g44-bottom{gap:7px}
+ .g44-round{width:40px;height:40px}
+ .g44-options{top:calc(var(--gr-top) + 48px);gap:6px}
+ #months44{max-width:338px;padding:3px}
+ #months44 button{min-height:39px;font-size:14px}
+}
+@media(max-height:370px){.g44-subtitle{display:none}.g44-options{flex-direction:row}#tip44{display:none}}
+@media(prefers-reduced-motion:reduce){#garden44[open]{animation:none}}
+
+#photo44 img:not([src]){visibility:hidden}
+#photo44 a:not([href]){opacity:.4;pointer-events:none}
+
