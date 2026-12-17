@@ -383,7 +383,7 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 <div class="wrap" id="top">
 
 <div class="winter" id="winter" hidden><div class="wpin">
-<video id="wimg" muted playsinline preload="auto" poster="/noahs/media/winter-igloo.webp" src="/noahs/media/winter-approach.mp4"></video>
+<video id="wimg" muted playsinline preload="auto" poster="/noahs/media/winter-igloo.webp" src="/noahs/media/winter-film.mp4"></video>
 <i class="wd a" id="wda"></i><div class="wcup" id="wcup"><img src="/noahs/media/winter-cup.webp" alt=""><div class="wc2" id="wc2"><small>WINTER IN A CUP</small><h2>잔 속에 내린<br><em>겨울</em></h2></div></div>
 <div class="wtx" id="wtx"><small>WINTER ARK · 겨울 한정</small><h2>얼음 속의<br><em>숯불</em></h2><p>노아는 위로라는 뜻입니다.<br>추운 계절, 불 켜진 문 하나를 열어 둡니다.</p></div>
 <span class="wcue" id="wcue">아래로 내려 문 안으로</span><span class="aib">AI 영상 · 예시</span>
@@ -527,7 +527,7 @@ var snap=$('#snap'),dots=$$('#dots i');snap.addEventListener('scroll',function()
 /* 겨울 문: 한국 시간 12~2월 (?winter 로 미리보기, ?nowinter 로 끄기) */
 (function(){var w=$('#winter');if(!w)return;var m=new Date(Date.now()+9*36e5).getUTCMonth()+1,q=location.search;
 if(q.indexOf('nowinter')>-1||!((m===12||m<=2)||q.indexOf('winter')>-1)){w.remove();return}
-w.hidden=false;var im=$('#wimg'),a=$('#wda'),b=$('#wcup'),c2=$('#wc2'),tx=$('#wtx'),cue=$('#wcue'),ab=w.querySelector('.aib'),DX=.5,DY=.67,AR=720/1280,cx=0,cy=0;setTimeout(function(){var q=im.play&&im.play();if(q&&q.catch)q.catch(function(){})},1500);
+w.hidden=false;var im=$('#wimg'),a=$('#wda'),b=$('#wcup'),c2=$('#wc2'),tx=$('#wtx'),cue=$('#wcue'),ab=w.querySelector('.aib'),DX=.66,DY=.465,AR=720/1280,cx=0,cy=0;setTimeout(function(){var q=im.play&&im.play();if(q&&q.catch)q.catch(function(){})},1500);
 function door(){var W=w.clientWidth,H=innerHeight,iw=W,ih=W/AR;if(ih<H){ih=H;iw=H*AR}var x=(W-iw)/2+iw*DX,y=(H-ih)/2+ih*DY;
 im.style.transformOrigin=x+'px '+y+'px';a.style.left=x+'px';a.style.top=y+'px';cx=x;cy=y}
 function ease(v){return v<0?0:v>1?1:v*v*(3-2*v)}
