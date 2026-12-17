@@ -281,19 +281,21 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 .cream .ark path{stroke:#16120e}.cream .ark path.w{stroke:#96753f}.cream .note{color:#5f5346}
 .cream .card,.cream .lab{--gold:#BE9B63;--ember:#BE9B63;--line:#BE9B6333}
 .paper .badge{border-color:#96753f;color:#96753f}
+.hero video{filter:brightness(.92)}
+@media (max-width:899px){.hero .shade{background:linear-gradient(#080808e6,#08080899 26%,#08080800 48%,#08080800 80%,#080808)}}
 </style></head><body>
 <div class="top" id="top0"><div class="bar"><a href="#top" class="lg">NOAH'S <em>ROASTING</em></a><i class="prog" id="prog"></i></div>
 <nav class="chips" id="chips"><a href="#coffee">Coffee</a><a href="#bakery">Bakery</a><a href="#space">Space</a><a href="#stores">Locations</a><a href="#story">Story</a></nav></div>
 <div class="wrap" id="top">
 
 <header class="hero"><img class="hbg" src="/noahs/media/hero-beans.webp" alt=""><canvas id="fire" aria-hidden="true"></canvas>
-<video id="film" data-src="" data-src-wide="" muted loop playsinline preload="metadata" aria-hidden="true"></video><i class="shade"></i>
+<video id="film" data-src="/noahs/media/film.mp4" data-src-wide="" muted loop playsinline preload="metadata" aria-hidden="true"></video><i class="shade"></i>
 <div class="in">
 <p class="eyebrow mask"><i>BRAND FILM</i></p>
 <h1 class="wm"><span class="mask d1"><i>Noah's</i></span><span class="mask d2"><i><em>Roasting</em></i></span></h1>
 <p class="tri mask d3"><i>COFFEE · BAKERY · CULTURE</i></p>
 <p class="kr1 mask d4"><i>숯불로 볶은 한 잔의 위로</i></p>
-</div><span class="aib">AI 이미지 · 예시</span><i class="cue" aria-hidden="true"></i></header>
+</div><span class="aib">AI 영상 · 예시</span><i class="cue" aria-hidden="true"></i></header>
 
 
 
@@ -414,7 +416,7 @@ var snap=$('#snap'),dots=$$('#dots i');snap.addEventListener('scroll',function()
 $$('.ph img').forEach(function(im){var f=im.parentNode,c=f.querySelector('figcaption'),lab=c.textContent;function bad(){f.classList.add('empty')}function ok(){f.classList.remove('empty');c.textContent=im.dataset.badge||''}
 if(im.complete){im.naturalWidth?ok():bad()}else{f.classList.add('empty');im.addEventListener('load',ok);im.addEventListener('error',bad)}});
 /* 브랜드 필름: 파일이 있으면 재생, 없으면 불씨 화면 */
-(function(){var v=$('#film');v.style.display='none';var src=(innerWidth>=900&&v.dataset.srcWide)||v.dataset.src;if(!src){v.remove();return}var s=document.createElement('source');s.src=src;s.type='video/mp4';s.onerror=function(){v.remove()};v.appendChild(s);v.addEventListener('loadeddata',function(){v.style.display='';var p=v.play();if(p&&p.catch)p.catch(function(){})});v.load()})();
+(function(){var v=$('#film');v.style.display='none';var src=innerWidth>=900?v.dataset.srcWide:v.dataset.src;if(!src){v.remove();return}var s=document.createElement('source');s.src=src;s.type='video/mp4';s.onerror=function(){v.remove()};v.appendChild(s);v.addEventListener('loadeddata',function(){v.style.display='';var p=v.play();if(p&&p.catch)p.catch(function(){})});v.load()})();
 /* 큰 글자 */
 var bigs=$$('.big');function par(){bigs.forEach(function(b){var r=b.parentNode.getBoundingClientRect();b.style.transform='translate3d(0,'+(-(r.top-innerHeight/2)*(+b.dataset.sp||.15)).toFixed(1)+'px,0)'})}
 if(!RM){addEventListener('scroll',function(){requestAnimationFrame(par)},{passive:true});par()}
