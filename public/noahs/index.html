@@ -388,6 +388,37 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 .wend.on b,.wend.on p{clip-path:inset(0 0 0 0)}
 @media (min-width:900px){.wend b{font-size:26px}.wend p{font-size:44px}}
 .wtx p{font-weight:400;color:#F4EFE5;text-shadow:0 1px 2px #000,0 0 14px #000c,0 0 28px #0009}.wtx h2,.wtx small{text-shadow:0 2px 18px #000a}
+/* ── 밝은 섹션 모션그래픽 ── */
+section>.mg{position:absolute;z-index:0;pointer-events:none}
+.dust{left:0;top:0;width:100%;height:100%}
+.steam{right:8px;top:54px;width:92px;height:auto}
+.steam path{fill:none;stroke:#96753f;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:.45 .55;animation:stm 5.5s linear infinite}
+.steam path:nth-child(2){animation-duration:7s;stroke-width:1.8}.steam path:nth-child(3){animation-duration:6.2s;animation-delay:-2s}
+@keyframes stm{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.crois{right:14px;top:62px;width:112px;height:auto;animation:sway 6s ease-in-out infinite;transform-origin:50% 90%}
+.crois path{fill:none;stroke:#96753f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1) .3s}
+.crois path+path{transition-delay:1.6s}.rv.in .crois path{stroke-dashoffset:0}
+@keyframes sway{50%{transform:rotate(-5deg) translateY(-4px)}}
+.seal{right:10px;top:46px;width:118px;height:auto}
+.seal .rot{transform-origin:100px 100px;animation:spin 22s linear infinite}
+.seal text{font-family:var(--en);font-size:13.5px;letter-spacing:.12em;fill:#96753f}
+.seal circle{fill:none;stroke:#96753f;stroke-width:.8;stroke-dasharray:3 5;transform-origin:100px 100px;animation:spin 40s linear infinite reverse}
+.seal .k{fill:none;stroke:#16120e;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:bob 3.6s ease-in-out infinite}
+.seal .w{fill:none;stroke:#96753f;stroke-width:1.6;stroke-linecap:round;animation:wvx 3.6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-1.5deg)}}
+@keyframes wvx{50%{transform:translateX(6px)}}
+.paper details[open]:before{animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #96753f99}100%{box-shadow:0 0 0 12px #96753f00}}
+.paper details summary b{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.paper details[open] summary b{transform:translateX(6px)}
+.ark.live{overflow:hidden}.ark.live .bob{transform-origin:150px 100px;animation:bob 4.2s ease-in-out infinite}
+.ark.live .wv.a{animation:flow 7s linear infinite}.ark.live .wv.b{animation:flow 11s linear infinite reverse}
+@keyframes flow{from{transform:translateX(0)}to{transform:translateX(160px)}}
+.cream .lab,.cream .card{position:relative}
+@media (min-width:900px){.steam{right:max(7vw,calc((100vw - 1240px)/2));top:110px;width:170px}.crois{right:max(7vw,calc((100vw - 1240px)/2));top:120px;width:220px}.seal{right:max(7vw,calc((100vw - 1240px)/2));top:100px;width:200px}}
+@media (prefers-reduced-motion:reduce){.steam path,.crois,.seal .rot,.seal circle,.seal .k,.seal .w,.ark.live .bob,.ark.live .wv{animation:none}}
+.sealw{display:flex;align-items:center;gap:18px;margin-top:34px}.sealw .seal{position:static;width:112px;flex:0 0 auto}.sealw span{font-family:var(--kr);font-size:17px;color:#16120e}
+@media (min-width:900px){.sealw .seal{width:150px}}
 </style></head><body>
 <div id="intro" aria-hidden="true"><b>NOAH'S</b><i>Roasting</i><span>COFFEE · BAKERY · CULTURE</span></div>
 <div class="top" id="top0"><div class="bar"><a href="#top" class="lg">NOAH'S <em>ROASTING</em></a><i class="prog" id="prog"></i></div>
@@ -418,7 +449,7 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 
 
 <div class="mq" aria-hidden="true"><div><span>NOAH'S ROASTING · COFFEE · BAKERY · CULTURE · 숯불로 볶은 한 잔의 위로 · </span><span>NOAH'S ROASTING · COFFEE · BAKERY · CULTURE · 숯불로 볶은 한 잔의 위로 · </span></div></div>
-<section class="cream rv" id="coffee"><p class="no">01 — COFFEE</p>
+<section class="cream rv" id="coffee"><canvas class="mg dust" aria-hidden="true"></canvas><svg class="mg steam" viewBox="0 0 120 160" aria-hidden="true"><path pathLength="1" d="M30 150c-14-22 16-34 2-58s14-36 0-60"/><path pathLength="1" d="M62 154c-16-26 18-40 2-66s16-42 0-70"/><path pathLength="1" d="M94 150c-14-22 16-34 2-58s14-36 0-60"/></svg><p class="no">01 — COFFEE</p>
 <h2><span class="l"><i>참나무 숯불,</i></span><span class="l"><i>그 위에서 볶습니다</i></span></h2>
 <p class="sub up a">Roasted over oak charcoal.</p>
 <p class="lead up a">노아스로스팅은 생두를 고르고, 볶고, 한 잔으로 내리기까지의 모든 과정을 직접 합니다. 가스 불이 아니라 국내산 참나무 숯으로 볶습니다.</p>
@@ -431,7 +462,7 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 <svg class="bean" viewBox="0 0 150 150" aria-hidden="true"><ellipse cx="75" cy="134" rx="44" ry="6" fill="#000" fill-opacity=".45"/><g id="beang" transform="rotate(-28 75 72)"><ellipse id="beanb" cx="75" cy="72" rx="40" ry="56" fill="#9aa56b"/><path id="beanl" d="M75 20c-14 22 14 34 0 52s14 32 0 52" fill="none" stroke="#5d6a3a" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="48" rx="9" ry="18" fill="#fff" fill-opacity=".16"/></g></svg>
 <div class="stage"><em id="stn">01 / 06</em><b id="stb">생두</b><span id="sts">볶기 전, 풋풋한 연둣빛</span></div>
 <i class="wbar"><i id="wfill"></i></i></div></div>
-<section class="cream rv" id="bakery"><p class="no">02 — BAKERY</p>
+<section class="cream rv" id="bakery"><canvas class="mg dust" aria-hidden="true"></canvas><svg class="mg crois" viewBox="0 0 160 110" aria-hidden="true"><path pathLength="1" d="M10 82c8-40 46-62 84-54 22 5 40 20 44 40 2 12-6 20-16 18-6-1-10-5-12-11-6 14-22 24-40 24-14 0-26-6-32-15-4 5-10 8-17 8-8 0-12-4-11-10z"/><path pathLength="1" d="M52 36c-6 18-5 36 4 52M78 28c-4 20-2 40 8 58M104 32c0 16 4 30 12 42"/></svg><p class="no">02 — BAKERY</p>
 <h2><span class="l"><i>커피 곁에</i></span><span class="l"><i>놓이는 빵</i></span></h2>
 <p class="sub up a">Baked to be paired.</p>
 <p class="lead up a">노아스로스팅은 커피와 베이커리의 어울림을 가장 중요하게 생각합니다. 빵 본연의 맛이 살아나도록 재료부터 고릅니다.</p>
@@ -465,7 +496,7 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 <figure><img src="/noahs/media/yeosu-bar.webp" alt=""><figcaption><b>05</b>여수점 · 커피 바</figcaption></figure>
 <figure><img src="/noahs/media/yeosu-window.webp" alt=""><figcaption><b>06</b>여수점 · 창가</figcaption></figure>
 </div><p class="gnote">실제 매장 사진 · 옆으로 넘겨 보세요</p></div>
-<section class="paper rv" id="stores"><p class="no">04 — OUR LOCATIONS</p>
+<section class="paper rv" id="stores"><canvas class="mg dust" aria-hidden="true"></canvas><p class="no">04 — OUR LOCATIONS</p>
 <h2><span class="l"><i>가까운 백화점에서</i></span><span class="l"><i>만나는 노아스</i></span></h2>
 <p class="sub up a">Find us.</p>
 <p class="lead up a">노아스로스팅의 모든 매장은 직영으로 운영합니다. 매장을 누르면 위치와 연락처가 펼쳐집니다.</p>
@@ -476,7 +507,7 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 <details><summary><div><small>BUSAN · 부산진</small><b>롯데백화점 부산본점</b></div><i></i></summary><div class="dd"><span><em>위치</em>부산 부산진구 가야대로 772, 롯데백화점 부산본점 9층</span><span><em>휴무</em>백화점 휴무일과 같습니다</span></div></details>
 <details><summary><div><small>BUSAN · 중구</small><b>롯데백화점 광복점</b></div><i></i></summary><div class="dd"><span><em>위치</em>부산 중구 중앙대로 2, 롯데백화점 광복점 13층</span><span><em>휴무</em>백화점 휴무일과 같습니다</span></div></details>
 <details><summary><div><small>BUSAN · 기장</small><b>롯데프리미엄아울렛 동부산점</b></div><i></i></summary><div class="dd"><span><em>위치</em>부산 기장군 기장읍 기장해안로 147, 롯데몰 동부산점 3층</span><span><em>휴무</em>아울렛 휴무일과 같습니다</span></div></details>
-</div><span class="badge up c">ALL DIRECTLY OPERATED · 전 매장 직영</span>
+</div><div class="sealw up c"><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealp" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><g class="rot"><text><textPath href="#sealp" textLength="486">ALL DIRECTLY OPERATED · NOAH'S ROASTING · COFFEE &amp; BAKERY · </textPath></text></g><circle cx="100" cy="100" r="54"/><path d="M66 92H86L96 108H110L120 92H140" class="k"/><path d="M70 122c8-5 14-5 22 0s14 5 22 0 14-5 22 0" class="w"/></svg><span>전 매장 직영</span></div>
 </section>
 <section class="dark rv" id="journey"><p class="no">JOURNEY</p>
 <h2><span class="l"><i>연희동 골목에서</i></span><span class="l"><i>백화점까지</i></span></h2>
@@ -490,18 +521,18 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 <div class="yr"><b>2026</b><span>롯데프리미엄아울렛 동부산점</span><small>기장 바닷가 곁</small></div>
 <div class="yr" style="flex-basis:20%;border-color:#0000"></div></div>
 </section>
-<section class="cream rv" id="story"><p class="no">05 — BRAND STORY</p>
+<section class="cream rv" id="story"><canvas class="mg dust" aria-hidden="true"></canvas><p class="no">05 — BRAND STORY</p>
 <h2><span class="l"><i>노아,</i></span><span class="l"><i>위로라는 이름</i></span></h2>
 <p class="lead up a">노아스로스팅은 2012년 서울 연희동에서 시작한 커피 로스팅 회사입니다. ‘노아’는 히브리어로 위로를 뜻합니다. 재료의 소중함을 담아 사람을 섬긴다는 처음의 마음으로, 지금은 커피와 베이커리, 그리고 문화가 함께하는 공간을 넓혀 가고 있습니다.</p>
 <div class="up b bleed solo" style="margin-top:30px"><figure class="ph s"><img src="/noahs/media/busan-sign.webp" alt="" data-badge="실제 매장 · 부산본점"><figcaption>실제 매장 · 부산본점</figcaption></figure></div>
-<div class="stats up b"><div><b>2012</b><span>연희동에서 시작</span></div><div><b>6</b><span>직영 매장</span></div><div><b>100<small>%</small></b><span>전 매장 직영</span></div></div>
+<div class="stats up b" id="stats"><div><b data-n="2012">2012</b><span>연희동에서 시작</span></div><div><b data-n="6">6</b><span>직영 매장</span></div><div><b data-n="100" data-s="%">100<small>%</small></b><span>전 매장 직영</span></div></div>
 <p class="quote up b">A cup of comfort.<small>따뜻한 한 잔이 위로가 되도록</small></p>
 <p class="press up c"><small>AS FEATURED IN</small>허영만 작가의 만화 〈커피 한잔 할까요?〉에 소개된 연희동의 베이커리 카페.</p>
 </section>
-<section class="cream rv" id="symbol"><p class="no">SYMBOL</p>
+<section class="cream rv" id="symbol"><canvas class="mg dust" aria-hidden="true"></canvas><p class="no">SYMBOL</p>
 <h2><span class="l"><i>방주의 선 하나</i></span></h2>
 <p class="lead up a">노아스로스팅의 심볼은 노아의 방주에서 왔습니다. 방주를 그대로 그리지 않고, 바닥의 꺾인 선 하나만 남겨 단순하게 다듬었습니다. 그 선은 글자와 매장 곳곳에 같은 모습으로 쓰입니다.</p>
-<svg class="ark up b" viewBox="0 0 300 150" aria-hidden="true"><path pathLength="1" d="M30 62H96L128 104H172L204 62H270"/><path class="w" pathLength="1" d="M40 126c14-8 26-8 40 0s26 8 40 0 26-8 40 0 26 8 40 0 26-8 40 0 16 5 22 4"/></svg>
+<svg class="ark up b live" viewBox="0 0 300 150" aria-hidden="true"><g class="bob"><path pathLength="1" d="M30 62H96L128 104H172L204 62H270"/></g><g class="wv a"><path class="w" pathLength="1" d="M-300 122c14-8 26-8 40 0s26 8 40 0 26-8 40 0 26 8 40 0 26-8 40 0 26 8 40 0 26-8 40 0 26 8 40 0 26-8 40 0 26 8 40 0 26-8 40 0 26 8 40 0 26-8 40 0 26 8 40 0 26-8 40 0"/></g><g class="wv b"><path class="w" pathLength="1" d="M-300 136c14-6 26-6 40 0s26 6 40 0 26-6 40 0 26 6 40 0 26-6 40 0 26 6 40 0 26-6 40 0 26 6 40 0 26-6 40 0 26 6 40 0 26-6 40 0 26 6 40 0 26-6 40 0 26 6 40 0 26-6 40 0"/></g></svg>
 <p class="note">선의 이야기를 표현한 그림입니다 · 실제 로고는 확정본에서 교체됩니다</p>
 </section>
 <footer class="end rv"><h2><span class="l"><i>오늘도,</i></span><span class="l"><i>한 잔의 위로</i></span></h2>
@@ -552,6 +583,16 @@ tx.style.transform='translate3d(0,'+(-p*innerHeight*2.2-(gone?innerHeight*.6:0))
 cue.style.animation='none';function done(){if(!fin){fin=1;run()}}im.addEventListener('timeupdate',function(){var c=im.currentTime,g=c>6?1:0;if(g!==gone){gone=g;run()}we.classList.toggle('on',c>32.6);if(im.duration&&c>im.duration-.4)done()});im.addEventListener('ended',done);im.addEventListener('error',done);setTimeout(function(){if(im.paused&&im.currentTime<.1)done()},4500);setTimeout(done,42000);door();run();addEventListener('resize',function(){door();run()});addEventListener('scroll',function(){requestAnimationFrame(run)},{passive:true})})();
 /* 커피 섹션 영상: 화면에 들어오면 재생 */
 (function(){var v=$('#cfilm');if(!v||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()},{threshold:.25}).observe(v)})();
+/* 밝은 섹션: 금빛 가루 */
+$$('.dust').forEach(function(cv){var x=cv.getContext('2d'),W,H,D=Math.min(2,devicePixelRatio||1),P=[],on=false;
+function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0);var n=Math.round(W*H/9000);P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.8,v:.12+Math.random()*.35,w:Math.random()*6.28,a:.12+Math.random()*.3,ring:Math.random()<.08})}
+function draw(){if(!on)return;requestAnimationFrame(draw);x.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];p.y-=p.v;p.w+=.012;p.x+=Math.sin(p.w)*.25;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
+if(p.ring){x.strokeStyle='rgba(150,117,63,'+p.a*.8+')';x.lineWidth=.8;x.beginPath();x.arc(p.x,p.y,p.r*5,0,6.28);x.stroke()}else{x.fillStyle='rgba(150,117,63,'+p.a+')';x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()}}}
+size();addEventListener('resize',size);if(RM){on=true;var d=draw;on=false;return}
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!on){on=true;size();requestAnimationFrame(draw)}else on=v},{threshold:0}).observe(cv)});
+/* 숫자 올라가기 */
+(function(){var s=$('#stats');if(!s||!('IntersectionObserver' in window)||RM)return;var bs=[].slice.call(s.querySelectorAll('b[data-n]'));
+new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1600),q=1-Math.pow(1-k,3);bs.forEach(function(b){var n=+b.dataset.n,v=n>1000?Math.round(n-40+40*q):Math.round(n*q);b.innerHTML=v+(b.dataset.s?'<small>'+b.dataset.s+'</small>':'')});if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.5}).observe(s)})();
 /* 사진 자리: 파일이 없으면 안내, 있으면 배지 */
 $$('.ph img').forEach(function(im){var f=im.parentNode,c=f.querySelector('figcaption'),lab=c.textContent;function bad(){f.classList.add('empty')}function ok(){f.classList.remove('empty');c.textContent=im.dataset.badge||''}
 if(im.complete){im.naturalWidth?ok():bad()}else{f.classList.add('empty');im.addEventListener('load',ok);im.addEventListener('error',bad)}});
