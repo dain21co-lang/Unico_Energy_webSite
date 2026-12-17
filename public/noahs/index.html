@@ -375,6 +375,7 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 @keyframes wbob{50%{transform:translateY(8px)}}
 .wpin .aib{z-index:4}
 @media (min-width:900px){.wtx{left:max(7vw,calc((100vw - 1240px)/2));top:140px}.wtx h2{font-size:clamp(72px,7vw,120px)}.wtx p{font-size:18px}}
+.ph.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style></head><body>
 <div id="intro" aria-hidden="true"><b>NOAH'S</b><i>Roasting</i><span>COFFEE · BAKERY · CULTURE</span></div>
 <div class="top" id="top0"><div class="bar"><a href="#top" class="lg">NOAH'S <em>ROASTING</em></a><i class="prog" id="prog"></i></div>
@@ -388,13 +389,13 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 <span class="wcue" id="wcue">아래로 내려 문 안으로</span><span class="aib">AI 이미지 · 예시</span>
 </div></div>
 <header class="hero"><img class="hbg" src="/noahs/media/hero-beans.webp" alt=""><canvas id="fire" aria-hidden="true"></canvas>
-<video id="film" data-src="/noahs/media/film.mp4" data-src-wide="" muted loop playsinline preload="metadata" aria-hidden="true"></video><i class="shade"></i>
+<video id="film" data-src="" data-src-wide="" muted loop playsinline preload="metadata" aria-hidden="true"></video><i class="shade"></i>
 <div class="in">
 <p class="eyebrow mask"><i>BRAND FILM</i></p>
 <h1 class="wm"><span class="mask d1"><i>Noah's</i></span><span class="mask d2"><i><em>Roasting</em></i></span></h1>
 <p class="tri mask d3"><i>COFFEE · BAKERY · CULTURE</i></p>
 <p class="kr1 mask d4"><i>숯불로 볶은 한 잔의 위로</i></p>
-</div><span class="aib">AI 영상 · 예시</span><i class="cue" aria-hidden="true"></i></header>
+</div><span class="aib">AI 이미지 · 예시</span><i class="cue" aria-hidden="true"></i></header>
 
 
 
@@ -408,7 +409,7 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 <h2><span class="l"><i>참나무 숯불,</i></span><span class="l"><i>그 위에서 볶습니다</i></span></h2>
 <p class="sub up a">Roasted over oak charcoal.</p>
 <p class="lead up a">노아스로스팅은 생두를 고르고, 볶고, 한 잔으로 내리기까지의 모든 과정을 직접 합니다. 가스 불이 아니라 국내산 참나무 숯으로 볶습니다.</p>
-<div class="up b bleed solo" style="margin-top:34px"><figure class="ph t"><img src="/noahs/media/charcoal-roast.webp" alt="" style="object-position:50% 88%" data-badge="AI 이미지 · 예시"><figcaption>AI 이미지 · 예시</figcaption></figure></div>
+<div class="up b bleed solo" style="margin-top:34px"><figure class="ph t vid"><video id="cfilm" muted loop playsinline preload="none" poster="/noahs/media/charcoal-roast.webp" src="/noahs/media/film.mp4"></video><figcaption>AI 영상 · 예시</figcaption></figure></div>
 <dl class="attr up b"><div><dt>Fuel</dt><dd>국내산 참나무 숯. 불꽃이 아닌 숯의 열로 천천히.</dd></div><div><dt>Heat</dt><dd>원적외선이 콩 속까지 고르게 닿습니다.</dd></div><div><dt>Range</dt><dd>싱글 오리진부터 블렌딩까지.</dd></div></dl>
 <div class="velvet up c"><small>SIGNATURE BLEND</small><h3>Dark <i>Velvet</i></h3><p>노아스로스팅의 시그니처 블렌딩, 다크벨벳. 숯불 배전으로 완성한 깊고 부드러운 한 잔.</p></div>
 </section>
@@ -536,6 +537,8 @@ a.style.transform='scale('+(ease((p-.2)/.3)*32).toFixed(3)+')';
 var R=Math.hypot(innerWidth,innerHeight)*1.1;b.style.clipPath='circle('+(ease((p-.48)/.27)*R).toFixed(1)+'px at '+cx.toFixed(0)+'px '+cy.toFixed(0)+'px)';c2.style.transform='translate3d(0,'+((1-ease((p-.62)/.2))*60).toFixed(1)+'px,0)';
 tx.style.transform='translate3d(0,'+(-p*innerHeight*2.2).toFixed(1)+'px,0)';cue.style.transform='translate3d(0,'+(p*400).toFixed(1)+'px,0)';if(p>0)cue.style.animation='none';if(ab)ab.style.transform='translate3d(0,'+(p*400).toFixed(1)+'px,0)'}
 door();run();addEventListener('resize',function(){door();run()});addEventListener('scroll',function(){requestAnimationFrame(run)},{passive:true})})();
+/* 커피 섹션 영상: 화면에 들어오면 재생 */
+(function(){var v=$('#cfilm');if(!v||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()},{threshold:.25}).observe(v)})();
 /* 사진 자리: 파일이 없으면 안내, 있으면 배지 */
 $$('.ph img').forEach(function(im){var f=im.parentNode,c=f.querySelector('figcaption'),lab=c.textContent;function bad(){f.classList.add('empty')}function ok(){f.classList.remove('empty');c.textContent=im.dataset.badge||''}
 if(im.complete){im.naturalWidth?ok():bad()}else{f.classList.add('empty');im.addEventListener('load',ok);im.addEventListener('error',bad)}});
