@@ -357,14 +357,16 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 }
 @media (prefers-reduced-motion:reduce){#intro{display:none}.mq div{animation:none}}
 /* ── 겨울 문 (12~2월) ── */
-.winter{height:230svh;position:relative;background:#080808}
+.winter{height:320svh;position:relative;background:#080808}
 .winter[hidden]{display:none}
 .wpin{position:sticky;top:0;height:100svh;overflow:hidden;background:#0b1a33}
 .wpin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .wpin:before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:46%;background:linear-gradient(#081226e6,#08122600)}
 .wd{position:absolute;z-index:2;width:10vmax;height:10vmax;margin:-5vmax 0 0 -5vmax;border-radius:50%;transform:scale(0);will-change:transform}
 .wd.a{background:radial-gradient(circle,#ffb04a 0 38%,#e8741f 60%,#b8480f 100%)}
-.wd.b{background:#080808;z-index:3}
+.wcup{position:absolute;inset:0;z-index:3;clip-path:circle(0px at 50% 60%);background:#080808}.wcup img{object-position:50% 62%}
+.wc2{position:absolute;left:24px;right:24px;top:calc(96px + env(safe-area-inset-top));color:#F4EFE5;will-change:transform}.wc2 small{font-size:10.5px;letter-spacing:.3em;color:#BE9B63}.wc2 h2{font-size:clamp(40px,12vw,56px);line-height:1.15;margin-top:14px}.wc2 h2 em{font-style:normal;color:#d9c08f}
+@media (min-width:900px){.wc2{left:max(7vw,calc((100vw - 1240px)/2));top:140px}.wc2 h2{font-size:clamp(64px,6vw,104px)}.wcup img{object-fit:contain;object-position:68% 50%}.wc2{top:34vh}}
 .wtx{position:absolute;z-index:4;left:24px;right:24px;top:calc(96px + env(safe-area-inset-top));color:#F4EFE5;will-change:transform}
 .wtx small{font-size:10.5px;letter-spacing:.3em;color:#ffd9a0}
 .wtx h2{font-size:clamp(46px,14vw,64px);line-height:1.12;margin-top:14px}.wtx h2 em{font-style:normal;color:#ffb866}
@@ -381,7 +383,7 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 
 <div class="winter" id="winter" hidden><div class="wpin">
 <img id="wimg" src="/noahs/media/winter-igloo.webp" alt="">
-<i class="wd a" id="wda"></i><i class="wd b" id="wdb"></i>
+<i class="wd a" id="wda"></i><div class="wcup" id="wcup"><img src="/noahs/media/winter-cup.webp" alt=""><div class="wc2" id="wc2"><small>WINTER IN A CUP</small><h2>잔 속에 내린<br><em>겨울</em></h2></div></div>
 <div class="wtx" id="wtx"><small>WINTER ARK · 겨울 한정</small><h2>얼음 속의<br><em>숯불</em></h2><p>노아는 위로라는 뜻입니다.<br>추운 계절, 불 켜진 문 하나를 열어 둡니다.</p></div>
 <span class="wcue" id="wcue">아래로 내려 문 안으로</span><span class="aib">AI 이미지 · 예시</span>
 </div></div>
@@ -524,15 +526,15 @@ var snap=$('#snap'),dots=$$('#dots i');snap.addEventListener('scroll',function()
 /* 겨울 문: 한국 시간 12~2월 (?winter 로 미리보기, ?nowinter 로 끄기) */
 (function(){var w=$('#winter');if(!w)return;var m=new Date(Date.now()+9*36e5).getUTCMonth()+1,q=location.search;
 if(q.indexOf('nowinter')>-1||!((m===12||m<=2)||q.indexOf('winter')>-1)){w.remove();return}
-w.hidden=false;var im=$('#wimg'),a=$('#wda'),b=$('#wdb'),tx=$('#wtx'),cue=$('#wcue'),ab=w.querySelector('.aib'),DX=.63,DY=.635,AR=1080/1919;
+w.hidden=false;var im=$('#wimg'),a=$('#wda'),b=$('#wcup'),c2=$('#wc2'),tx=$('#wtx'),cue=$('#wcue'),ab=w.querySelector('.aib'),DX=.47,DY=.625,AR=1080/1919,cx=0,cy=0;
 function door(){var W=w.clientWidth,H=innerHeight,iw=W,ih=W/AR;if(ih<H){ih=H;iw=H*AR}var x=(W-iw)/2+iw*DX,y=(H-ih)/2+ih*DY;
-im.style.transformOrigin=x+'px '+y+'px';a.style.left=b.style.left=x+'px';a.style.top=b.style.top=y+'px'}
+im.style.transformOrigin=x+'px '+y+'px';a.style.left=x+'px';a.style.top=y+'px';cx=x;cy=y}
 function ease(v){return v<0?0:v>1?1:v*v*(3-2*v)}
 function run(){var r=w.getBoundingClientRect(),tot=r.height-innerHeight,p=tot>0?Math.min(1,Math.max(0,-r.top/tot)):0;
-im.style.transform='scale('+(1+ease(p/.75)*5).toFixed(3)+')';
-a.style.transform='scale('+(ease((p-.34)/.42)*32).toFixed(3)+')';
-b.style.transform='scale('+(ease((p-.74)/.26)*32).toFixed(3)+')';
-tx.style.transform='translate3d(0,'+(-p*innerHeight*1.4).toFixed(1)+'px,0)';cue.style.transform='translate3d(0,'+(p*400).toFixed(1)+'px,0)';if(p>0)cue.style.animation='none';if(ab)ab.style.transform='translate3d(0,'+(p*400).toFixed(1)+'px,0)'}
+im.style.transform='scale('+(1+ease(p/.5)*5).toFixed(3)+')';
+a.style.transform='scale('+(ease((p-.2)/.3)*32).toFixed(3)+')';
+var R=Math.hypot(innerWidth,innerHeight)*1.1;b.style.clipPath='circle('+(ease((p-.48)/.27)*R).toFixed(1)+'px at '+cx.toFixed(0)+'px '+cy.toFixed(0)+'px)';c2.style.transform='translate3d(0,'+((1-ease((p-.62)/.2))*60).toFixed(1)+'px,0)';
+tx.style.transform='translate3d(0,'+(-p*innerHeight*2.2).toFixed(1)+'px,0)';cue.style.transform='translate3d(0,'+(p*400).toFixed(1)+'px,0)';if(p>0)cue.style.animation='none';if(ab)ab.style.transform='translate3d(0,'+(p*400).toFixed(1)+'px,0)'}
 door();run();addEventListener('resize',function(){door();run()});addEventListener('scroll',function(){requestAnimationFrame(run)},{passive:true})})();
 /* 사진 자리: 파일이 없으면 안내, 있으면 배지 */
 $$('.ph img').forEach(function(im){var f=im.parentNode,c=f.querySelector('figcaption'),lab=c.textContent;function bad(){f.classList.add('empty')}function ok(){f.classList.remove('empty');c.textContent=im.dataset.badge||''}
