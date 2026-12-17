@@ -34,6 +34,7 @@ const nextConfig: NextConfig = {
         { source: "/k4a7m2tx", destination: "/k4a7m2tx/index.html" },
         { source: "/daonvill", destination: "/daonvill/index.html" },
         { source: "/heritage", destination: "/heritage/index.html" },
+        { source: "/noahs", destination: "/noahs/index.html" },
         { source: "/oia", destination: "/oia/index.html" },
         { source: "/oia/en", destination: "/oia/en.html" },
         { source: "/oiahotel", destination: "/oiahotel/index.html" },
