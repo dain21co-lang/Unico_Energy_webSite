@@ -361,7 +361,7 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 .winter[hidden]{display:none}
 .wpin{position:sticky;top:0;height:100svh;overflow:hidden;background:#0b1a33}
 .wpin img,.wpin video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
-.wpin:before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:46%;background:linear-gradient(#081226e6,#08122600)}
+.wpin:before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:60%;background:linear-gradient(#060d1cf2,#060d1cb8 45%,#060d1c00)}
 .wd{position:absolute;z-index:2;width:10vmax;height:10vmax;margin:-5vmax 0 0 -5vmax;border-radius:50%;transform:scale(0);will-change:transform}
 .wd.a{background:radial-gradient(circle,#ffb04a 0 38%,#e8741f 60%,#b8480f 100%)}
 .wcup{position:absolute;inset:0;z-index:3;clip-path:circle(0px at 50% 60%);background:#080808}.wcup img{object-position:50% 62%}
@@ -387,6 +387,7 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 .wend p i{font-style:normal;color:#d9c08f}
 .wend.on b,.wend.on p{clip-path:inset(0 0 0 0)}
 @media (min-width:900px){.wend b{font-size:26px}.wend p{font-size:44px}}
+.wtx p{font-weight:400;color:#F4EFE5;text-shadow:0 1px 2px #000,0 0 14px #000c,0 0 28px #0009}.wtx h2,.wtx small{text-shadow:0 2px 18px #000a}
 </style></head><body>
 <div id="intro" aria-hidden="true"><b>NOAH'S</b><i>Roasting</i><span>COFFEE · BAKERY · CULTURE</span></div>
 <div class="top" id="top0"><div class="bar"><a href="#top" class="lg">NOAH'S <em>ROASTING</em></a><i class="prog" id="prog"></i></div>
@@ -548,7 +549,7 @@ im.style.transform='scale('+(1+ease(p/.5)*5).toFixed(3)+')';
 a.style.transform='scale('+(ease((p-.2)/.3)*32).toFixed(3)+')';
 var R=Math.hypot(innerWidth,innerHeight)*1.1;b.style.clipPath='circle('+(ease((p-.48)/.27)*R).toFixed(1)+'px at '+cx.toFixed(0)+'px '+cy.toFixed(0)+'px)';c2.style.transform='translate3d(0,'+((1-ease((p-.62)/.2))*60).toFixed(1)+'px,0)';
 tx.style.transform='translate3d(0,'+(-p*innerHeight*2.2-(gone?innerHeight*.6:0)).toFixed(1)+'px,0)';we.style.transform='translate3d(0,'+(-p*innerHeight*1.6).toFixed(1)+'px,0)';cue.style.transform='translate3d(0,'+(p*400+(fin?0:200)).toFixed(1)+'px,0)';if(ab)ab.style.transform='translate3d(0,'+(p*400).toFixed(1)+'px,0)'}
-cue.style.animation='none';function done(){if(!fin){fin=1;run()}}im.addEventListener('timeupdate',function(){var c=im.currentTime,g=c>8.5?1:0;if(g!==gone){gone=g;run()}we.classList.toggle('on',c>32.6);if(im.duration&&c>im.duration-.4)done()});im.addEventListener('ended',done);im.addEventListener('error',done);setTimeout(function(){if(im.paused&&im.currentTime<.1)done()},4500);setTimeout(done,42000);door();run();addEventListener('resize',function(){door();run()});addEventListener('scroll',function(){requestAnimationFrame(run)},{passive:true})})();
+cue.style.animation='none';function done(){if(!fin){fin=1;run()}}im.addEventListener('timeupdate',function(){var c=im.currentTime,g=c>6?1:0;if(g!==gone){gone=g;run()}we.classList.toggle('on',c>32.6);if(im.duration&&c>im.duration-.4)done()});im.addEventListener('ended',done);im.addEventListener('error',done);setTimeout(function(){if(im.paused&&im.currentTime<.1)done()},4500);setTimeout(done,42000);door();run();addEventListener('resize',function(){door();run()});addEventListener('scroll',function(){requestAnimationFrame(run)},{passive:true})})();
 /* 커피 섹션 영상: 화면에 들어오면 재생 */
 (function(){var v=$('#cfilm');if(!v||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()},{threshold:.25}).observe(v)})();
 /* 사진 자리: 파일이 없으면 안내, 있으면 배지 */
