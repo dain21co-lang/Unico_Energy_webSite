@@ -186,19 +186,25 @@ section>*:not(.big){position:relative;z-index:1}
 .card.feat .ph{background:linear-gradient(150deg,#3a2a1e,#1a120c)}
 .press{margin-top:30px;padding:20px 0 0;border-top:1px solid var(--line);font-family:var(--kr);font-size:15.5px;line-height:1.7}
 .press small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;color:var(--gold);margin-bottom:6px}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scale(1.08);animation:hz 14s ease-out forwards}
+@keyframes hz{to{transform:none}}
+.hero .in{justify-content:flex-start;padding-top:19svh}
+.aib{position:absolute;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));font-size:9.5px;letter-spacing:.14em;padding:5px 10px;border-radius:999px;background:#211710b3;color:#F4EFE5cc}
+.ph.s{aspect-ratio:1/1}.duo2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-8px 0 18px}.duo2 .ph{margin:0}
+.card .ph.empty{display:none}
 </style></head><body>
 <div class="top" id="top0"><div class="bar"><b>NOAH'S</b><span>COFFEE · BAKERY · CULTURE</span><i class="prog" id="prog"></i></div>
 <nav class="chips" id="chips"><a href="#coffee">COFFEE</a><a href="#bakery">BAKERY</a><a href="#space">SPACE</a><a href="#stores">LOCATIONS</a><a href="#story">STORY</a></nav></div>
 <div class="wrap" id="top">
 
-<header class="hero"><canvas id="fire" aria-hidden="true"></canvas>
-<video id="film" muted loop playsinline preload="metadata" poster="./media/film.jpg" aria-hidden="true"></video><i class="shade"></i>
+<header class="hero"><img class="hbg" src="/noahs/media/hero-beans.webp" alt=""><canvas id="fire" aria-hidden="true"></canvas>
+<video id="film" muted loop playsinline preload="metadata" poster="/noahs/media/film.jpg" aria-hidden="true"></video><i class="shade"></i>
 <div class="in">
 <p class="eyebrow mask"><i>BRAND FILM</i></p>
 <h1 class="wm"><span class="mask d1"><i>Noah's</i></span><span class="mask d2"><i><em>Roasting</em></i></span></h1>
 <p class="tri mask d3"><i>COFFEE · BAKERY · CULTURE</i></p>
 <p class="kr1 mask d4"><i>숯불로 볶은 한 잔의 위로</i></p>
-</div><i class="cue" aria-hidden="true"></i></header>
+</div><span class="aib">AI 이미지 · 예시</span><i class="cue" aria-hidden="true"></i></header>
 
 
 
@@ -210,7 +216,8 @@ section>*:not(.big){position:relative;z-index:1}
 <section class="dark rv" id="coffee"><b class="big" style="right:-18%;top:40px" data-sp=".18">N</b><p class="no">02 — COFFEE</p>
 <h2><span class="l"><i>참나무 숯불,</i></span><span class="l"><i>그 위에서 볶습니다</i></span></h2>
 <p class="lead up a">노아스로스팅은 생두를 고르고, 볶고, 한 잔으로 내리기까지의 모든 과정을 직접 합니다. 가스 불이 아니라 국내산 참나무 숯으로 볶습니다. 숯불의 원적외선이 콩 속까지 고르게 열을 전해, 커피가 가진 고유의 맛을 끌어올립니다.</p>
-<div class="duo up b"><figure class="ph "><img src="./media/coffee-1.jpg" alt="" data-badge="AI 이미지 · 예시"><figcaption>PHOTO · 원두</figcaption></figure><figure class="ph "><img src="./media/coffee-2.jpg" alt="" data-badge="AI 이미지 · 예시"><figcaption>PHOTO · 로스팅</figcaption></figure></div>
+<div class="up b" style="margin-top:34px"><figure class="ph t"><img src="/noahs/media/charcoal-roast.webp" alt="" style="object-position:50% 88%" data-badge="AI 이미지 · 예시"><figcaption>AI 이미지 · 예시</figcaption></figure></div>
+<div class="duo up b" style="margin-top:12px"><figure class="ph "><img src="/noahs/media/yeosu-bar.webp" alt="" data-badge="실제 매장 · 여수점"><figcaption>실제 매장 · 여수점</figcaption></figure><figure class="ph "><img src="/noahs/media/busan-bar.webp" alt="" data-badge="실제 매장 · 부산본점"><figcaption>실제 매장 · 부산본점</figcaption></figure></div>
 <div class="flow up b" id="flow" style="border-color:#ffffff1f"><button class="on" data-i="0"><b>01</b><span>생두</span></button><button data-i="1"><b>02</b><span>숯불</span></button><button data-i="2"><b>03</b><span>원두</span></button><button data-i="3"><b>04</b><span>한 잔</span></button></div>
 <p class="flowtxt up b" id="flowtxt" style="color:#F4EFE5b8"></p>
 <div class="char-art up b"><canvas id="coal" aria-hidden="true"></canvas></div>
@@ -228,19 +235,20 @@ section>*:not(.big){position:relative;z-index:1}
 <section class="cream rv" id="bakery"><b class="big" style="right:-22%;top:20px" data-sp=".16">A</b><p class="no">03 — BAKERY</p>
 <h2><span class="l"><i>커피 곁에</i></span><span class="l"><i>놓이는 빵</i></span></h2>
 <p class="lead up a">노아스로스팅은 커피와 베이커리의 어울림을 가장 중요하게 생각합니다. 빵 본연의 맛이 살아나도록 재료부터 고릅니다.</p>
-<div class="snap up b" id="snap">
-<article class="card feat"><figure class="ph "><img src="./media/bakery-croissant.jpg" alt="" data-badge="AI 이미지 · 예시"><figcaption>PHOTO · 크루아상</figcaption></figure><small>SIGNATURE</small><h3>크루아상</h3><p>프랑스 밀가루와 프랑스 발효버터로 만듭니다. 젖산균으로 발효해 끝맛이 느끼하지 않고, 커피와 함께할 때 더 잘 어우러집니다.</p></article>
-<article class="card"><figure class="ph "><img src="./media/bakery-salt.jpg" alt="" data-badge="AI 이미지 · 예시"><figcaption>PHOTO · 소금버터빵</figcaption></figure><small>BAKERY</small><h3>소금버터빵</h3><p>고소한 버터 향에 소금 한 꼬집. 매장에서 가장 많이 찾는 빵입니다.</p></article>
-<article class="card"><figure class="ph "><img src="./media/bakery-canele.jpg" alt="" data-badge="AI 이미지 · 예시"><figcaption>PHOTO · 까눌레</figcaption></figure><small>BAKERY</small><h3>까눌레</h3><p>겉은 단단하게, 속은 촉촉하게. 진한 커피 한 잔과 잘 맞습니다.</p></article>
-<article class="card"><figure class="ph "><img src="./media/bakery-cake.jpg" alt="" data-badge="AI 이미지 · 예시"><figcaption>PHOTO · 케이크</figcaption></figure><small>DESSERT</small><h3>케이크</h3><p>계절마다 새로 준비하는 케이크. 한 조각으로도 충분한 쉼이 됩니다.</p></article>
+<div class="up b" style="margin-top:34px"><figure class="ph s"><img src="/noahs/media/busan-bakery.webp" alt="" data-badge="실제 매장 · 부산본점"><figcaption>실제 매장 · 부산본점</figcaption></figure></div>
+<div class="snap up b" id="snap" style="margin-top:14px">
+<article class="card feat"><figure class="ph "><img src="/noahs/media/bakery-croissant.jpg" alt="" data-badge="AI 이미지 · 예시"><figcaption>PHOTO · 크루아상</figcaption></figure><small>SIGNATURE</small><h3>크루아상</h3><p>프랑스 밀가루와 프랑스 발효버터로 만듭니다. 젖산균으로 발효해 끝맛이 느끼하지 않고, 커피와 함께할 때 더 잘 어우러집니다.</p></article>
+<article class="card"><figure class="ph "><img src="/noahs/media/bakery-salt.jpg" alt="" data-badge="AI 이미지 · 예시"><figcaption>PHOTO · 소금버터빵</figcaption></figure><small>BAKERY</small><h3>소금버터빵</h3><p>고소한 버터 향에 소금 한 꼬집. 매장에서 가장 많이 찾는 빵입니다.</p></article>
+<article class="card"><figure class="ph "><img src="/noahs/media/bakery-canele.jpg" alt="" data-badge="AI 이미지 · 예시"><figcaption>PHOTO · 까눌레</figcaption></figure><small>BAKERY</small><h3>까눌레</h3><p>겉은 단단하게, 속은 촉촉하게. 진한 커피 한 잔과 잘 맞습니다.</p></article>
+<article class="card"><figure class="ph "><img src="/noahs/media/bakery-cake.jpg" alt="" data-badge="AI 이미지 · 예시"><figcaption>PHOTO · 케이크</figcaption></figure><small>DESSERT</small><h3>케이크</h3><p>계절마다 새로 준비하는 케이크. 한 조각으로도 충분한 쉼이 됩니다.</p></article>
 </div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
 <div class="pair up c"><p>커피와 베이커리의<br>완벽한 페어링</p><span>Coffee, paired with bakery.</span></div>
 </section>
 <section class="dark rv" id="space"><b class="big" style="left:-16%;top:30px" data-sp=".18">H</b><p class="no">04 — SPACE &amp; CULTURE</p>
 <h2><span class="l"><i>머무는 시간까지</i></span><span class="l"><i>설계한 공간</i></span></h2>
 <p class="lead up a">노아스로스팅의 매장은 커피와 빵만 놓인 곳이 아닙니다. 책을 고르고, 빵 굽는 법을 배우고, 창밖을 오래 바라볼 수 있도록 만들었습니다.</p>
-<div class="sp up b"><figure class="ph w"><img src="./media/space-busan.jpg" alt="" data-badge="실제 매장"><figcaption>PHOTO · 부산본점 (실제 매장 사진으로 교체)</figcaption></figure><small>BUSAN · LOTTE DEPARTMENT STORE</small><h3>200년 된 올리브나무 아래,<br>원형 극장을 닮은 카페</h3><p>롯데백화점 부산본점 엘 아레나 광장. 위층에서 쏟아지는 자연광 아래 올리브나무가 서 있고, 그 둘레로 카페와 베이커리, 책을 고르는 자리가 둥글게 이어집니다.</p><ul><li>커피</li><li>베이커리</li><li>북 큐레이션</li></ul></div>
-<div class="sp up c"><figure class="ph w"><img src="./media/space-yeosu.jpg" alt="" data-badge="실제 매장"><figcaption>PHOTO · 여수점 (실제 매장 사진으로 교체)</figcaption></figure><small>YEOSU · LOTTE MALL</small><h3>통유리 너머<br>여수 앞바다</h3><p>롯데몰 여수점은 창 가득 바다가 들어오는 복합문화공간입니다. 빵을 직접 구워 보는 쿠킹클래스 공간이 있고, 서점이 고른 책이 함께 놓여 있습니다.</p><ul><li>오션 뷰</li><li>쿠킹클래스</li><li>큐레이션 서가</li></ul></div>
+<div class="sp up b"><figure class="ph w"><img src="/noahs/media/busan-wide.webp" alt="" data-badge="실제 매장 · 부산본점"><figcaption>실제 매장 · 부산본점</figcaption></figure><div class="duo2"><figure class="ph s"><img src="/noahs/media/busan-olive.webp" alt="" data-badge="부산본점 · 올리브나무"><figcaption>부산본점 · 올리브나무</figcaption></figure><figure class="ph s"><img src="/noahs/media/busan-curve.webp" alt="" data-badge="부산본점 · 원형 광장"><figcaption>부산본점 · 원형 광장</figcaption></figure></div><small>BUSAN · LOTTE DEPARTMENT STORE</small><h3>200년 된 올리브나무 아래,<br>원형 극장을 닮은 카페</h3><p>롯데백화점 부산본점 엘 아레나 광장. 위층에서 쏟아지는 자연광 아래 올리브나무가 서 있고, 그 둘레로 카페와 베이커리, 책을 고르는 자리가 둥글게 이어집니다.</p><ul><li>커피</li><li>베이커리</li><li>북 큐레이션</li></ul></div>
+<div class="sp up c"><figure class="ph w"><img src="/noahs/media/yeosu-ocean.webp" alt="" data-badge="실제 매장 · 여수점"><figcaption>실제 매장 · 여수점</figcaption></figure><div class="duo2"><figure class="ph s"><img src="/noahs/media/yeosu-books.webp" alt="" data-badge="여수점 · 서가"><figcaption>여수점 · 서가</figcaption></figure><figure class="ph s"><img src="/noahs/media/yeosu-window.webp" alt="" data-badge="여수점 · 창가"><figcaption>여수점 · 창가</figcaption></figure></div><small>YEOSU · LOTTE MALL</small><h3>통유리 너머<br>여수 앞바다</h3><p>롯데몰 여수점은 창 가득 바다가 들어오는 복합문화공간입니다. 빵을 직접 구워 보는 쿠킹클래스 공간이 있고, 서점이 고른 책이 함께 놓여 있습니다.</p><ul><li>오션 뷰</li><li>쿠킹클래스</li><li>큐레이션 서가</li></ul></div>
 </section>
 <section class="paper rv" id="stores"><p class="no">05 — OUR LOCATIONS</p>
 <h2><span class="l"><i>가까운 백화점에서</i></span><span class="l"><i>만나는 노아스</i></span></h2>
@@ -257,6 +265,7 @@ section>*:not(.big){position:relative;z-index:1}
 <section class="cream rv" id="story"><p class="no">06 — BRAND STORY</p>
 <h2><span class="l"><i>노아,</i></span><span class="l"><i>위로라는 이름</i></span></h2>
 <p class="lead up a">노아스로스팅은 2012년 서울 연희동에서 시작한 커피 로스팅 회사입니다. ‘노아’는 히브리어로 위로를 뜻합니다. 재료의 소중함을 담아 사람을 섬긴다는 처음의 마음으로, 지금은 커피와 베이커리, 그리고 문화가 함께하는 공간을 넓혀 가고 있습니다.</p>
+<div class="up b" style="margin-top:30px"><figure class="ph s"><img src="/noahs/media/busan-sign.webp" alt="" data-badge="실제 매장 · 부산본점"><figcaption>실제 매장 · 부산본점</figcaption></figure></div>
 <p class="quote up b">A cup of comfort.<small>따뜻한 한 잔이 위로가 되도록</small></p>
 <p class="press up c"><small>AS FEATURED IN</small>허영만 작가의 만화 〈커피 한잔 할까요?〉에 소개된 연희동의 베이커리 카페.</p>
 </section>
@@ -281,7 +290,7 @@ section>*:not(.big){position:relative;z-index:1}
 <footer class="end rv"><h2><span class="l"><i>오늘도,</i></span><span class="l"><i>한 잔의 위로</i></span></h2>
 <p class="en up a">NOAH'S ROASTING — Coffee · Bakery · Culture</p>
 <a class="cta up b" href="https://www.instagram.com/noahs_roasting/" target="_blank" rel="noopener">인스타그램 @noahs_roasting</a>
-<div class="foot"><b>NOAH'S ROASTING</b>주식회사 노아스 · 서울 강남구 도산대로30길 43<br>www.noahs.co.kr<br><br>이 페이지는 브랜드 소개를 위한 임시 시안입니다. ‘AI 이미지 · 예시’ 표시가 있는 그림은 AI로 만든 예시이며 실제와 다를 수 있습니다. 사진과 세부 정보는 확정본에서 교체됩니다.</div>
+<div class="foot"><b>NOAH'S ROASTING</b>주식회사 노아스 · 서울 강남구 도산대로30길 43<br>www.noahs.co.kr<br><br>이 페이지는 브랜드 소개를 위한 임시 시안입니다. ‘AI 이미지 · 예시’ 표시가 있는 그림은 AI로 만든 예시이며 실제와 다를 수 있습니다. 매장 사진 출처: 뷰포인트그룹 공간 포트폴리오(부산본점·여수점). 사진과 세부 정보는 확정본에서 교체됩니다.</div>
 </footer>
 </div>
 <button class="tp" id="tp" aria-label="맨 위로"></button>
@@ -316,7 +325,7 @@ var snap=$('#snap'),dots=$$('#dots i');snap.addEventListener('scroll',function()
 $$('.ph img').forEach(function(im){var f=im.parentNode,c=f.querySelector('figcaption'),lab=c.textContent;function bad(){f.classList.add('empty')}function ok(){f.classList.remove('empty');c.textContent=im.dataset.badge||''}
 if(im.complete){im.naturalWidth?ok():bad()}else{f.classList.add('empty');im.addEventListener('load',ok);im.addEventListener('error',bad)}});
 /* 브랜드 필름: 파일이 있으면 재생, 없으면 불씨 화면 */
-(function(){var v=$('#film');v.style.display='none';var s=document.createElement('source');s.src='./media/film.mp4';s.type='video/mp4';s.onerror=function(){v.remove()};v.appendChild(s);v.addEventListener('loadeddata',function(){v.style.display='';var p=v.play();if(p&&p.catch)p.catch(function(){})});v.load()})();
+(function(){var v=$('#film');v.style.display='none';var s=document.createElement('source');s.src='/noahs/media/film.mp4';s.type='video/mp4';s.onerror=function(){v.remove()};v.appendChild(s);v.addEventListener('loadeddata',function(){v.style.display='';var p=v.play();if(p&&p.catch)p.catch(function(){})});v.load()})();
 /* 큰 글자 */
 var bigs=$$('.big');function par(){bigs.forEach(function(b){var r=b.parentNode.getBoundingClientRect();b.style.transform='translate3d(0,'+(-(r.top-innerHeight/2)*(+b.dataset.sp||.15)).toFixed(1)+'px,0)'})}
 if(!RM){addEventListener('scroll',function(){requestAnimationFrame(par)},{passive:true});par()}
