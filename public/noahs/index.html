@@ -285,13 +285,13 @@ h2{font-size:clamp(40px,3.6vw,58px)}.lead{font-size:17px;max-width:640px}.no{max
 @media (max-width:899px){.hero .shade{background:linear-gradient(#080808e6,#08080899 26%,#08080800 48%,#08080800 80%,#080808)}}
 /* ── 4차: 섹션별 재창작 ── */
 .wrap{overflow:clip}
-#intro{position:fixed;inset:0;z-index:200;background:#F8F4EC;color:#16120e;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;animation:introUp .95s cubic-bezier(.7,0,.2,1) 1.25s forwards}
+#intro{position:fixed;inset:0;z-index:200;background:#F8F4EC;color:#16120e;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;animation:introUp .95s cubic-bezier(.7,0,.2,1) 3.25s forwards}
 #intro b{font-family:var(--en);font-weight:500;font-size:44px;letter-spacing:.06em;line-height:1}
 #intro i{font-family:var(--en);font-style:italic;font-size:44px;color:#96753f;line-height:1.05}
 #intro span{font-size:10px;letter-spacing:.34em;margin-top:18px;color:#5f5346}
-#intro b,#intro i,#intro span{transform:translateY(16px);animation:introIn .8s cubic-bezier(.2,.8,.2,1) forwards}#intro i{animation-delay:.12s}#intro span{animation-delay:.24s}
-@keyframes introUp{to{transform:translateY(-101%)}}@keyframes introIn{to{transform:none}}
-.mask>i{animation-delay:1.7s}.mask.d1>i{animation-delay:1.85s}.mask.d2>i{animation-delay:2s}.mask.d3>i{animation-delay:2.25s}.mask.d4>i{animation-delay:2.4s}
+#intro b,#intro i,#intro span{clip-path:inset(0 0 100% 0);transform:translateY(16px);animation:introIn .8s cubic-bezier(.2,.8,.2,1) 1.75s forwards}#intro i{animation-delay:1.9s}#intro span{animation-delay:2.05s}
+@keyframes introUp{to{transform:translateY(-101%)}}@keyframes introIn{to{transform:none;clip-path:inset(0 0 0 0)}}
+.mask>i{animation-delay:3.7s}.mask.d1>i{animation-delay:3.85s}.mask.d2>i{animation-delay:4s}.mask.d3>i{animation-delay:4.25s}.mask.d4>i{animation-delay:4.4s}
 .mq{background:#080808;border-top:1px solid #BE9B6326;border-bottom:1px solid #BE9B6326;overflow:hidden;padding:14px 0}
 .mq div{display:flex;width:max-content;animation:mq 26s linear infinite}
 .mq span{font-family:var(--en);font-size:15px;letter-spacing:.3em;color:#BE9B63;white-space:pre}
@@ -419,8 +419,31 @@ section>.mg{position:absolute;z-index:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.steam path,.crois,.seal .rot,.seal circle,.seal .k,.seal .w,.ark.live .bob,.ark.live .wv{animation:none}}
 .sealw{display:flex;align-items:center;gap:18px;margin-top:34px}.sealw .seal{position:static;width:112px;flex:0 0 auto}.sealw span{font-family:var(--kr);font-size:17px;color:#16120e}
 @media (min-width:900px){.sealw .seal{width:150px}}
+/* 인트로: 잔·원두·크루아상 */
+.isc{width:min(64vw,260px);height:auto;margin-bottom:22px;overflow:visible}
+.isc path,.isc ellipse{fill:none;stroke:#16120e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.i-cup path{stroke-dasharray:1;stroke-dashoffset:1;animation:idraw .9s cubic-bezier(.4,0,.2,1) .1s forwards}.i-cup path:nth-child(2){animation-delay:.5s}.i-cup path:nth-child(3){animation-delay:.7s}.i-cup path:nth-child(4){animation-delay:.3s;stroke:#96753f}
+@keyframes idraw{to{stroke-dashoffset:0}}
+.i-cro{transform:translateX(-190px);animation:iroll 1.05s cubic-bezier(.2,.7,.3,1) .35s forwards}
+.i-cro>g{transform-origin:47px 128px;transform:rotate(-400deg);animation:ispin 1.05s cubic-bezier(.2,.7,.3,1) .35s forwards}
+.i-cro path{stroke:#96753f}
+@keyframes iroll{70%{transform:translateX(6px)}100%{transform:translateX(0)}}@keyframes ispin{to{transform:rotate(0)}}
+.i-bean{transform:translateY(-150px);animation:idrop .5s cubic-bezier(.6,0,1,.6) 1.05s forwards}
+.i-bean>g{transform-origin:160px 0;animation:isink .18s linear 1.55s forwards}
+.i-bean ellipse{fill:#96753f;stroke:#96753f}.i-bean path{stroke:#F8F4EC;stroke-width:1.6}
+@keyframes idrop{to{transform:translateY(84px)}}@keyframes isink{to{transform:scale(0)}}
+.i-splash path{stroke:#96753f;stroke-dasharray:14;stroke-dashoffset:14;animation:isp .45s ease-out 1.55s forwards}
+@keyframes isp{50%{stroke-dashoffset:0}100%{stroke-dashoffset:-14}}
+.i-splash{transform:scale(0);transform-origin:161px 80px;animation:isg .5s linear 1.55s forwards}@keyframes isg{0%,99%{transform:scale(1)}100%{transform:scale(0)}}
+.i-steam path{stroke:#96753f;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;animation:idraw 1.1s ease-out 1.7s forwards}.i-steam path+path{animation-delay:1.95s}
 </style></head><body>
-<div id="intro" aria-hidden="true"><b>NOAH'S</b><i>Roasting</i><span>COFFEE · BAKERY · CULTURE</span></div>
+<div id="intro" aria-hidden="true"><svg class="isc" viewBox="0 0 260 170">
+<g class="i-steam"><path pathLength="1" d="M150 62c-9-12 9-20 0-32s9-18 2-26"/><path pathLength="1" d="M172 66c-9-12 9-20 0-32s7-16 2-22"/></g>
+<g class="i-bean"><g><ellipse cx="160" cy="0" rx="9" ry="13" transform="rotate(-25 160 0)"/><path d="M157-11c-5 8 6 12 2 22" /></g></g>
+<g class="i-splash"><path d="M140 82q-8-10-16-8"/><path d="M182 82q8-10 16-8"/><path d="M161 76v-12"/></g>
+<g class="i-cup"><path pathLength="1" d="M118 88h86c0 30-14 50-43 50s-43-20-43-50z"/><path pathLength="1" d="M204 96c18-4 24 8 18 18s-18 12-26 8"/><path pathLength="1" d="M96 146c20 10 110 10 130 0"/><path pathLength="1" d="M124 88c12 5 62 5 74 0"/></g>
+<g class="i-cro"><g><path d="M14 140c4-22 24-34 44-30 12 3 21 11 23 22 1 7-3 11-9 10-3-1-5-3-6-6-3 8-12 13-22 13-8 0-14-3-17-8-2 3-6 5-10 5-4 0-6-2-3-6z"/><path d="M36 114c-3 10-3 20 2 28M50 110c-2 11-1 22 4 32M64 112c0 9 2 17 6 23"/></g></g>
+</svg><b>NOAH'S</b><i>Roasting</i><span>COFFEE · BAKERY · CULTURE</span></div>
 <div class="top" id="top0"><div class="bar"><a href="#top" class="lg">NOAH'S <em>ROASTING</em></a><i class="prog" id="prog"></i></div>
 <nav class="chips" id="chips"><a href="#coffee">Coffee</a><a href="#bakery">Bakery</a><a href="#space">Space</a><a href="#stores">Locations</a><a href="#story">Story</a></nav></div>
 <div class="wrap" id="top">
@@ -550,7 +573,7 @@ var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var rv=$$('.rv');function show(e){e.classList.add('in')}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}else rv.forEach(show);
 /* 스크롤 */
-setTimeout(function(){var e=$('#intro');if(e)e.remove()},2600);var top0=$('#top0'),prog=$('#prog'),tp=$('#tp'),chips=$$('#chips a'),secs=chips.map(function(a){return $(a.getAttribute('href'))}),tick=0;
+setTimeout(function(){var e=$('#intro');if(e)e.remove()},4600);var top0=$('#top0'),prog=$('#prog'),tp=$('#tp'),chips=$$('#chips a'),secs=chips.map(function(a){return $(a.getAttribute('href'))}),tick=0;
 function onS(){tick=0;var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?y/h:0)+')';
 var on=y>innerHeight*.6;top0.classList.toggle('on',on);tp.classList.toggle('on',on);
 var c=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*.45)c=i});chips.forEach(function(a,i){var was=a.classList.contains('cur');a.classList.toggle('cur',i===c);if(i===c&&!was&&a.parentNode.scrollTo)a.parentNode.scrollTo({left:a.offsetLeft-60,behavior:'smooth'})})}
@@ -571,7 +594,7 @@ var snap=$('#snap'),dots=$$('#dots i');snap.addEventListener('scroll',function()
 /* 겨울 문: 한국 시간 12~2월 (?winter 로 미리보기, ?nowinter 로 끄기) */
 (function(){var w=$('#winter');if(!w)return;var m=new Date(Date.now()+9*36e5).getUTCMonth()+1,q=location.search;
 if(q.indexOf('nowinter')>-1||!((m===12||m<=2)||q.indexOf('winter')>-1)){w.remove();return}
-w.hidden=false;var im=$('#wimg'),a=$('#wda'),b=$('#wcup'),c2=$('#wc2'),tx=$('#wtx'),cue=$('#wcue'),we=$('#wend'),ab=w.querySelector('.aib'),DX=.536,DY=.622,AR=720/1280,gone=0,fin=0,cx=0,cy=0;setTimeout(function(){var q=im.play&&im.play();if(q&&q.catch)q.catch(function(){})},1500);
+w.hidden=false;var im=$('#wimg'),a=$('#wda'),b=$('#wcup'),c2=$('#wc2'),tx=$('#wtx'),cue=$('#wcue'),we=$('#wend'),ab=w.querySelector('.aib'),DX=.536,DY=.622,AR=720/1280,gone=0,fin=0,cx=0,cy=0;setTimeout(function(){var q=im.play&&im.play();if(q&&q.catch)q.catch(function(){})},3400);
 function door(){var W=w.clientWidth,H=innerHeight,iw=W,ih=W/AR;if(ih<H){ih=H;iw=H*AR}var x=(W-iw)/2+iw*DX,y=(H-ih)/2+ih*DY;
 im.style.transformOrigin=x+'px '+y+'px';a.style.left=x+'px';a.style.top=y+'px';cx=x;cy=y}
 function ease(v){return v<0?0:v>1?1:v*v*(3-2*v)}
@@ -580,7 +603,7 @@ im.style.transform='scale('+(1+ease(p/.5)*5).toFixed(3)+')';
 a.style.transform='scale('+(ease((p-.2)/.3)*32).toFixed(3)+')';
 var R=Math.hypot(innerWidth,innerHeight)*1.1;b.style.clipPath='circle('+(ease((p-.48)/.27)*R).toFixed(1)+'px at '+cx.toFixed(0)+'px '+cy.toFixed(0)+'px)';c2.style.transform='translate3d(0,'+((1-ease((p-.62)/.2))*60).toFixed(1)+'px,0)';
 tx.style.transform='translate3d(0,'+(-p*innerHeight*2.2-(gone?innerHeight*.6:0)).toFixed(1)+'px,0)';we.style.transform='translate3d(0,'+(-p*innerHeight*1.6).toFixed(1)+'px,0)';cue.style.transform='translate3d(0,'+(p*400+(fin?0:200)).toFixed(1)+'px,0)';if(ab)ab.style.transform='translate3d(0,'+(p*400).toFixed(1)+'px,0)'}
-cue.style.animation='none';function done(){if(!fin){fin=1;run()}}im.addEventListener('timeupdate',function(){var c=im.currentTime,g=c>6?1:0;if(g!==gone){gone=g;run()}we.classList.toggle('on',c>32.6);if(im.duration&&c>im.duration-.4)done()});im.addEventListener('ended',done);im.addEventListener('error',done);setTimeout(function(){if(im.paused&&im.currentTime<.1)done()},4500);setTimeout(done,42000);door();run();addEventListener('resize',function(){door();run()});addEventListener('scroll',function(){requestAnimationFrame(run)},{passive:true})})();
+cue.style.animation='none';function done(){if(!fin){fin=1;run()}}im.addEventListener('timeupdate',function(){var c=im.currentTime,g=c>6?1:0;if(g!==gone){gone=g;run()}we.classList.toggle('on',c>32.6);if(im.duration&&c>im.duration-.4)done()});im.addEventListener('ended',done);im.addEventListener('error',done);setTimeout(function(){if(im.paused&&im.currentTime<.1)done()},6500);setTimeout(done,42000);door();run();addEventListener('resize',function(){door();run()});addEventListener('scroll',function(){requestAnimationFrame(run)},{passive:true})})();
 /* 커피 섹션 영상: 화면에 들어오면 재생 */
 (function(){var v=$('#cfilm');if(!v||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()},{threshold:.25}).observe(v)})();
 /* 밝은 섹션: 금빛 가루 */
