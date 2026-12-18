@@ -1022,6 +1022,7 @@ type ProjectLink = [ko: string, en: string, detailKo: string, detailEn: string, 
 
 const PROJECT_LINKS: ProjectLink[] = [
       ["유니코에너지그룹","UNICO ENERGY GROUP","에너지·원자재 · 공식","Energy & commodities · official","https://www.unicoenergygroup.com/","unico"],
+      ["노아스로스팅","NOAH'S ROASTING","커피·베이커리 · 임시 시안","Coffee & bakery · concept site","https://unicoenergygroup.com/noahs","noahs"],
       ["GB LABS","GB LABS","AI 디지털 헬스케어 · 공식","AI digital health · official","https://gblabs.co.kr","gblabs"],
       ["오이아호텔 명지","Oia Hotel Myeongji","호텔 · 리모델링 시안","Hotel · remodeling concept","https://oia-myeongji-hotel-concept.appreciativeberyl16.chatgpt.site","oia"],
       ["서부중앙시장 재개발","Seobu market redevelopment","주거·상업 재개발","Redevelopment","https://www.unicoenergygroup.com/heritage","seobu"],
@@ -1078,6 +1079,7 @@ function CompanyDirectory() {
 const PROJECT_COVERS: Record<string, { src: string; poster: string } | undefined> = {
   gblabs: { src: "/g0dy098g/work/gblabs-card.mp4", poster: "/g0dy098g/work/gblabs-card.webp" },
   unico: { src: "/videos/hero-web-v4.mp4", poster: "/videos/hero-web-v4-poster.jpg" },
+  noahs: { src: "/noahs/media/winter-film.mp4", poster: "/noahs/media/winter-igloo.webp" },
   seobu: { src: "/g0dy098g/work/seobu-card.mp4", poster: "/g0dy098g/work/seobu-card.webp" },
   thek: { src: "/thek/video/hero.mp4", poster: "/thek/video/hero-poster.webp" },
   gasan: { src: "/gasan/m4r9/hero-bus.mp4", poster: "/gasan/m4r9/hero-bus-poster.jpg" },
