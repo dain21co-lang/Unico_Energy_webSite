@@ -1039,6 +1039,7 @@ const PROJECT_LINKS: ProjectLink[] = [
       ["평생주치의 케어하우스","Lifelong-care house","헬스케어 · 돌봄","Healthcare","/sinchon/orbit-care","care"],
       ["화성 무송 다온빌","Daonvill Musong (Hwaseong)","신축 원룸·투룸 임대","New-build rentals","/daonvill","daonvill"],
       ["더호","THE HO","동탄 상가주택 · 청주 다가구","Dongtan and Cheongju residences","https://unicoenergygroup.com/theho","theho"],
+      ["대양금속","Daeyang Metal","기업 사이트 샘플","Corporate website sample","https://daeyang-metal-sample.vercel.app","daeyang","https://daeyang-metal-sample.vercel.app/en"],
 ];
 
 const COMPANY_LINKS: ProjectLink[] = [
@@ -1093,6 +1094,7 @@ const PROJECT_COVERS: Record<string, { src: string; poster: string } | undefined
   solumix: { src: "/solumix/video/solumix-film.mp4", poster: "/solumix/video/solumix-film-poster.jpg" },
   care: { src: "/sinchon/care/intro-20261120-v7.mp4", poster: "/sinchon/care/intro-20261120-v2-poster.webp" },
   theho: { src: "/theho/img/hero-main.mp4", poster: "/theho/img/hero-main.webp" },
+  daeyang: { src: "https://daeyang-metal-sample.vercel.app/video/hero.mp4", poster: "https://daeyang-metal-sample.vercel.app/video/hero-poster.jpg" },
   daonvill: { src: "/daonvill/main.mp4", poster: "/daonvill/main-poster.webp" },
   oia: { src: "https://oia-myeongji-hotel-concept.appreciativeberyl16.chatgpt.site/assets/oia-summer-preview.mp4", poster: "https://oia-myeongji-hotel-concept.appreciativeberyl16.chatgpt.site/assets/oia-summer-poster.webp" },
 };
