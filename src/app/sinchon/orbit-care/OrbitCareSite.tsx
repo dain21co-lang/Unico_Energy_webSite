@@ -910,6 +910,20 @@ function Who() {
         ))}
       </div>
       <p className="hsn">{en ? "Swipe sideways →" : "옆으로 넘겨 보세요 →"}</p>
+      <Reveal delay={0.08}>
+        <div className="mt-8 rounded-[22px] bg-[#3e6e82] p-5 text-white">
+          <p className="text-[11.5px] font-bold tracking-[0.18em] text-[#f3dfb4]">WHO IT IS FOR</p>
+          <p className="mt-2 text-[20px] font-black leading-snug">{en ? "Who mainly stays with us" : "주요 이용 대상"}</p>
+          <ul className="mt-4 space-y-3 text-[14px] leading-relaxed">
+            {(en
+              ? ["Patients who can be discharged after surgery but find daily life difficult", "Older adults who need to regain their strength after treatment for an acute illness", "Older adults living alone, with no one to look after them once they leave hospital", "Patients who need rest and nutritional support between rounds of chemotherapy", "Patients who no longer need to be in hospital but need to prepare for the return home"]
+              : ["수술 후 퇴원은 가능하지만 일상생활이 어려운 환자", "급성기 질환 치료 후 체력 회복이 필요한 노인", "독거노인으로 퇴원 후 돌봐줄 사람이 없는 환자", "항암치료 사이에 휴식과 영양 지원이 필요한 환자", "입원치료까지는 필요하지 않지만 가정 복귀 준비가 필요한 환자"]
+            ).map((t, i) => (
+              <li key={t} className="flex gap-3 rounded-2xl bg-white/12 px-4 py-3"><span className="serif shrink-0 text-[18px] italic leading-none text-[#f3dfb4]">{String(i + 1).padStart(2, "0")}</span><span>{t}</span></li>
+            ))}
+          </ul>
+        </div>
+      </Reveal>
       <Reveal delay={0.1}>
         <div className="mt-8 rounded-[22px] border border-[#d8cdb8] bg-white/70 p-5">
           <p className="text-[11.5px] font-bold tracking-[0.18em] text-[#9a7b4a]">WHO COMES FIRST</p>
@@ -1003,7 +1017,7 @@ function Market() {
       <Reveal delay={0.12}>
         <p className="kick mt-10 text-[10px] text-[#3e6e82]">{en ? "CHECK POINTS" : "CHECK POINTS · 검토 기준"}</p>
         <div className="hs mt-3">
-          {(en ? [["Construction", "6–7", "months", "Expected duration of the remodelling works."], ["Daily rates (draft)", "250·350·500K", "KRW / day", "Single 250K · twin 350K · suite 500K, per day. A draft, to be confirmed."], ["The key", "B1·B2", "basement use", "What the two basement floors are used for, and how, is the heart of this project."]] : [["공사 기간", "6~7", "개월", "리모델링 공사에 걸리는 예상 기간입니다."], ["1일 요금(안)", "25·35·50", "만 원 / 1일", "1인실 25만 원 · 2인실 35만 원 · 특실 50만 원, 일일 기준 안입니다."], ["관건", "B1·B2", "지하 활용", "지하 1·2층을 무엇으로, 어떻게 쓰느냐가 사업의 핵심입니다."]]).map(([k, n, u, d]) => (
+          {(en ? [["Construction", "6–7", "months", "Expected duration of the remodelling works."], ["Daily rates (draft)", "500·700·1,000K", "KRW / day", "Single 500K · twin 700K · suite 1,000K, per day. A draft, to be confirmed."], ["The key", "B1·B2", "basement use", "What the two basement floors are used for, and how, is the heart of this project."]] : [["공사 기간", "6~7", "개월", "리모델링 공사에 걸리는 예상 기간입니다."], ["1일 요금(안)", "50·70·100", "만 원 / 1일", "1인실 50만 원 · 2인실 70만 원 · 특실 100만 원, 일일 기준 안입니다."], ["관건", "B1·B2", "지하 활용", "지하 1·2층을 무엇으로, 어떻게 쓰느냐가 사업의 핵심입니다."]]).map(([k, n, u, d]) => (
             <div key={k}>
               <div className="rounded-[20px] bg-white px-5 py-5">
                 <p className="text-[11.5px] font-bold tracking-[0.06em] text-[#7a7466]">{k}</p>

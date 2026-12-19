@@ -218,7 +218,7 @@ export function ElephantEnding({ en = false }: { en?: boolean }) {
         THREE GENERATIONS · ONE LIFETIME
       </p>
       <p className="serif goldfoil mt-5 text-[40px] font-bold leading-[1.02] tracking-[.02em]">
-        ORBIT CARE
+        GB CARE
         <br />
         <span className="text-[30px]">SINCHON</span>
       </p>
