@@ -1429,6 +1429,17 @@ function CoopBlock() {
         </div>
         <p className="mt-3 text-[11.5px] leading-relaxed text-[#4a4f55]">{d.establish.lead}</p>
         <p className="mt-4 text-[14px] font-bold leading-relaxed text-[#3e6e82]">{d.operate.closing}</p>
+        <Reveal>
+          <div className="mt-10 relative z-[3] rounded-[22px] bg-white p-4">
+            <p className="kick text-[10px] text-[#3e6e82]">EDUCATION PROGRAM</p>
+            <p className="mt-2 text-[19px] font-black leading-snug text-[#1b1c1e]">{en ? "Lifelong Companion Coaching Academy" : "평생동반 코칭 아카데미"}</p>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-[#4a4f55]">{en ? "The cooperative's three-year education plan, 2027–2029." : "협동조합의 3개년 교육 계획(2027~2029)을 소개하는 영상입니다."}</p>
+            <div className="mt-3 overflow-hidden rounded-[16px] bg-[#0e1f24]">
+              <video src="/sinchon/coop/academy-en.mp4" poster="/sinchon/coop/academy-en-poster.webp" controls playsInline preload="none" className="block aspect-video w-full" aria-label={en ? "Lifelong Companion Coaching Academy — three-year education plan" : "평생동반 코칭 아카데미 3개년 교육 계획 영상"} />
+            </div>
+            <p className="mt-2 text-[11px] leading-relaxed text-[#7a7466]">{en ? "3 min 6 sec · with sound · figures are a plan, not results." : "3분 6초 · 영문 해설과 자막 · 소리가 납니다. 영상 속 수치는 계획안입니다."}</p>
+          </div>
+        </Reveal>
       </section>
 
       {/* 7. 비전 */}
