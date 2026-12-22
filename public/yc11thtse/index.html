@@ -1434,7 +1434,33 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 #gate .g4{position:absolute;right:24px;top:26px;font:10px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#eef4fb;text-align:right}
 @media(prefers-reduced-motion:reduce){#gate,#gate .g2{transition:none}}
 </style><style>/* V47 보관함 사이트 카드 */#shelf a.tile{display:flex;text-decoration:none;color:#fff}#shelf a.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}#shelf a.tile span svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}</style><style>/* V48: 마을(영상) 섹션에서는 사이트 목록 단추 숨김 */#studio .studioBar{display:none!important}</style><style>/* V48 얼음 통로(ChatGPT 시연본) */#passage47{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071726}#passage47 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#passage47 #leave47{position:absolute;right:14px;top:max(58px,calc(env(safe-area-inset-top) + 50px));z-index:2;background:#0b2035c8;color:#f6fbff;border:1px solid #c2edff55}#house .copy #enter47{pointer-events:auto;margin-top:14px;padding:9px 14px 9px 10px;border:1px solid var(--hair,#23495848);border-radius:999px;background:#ffffff66;font-weight:700;font-size:13px}#house .copy #enter47 svg{width:15px;height:15px;transform:rotate(-90deg)}</style><style>/* B1 문: 얼음+호박빛 */#elevator i{background:linear-gradient(115deg,#a9c3e0,#e9f2fb 30%,#b9d0ea 60%,#93b1d3);border-color:#fff}#elevator span{background:#fff8ec;color:#9a5a12;border-color:#ffc57a;box-shadow:0 0 34px #ffb45e99}#basement{background:#c3d6ec}</style></head>
-<body><div id="gate" role="button" tabindex="0" aria-label="화면을 터치하면 시작합니다"><div class="g4">JUNK.<br>FROZEN ARCHIVE</div><canvas id="gatec" width="10" height="10" role="img" aria-label="엄마 북극곰과 아들, 두 딸이 함께 걸어가는 모습"></canvas><p class="g1" id="gatemsg">화면을 터치하세요</p><p class="g2" aria-hidden="true">TOUCH TO ENTER</p><p class="g3">PERSONAL ARCHIVE<br>잡동사니 · 2026</p></div>
+<style>/* V50 · 마이더스의 손 부록 테마: 밤의 금고 */
+:root:root{color-scheme:dark;
+ --archive-paper:#110d0b;
+ --archive-ground:radial-gradient(ellipse 95% 55% at 80% 12%,rgba(217,173,74,.17),transparent 72%),radial-gradient(ellipse 80% 45% at 8% 100%,rgba(128,24,36,.30),transparent 76%),linear-gradient(178deg,#17110d 0%,#0e0b0a 55%,#150c0d 100%);
+ --print:#f4ead7;--secondary:#cdb88e;--accent:#dcae48;--hair:#dcae4836;--ink:var(--print);--dim:var(--secondary);
+ --glass:linear-gradient(135deg,#ffffff16,#ffffff05),#1b1511d9;
+ --glass-sh:inset 0 1px 0 #ffe3a02e,0 6px 18px #0009;
+ --steel:repeating-linear-gradient(0deg,#ffffff0a 0 1px,transparent 1px 3px),linear-gradient(114deg,#6b5326,#f1d58c 23%,#a77f34 43%,#5a4321 72%,#d9b766);
+ --wine:#7d1a26;--gold:#dcae48}
+html.xmas47:root{--accent:#e0b04c}
+#gate{background:radial-gradient(ellipse 90% 60% at 50% 40%,#2a1d12 0%,#110d0b 70%)!important;color:#f4ead7}
+#gate .g1,#gate .g2,#gate .g3,#gate .g4{color:#e9d9b6}
+#gate .g2{border-color:#dcae48aa!important;color:#f1d58c!important}
+#gate .g4 b,.gold50{color:#dcae48}
+.hand50{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.12em}
+#brand .ko50{font-size:.62em;font-weight:700;letter-spacing:-.02em;margin-left:.45em;color:var(--accent);vertical-align:.12em}
+.sub50{display:inline-flex;align-items:center;gap:.45em;padding:.38em .9em;border:1px solid #dcae4870;border-radius:999px;color:#f1d58c;background:#7d1a2633;font-size:12px;letter-spacing:.02em}
+h1 .ko50,.copy h2 .ko50{display:block;font-size:.42em;letter-spacing:-.02em;margin-top:.35em;color:var(--accent)}
+.yt50{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:linear-gradient(135deg,#7d1a26,#a3252f);color:#fbe9c4;border:1px solid #dcae4888;font-size:14px;font-weight:700;text-decoration:none}
+.yt50 svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.solid,.solid:hover{background:linear-gradient(135deg,#f3d995,#c99631)!important;color:#1a1206!important;box-shadow:0 4px 22px #dcae4838,inset 0 1px #fff6!important;border:0!important}
+.solid svg{color:#1a1206!important}
+#track button[aria-current=true]:before{background:var(--accent)!important;box-shadow:0 0 9px #dcae48aa!important}
+#bars i,#sound[aria-pressed=true] #bars i{background:var(--accent)!important}
+:root:root{--signal-rgb:220,174,72}
+</style>
+<body><div id="gate" role="button" tabindex="0" aria-label="화면을 터치하면 시작합니다"><div class="g4">JUNK. <b>잡동사니</b><br>마이더스의 손 · 부록</div><canvas id="gatec" width="10" height="10" role="img" aria-label="엄마 북극곰과 아들, 두 딸이 함께 걸어가는 모습"></canvas><p class="g1" id="gatemsg">화면을 터치하세요</p><p class="g2" aria-hidden="true">TOUCH TO ENTER</p><p class="g3"><span class="gold50"><svg class="hand50" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 12.6V6.3a1.25 1.25 0 0 1 2.5 0v5.2M9.7 11V4.4a1.25 1.25 0 0 1 2.5 0V11M12.2 11V5a1.25 1.25 0 0 1 2.5 0v6.4M14.7 11.6V7.4a1.25 1.25 0 0 1 2.5 0v7.1c0 4-2.6 6.9-6 6.9-2.6 0-4.1-1.3-5.4-3.4L3.5 14a1.3 1.3 0 0 1 2.1-1.5l1.6 2"/></svg> 마이더스의 손</span><br>잡동사니 · 2026</p></div>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <filter id="iceLight" x="-85%" y="-85%" width="270%" height="270%" color-interpolation-filters="sRGB">
@@ -1462,7 +1488,7 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 </defs></svg>
 <div id="book">
 <header>
-<button id="brand" data-go="0" aria-label="JUNK. 표지로 이동"><svg aria-hidden="true"><use href="#flake"/></svg><span>JUNK<span class="period">.</span></span></button>
+<button id="brand" data-go="0" aria-label="JUNK. 표지로 이동"><svg aria-hidden="true"><use href="#flake"/></svg><span>JUNK<span class="period">.</span><span class="ko50">잡동사니</span></span></button>
 <div class="tools">
 <button id="sound" type="button" aria-label="소리 켜기" aria-pressed="false"><span id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="soundLabel">SOUND OFF</span></button>
 <button id="menu" aria-label="장면 목차 열기" aria-haspopup="dialog"><span></span><span></span></button>
@@ -1473,8 +1499,8 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 <div class="cover-art"><video id="mainLoop" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="./media/251cd2012c42a9c7.jpg" aria-label="얼음인간의 탄생, 자동 반복 재생" disablepictureinpicture disableremoteplayback></video></div>
 <canvas class="full" id="flakes" aria-hidden="true"></canvas>
 <div class="cover-copy">
-<div class="eyebrow"><i class="dash"></i> PERSONAL ARCHIVE <em>/</em> 2026</div>
-<h1>FROZEN<br><span>ARCHIVE</span></h1>
+<div class="eyebrow"><i class="dash"></i> 마이더스의 손 · 부록 <em>/</em> 2026</div>
+<h1>FROZEN<br><span>ARCHIVE</span><span class="ko50">얼음 속 잡동사니</span></h1>
 <p>버리지 못한 것들만 남았다.</p>
 
 </div>
@@ -1645,14 +1671,14 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 </div>
 <button id="new45" class="circle" aria-label="기억에는 끝이 없다 · 무한 확대 보기"><svg aria-hidden="true"><use href="#play"/></svg><span>무한 확대</span></button>
 <div class="frontispiece"><video class="moving" data-reel="8"  muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" poster="./media/still-8.jpg"></video></div><canvas class="full tundra" id="snowend" aria-hidden="true"></canvas>
-<div class="copy"><div class="eyebrow">08<i class="dash"></i>EPILOGUE</div><h2>JUNK<span class="period">.</span></h2><p>기억은 얼음 속에 남았지만,<br>우리의 이야기는 아직 끝나지 않았다.</p></div>
+<div class="copy"><div class="eyebrow">08<i class="dash"></i>EPILOGUE</div><h2>JUNK<span class="period">.</span><span class="ko50">잡동사니</span></h2><p>기억은 얼음 속에 남았지만,<br>우리의 이야기는 아직 끝나지 않았다.</p><p style="margin-top:14px"><a class="yt50" href="https://www.youtube.com/@midas_lee" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>마이더스의 손 채널</a></p></div>
 <div class="under"><button class="sub" id="endReplay"><svg aria-hidden="true"><use href="#again"/></svg> 엔딩 다시 보기</button><button class="solid" data-family><svg aria-hidden="true"><use href="#play"/></svg> 곰 가족 이야기</button></div>
 </section>
 </main>
 <footer hidden><button class="labelbtn" id="index" aria-label="목차 열기"><b id="chapterNo"></b><span id="chapter"></span></button><div id="track"></div><button class="circle up" id="prev" aria-label="이전 장면"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button class="circle down" id="next" aria-label="다음 장면"><svg aria-hidden="true"><use href="#arrow"/></svg></button></footer>
 </div>
 <dialog id="passage47" aria-label="얼음 통로 · 이글루 안으로"><iframe title="얼음 통로" allow="autoplay"></iframe><button class="circle" id="leave47" aria-label="닫기"><svg aria-hidden="true"><use href="#close"/></svg></button></dialog>
-<dialog id="chapters" aria-label="장면 목차"><div class="modalbar"><span>JUNK. &nbsp; / &nbsp; INDEX</span><button class="circle" data-close aria-label="목차 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button></div><nav></nav></dialog>
+<dialog id="chapters" aria-label="장면 목차"><div class="modalbar"><span>JUNK. 잡동사니 &nbsp; / &nbsp; INDEX</span><button class="circle" data-close aria-label="목차 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button></div><nav></nav><p style="padding:18px var(--pad) 26px"><a class="yt50" href="https://www.youtube.com/@midas_lee" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>마이더스의 손 채널</a></p></dialog>
 
 <dialog id="infinite45" aria-label="기억에는 끝이 없다">
  <div id="proj45"><canvas id="zoom45" aria-hidden="true"></canvas><p id="line45">버리지 못한 것들이,<br>결국 나였다.</p></div>
