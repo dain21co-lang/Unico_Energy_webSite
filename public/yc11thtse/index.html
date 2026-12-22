@@ -1379,6 +1379,49 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 .ir-glint{opacity:.32}
 .ir-plastic{background:linear-gradient(124deg,#d8ddde,#a9b3b9 18%,#dde1e4 39%,#aeb7bb 78%,#eceeed);box-shadow:0 .026em .05em -.016em #1827324d,0 .007em .006em #273d5077,0 0 0 .002em #8c999e,inset .002em .002em .003em #ffffff9c}
 .ir-disc:before{opacity:.51}
+/* ICE RECORDS · collection sleeves and dividers */
+.ir-release .ir-sleeve{background:var(--vinyl)}
+.ir-release .ir-sleeve .moving{object-position:center}
+.ir-release .ir-sleeve:after{background:linear-gradient(transparent 50%,#070f214d 84%,#070f2115);box-shadow:inset 0 0 .022em .002em #effaff73}
+.ir-release .ir-title{bottom:13%;font-size:.084em;line-height:1.09;letter-spacing:-.061em;color:#fff9ee}
+.ir-release .ir-icon{color:var(--label)}
+.ir-release .ir-disc,.ir-fly.release .ir-disc{background:radial-gradient(circle,var(--label) 0 22.5%,#152530 22.9% 23.8%,transparent 24.2%),conic-gradient(from 32deg,var(--vinyl),#101c2c 11%,var(--vinyl) 22%,#afcdd7 26%,var(--vinyl) 35%,#131728 46%,var(--vinyl) 60%,#101521 72%,#8eafc0 81%,var(--vinyl) 87%,#182335 95%,var(--vinyl))}
+.ir-release .ir-notes{background:linear-gradient(120deg,#081529b9,#071420e6),var(--art) 50% 40%/cover,var(--vinyl)}
+.ir-release .ir-notes svg,.ir-release .ir-notes small{color:var(--label)}
+.ir-release .ir-notes span{font-size:.062em;line-height:1.5}
+.ir-release .ir-notes strong{font-size:.079em}
+#irShelf{display:flex;flex-direction:column;justify-content:flex-start;gap:0}
+#irFilters{display:flex;flex:none;align-items:center;justify-content:space-between;gap:2px;padding:3px 0 6px;border-bottom:1px solid var(--hair)}
+#irFilters button{min-height:37px;padding:0 clamp(7px,2.3cqw,16px);font-size:clamp(13px,3.9cqw,16px);font-weight:650;letter-spacing:-.04em;border-radius:24px;color:var(--secondary);gap:5px}
+#irFilters button span{font:500 .8em var(--mono);letter-spacing:0;opacity:.87}
+#irFilters button[aria-pressed=true]{background:var(--print);color:#f8fcff;box-shadow:var(--glass-sh)}
+#irRows{position:relative;flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;scrollbar-width:thin;scrollbar-color:#37556377 transparent;scroll-padding-block:4px;outline-offset:-2px}
+#irRows .ir-row{width:100%;min-height:clamp(53px,16cqh,95px);padding-block:5px;gap:clamp(10px,3cqw,19px);touch-action:pan-y pinch-zoom}
+#irRows .ir-thumb{height:clamp(41px,13cqh,77px);background-position:50% var(--focus,center)}
+#irRows .ir-row strong{font-size:clamp(14px,4.2cqw,19px)}
+#irRows .ir-row small{font-size:clamp(11px,3cqw,13px);letter-spacing:.02em}
+#irRows .ir-row[aria-pressed=true]{background:linear-gradient(95deg,#ffffff57,#fff2);box-shadow:inset 2px 0 var(--accent)}
+#irRows .ir-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#irRows .ir-row svg{width:17px;height:17px}
+#irRows .ir-link .ir-thumb{background:linear-gradient(132deg,#314557,#0f253b);color:white}
+#irRows .ir-link .ir-thumb svg{width:35%;height:35%}
+#irRows #toStudio{display:flex;margin:5px 3px 5px auto;min-height:42px}
+#irLine{min-width:0}
+#irTrack{letter-spacing:.02em}
+#irCaption{text-wrap:balance}
+#irMode span{white-space:nowrap}
+#irListen{position:relative;flex:1 1 0;min-height:0;width:min(100%,1130px);display:flex;align-items:center;justify-content:center}
+#irListen iframe{border:0;background:#080e14;display:block;width:100%;aspect-ratio:16/9;max-height:100%;min-height:min(200px,100%);box-shadow:0 8px 32px #12273e27}
+#irListen.vertical iframe{width:auto;max-width:100%;height:100%;min-width:min(240px,100%);aspect-ratio:9/16}
+#irSource{margin-left:auto;margin-right:clamp(9px,2vw,23px);min-height:38px;display:inline-flex;align-items:center;gap:5px;font:650 clamp(12px,1vw,15px) / 1 Inter,system-ui,sans-serif;letter-spacing:-.025em;color:var(--accent);text-decoration:none;white-space:nowrap}
+#irSource svg{width:15px;height:15px}
+#theater.musicOpen #filmType{letter-spacing:.06em;font:500 12px/1.42 var(--mono)}
+#irSource:focus-visible,#irSource:hover{text-decoration:underline}
+@media(max-width:490px){#theater.musicOpen #filmType{font-size:11px;letter-spacing:0}#irSource{gap:3px;margin-right:11px}#irSource svg{width:14px;height:14px}}
+@media(max-width:370px){#irFilters button{padding:0 7px;gap:3px}#irFilters span,#irSource .ir-wide{display:none}#irMode{gap:4px;padding:0 10px}#irMode svg{width:15px}}
+@media(max-width:331px){#irMode svg{display:none}#irMode{padding:0 9px}#irName{font-size:16px}}
+@media(max-height:445px) and (orientation:landscape){#irFilters{padding:0 0 2px}#irFilters button{min-height:32px;font-size:12px;padding:0 8px}#theater.musicOpen .movieinfo{min-height:37px}#irTransport button{width:36px;height:36px}}
+
 </style>
 <style>/* V47 엔딩 전환 단추 */#ending #new45{width:auto!important;height:38px!important;padding:0 14px 0 11px!important;border-radius:999px!important;display:inline-flex;align-items:center;gap:6px;font:700 12px/1 Inter,"Noto Sans KR",sans-serif;letter-spacing:-.01em;white-space:nowrap}#ending #new45 svg{width:14px;height:14px}</style><style>/* V40: 입구 — 선으로 그려지는 북극곰 가족. 투명도 애니메이션 없음(위로 걷힘). */
 #gate{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;background-color:#98a0ab;background-image:repeating-linear-gradient(118deg,rgba(255,255,255,.07) 0 1px,transparent 1px 6px),repeating-linear-gradient(28deg,rgba(255,255,255,.045) 0 1px,transparent 1px 13px);color:#f6fbff;transition:transform 1s cubic-bezier(.7,0,.2,1);cursor:pointer;touch-action:none}
@@ -1487,7 +1530,10 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
     </div>
     <button id="irFlip" type="button" aria-expanded="false" aria-controls="irJackets"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7 3 4v13l9 3 9-3V4l-9 3v13"/></svg><span>케이스 열기</span></button>
    </div>
-   <div id="irShelf" role="group" aria-label="음반 진열장" hidden></div>
+   <div id="irShelf" role="group" aria-label="음반 진열장" hidden>
+    <div id="irFilters" role="group" aria-label="음반 분류"></div>
+    <div id="irRows" tabindex="0" role="group" aria-label="음반 목록"></div>
+   </div>
   </div>
   <div class="ir-now">
    <button type="button" class="ir-step" id="irPrev" aria-label="이전 음반"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5v14M19 5l-11 7 11 7Z" fill="currentColor"/></svg></button>
@@ -1500,7 +1546,7 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
   </div>
   <div class="ir-actions">
    <button class="solid" id="irWatch"><svg aria-hidden="true"><use href="#play"/></svg>영상 재생</button>
-   <button id="playPair"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h16M2 10h11M2 15h7M15 13l6 4-6 4Z"/></svg>네 곡 이어보기</button>
+   <button id="playPair"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h16M2 10h11M2 15h7M15 13l6 4-6 4Z"/></svg>이어 듣기</button>
   </div>
  </div>
 </section>
@@ -1701,7 +1747,8 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 </dialog>
 
 <dialog id="theater" aria-label="영상 감상">
-<div class="modalbar"><span id="filmType">JUNK. &nbsp; / &nbsp; SCREENING</span><button class="circle" data-close aria-label="영상 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+<div class="modalbar"><span id="filmType">JUNK. &nbsp; / &nbsp; SCREENING</span><a id="irSource" target="_blank" rel="noopener noreferrer" hidden>YouTube<span class="ir-wide">에서 보기</span><svg aria-hidden="true"><use href="#external38"/></svg></a><button class="circle" data-close aria-label="영상 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+<div id="irListen" hidden></div>
 <video controls preload="none" id="movie" playsinline></video>
 <div class="movieinfo"><div><h3 id="filmName"></h3><p id="filmDesc"></p></div><div id="coverNav40" hidden><button class="circle prev" id="coverPrev40" aria-label="이전 표지"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button class="circle next" id="coverNext40" aria-label="다음 표지"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div><div id="irTransport" hidden><button id="irPreviousSong" aria-label="이전 곡"></button><button id="changeSong" aria-label="다음 곡"></button></div><label for="pick">내 영상 열기 <input type="file" id="pick" accept="video/*"></label></div>
 </dialog>
@@ -1889,6 +1936,97 @@ const irNames=['그냥 해','살아보니\n그렇더라','독백','이래도 지
 const irNotes=['계획은 그만, 일단 한 발.','얼음 속에 남겨 둔 어느 날의 노래.','밤과 아침, 그리고 다시 찾아오는 고독.','그래도 난 내 맘대로 산다.'];
 const irPaper=['계획왕과 그냥 할매.\n생각은 그만, 일단 한 발.','길 위에서 다시 만난\n나의 시간.','밤과 아침,\n그리고 다시 찾아오는 고독.','남 눈치 안 본다.\n그래도 난 내 맘대로 산다.'];
 const irWaves=[[9, 13, 12, 14, 13, 14, 14, 15, 15, 15, 17, 15, 15, 14, 15, 17, 16, 16, 17, 16, 18, 16, 16, 17, 15, 15, 14, 15, 15, 16, 16, 16, 15, 16, 15, 16, 16, 16, 16, 16, 16, 17, 17, 16, 17, 16, 16, 17, 12, 12, 16, 16, 18, 14, 11, 12, 18, 18, 18, 16, 17, 18, 18, 19, 19, 17, 17, 17, 17, 17, 17, 17, 18, 17, 18, 17, 17, 17, 17, 10, 14, 13, 15, 13, 11, 13], [7, 8, 6, 10, 6, 14, 14, 18, 14, 15, 14, 16, 14, 16, 16, 11, 14, 17, 16, 15, 14, 12, 16, 17, 18, 17, 15, 17, 18, 17, 16, 17, 14, 14, 16, 15, 16, 16, 13, 16, 16, 15, 15, 18, 16, 16, 14, 18, 18, 16, 18, 17, 17, 17, 17, 17, 16, 17, 14, 14, 17, 16, 17, 17, 15, 17, 18, 18, 17, 17, 16, 18, 17, 17, 16, 15, 17, 18, 13, 13, 19, 16, 14, 19, 13, 4], [9, 12, 14, 9, 8, 13, 11, 13, 14, 14, 11, 15, 10, 13, 12, 11, 8, 14, 15, 6, 11, 11, 11, 10, 10, 9, 10, 10, 8, 9, 9, 9, 14, 11, 11, 12, 9, 8, 11, 10, 11, 12, 6, 10, 10, 13, 12, 6, 9, 8, 11, 9, 13, 12, 11, 13, 11, 19, 12, 11, 11, 14, 15, 11, 15, 14, 13, 10, 13, 9, 13, 11, 13, 14, 12, 11, 9, 9, 11, 11, 10, 9, 9, 15, 10, 6], [14, 14, 15, 14, 15, 14, 13, 12, 15, 14, 14, 16, 12, 15, 15, 16, 16, 17, 16, 16, 13, 14, 15, 16, 14, 16, 15, 14, 15, 15, 17, 15, 17, 16, 15, 15, 17, 17, 16, 17, 17, 17, 16, 15, 13, 13, 14, 14, 17, 14, 17, 14, 17, 15, 17, 15, 15, 15, 14, 17, 15, 17, 16, 16, 16, 15, 18, 16, 17, 18, 17, 16, 18, 19, 17, 19, 18, 19, 17, 17, 10, 8, 9, 14, 18, 16]];
+// ICE RECORDS · the four local cuts stay in their original slots.
+// Each entry has its own sleeve, booklet, duration and the channel's video ID.
+const irOriginalCount=irFilms.length;
+const irPublished=['lLyJLMlzSeA','7KCHLVewpPA',null,'SICtH9gKDgI'];
+const irEditions=[
+ // 공짜돈
+ ['MMMATxhJ4lk','03:30','세상에\n공짜돈은 없다','공짜라는 말에 꼬리가 달렸네.','치즈는 공짜인데\n왜 덫이 따라오지?','trap','08736d','a3e6cb','ffbd43'],
+ ['1vf7tALyNXw','02:05','뻥튀기','한 사람한테만 말하랬더니.','옥수수는 한 줌,\n소문은 한 트럭.','pop','ad3927','ffcd74','ffda67'],
+ ['0X2FdIWeBMo','03:23','내일 상한가','오른 건 내 혈압뿐.','우리끼리만이라더니\n딱 삼천 명이네.','rocket','253776','94c9ec','ff7957'],
+ ['-AbgJiVIESE','03:46','찍고 빼고\n꺾고 넣고','통장은 하룻밤 민박집.','십억짜리 손님이\n아침에 나가셨네.','seal','9d2932','ffad89','f7c264'],
+ ['XttjZKKUmik','03:08','그 펄이\n이 펄이었나','진주 대신 장화 한 짝.','진주는 사장님 목에,\n펄은 주주 발목에.','pearl','075d7a','88deed','f8aaba'],
+ ['iLOP_jAf7BY','03:12','을구 맛집','백억 빌딩, 전 몇 번이죠?','열 번째 손님,\n오늘은 마감입니다.','bowl','5e3781','f7b0c9','ffae5c'],
+ ['1ocdpVwUa1k','03:13','선불 왕자님','1조 줄 테니 3억 먼저?','사막에서 걸려 온 전화,\n옆방에서 들리는 목소리.','crown','91356b','ffa078','ffdc60'],
+ ['ti6QmuEAAVs','03:21','빨대와 터널','돈은 지나가고, 사람은 남았다.','뼈대만 남았다더니\n그 뼈대가 사람이더라.','fish','12536a','91d9cf','ff865e'],
+ ['2rsqIMmF8I8','03:45','적정이라 해 줘','고백했더니 “증빙부터”.','영수증은 없고\n마음만 있어요.','heart','90334d','ffb6a0','f96767'],
+ ['G3ps_MKomAg','02:52','상부상조','외상장부가 왜 검찰에?','외상은 장부에,\n약속은 녹음에.','ledger','4b285c','de8fae','ffc354'],
+ // 인생 노래
+ ['W9U4u3TcWVI','03:18','마이더스의 손','손 없는 손이 부르는 노래.','손을 펼쳐 보니\n지나온 날들이 빛났다.','hand','352732','deac59','ffcf5b'],
+ ['kv-gO8NDO2k','03:30','웃음 두 개 (ㅋㅋ)','“나 힘들다” 뒤에 붙인 두 글자.','새벽 두 시,\n웃음 두 개를 보냈다.','laugh','242955','969ede','ffe268'],
+ ['eRjJyvFqDGs','03:16','만병통치약','원숭이 꼬리는 어디로 갔을까.','점 하나 위에\n올라앉은 꼬리.','tail','955039','f5cc86','ffb345'],
+ ['bWo3VgnbGx4','03:04','일요일이 돌아요','아버지와 나의 오후 세 시.','시곗바늘이 세 시에 닿으면\n아버지와 걷던 일요일.','clock','754032','eeaf70','ffcf73'],
+ ['TasmIgj9mvE','03:37','그거 듣고 있어','빗소리 너머, 익숙한 목소리.','전화를 끊지 마.\n그거 듣고 있어.','rain','194367','72b8ce','ffcc42'],
+ ['zSBoBfhJsaE','03:25','엄마 꼬리','엄마 어디 가? 나도 갈래.','엄마 뒤에 쪼르르,\n오늘도 꼬리가 하나.','pair','94554b','ffbd9b','ffdd64'],
+ ['0n3ks64boas','04:53','무진장 보고 싶다','세상의 모든 아들에게.','아들아,\n무진장 보고 싶다.','letter','263254','97b3d4','ffbd67'],
+ ['OxTVQSdgyMU','03:10','배꼽도장','한 번 찍으면 평생 유효.','장가 가도, 백발 돼도\n엄마 도장은 그대로.','stamp','843934','eba886','ff7654'],
+ ['_2QHP-PyV8k','02:43','여보, 자?','코 고는 남편, 훌쩍이는 아내.','한 사람은 꿈속에,\n한 사람은 그 옆에.','moon','222951','7f9cd9','ffe181'],
+ ['GsjwL5oftro','04:00','당신은 하나면 돼','“여보, 자?” 그다음 이야기.','이불은 한 채,\n베개는 두 개.','cups','843755','f5a8b2','ffbe64'],
+ ['0argfJk8HE0','03:06','총성 없는 전쟁','30년 M&A 현장을 군가로.','서류가방 하나 들고\n오늘도 전장으로.','case','304f48','afc692','ffc862']
+];
+const irExtras=[
+ ['wK-BwcnyLVg','회사 이름에 AI 두 글자 붙였더니','00:50','shorts'],
+ ['wHOgoBwgsfk','선불 왕자님 · 30초 예고편','00:31','shorts'],
+ ['lsWmHFtF6ws','세상에 공짜 통조림은 없다','00:45','watch'],
+ ['Jcf6Q7ciKIo','마루야! 세상에 공짜돈은 없단다','00:11','shorts']
+];
+const irURL=id=>'https://www.youtube.com/watch?v='+id;
+const irTopic=k=>k<irOriginalCount?'life':k<irOriginalCount+10?'money':'life';
+const irTotal=irOriginalCount+irEditions.length;
+const irWrap=i=>(i+irTotal)%irTotal;
+// Two-colour jacket emblems. A single small, scalable illustration also supplies
+// the spine list, liner paper and disc label. No video or external font on load.
+function irPrint(rec,num){
+ const [,,, , ,symbol,ground,light,accent]=rec, hi='#'+accent, silk='#fff4d9', ink='#141e31';
+ const p=(d,f='none',attrs='')=>'<path d="'+d+'" fill="'+f+'" '+attrs+'/>',
+ c=(x,y,r,f='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>',
+ b=(x,y,w,h,r,f=silk)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"/>',
+ a=(t,x,y,z,col=ink)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+z+'" fill="'+col+'" stroke="none" font-weight="900" font-family="Arial,sans-serif">'+t+'</text>',
+ g=(body,transform)=>'<g transform="'+transform+'">'+body+'</g>',
+ star=(x,y,k=1)=>g(p('M0 -12Q1 0 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12Z',silk,'stroke="none"'),'translate('+x+' '+y+') scale('+k+')');
+ const shapes={
+ trap:()=>g(b(12,23,95,79,7,'#bf7244')+b(12,15,95,79,7,'#eaa95d')+p('M25 56V25H94V56M45 57H72M61 56V76')+b(22,51,75,9,4,silk)+b(42,48,35,15,3,ink)+p('M48 50v10m7-10v10m7-10v10m7-10v10','none','stroke="#98e2cc" stroke-width="2"')+c(63,79,15,hi)+a('₩',63,84,15),'rotate(-15 60 60)'),
+ pop:()=>p('M18 60 6 43 23 39 19 18 38 29 46 5 61 24 77 9 80 29 109 21 99 45 117 53 99 64 112 85 86 82 81 108 61 88 47 111 39 89 12 100 22 75 4 71Z',hi)+p('M30 74Q18 60 34 49Q32 31 51 34Q64 19 77 38Q99 34 95 55Q110 72 88 79Q76 99 56 85Q37 94 30 74Z',silk)+a('!',61,78,55),
+ rocket:()=>p('M27 72Q8 70 11 100Q27 88 38 93M53 93Q55 112 26 109L39 88',hi)+p('M33 64C24 50 9 61 7 77L34 79M54 83C63 111 82 98 82 70L67 66',hi)+p('M24 68Q46 13 111 9Q109 69 51 92Z',silk)+p('M73 15Q88 12 111 9L103 47Z',hi)+c(65,53,13,hi)+c(62,50,5,silk),
+ seal:()=>g(b(12,85,97,16,3,hi)+p('M19 83V70Q19 63 40 57Q50 51 40 34C23 4 94 4 78 34Q70 52 79 57Q102 63 102 70V83Z',silk)+p('M22 72H98M46 56H75')+c(60,33,10,hi),'rotate(-13 60 60)'),
+ pearl:()=>p('M58 92Q-8 54 13 39Q10 15 36 24Q47 2 62 16Q84 5 91 27Q113 25 108 47Q121 65 58 92Z','#f8968d')+p('M34 26 54 72M62 20V67M89 31 66 74M16 42 55 81M104 48 64 80')+p('M8 72Q45 50 112 72Q102 113 60 107Q19 113 8 72Z',hi)+p('M12 74Q56 92 109 74')+c(60,63,25,silk)+p('M41 67Q51 85 70 79','none','stroke="#ecbbba" stroke-width="5"')+c(67,55,8,'white'),
+ bowl:()=>p('M12 61Q16 96 48 100L48 106H74V101Q104 95 109 61Z',silk)+b(7,51,106,15,6,hi)+p('M20 77H100M32 12 73 53M49 6 81 51')+c(60,84,12,hi)+a('10',60,89,13)+g(b(0,0,45,30,3,hi)+a('10',22,23,21),'translate(56 15) rotate(-11)'),
+ crown:()=>g(p('M21 86 8 35 40 52 61 13 80 51 113 33 102 86Z',hi)+b(20,84,82,14,4,silk)+c(8,33,6,silk)+c(61,12,6,silk)+c(113,31,6,silk)+p('M59 44 71 61 59 78 47 61Z','#e45754')+c(32,68,5,silk)+c(89,68,5,silk),'rotate(-10 60 60)'),
+ fish:()=>g(p('M39 64H99V44L116 48Q104 62 114 79L99 85V64M45 49 57 64 45 81M61 49 73 64 61 81M76 49 88 64 76 81','none','stroke="'+silk+'" stroke-width="7"')+p('M40 37Q15 35 5 65Q16 91 40 90Z',hi)+c(24,56,4,ink)+p('M30 37 37 9 65 14 62 24 45 21 41 39Z',silk),'rotate(-11 60 60)'),
+ heart:()=>g(b(25,9,73,98,3,hi)+b(17,14,75,96,4,silk)+p('M30 28H71M30 38H55M31 93H58')+p('M74 85C21 54 61 35 74 54C89 30 126 56 74 85Z',hi),'rotate(-9 60 60)'),
+ ledger:()=>g(b(16,14,83,95,7,silk)+b(15,8,82,93,5,'#ad335e')+p('M29 9V99M10 29H23M10 48H23M10 67H23M10 85H23')+b(39,22,49,24,2,hi)+p('M49 34H77M61 68 71 57 80 68 71 79Z',hi),'rotate(11 60 60)'),
+ hand:()=>g(p('M33 103 30 86 8 55Q8 44 19 46L33 58 30 24Q29 13 41 15L49 47 49 11Q51 0 62 7L65 44 71 13Q76 6 83 16L79 51 90 29Q98 20 103 33L94 66Q94 77 82 91L82 108Z',hi)+p('M43 65Q63 65 69 83M51 67Q72 56 82 64'),'rotate(8 60 60)')+star(66,61,1.5),
+ laugh:()=>g(p('M20 22H98Q109 22 109 34V76Q109 87 96 87H55L29 106 32 87H20Q8 87 8 75V34Q8 22 20 22Z',hi)+p('M24 43H49V70M24 56H48M67 43H92V70M67 56H91','none','stroke-width="7"'),'rotate(-7 60 60)'),
+ tail:()=>p('M31 36C31 0 95 4 95 38C95 62 68 57 68 80H49C49 53 74 51 74 37C74 23 49 23 49 40Z',hi)+c(58,98,11,hi)+p('M69 95C111 118 120 72 99 76Q87 78 96 89','none','stroke="'+ink+'" stroke-width="6"'),
+ clock:()=>c(60,60,48,hi)+c(60,60,40,silk)+p('M60 32V60H87','none','stroke-width="6"')+p('M25 60H30M60 89V95M43 30 46 35M74 84 77 89M30 76 34 74M84 46 89 43')+c(60,60,5,hi),
+ rain:()=>g(p('M59 12V93C59 117 87 114 85 93','none','stroke-width="6"')+p('M5 64C10 3 110 3 115 64Q97 49 86 64Q59 49 35 64Q20 49 5 64Z',hi)+p('M35 64Q33 35 59 20Q85 36 86 64M13 18V30M97 4V15M107 79V90M26 83V98','none','stroke-width="3"'),'rotate(-9 60 60)'),
+ pair:()=>c(72,26,16,silk)+p('M61 44H83L102 90H43Z',hi)+p('M60 50 37 74M61 91V106M84 91V106')+c(22,60,10,silk)+b(12,72,22,22,5,'#75b9d2')+p('M16 94V106M31 94V106M4 81 13 76'),
+ letter:()=>g(p('M9 51 61 12 112 51V97H9Z',hi)+b(24,25,72,64,3,silk)+p('M37 40H82M37 51H67M37 62H56')+p('M9 51 60 79 112 51V98H9Z',hi)+p('M11 96 49 74M109 96 74 74')+c(61,77,9,'#e4694e'),'rotate(-12 60 60)'),
+ stamp:()=>g(b(17,13,79,93,5,'#274364')+b(27,25,59,23,3,silk)+p('M40 36H71M19 92H90')+c(82,77,28,silk)+c(82,77,21,hi)+a('∞',82,87,30,silk),'rotate(9 60 60)'),
+ moon:()=>p('M67 10C6 6 -10 100 56 108Q97 113 109 64C71 93 33 48 67 10Z',hi)+a('Z',82,49,29,silk)+a('z',104,27,22,hi)+star(26,29,.7),
+ cups:()=>g(p('M39 51C68 42 61 77 40 73M86 51C112 44 112 74 87 74','none','stroke="'+ink+'" stroke-width="7"')+b(1,42,42,49,8,silk)+b(53,42,42,49,8,hi)+p('M18 32Q9 27 18 14M71 31Q62 22 70 12','none','stroke="'+silk+'"'),'translate(5 5)')+p('M17 102H100'),
+ case:()=>g(b(37,16,45,23,6,hi)+b(10,32,101,66,7,'#b46e38')+b(9,28,103,38,5,'#d4965e')+b(21,56,13,21,3,hi)+b(86,56,13,21,3,hi)+p('M58 39 63 48 74 49 66 57 68 67 58 62 48 67 50 57 42 49 53 48Z',silk),'rotate(-8 60 60)')
+ };
+ const art=shapes[symbol]();
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="512" viewBox="0 0 240 256"><defs><linearGradient id="tone" x2=".24" y2="1"><stop stop-color="#'+ground+'"/><stop offset="1" stop-color="'+ink+'"/></linearGradient><pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".5" fill="'+silk+'"/></pattern></defs>'+
+ '<rect width="240" height="256" fill="url(#tone)"/><g fill="none" stroke="#'+light+'" opacity=".39" stroke-width=".55" transform="rotate(-22 120 94)">'+Array.from({length:10},(_,j)=>'<ellipse cx="120" cy="94" rx="'+(78+j*9)+'" ry="'+(49+j*3)+'"/>').join('')+'</g>'+
+ '<circle cx="120" cy="94" r="57" fill="#'+light+'"/><circle cx="120" cy="94" r="53" stroke="'+ink+'" opacity=".38" fill="none"/><rect width="240" height="256" opacity=".19" fill="url(#dots)"/>'+
+ '<g stroke="'+ink+'" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round">'+g(art,'translate(64 38) scale(.935)')+star(46,109,.8)+star(190,64)+star(175,145,.5)+'</g>'+
+ '<path stroke="'+hi+'" stroke-width="2.2" d="M16 39h22m3 0h4"/><text x="222" y="218" font-family="monospace" text-anchor="end" font-size="56" font-weight="bold" fill="#fff" opacity=".067">'+pad(num)+'</text></svg>';
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+irEditions.forEach((rec,j)=>{
+ const [yt,dur,label,desc,paper,,base,,gold]=rec, i=irFilms.length;
+ const poster=irPrint(rec,i+1),v=new Image(),el=document.createElement('div');
+ v.className='moving';v.decoding='async';v.alt='';v.draggable=false;v.src=poster;
+ el.className='ir-item ir-release';el.hidden=true;
+ el.style.setProperty('--vinyl','#'+base);el.style.setProperty('--label','#'+gold);
+ $('irJackets').append(el);irMedia.push(v);
+ irFilms.push(works.push({name:label.replace('\n',' '),desc,dur,poster,yt})-1);
+ irPublished.push(yt);irNames.push(label);irNotes.push(desc);irPaper.push(paper);
+ irWaves.push(Array.from({length:86},(_,x)=>Math.round(3+8*Math.abs(Math.sin(x*.14+j))+7*Math.abs(Math.sin(x*(.4+j*.03))))));
+});
 const irParts=all('.ir-item'), irStack=$('irStack'),irShelf=$('irShelf'),irJackets=$('irJackets');
 const irIndex=n=>irFilms.indexOf(n);
 const irDialog=$('theater');
@@ -1909,12 +2047,12 @@ function irPaint(){
  irStack.classList.toggle('ir-open',irOpen);
  $('irMode').setAttribute('aria-expanded',String(openShelf));
  $('irMode').setAttribute('aria-label',openShelf?'음반 진열장 닫기':'음반 진열장 열기');
- one('span',$('irMode')).textContent=openShelf?'닫기':'진열장';
+ one('span',$('irMode')).textContent=openShelf?'닫기':'진열장 '+irTotal;
  const act=irOpen?'케이스 닫기':'케이스 열기';
  one('span',$('irFlip')).textContent=act;
  $('irFlip').setAttribute('aria-expanded',String(irOpen));
- $('irTrack').textContent='TRACK '+pad(irPos+1);
- $('irTrack').dataset.no=pad(irPos+1)+' / 04';
+ $('irTrack').textContent='CD '+pad(irPos+1)+' / '+pad(irTotal);
+ $('irTrack').dataset.no=pad(irPos+1)+' / '+pad(irTotal);
  $('irTime').textContent=w.dur;
  $('irName').textContent=w.name;
  $('irVersion').hidden=irPos!==3;
@@ -1922,39 +2060,115 @@ function irPaint(){
  $('irWatch').setAttribute('aria-label',w.name+' 영상 재생');
  irParts.forEach((el,k)=>{
   const selected=k===irPos, other=works[irFilms[k]],lid=one('.ir-lid',el),cd=one('.ir-disk',el);
-  el.dataset.slot=(k+4-irPos)%4;
+  const offset=irWrap(k-irPos);el.dataset.slot=offset;el.hidden=offset>=4;
   lid.tabIndex=selected?0:-1;cd.tabIndex=selected&&irOpen?0:-1;
   lid.setAttribute('aria-label',other.name+' '+(selected?act:'선택'));
   lid.setAttribute('aria-expanded',String(selected&&irOpen));
   el.inert=irOpen&&!selected;
-  irShelf.children[k].setAttribute('aria-pressed',String(selected));
-  one('.ir-tick',irShelf.children[k]).innerHTML=selected?icon('irTick'):'';
+  irRows.children[k].setAttribute('aria-pressed',String(selected));
+  one('.ir-tick',irRows.children[k]).innerHTML=selected?icon('irTick'):'';
  });
  if(irStack.closest('.live'))syncArt40();
 }
 function irPick(i,refresh=true){
- irPos=(i+4)%4;irOpen=false;irShelf.hidden=true;irStack.hidden=false;
+ irPos=irWrap(i);irOpen=false;irShelf.hidden=true;irStack.hidden=false;
  irPaint();
  if(!reduced&&refresh&&$('irLine').animate)$('irLine').animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:340,easing:'ease-out'});
 }
 function irToggle(){irOpen=!irOpen;irPaint()}
-function irDisplay(shelf){irStack.hidden=shelf;irShelf.hidden=!shelf;irOpen=false;irPaint()}
+const irRows=$('irRows'),irFilters=$('irFilters');
+let irFilter='all';
+function irBrowse(key,center=false){
+ irFilter=key;
+ for(const f of irFilters.children)f.setAttribute('aria-pressed',String(f.dataset.group===key));
+ for(const el of irRows.children){
+  el.hidden=el.dataset.group==='extra'?key!=='extra':(el.id!=='toStudio'&&key!=='all'&&el.dataset.group!==key);
+ }
+ const row=irRows.children[irPos];
+ irRows.scrollTop=center&&!row.hidden?Math.max(0,row.offsetTop-(irRows.clientHeight-row.offsetHeight)/2):0;
+}
+function irSetupRows(){
+ const groups=[['all','전체',irTotal],['money','공짜돈',10],['life','인생 노래',irTotal-10],['extra','부록',irExtras.length]];
+ for(const [key,title,num] of groups){
+  const f=document.createElement('button');
+  f.type='button';f.dataset.group=key;f.setAttribute('aria-controls','irRows');
+  f.innerHTML=title+'<span>'+num+'</span>';f.onclick=()=>irBrowse(key);irFilters.append(f);
+ }
+ for(const [yt,name,dur,type] of irExtras){
+  const row=document.createElement('a');
+  row.className='ir-row ir-link';row.dataset.group='extra';row.target='_blank';row.rel='noopener noreferrer';
+  row.href=type==='shorts'?'https://www.youtube.com/shorts/'+yt:irURL(yt);
+  row.innerHTML='<span class="ir-thumb">'+icon('play')+'</span><span><small>YouTube · '+dur+'</small><strong>'+name+'</strong></span>'+icon('external38');
+  irRows.append(row);
+ }
+ irRows.insertAdjacentHTML('beforeend','<button id="toStudio" data-go="6" type="button">밤새 뚝딱 공작소 '+icon('external38')+'</button>');
+ irBrowse('all');
+}
+function irDisplay(shelf,key){
+ irStack.hidden=shelf;irShelf.hidden=!shelf;irOpen=false;irPaint();
+ if(shelf)irBrowse(key||((irFilter===irTopic(irPos))?irFilter:'all'),!key);
+}
 function irWatchAll(allSongs){
  if(active!==3||blocked())return;
- if(allSongs)irPick(0,false);
  if(!irShelf.hidden)irDisplay(false);
- watch(irFilms[irPos],allSongs?irFilms.slice(1):[]);
+ watch(irFilms[irPos],allSongs?irFilms.slice(irPos+1):[]);
 }
 function irNextVideo(d){
- const next=(irPos+4+d)%4;
+ const next=irWrap(irPos+d);
  if(queue.length)queue=irFilms.slice(next+1);
  changeFilm(irFilms[next],true)
+}
+// A direct link stays usable even if an in-app browser blocks the player.
+// Only mount one iframe and only load the playback API for continuous play.
+const irListen=$('irListen'),irSource=$('irSource');
+let irYT=null,irApiLoad=null;
+function irLoadApi(){
+ if(window.YT?.Player)return Promise.resolve(window.YT);
+ if(irApiLoad)return irApiLoad;
+ irApiLoad=new Promise((resolve,reject)=>{
+  const tag=document.createElement('script');
+  const prev=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=()=>{resolve(window.YT);if(typeof prev==='function')prev()};
+  tag.async=true;tag.src='https://www.youtube.com/iframe_api';
+  tag.onerror=()=>{irApiLoad=null;tag.remove();reject(new Error('YouTube unavailable'))};
+  document.head.append(tag)
+ });
+ return irApiLoad;
+}
+function irDetach(){
+ const player=irYT;irYT=null;
+ if(player){try{player.destroy()}catch(_){}}
+ irListen.replaceChildren();irListen.hidden=true;irSource.hidden=true;
+ irSource.removeAttribute('href');film.hidden=false;
+}
+function irLink(i){
+ const id=irPublished[i];if(!id)return;
+ irSource.href=irURL(id);irSource.hidden=false;
+ irSource.setAttribute('aria-label',works[irFilms[i]].name+' 유튜브에서 열기');
+}
+function irStream(w){
+ film.pause();movieResume=false;film.removeAttribute('src');film.load();film.hidden=true;
+ irListen.hidden=false;
+ irListen.classList.toggle('vertical',w.yt==='1vf7tALyNXw'||w.yt==='_2QHP-PyV8k');
+ const f=document.createElement('iframe'),q=new URLSearchParams({autoplay:'1',playsinline:'1',rel:'0',origin:location.origin});
+ if(queue.length)q.set('enablejsapi','1');
+ f.title=w.name+' · 마이더스의 손';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+ f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+ f.src='https://www.youtube-nocookie.com/embed/'+w.yt+'?'+q;
+ irListen.append(f);
+ if(!queue.length)return;
+ irLoadApi().then(api=>{
+  if(!f.isConnected||!irDialog.open)return;
+  irYT=new api.Player(f,{events:{onStateChange:event=>{
+   if(event.data===api.PlayerState.ENDED&&event.target===irYT&&queue.length&&irDialog.open)changeFilm(queue.shift(),true)
+  }}});
+ }).catch(()=>{if(f.isConnected)$('filmDesc').textContent='다음 곡은 오른쪽 화살표로 넘겨 주세요.'})
 }
 function irCancelFX(){if(irCutFX){irCutFX.remove();irCutFX=null}}
 function irReveal(i){
  irCancelFX();
  if(reduced||!film.animate||!irDialog.open||active!==3||document.hidden)return;
- const r=film.getBoundingClientRect(),box=irDialog.getBoundingClientRect(),wide=r.width/r.height>9/16;
+ const r=(film.hidden?irListen:film).getBoundingClientRect(),box=irDialog.getBoundingClientRect(),wide=r.width/r.height>9/16;
  const w=wide?r.height*9/16:r.width,h=w*16/9;
  if(w<40)return;
  const layer=document.createElement('div'),cap=document.createElement('div'),picture=new Image();
@@ -1967,7 +2181,11 @@ function irReveal(i){
  const gat=i===3;
  if(gat){photo.append(picture);layer.append(photo)}
  cap.className='ir-fly '+(gat?'gat':i===2?'moon':'silver');
- cap.style.fontSize=w+'px';
+ if(i>=irOriginalCount){
+   cap.classList.add('release');
+   for(const k of ['--vinyl','--label'])cap.style.setProperty(k,irParts[i].style.getPropertyValue(k));
+  }
+  cap.style.fontSize=w+'px';
  const disk=one('.ir-disc',irParts[i]).cloneNode(true);
  one('svg',disk)?.remove();cap.append(disk);layer.append(cap);
  irDialog.append(layer);irCutFX=layer;
@@ -1994,12 +2212,12 @@ function irInit(){
   one('.ir-lid',el).onclick=()=>i===irPos?irToggle():irPick(i);
   one('.ir-disk',el).onclick=()=>{if(i===irPos)irWatchAll(false)};
   const row=document.createElement('button');
-  row.className='ir-row';row.type='button';
-  row.style.setProperty('--art','url("'+irArt(i)+'")');row.style.setProperty('--focus',['12%','39%','2%','9%'][i]);
+  row.className='ir-row';row.type='button';row.dataset.group=irTopic(i);
+  row.style.setProperty('--art','url("'+irArt(i)+'")');row.style.setProperty('--focus',['12%','39%','2%','9%'][i]||'center');
   row.innerHTML='<span class="ir-thumb"></span><span><small>IR–0'+pad(i+1)+' · '+w.dur+(i===3?' · 1차 편집본':'')+'</small><strong>'+w.name+'</strong></span><span class="ir-tick"></span>';
-  row.onclick=()=>{irPick(i);$('irWatch').focus({preventScroll:true})};irShelf.append(row);
+  row.onclick=()=>{irPick(i);$('irWatch').focus({preventScroll:true})};irRows.append(row);
  });
- irShelf.insertAdjacentHTML('beforeend','<div class="ir-row ir-seal"><span class="ir-thumb">'+icon('flake')+'</span><span><small>IR–005</small><strong>다음 음반 · 미공개</strong></span></div><button id="toStudio" data-go="6" type="button">밤새 뚝딱 공작소 '+icon('external38')+'</button>');
+ irSetupRows();
  $('irMode').onclick=()=>irDisplay(irShelf.hidden);
  $('irPrev').onclick=()=>irPick(irPos-1);$('irNext').onclick=()=>irPick(irPos+1);
  $('irFlip').onclick=irToggle;
@@ -2368,16 +2586,18 @@ function modal(d){d.showModal();syncMedia()}
 function changeFilm(n,keep=false){
  const w=works[n],mv=musicFilm(n),index=irIndex(n);
  const mute=keep?film.muted:mv?false:!windOn;
- irCancelFX();
+ irCancelFX();irDetach();
  irDialog.classList.toggle('musicOpen',mv);
  $('filmName').textContent=w.name;$('filmDesc').textContent=w.desc;
  $('filmType').textContent=(mv?'ICE RECORDS   /   '+pad(index+1)+'   ·   ':'JUNK.   /   ')+w.dur;
  syncTitles40(w);$('irTransport').hidden=!mv;
  if(mv){
   if(index!==irPos)irPick(index,false);
-  $('changeSong').setAttribute('aria-label','다음 곡 '+works[irFilms[(index+1)%3]].name);
-  $('irPreviousSong').setAttribute('aria-label','이전 곡 '+works[irFilms[(index+2)%3]].name);
+  $('changeSong').setAttribute('aria-label','다음 곡 '+works[irFilms[irWrap(index+1)]].name);
+  $('irPreviousSong').setAttribute('aria-label','이전 곡 '+works[irFilms[irWrap(index-1)]].name);
  }
+ if(mv)irLink(index);
+ if(mv&&w.yt){irStream(w);irReveal(index);return}
  film.poster=mv?irArt(index):w.poster;
  film.muted=mute;film.src=resolve(w.id);tryPlay(film);
  if(mv)irReveal(index)
@@ -2414,7 +2634,7 @@ function init(){
  all('[data-family]').forEach(b=>b.onclick=()=>watch(4,[9]));
  all('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
  all('dialog').forEach(d=>d.addEventListener('close',()=>{
-  if(d.id==='theater'){irCancelFX();syncTitles40();queue=[];movieResume=false;film.pause();film.removeAttribute('src');film.load();if(localURL)URL.revokeObjectURL(localURL);localURL=''}
+  if(d.id==='theater'){irCancelFX();irDetach();syncTitles40();queue=[];movieResume=false;film.pause();film.removeAttribute('src');film.load();if(localURL)URL.revokeObjectURL(localURL);localURL=''}
   if(d.id==='basement'){liftTimer.forEach(clearTimeout);$('world').removeAttribute('srcdoc')}
   if(d.id==='cosmos')stopOrbit();
   syncMedia()
@@ -2446,6 +2666,13 @@ function init(){
   if($('theater').open&&current40>=0&&!e.target.matches('video,input')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();nextCover40(e.key==='ArrowLeft'?-1:1);return}
   if(blocked()||e.target.matches('input,video,textarea'))return;
   if(active===0&&e.code==='Space'&&!e.target.closest('button')){e.preventDefault();tapCover();return}
+  if(active===3&&!irShelf.hidden&&['ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key)){
+   const rows=all('.ir-row:not([hidden])',irRows);
+   const k=rows.indexOf(document.activeElement);
+   const step=Math.max(1,Math.floor(irRows.clientHeight/Math.max(1,rows[0].offsetHeight)));
+   const at={Home:0,End:rows.length-1,ArrowUp:k-1,ArrowDown:k+1,PageUp:k-step,PageDown:k+step}[e.key];
+   e.preventDefault();rows[cl(at,0,rows.length-1)].focus();return
+  }
   if(active===3){
    if(e.key==='Escape'){if(!irShelf.hidden)irDisplay(false);else if(irOpen)irToggle();return}
    if(['ArrowLeft','ArrowRight'].includes(e.key)){
@@ -2474,6 +2701,11 @@ function init(){
   if(location.hash==='#garden'){requestAnimationFrame(showGarden44);return 5}
   if(location.hash==='#seasons')return 5;
   if(location.hash==='#city'){requestAnimationFrame(open43);return 4}
+  const disc=location.hash.match(/^#cd-(\d{1,3})$/);
+  if(disc&&+disc[1]>=1&&+disc[1]<=irTotal){irPick(+disc[1]-1,false);return 3}
+  if(location.hash==='#records'||location.hash==='#money'){
+   const m=location.hash==='#money';irPick(m?irOriginalCount:0,false);irDisplay(true,m?'money':'all');return 3
+  }
   if(location.hash==='#monologue'){irPick(1,false);return 3}
   return location.hash==='#collection'?6:location.hash==='#studio'?4:location.hash==='#music'?3:0
  };
