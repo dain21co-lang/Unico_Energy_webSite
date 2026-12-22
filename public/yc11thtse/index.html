@@ -2070,7 +2070,8 @@ irEditions.forEach((rec,j)=>{
 const irParts=all('.ir-item'), irStack=$('irStack'),irShelf=$('irShelf'),irJackets=$('irJackets');
 const irIndex=n=>irFilms.indexOf(n);
 const irDialog=$('theater');
-let irPos=0,irOpen=false,irPointer=null,irCutFX=null;
+/* V52 · 첫 CD는 「마이더스의 손」 */const irStart=Math.max(0,irFilms.findIndex(n=>works[n].yt==='W9U4u3TcWVI'));
+let irPos=irStart,irOpen=false,irPointer=null,irCutFX=null;
 function irDesign(i){
  const w=works[irFilms[i]],no=pad(i+1);
  const stamp='JUNK.  /  ICE RECORDS     •     IR–0'+no+'     •     '+w.dur+'     •     ';
@@ -2744,7 +2745,7 @@ function init(){
   const disc=location.hash.match(/^#cd-(\d{1,3})$/);
   if(disc&&+disc[1]>=1&&+disc[1]<=irTotal){irPick(+disc[1]-1,false);return 3}
   if(location.hash==='#records'||location.hash==='#money'){
-   const m=location.hash==='#money';irPick(m?irOriginalCount:0,false);irDisplay(true,m?'money':'all');return 3
+   const m=location.hash==='#money';irPick(m?irOriginalCount:irStart,false);irDisplay(true,m?'money':'all');return 3
   }
   if(location.hash==='#monologue'){irPick(1,false);return 3}
   return location.hash==='#collection'?6:location.hash==='#studio'?4:location.hash==='#music'?3:0
