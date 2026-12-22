@@ -1456,7 +1456,24 @@ h1 .ko50,.copy h2 .ko50{display:block;font-size:.42em;letter-spacing:-.02em;marg
 .solid svg{color:#0b1a2e!important}
 #track button[aria-current=true]:before{background:var(--accent)!important;box-shadow:0 0 9px #9fd2f7aa!important}
 #bars i,#sound[aria-pressed=true] #bars i{background:var(--accent)!important}
+/* V51 · 일부 장면은 흰 얼음 바탕 */
+html.light51:root:root{color-scheme:light;
+ --archive-paper:#eef4f9;
+ --archive-ground:radial-gradient(ellipse 95% 55% at 80% 10%,rgba(255,255,255,.95),transparent 72%),radial-gradient(ellipse 80% 45% at 10% 100%,rgba(170,205,235,.45),transparent 76%),linear-gradient(178deg,#ffffff 0%,#f1f6fa 55%,#e3edf5 100%);
+ --print:#0f2236;--secondary:#3b5671;--accent:#1f6fa8;--hair:#0f223624;--ink:var(--print);--dim:var(--secondary);
+ --glass:linear-gradient(135deg,#ffffffd0,#ffffff70),#e9f1f7aa;
+ --glass-sh:inset 0 1px 0 #fff,0 4px 14px #1b354018;
+ --signal-rgb:31,111,168}
+html.light51 #brand .ko50,html.light51 h1 .ko50,html.light51 .copy h2 .ko50{color:#a8781c}
+html.light51 .solid,html.light51 .solid:hover{background:linear-gradient(135deg,#1d3d62,#0f2236)!important;color:#f2f7fb!important;box-shadow:0 4px 18px #0f223633!important}
+html.light51 .solid svg{color:#f2f7fb!important}
+html.light51 #track button:before{background:#0f22362e}
+html.light51 #track button[aria-current=true]:before{box-shadow:0 0 6px #1f6fa866!important}
 </style>
+<script>/* V51 · 흰 바탕 장면 전환 */(()=>{const LIGHT=new Set(['ice','studio','library']);let last=null;
+function tick(){let id=null;try{if(typeof active!=='undefined'&&typeof scenes!=='undefined'&&scenes[active])id=scenes[active].id}catch(e){}
+ const on=LIGHT.has(id);if(on!==last){document.documentElement.classList.toggle('light51',on);last=on}}
+setInterval(tick,120);addEventListener('hashchange',tick)})();</script>
 <body><div id="gate" role="button" tabindex="0" aria-label="화면을 터치하면 시작합니다"><div class="g4">JUNK. <b>잡동사니</b><br>마이더스의 손 · 부록</div><canvas id="gatec" width="10" height="10" role="img" aria-label="엄마 북극곰과 아들, 두 딸이 함께 걸어가는 모습"></canvas><p class="g1" id="gatemsg">화면을 터치하세요</p><p class="g2" aria-hidden="true">TOUCH TO ENTER</p><p class="g3"><span class="gold50"><svg class="hand50" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 12.6V6.3a1.25 1.25 0 0 1 2.5 0v5.2M9.7 11V4.4a1.25 1.25 0 0 1 2.5 0V11M12.2 11V5a1.25 1.25 0 0 1 2.5 0v6.4M14.7 11.6V7.4a1.25 1.25 0 0 1 2.5 0v7.1c0 4-2.6 6.9-6 6.9-2.6 0-4.1-1.3-5.4-3.4L3.5 14a1.3 1.3 0 0 1 2.1-1.5l1.6 2"/></svg> 마이더스의 손</span><br>잡동사니 · 2026</p></div>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
