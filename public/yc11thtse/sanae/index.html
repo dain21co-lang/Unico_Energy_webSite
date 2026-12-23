@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>그 사내 · 증거물 — JUNK 잡동사니</title>
+<style>
+:root{--navy:#0a1628;--navy2:#10243f;--ice:#9fd2f7;--paper:#eef5fb;--sub:#a9c3da;--gold:#e3c27a;--ink:#0f2236;--ink2:#3b5671;--blue:#1f6fa8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--navy);color:var(--paper);font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;letter-spacing:-.025em;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:480px;margin:0 auto}
+header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top));background:#0a1628e6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #9fd2f71f}
+header.top a{display:inline-flex;align-items:center;gap:6px;font-size:14px;text-decoration:none;color:var(--sub)}
+header.top b{font-size:13px;color:var(--gold);letter-spacing:.02em}
+.hero{padding:44px 22px 30px;background:radial-gradient(ellipse 95% 55% at 80% 0%,rgba(150,205,255,.18),transparent 72%),linear-gradient(178deg,#10243f,#0a1628)}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--ice);font-weight:700}
+.hero h1{font-size:34px;line-height:1.22;margin:14px 0 12px;letter-spacing:-.06em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin:0;color:var(--sub);font-size:15px;line-height:1.65}
+.stage{display:flex;gap:6px;margin-top:22px;overflow-x:auto;scrollbar-width:none}
+.stage::-webkit-scrollbar{display:none}
+.stage span{flex:none;font-size:12px;padding:6px 11px;border-radius:999px;border:1px solid #9fd2f733;color:#7f9bb8}
+.stage span.on{background:var(--paper);color:var(--navy);border-color:var(--paper);font-weight:700}
+section{padding:34px 18px}
+h2{font-size:23px;margin:8px 0 6px;letter-spacing:-.05em}
+.lead{color:var(--sub);font-size:14px;line-height:1.6;margin:0 0 18px}
+.ep{background:#132842;border:1px solid #9fd2f726;border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 8px 22px #0007}
+.shot{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#061020;cursor:pointer}
+.shot img,.shot video,.shot iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+.shot i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#0a1628cc;border:1.5px solid #eef5fbcc;display:flex;align-items:center;justify-content:center}
+.shot i svg{width:22px;height:22px;fill:#eef5fb;margin-left:3px}
+.shot small{position:absolute;right:10px;bottom:9px;font-size:12px;padding:3px 7px;border-radius:6px;background:#000a;color:#fff}
+.epbody{padding:15px 16px 17px}
+.epbody .no{font-size:11px;letter-spacing:.14em;color:var(--ice);font-weight:700}
+.epbody h3{font-size:19px;margin:6px 0 6px;letter-spacing:-.04em}
+.epbody p{margin:0;font-size:14px;line-height:1.6;color:var(--sub)}
+.fact{margin-top:12px;padding:11px 12px;border-radius:10px;background:#0a1628;border-left:3px solid var(--gold);font-size:13.5px;line-height:1.55;color:var(--paper)}
+.fact b{color:var(--gold)}
+.fact a{color:var(--ice);font-weight:700;text-decoration:none}
+.yt{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--ice);text-decoration:none}
+/* 흰 바탕 증거물 섹션 */
+.evidence{background:linear-gradient(178deg,#ffffff,#eef4f9 60%,#e3edf5);color:var(--ink)}
+.evidence .eyebrow{color:var(--blue)}
+.evidence .lead{color:var(--ink2)}
+.tl{list-style:none;margin:4px 0 22px;padding:0;border-left:2px solid #1f6fa855}
+.tl li{position:relative;padding:0 0 14px 18px;font-size:14.5px;line-height:1.5}
+.tl li:before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.tl b{display:block;font-size:12px;color:var(--blue);letter-spacing:.06em}
+.book{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 14px;margin:0 -18px;scrollbar-width:none}
+.book::-webkit-scrollbar{display:none}
+.pg{flex:none;width:76%;scroll-snap-align:center;border:0;padding:0;background:none;text-align:left;color:inherit;cursor:zoom-in}
+.pg img{display:block;width:100%;aspect-ratio:900/1105;object-fit:cover;object-position:top;border-radius:6px;background:#fff;box-shadow:0 10px 24px #0f22362e,0 0 0 1px #0f22361a}
+.pg span{display:block;margin-top:9px;font-size:13.5px;font-weight:700}
+.pg span small{display:block;font-weight:400;color:var(--ink2);margin-top:2px;font-size:12.5px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.dots i{width:6px;height:6px;border-radius:3px;background:#0f223630;transition:width .25s}
+.dots i.on{width:18px;background:var(--blue)}
+.note{margin-top:20px;font-size:12.5px;line-height:1.6;color:var(--ink2);padding:12px 14px;border-radius:10px;background:#ffffffb0;border:1px solid #0f22361a}
+.end{padding:40px 22px calc(46px + env(safe-area-inset-bottom));text-align:center}
+.end p{font-size:20px;line-height:1.5;margin:0 0 6px;letter-spacing:-.05em}
+.end p em{font-style:normal;color:var(--gold)}
+.end small{color:var(--sub);font-size:13px}
+.back{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,#f4faff,#bcd9f1);color:#0b1a2e;font-weight:700;font-size:14px;text-decoration:none}
+/* 크게 보기 */
+#viewer{position:fixed;inset:0;z-index:20;background:#05080ef2;display:none;flex-direction:column}
+#viewer.open{display:flex}
+#viewer .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));color:#dfe9f2;font-size:14px}
+#viewer button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:7px 14px;font-size:14px}
+#viewer .scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 10px 30px}
+#viewer img{display:block;width:100%;height:auto;border-radius:4px;background:#fff}
+#viewer.zoom img{width:200%}
+</style>
+</head>
+<body>
+<header class="top"><a href="../index.html#seasons"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>잡동사니로</a><b>04 · 철 지난 옷장</b></header>
+<main class="wrap">
+
+<div class="hero">
+ <div class="eyebrow">EVIDENCE ROOM · 그 사내</div>
+ <h1>소문에는<br>그게 나라는데,<br><em>소문이 아니었소.</em></h1>
+ <p>노래로 부른 「그 사내」 이야기와<br>그 시절 실제로 남아 있는 증거물을 나란히 걸어 둡니다.</p>
+ <div class="stage" aria-label="인생 단계"><span class="on">산전</span><span>수전</span><span>공중전</span><span>지하전</span><span>시궁창전</span></div>
+</div>
+
+<section>
+ <div class="eyebrow">THE SONGS</div>
+ <h2>노래로 부른 이야기</h2>
+ <p class="lead">지금은 '산전(山戰)' 편입니다. 한 편씩 눌러서 보세요.</p>
+
+ <article class="ep">
+  <button class="shot" data-yt="UwSklJGk5u4" aria-label="그 사내 1탄 재생"><img src="https://i.ytimg.com/vi/UwSklJGk5u4/hqdefault.jpg" alt="" loading="lazy"><i><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><small>3:45</small></button>
+  <div class="epbody"><div class="no">01</div><h3>그 사내 — 소문에는 그게 나라는데</h3>
+  <p>젊어서는 내일이 무서워 잠이 오지 않더니, 이제는 내일이 궁금해서 잠이 오지 않소.</p></div>
+ </article>
+
+ <article class="ep">
+  <button class="shot" data-yt="YTH_yVe4zb8" aria-label="그 사내 2탄 재생"><img src="./poster2.webp" alt="" loading="lazy"><i><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><small>4:20</small></button>
+  <div class="epbody"><div class="no">02</div><h3>수신자 부담</h3>
+  <p>한밤중에 걸려 온 전화. 삼십 년 전의 내가 건 수신자 부담 전화였소.</p></div>
+ </article>
+
+ <article class="ep">
+  <button class="shot" data-src="./ep3.mp4" aria-label="그 사내 3탄 재생"><img src="./poster3.webp" alt="" loading="lazy"><i><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><small>4:45</small></button>
+  <div class="epbody"><div class="no">03</div><h3>한 근에 얼마요</h3>
+  <p>간판 이름은 「옥 비디오」. 노래 속 가게는 지어낸 이름이 아닙니다.</p>
+  <div class="fact"><b>실제로 있었던 일</b><br>평촌 신도시에서 처음 시작한 사업이 비디오 체인점 「옥 비디오」였습니다.</div></div>
+ </article>
+
+ <article class="ep">
+  <button class="shot" data-src="./ep4.mp4" aria-label="그 사내 4탄 재생"><img src="./poster4.webp" alt="" loading="lazy"><i><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><small>2:56</small></button>
+  <div class="epbody"><div class="no">04</div><h3>사장님, 힘내세요</h3>
+  <p>비 오는 날 책가방 위로 펼쳐지는 우산. 두 번째 사업, 다인21의 이야기.</p>
+  <div class="fact"><b>실제로 있었던 일</b><br>우산 겸용 배낭으로 특허를 받고, KBS 「사장님 힘내세요」에 출연했습니다. <a href="#evidence">1998년 사업계획서 보기 ↓</a></div></div>
+ </article>
+</section>
+
+<section class="evidence" id="evidence">
+ <div class="eyebrow">EVIDENCE NO. 1</div>
+ <h2>1998년, 다인21 사업계획서</h2>
+ <p class="lead">「사장님, 힘내세요」 편의 증거물. 그때 직접 만든 사업계획서 원본에서 몇 쪽을 골랐습니다.</p>
+ <ul class="tl">
+  <li><b>1997. 11</b>우산 겸용 배낭 특허 출원</li>
+  <li><b>1998. 12</b>(주)다인벤처 설립 · KBS 「사장님 힘내세요」 출연</li>
+  <li><b>1999. 08</b>특허 등록 (제0227407호) · 이후 (주)다인21</li>
+ </ul>
+ <div class="book" id="book" aria-label="사업계획서, 옆으로 넘기기">
+  <button class="pg" data-i="1"><img src="./page-1.webp" alt="사업계획서 표지" loading="lazy"><span>표지<small>DAIN 21 · 특허증 사진이 함께 실림</small></span></button>
+  <button class="pg" data-i="2"><img src="./page-2.webp" alt="사업의 목적" loading="lazy"><span>사업의 목적<small>OEM 대신 기술과 디자인으로 세계시장</small></span></button>
+  <button class="pg" data-i="3"><img src="./page-3.webp" alt="개발 제품의 종류" loading="lazy"><span>개발 제품의 종류<small>성인용·아동용·유아용 X-커버형</small></span></button>
+  <button class="pg" data-i="4"><img src="./page-4.webp" alt="핵심 기술 내용" loading="lazy"><span>핵심 기술 내용<small>카탈로그 모델은 전부 우리 가족</small></span></button>
+  <button class="pg" data-i="5"><img src="./page-5.webp" alt="제품 소개" loading="lazy"><span>제품 소개<small>자전거·낚시·골프장에서도</small></span></button>
+  <button class="pg" data-i="6"><img src="./page-6.webp" alt="제품의 사용 방법" loading="lazy"><span>제품의 사용 방법<small>배낭에서 우산이 올라오는 순서</small></span></button>
+  <button class="pg" data-i="7"><img src="./page-7.webp" alt="접고 펴는 순서" loading="lazy"><span>펼치는 순서 1~8<small>실내에 들어서면 물받이로</small></span></button>
+  <button class="pg" data-i="8"><img src="./page-8.webp" alt="DAIN 21 전략" loading="lazy"><span>DAIN 21<small>Development · Adventure · Invention · Necessity</small></span></button>
+ </div>
+ <div class="dots" id="dots"></div>
+ <p class="note">개인정보와 주주·임원 명단이 들어 있는 쪽은 싣지 않았습니다. 쪽을 누르면 크게 볼 수 있습니다.</p>
+</section>
+
+<div class="end">
+ <p>젊어서 말아먹은 것들이<br><em>지금의 눈이 되었소.</em></p>
+ <small>다음 편은 '수전(水戰)'에서 이어집니다.</small><br>
+ <a class="back" href="../index.html#seasons">잡동사니로 돌아가기</a>
+</div>
+</main>
+
+<div id="viewer" role="dialog" aria-modal="true" aria-label="사업계획서 크게 보기">
+ <div class="bar"><span id="vt"></span><span><button id="vz">확대</button> <button id="vx">닫기</button></span></div>
+ <div class="scroll"><img id="vi" alt=""></div>
+</div>
+
+<script>
+(function(){
+ // 영상: 누르면 그 자리에서 재생 (1·2탄은 유튜브, 3·4탄은 이 사이트 파일)
+ document.querySelectorAll('.shot').forEach(function(b){
+  b.addEventListener('click',function(){
+   if(b.dataset.on)return; b.dataset.on=1;
+   var el;
+   if(b.dataset.yt){
+    el=document.createElement('iframe');
+    el.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&playsinline=1&rel=0';
+    el.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; el.allowFullscreen=true;
+   }else{
+    el=document.createElement('video');
+    el.src=b.dataset.src; el.controls=true; el.playsInline=true; el.setAttribute('playsinline','');
+    el.poster=b.querySelector('img').src; el.style.objectFit='contain'; el.style.background='#000';
+    setTimeout(function(){el.play&&el.play().catch(function(){});},50);
+   }
+   b.innerHTML=''; b.appendChild(el); b.style.cursor='auto';
+  });
+ });
+ // 사업계획서 넘기기 점
+ var book=document.getElementById('book'),pgs=book.querySelectorAll('.pg'),dots=document.getElementById('dots');
+ pgs.forEach(function(){dots.appendChild(document.createElement('i'));});
+ function mark(){var c=book.scrollLeft+book.clientWidth/2,k=0,b=1e9;pgs.forEach(function(p,i){var d=Math.abs(p.offsetLeft+p.offsetWidth/2-c);if(d<b){b=d;k=i;}});dots.querySelectorAll('i').forEach(function(d,i){d.className=i===k?'on':'';});}
+ book.addEventListener('scroll',mark,{passive:true}); mark();
+ // 크게 보기
+ var v=document.getElementById('viewer'),vi=document.getElementById('vi'),vt=document.getElementById('vt'),vz=document.getElementById('vz');
+ pgs.forEach(function(p){p.addEventListener('click',function(){vi.src=p.querySelector('img').src;vt.textContent=p.querySelector('span').firstChild.textContent;v.classList.remove('zoom');vz.textContent='확대';v.classList.add('open');document.body.style.overflow='hidden';});});
+ vz.onclick=function(){var z=v.classList.toggle('zoom');vz.textContent=z?'원래대로':'확대';};
+ function close(){v.classList.remove('open');document.body.style.overflow='';}
+ document.getElementById('vx').onclick=close;
+ addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+</body>
+</html>
