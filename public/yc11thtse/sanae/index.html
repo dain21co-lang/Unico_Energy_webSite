@@ -63,6 +63,14 @@ h2{font-size:23px;margin:8px 0 6px;letter-spacing:-.05em}
 .end p em{font-style:normal;color:var(--gold)}
 .end small{color:var(--sub);font-size:13px}
 .back{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,#f4faff,#bcd9f1);color:#0b1a2e;font-weight:700;font-size:14px;text-decoration:none}
+.patent{margin:4px 0 26px;padding:18px 16px;border-radius:14px;background:#fff;box-shadow:0 8px 22px #0f22361f;border:1px solid #0f22361a}
+.patent h3{font-size:19px;margin:6px 0 4px;letter-spacing:-.04em}
+.patent p{margin:0 0 12px;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.patent>img{display:block;width:100%;height:auto;border:1px solid #0f22361f;border-radius:6px}
+.pcert{display:flex;gap:12px;align-items:center;margin:14px 0 12px}
+.pcert img{width:96px;height:auto;border-radius:4px;box-shadow:0 4px 12px #0f223633}
+.pcert span{font-size:13.5px;font-weight:700}.pcert small{display:block;font-weight:400;color:var(--ink2);font-size:12px;margin-top:3px}
+.patent .pno{margin:0;color:var(--ink)}.patent .pno b{color:var(--blue)}
 /* 크게 보기 */
 #viewer{position:fixed;inset:0;z-index:20;background:#05080ef2;display:none;flex-direction:column}
 #viewer.open{display:flex}
@@ -109,7 +117,7 @@ h2{font-size:23px;margin:8px 0 6px;letter-spacing:-.05em}
  </article>
 
  <article class="ep">
-  <button class="shot" data-src="./ep4.mp4" aria-label="그 사내 4탄 재생"><img src="./poster4.webp" alt="" loading="lazy"><i><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><small>2:56</small></button>
+  <button class="shot" data-yt="wReD5Y3lG6M" aria-label="그 사내 4탄 재생"><img src="./poster4.webp" alt="" loading="lazy"><i><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><small>2:56</small></button>
   <div class="epbody"><div class="no">04</div><h3>사장님, 힘내세요</h3>
   <p>비 오는 날 책가방 위로 펼쳐지는 우산. 두 번째 사업, 다인21의 이야기.</p>
   <div class="fact"><b>실제로 있었던 일</b><br>우산 겸용 배낭으로 특허를 받고, KBS 「사장님 힘내세요」에 출연했습니다. <a href="#evidence">1998년 사업계획서 보기 ↓</a></div></div>
@@ -125,6 +133,14 @@ h2{font-size:23px;margin:8px 0 6px;letter-spacing:-.05em}
   <li><b>1998. 12</b>(주)다인벤처 설립 · KBS 「사장님 힘내세요」 출연</li>
   <li><b>1999. 08</b>특허 등록 (제0227407호) · 이후 (주)다인21</li>
  </ul>
+ <div class="patent">
+  <div class="eyebrow">EVIDENCE NO. 2</div>
+  <h3>특허, 진짜냐고요?</h3>
+  <p>사업계획서 '회사 연혁'에 적힌 그대로 옮깁니다.</p>
+  <img src="./patent-line.webp" alt="1997.11.7 우산겸용배낭 특허 출원, 1999.8.3 특허 등록 제0227407호" loading="lazy">
+  <div class="pcert"><img src="./patent-cert.webp" alt="사업계획서 표지에 실린 특허증 사진" loading="lazy"><span>사업계획서 표지에 실린 특허증 사진<small>원본이 작게 인쇄돼 글자는 흐립니다.</small></span></div>
+  <p class="pno">특허 등록 <b>제0227407호</b> · 특허청 특허정보검색(KIPRIS)에서 이 등록번호로 조회해 볼 수 있습니다.</p>
+ </div>
  <div class="book" id="book" aria-label="사업계획서, 옆으로 넘기기">
   <button class="pg" data-i="1"><img src="./page-1.webp" alt="사업계획서 표지" loading="lazy"><span>표지<small>DAIN 21 · 특허증 사진이 함께 실림</small></span></button>
   <button class="pg" data-i="2"><img src="./page-2.webp" alt="사업의 목적" loading="lazy"><span>사업의 목적<small>OEM 대신 기술과 디자인으로 세계시장</small></span></button>
