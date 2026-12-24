@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>말값 계산기</title>
+<meta name="claude:search" content="무심코 뱉은 한마디가 나중에 얼마짜리가 됐는지 영수증으로 뽑아 보는 웃자고 만든 계산기. 준비된 문장을 누르면 초록색 계산기에서 영수증이 인쇄되어 나오고, 영수증을 이미지로 보거나 글로 복사할 수 있다. 휴대폰 세로 화면용 한 장짜리 페이지이며 유튜브 채널 마이더스의 손과 이어진다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 한 화면 한 기계: 어두운 바탕 위에 초록 계산기 한 대, 그 아래로 크림색 영수증이 길게 나온다 */
+:root{--bg:#0d1512;--machine:#1c4a40;--machine-d:#12332c;--paper:#f3ecdc;--ink:#1d1a16;--gold:#f0b24a;--red:#c0392b;--mute:#8fa39c;
+  --display:'Black Han Sans','IBM Plex Sans KR',sans-serif;--body:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--mono:'Nanum Gothic Coding','IBM Plex Sans KR',monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--body);-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere}
+body{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px}
+main{max-width:480px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:22px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="말값 계산기 · 마이더스의 손">
+<meta property="og:description" content="공짜로 뱉은 말이 제일 비쌉디다. 한마디 누르고 영수증 받아 가시오.">
+<meta property="og:type" content="website">
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:14px}
+.brand svg{width:20px;height:20px}
+h1{font-family:var(--display);font-weight:400;font-size:54px;line-height:1;margin:0;letter-spacing:-.01em}
+.lead{margin:0;font-size:17px;line-height:1.55;color:#d9d2c2;text-wrap:balance}
+.lead b{color:var(--gold);font-weight:700}
+</style>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V13m0-3a1.5 1.5 0 0 1 3 0v4.5c0 4-2.5 6.5-6.5 6.5S7.6 19.4 5.8 16L4 12.6a1.4 1.4 0 0 1 2.3-1.5L8 13"/></svg>
+    마이더스의 손
+  </div>
+  <h1>말값 계산기</h1>
+  <p class="lead">세상에 공짜 돈은 없다더니,<br><b>공짜로 뱉은 말이 제일 비쌉디다.</b></p>
+</header>
+
+<style>
+.machine{background:linear-gradient(180deg,var(--machine),var(--machine-d));border-radius:28px 28px 14px 14px;padding:18px 16px 0;box-shadow:0 0 0 2px #0a221d,0 18px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:14px;position:relative;z-index:2}
+.m-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.m-head p{margin:0;font-size:15px;color:#cfe3dc}
+.vents{display:flex;gap:5px}
+.vents i{width:6px;height:26px;border-radius:3px;background:#0d2a24;transform:skewX(-14deg)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid #3b6b60;background:transparent;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:500;color:#cfe3dc}
+.chip[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:700}
+.keys{display:flex;flex-direction:column;gap:9px;max-height:318px;overflow-y:auto;padding:2px 2px 4px;scrollbar-width:thin;scrollbar-color:#3b6b60 transparent}
+.key{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:12px;padding:14px 14px;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 #b9ae95;font-size:18px;font-weight:700;line-height:1.3;transition:transform .08s,box-shadow .08s}
+.key:active{transform:translateY(3px);box-shadow:0 1px 0 #b9ae95}
+.key span{font-family:var(--mono);font-weight:400;font-size:15px;color:#7a715f;border-right:1px solid #c9bfa8}
+.key[aria-pressed="true"]{background:var(--gold);box-shadow:0 4px 0 #b57a22}
+.key[aria-pressed="true"] span{color:#6d4a12;border-color:#c89135}
+.m-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:4px}
+.lamp{display:flex;align-items:center;gap:8px;font-size:14px;color:#cfe3dc;letter-spacing:.08em}
+.lamp i{width:10px;height:10px;border-radius:50%;background:#7be08a;box-shadow:0 0 8px #7be08a}
+.lamp.busy i{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.any{border:1.5px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700}
+.slot{height:16px;margin:0 6px;border-radius:8px 8px 0 0;background:#081a16;box-shadow:inset 0 4px 6px rgba(0,0,0,.6)}
+</style>
+<section class="machine" aria-label="계산기">
+  <div class="m-head">
+    <p>무심코 뱉은 한마디를 누르세요.</p>
+    <div class="vents" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="분류"></div>
+  <div class="keys" id="keys"></div>
+  <div class="m-foot">
+    <div class="lamp" id="lamp"><i></i><span id="lampText">발급 준비</span></div>
+    <button class="any" id="any" type="button">아무거나 뽑기</button>
+  </div>
+  <div class="slot" aria-hidden="true"></div>
+</section>
+
+<style>
+.feed{margin:-22px 14px 0;overflow:hidden;position:relative;z-index:1}
+.receipt{background:var(--paper);color:var(--ink);padding:26px 20px 30px;font-size:17px;line-height:1.5;
+  --z:10px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--z)),96% 100%,92% calc(100% - var(--z)),88% 100%,84% calc(100% - var(--z)),80% 100%,76% calc(100% - var(--z)),72% 100%,68% calc(100% - var(--z)),64% 100%,60% calc(100% - var(--z)),56% 100%,52% calc(100% - var(--z)),48% 100%,44% calc(100% - var(--z)),40% 100%,36% calc(100% - var(--z)),32% 100%,28% calc(100% - var(--z)),24% 100%,20% calc(100% - var(--z)),16% 100%,12% calc(100% - var(--z)),8% 100%,4% calc(100% - var(--z)),0 100%)}
+.receipt.print{animation:print 1.1s steps(14,end)}
+@keyframes print{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+.r-head{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);letter-spacing:.12em;font-size:15px}
+.r-head b{font-size:19px;letter-spacing:.2em}
+.rule{border:0;border-top:2px dashed #b3a88f;margin:14px 0}
+.quote{font-family:var(--display);font-size:27px;line-height:1.25;text-align:center;margin:4px 0;text-wrap:balance}
+.rows{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.rows li{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.rows span{color:#4a443a}
+.rows b{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;flex:none;max-width:58%}
+.total{display:flex;justify-content:space-between;gap:14px;align-items:baseline;border-top:3px double var(--ink);margin-top:14px;padding-top:12px}
+.total span{font-family:var(--mono);letter-spacing:.2em;font-size:15px}
+.total b{font-family:var(--display);font-weight:400;font-size:23px;text-align:right;text-wrap:balance}
+.bottom{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:18px}
+.stamp{width:86px;height:86px;border-radius:50%;border:3px solid var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:20px;line-height:1.1;transform:rotate(-12deg);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--red)}
+.note{margin:0;font-size:17px;line-height:1.5;font-weight:500}
+.bars{height:44px;margin-top:20px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px,var(--ink) 6px 7px,transparent 7px 12px,var(--ink) 12px 16px,transparent 16px 19px)}
+.r-foot{font-family:var(--mono);font-size:13px;text-align:center;color:#6b6353;margin:10px 0 0;letter-spacing:.06em}
+</style>
+<section class="feed" aria-live="polite" aria-label="말값 영수증">
+  <article class="receipt" id="receipt">
+    <div class="r-head"><b>말값 영수증</b><span id="rNo">NO. 001</span></div>
+    <hr class="rule">
+    <p class="quote" id="rQuote"></p>
+    <hr class="rule">
+    <ul class="rows" id="rRows"></ul>
+    <div class="total"><span>합계</span><b id="rTotal"></b></div>
+    <div class="bottom">
+      <div class="stamp" aria-hidden="true">정산<br>완료</div>
+      <p class="note" id="rNote"></p>
+    </div>
+    <div class="bars" aria-hidden="true"></div>
+    <p class="r-foot">이감독 발명소 · 마이더스의 손</p>
+  </article>
+</section>
+
+<style>
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act{border:1.5px solid #3b6b60;background:#14241f;border-radius:14px;padding:14px 10px;font-size:16px;font-weight:700;text-align:center}
+.act.done{border-color:var(--gold);color:var(--gold)}
+.shot{display:none;flex-direction:column;gap:10px;align-items:center}
+.shot.on{display:flex}
+.shot img{width:100%;max-width:360px;border-radius:6px;display:block}
+.shot p{margin:0;font-size:15px;color:var(--mute);text-align:center}
+.copybox{display:none;width:100%;background:#14241f;border:1.5px solid #3b6b60;border-radius:12px;padding:14px;font-family:var(--mono);font-size:15px;line-height:1.6;white-space:pre-wrap;color:#d9d2c2;user-select:all;-webkit-user-select:all}
+.copybox.on{display:block}
+</style>
+<section aria-label="영수증 가져가기" style="display:flex;flex-direction:column;gap:14px">
+  <div class="acts">
+    <button class="act" id="btnShot" type="button">영수증 이미지로 보기</button>
+    <button class="act" id="btnCopy" type="button">글로 복사하기</button>
+  </div>
+  <div class="shot" id="shot">
+    <img id="shotImg" alt="말값 영수증 이미지">
+    <p>이미지를 길게 눌러 저장하거나, 화면을 캡처해서 보내세요.</p>
+  </div>
+  <div class="copybox" id="copybox" aria-label="영수증 글"></div>
+</section>
+
+<style>
+.ask{background:#14241f;border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.ask h2{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.25;margin:0;text-wrap:balance}
+.ask p{margin:0;font-size:16px;line-height:1.6;color:#d9d2c2}
+.links{display:grid;gap:10px}
+.go{display:block;text-decoration:none;text-align:center;border-radius:14px;padding:15px 12px;font-size:17px;font-weight:700}
+.go.main{background:var(--gold);color:#2a1c05}
+.go.sub{border:1.5px solid var(--gold);color:var(--gold)}
+.fine{font-size:13.5px;line-height:1.65;color:var(--mute);margin:0}
+</style>
+<section class="ask">
+  <h2>여러분은 평생 뱉은 말 중에 어느 한마디가 제일 비쌌소?</h2>
+  <p>유튜브 「마이더스의 손」 영상 댓글에 그 한마디를 남겨 주세요. 다음 노래의 첫 줄이 될지도 모릅니다.</p>
+  <div class="links">
+    <a class="go main" href="https://www.youtube.com/@midas_lee" target="_blank" rel="noopener">댓글 남기러 가기</a>
+    <a class="go sub" href="https://www.youtube.com/@midas_lee?sub_confirmation=1" target="_blank" rel="noopener">마이더스의 손 구독하기</a>
+  </div>
+</section>
+
+<p class="fine">웃자고 만든 계산기입니다. 영수증의 금액과 항목은 지어낸 것이며 특정 인물·회사와 관계가 없습니다. 이 페이지는 누른 내용을 어디에도 저장하지 않습니다. 영상 댓글로 남긴 사연은 작품 소재로 쓰일 수 있습니다.</p>
+
+</main>
+
+<script>
+const CATS = ['전체', '사업', '가족', '술자리', '직장·친구'];
+const DATA = [
+ {c:'사업', q:'내가 한번 알아보지', rows:[['전화 돌린 횟수','37통'],['따라붙은 형님','7명'],['내가 산 커피','21잔'],['돌아온 대답','“다 와 가신대”']], total:'족보 한 장', note:'알아보다가 내가 알려졌소.'},
+ {c:'사업', q:'사진 한 장 찍읍시다', rows:[['악수','1회'],['사진이 돈 단톡방','14곳'],['“저분이 보증하신대”','3회'],['해명 전화','셀 수 없음']], total:'얼굴값 평생 할부', note:'사진은 한 장인데 해명은 열 장이오.'},
+ {c:'가족', q:'자기 전에 딱 한 곡만', rows:[['한 곡이 된 곡 수','12곡'],['잃은 잠','4시간'],['옆자리 한숨','2회'],['AI가 잃은 잠','0분']], total:'다음 날 오전 전부', note:'밤은 셋이 샜는데 졸린 건 나 혼자요.'},
+ {c:'사업', q:'형님, 이건 확실합니다', rows:[['“확실” 횟수','9회'],['확인 횟수','0회'],['들어간 돈','확실히 들어감'],['나온 돈','확인 중']], total:'확실한 건 손실뿐', note:'확실하다는 말이 제일 불확실합디다.'},
+ {c:'사업', q:'계약서는 나중에 쓰지 뭐', rows:[['아낀 시간','20분'],['기억이 다른 사람','2명'],['“내가 언제 그랬어”','6회'],['변호사 상담','3회']], total:'20분 아끼고 이 년', note:'나중은 오는데 계약서는 안 옵디다.'},
+ {c:'사업', q:'돈은 다음 주에 들어옵니다', rows:[['다음 주가 된 횟수','14주'],['안 받는 전화','31통'],['“거의 다 됐습니다”','14회'],['실제 입금','0원']], total:'다음 주 무기한 연장', note:'다음 주는 달력에만 있습디다.'},
+ {c:'사업', q:'수수료는 됐고, 잘되면 봅시다', rows:[['받은 선금','0원'],['들인 발품','석 달'],['잘된 뒤 온 전화','0통'],['지킨 것','이름 석 자']], total:'돈은 못 받고 잠은 잘 잠', note:'공짜 돈은 없지만 공짜 고생은 있습디다.'},
+ {c:'가족', q:'다음에 가자', rows:[['“다음에” 횟수','11회'],['그새 자란 아이 키','14cm'],['안 간 바다','3곳'],['남은 사진','0장']], total:'돌아오지 않는 여름 하나', note:'이건 아직 갚을 수 있소. 이번 주말이오.'},
+ {c:'가족', q:'엄마, 나중에 전화할게', rows:[['나중이 된 날','9일'],['먼저 걸려 온 전화','4통'],['통화 시간','평균 41초'],['“밥은 먹었냐”','4회']], total:'기다린 저녁 아홉 번', note:'이 영수증은 전화 한 통이면 찢어집니다.'},
+ {c:'가족', q:'여보, 이번이 마지막이야', rows:[['마지막이 된 횟수','8번째'],['믿어 준 횟수','8회'],['한숨','반씩 나눔'],['이불','반만 남음']], total:'믿음 잔액 조회 필요', note:'마지막이 여러 번이면 그건 정기 구독이오.'},
+ {c:'가족', q:'아빠가 다 알아서 할게', rows:[['알아서 한 일','1건'],['알아서 안 된 일','나머지'],['몰래 쉰 한숨','밤마다'],['들킨 횟수','전부']], total:'혼자 진 짐 한 채', note:'반만 내놓았으면 반값이었소.'},
+ {c:'술자리', q:'오늘은 내가 쏜다', rows:[['1차','기억남'],['2차','어렴풋함'],['3차','기억 없음'],['아침에 온 카드 문자','4통']], total:'한 달 용돈', note:'쏜 건 나인데 맞은 것도 나요.'},
+ {c:'술자리', q:'딱 한 잔만', rows:[['한 잔이 된 잔 수','세다 말았음'],['막차','떠남'],['택시비','할증'],['다음 날 회의','9시']], total:'하루 치 컨디션', note:'“딱”이 붙으면 값이 열 배요.'},
+ {c:'술자리', q:'형님 일이 곧 내 일이지', rows:[['그날 밤 형님','7명'],['다음 날 연락된 형님','0명'],['내 일이 된 형님 일','3건'],['형님 일이 된 내 일','0건']], total:'동생만 일곱 얻음', note:'술이 깨니 형님은 가고 일만 남았소.'},
+ {c:'직장·친구', q:'제가 한번 해 보겠습니다', rows:[['내 일이 된 남의 일','5건'],['야근','23일'],['“역시 김 대리”','1회'],['늘어난 월급','0원']], total:'저녁 스물세 번', note:'손은 내가 들었는데 박수는 남이 받습디다.'},
+ {c:'직장·친구', q:'언제 밥 한번 먹자', rows:[['말한 횟수','13회'],['실제로 먹은 밥','0끼'],['서로 바쁜 척','13회'],['마지막으로 본 날','가물가물']], total:'친구 하나 휴면 처리', note:'밥값이 아까운 게 아니라 날짜가 비쌌소.'},
+ {c:'직장·친구', q:'도장만 찍으면 되지?', rows:[['도장 찍은 시간','0.3초'],['독촉 전화','해마다'],['“미안하다”','1회'],['갚은 사람','나']], total:'삼십 년 할부', note:'제일 짧은 말이 제일 길게 갑디다.'},
+ {c:'직장·친구', q:'나만 믿어', rows:[['믿은 사람','4명'],['믿을 만했던 근거','목소리 큼'],['결과','각자 알아서'],['남은 말','“나도 몰랐지”']], total:'신용 네 사람분', note:'큰소린 이만큼, 책임은 요만큼.'}
+];
+
+const $ = id => document.getElementById(id);
+let cat = '전체', cur = 0, count = 1;
+
+function drawChips(){
+  $('chips').innerHTML = '';
+  CATS.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.textContent = c;
+    b.setAttribute('aria-pressed', String(c === cat));
+    b.onclick = () => { cat = c; drawChips(); drawKeys(); };
+    $('chips').appendChild(b);
+  });
+}
+function drawKeys(){
+  $('keys').innerHTML = '';
+  DATA.forEach((d, i) => {
+    if (cat !== '전체' && d.c !== cat) return;
+    const b = document.createElement('button');
+    b.className = 'key'; b.type = 'button';
+    b.setAttribute('aria-pressed', String(i === cur));
+    const n = document.createElement('span'); n.textContent = String(i + 1).padStart(2, '0');
+    const t = document.createElement('div'); t.textContent = d.q;
+    b.append(n, t);
+    b.onclick = () => issue(i);
+    $('keys').appendChild(b);
+  });
+}
+function fill(i){
+  const d = DATA[i];
+  $('rNo').textContent = 'NO. ' + String(count).padStart(3, '0');
+  $('rQuote').textContent = '“' + d.q + '”';
+  $('rRows').innerHTML = '';
+  d.rows.forEach(([k, v]) => {
+    const li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('b');
+    s.textContent = k; b.textContent = v; li.append(s, b); $('rRows').appendChild(li);
+  });
+  $('rTotal').textContent = d.total;
+  $('rNote').textContent = d.note;
+}
+function issue(i){
+  cur = i; count += 1;
+  fill(i); drawKeys();
+  $('shot').classList.remove('on'); $('copybox').classList.remove('on');
+  $('btnCopy').classList.remove('done'); $('btnCopy').textContent = '글로 복사하기';
+  const r = $('receipt'); r.classList.remove('print'); void r.offsetWidth; r.classList.add('print');
+  $('lamp').classList.add('busy'); $('lampText').textContent = '인쇄 중';
+  setTimeout(() => { $('lamp').classList.remove('busy'); $('lampText').textContent = '발급 준비'; }, 1150);
+  if (matchMedia('(prefers-reduced-motion:no-preference)').matches) r.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+$('any').onclick = () => {
+  let i; do { i = Math.floor(Math.random() * DATA.length); } while (i === cur && DATA.length > 1);
+  cat = '전체'; drawChips(); issue(i);
+};
+
+function asText(){
+  const d = DATA[cur];
+  return ['[말값 영수증]', '“' + d.q + '”', '', ...d.rows.map(([k, v]) => k + ' … ' + v), '', '합계: ' + d.total, d.note, '', '말값 계산기 · 마이더스의 손'].join('\n');
+}
+$('btnCopy').onclick = async () => {
+  const t = asText();
+  $('copybox').textContent = t; $('copybox').classList.add('on');
+  try { await navigator.clipboard.writeText(t); $('btnCopy').textContent = '복사했습니다'; $('btnCopy').classList.add('done'); }
+  catch (e) { $('btnCopy').textContent = '아래 글을 길게 눌러 복사'; }
+};
+
+function wrap(ctx, s, maxW){
+  const out = []; let line = '';
+  for (const w of s.split(' ')) {
+    const t = line ? line + ' ' + w : w;
+    if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t;
+  }
+  if (line) out.push(line); return out;
+}
+async function makeImage(){
+  try { await document.fonts.ready; } catch (e) {}
+  const d = DATA[cur], W = 720, P = 48, cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+  const DISP = "'Black Han Sans','IBM Plex Sans KR',sans-serif", BODY = "'IBM Plex Sans KR',sans-serif", MONO = "'Nanum Gothic Coding',monospace";
+  ctx.font = '48px ' + DISP; const qL = wrap(ctx, '“' + d.q + '”', W - P * 2);
+  ctx.font = '40px ' + DISP; const tL = wrap(ctx, d.total, 420);
+  ctx.font = '500 30px ' + BODY; const nL = wrap(ctx, d.note, W - P * 2 - 180);
+  const H = 150 + qL.length * 60 + 50 + d.rows.length * 56 + 40 + tL.length * 50 + 60 + Math.max(150, nL.length * 44) + 150;
+  cv.width = W; cv.height = H;
+  ctx.fillStyle = '#f3ecdc'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#1d1a16'; ctx.textBaseline = 'alphabetic';
+  let y = 84;
+  ctx.font = '700 34px ' + MONO; ctx.textAlign = 'left'; ctx.fillText('말 값  영 수 증', P, y);
+  ctx.font = '26px ' + MONO; ctx.textAlign = 'right'; ctx.fillText('NO. ' + String(count).padStart(3, '0'), W - P, y);
+  const dash = yy => { ctx.save(); ctx.strokeStyle = '#b3a88f'; ctx.lineWidth = 3; ctx.setLineDash([12, 9]); ctx.beginPath(); ctx.moveTo(P, yy); ctx.lineTo(W - P, yy); ctx.stroke(); ctx.restore(); };
+  y += 34; dash(y); y += 70;
+  ctx.font = '48px ' + DISP; ctx.textAlign = 'center';
+  qL.forEach(l => { ctx.fillText(l, W / 2, y); y += 60; });
+  y -= 20; dash(y); y += 62;
+  d.rows.forEach(([k, v]) => {
+    ctx.font = '30px ' + BODY; ctx.textAlign = 'left'; ctx.fillStyle = '#4a443a'; ctx.fillText(k, P, y);
+    ctx.font = '700 30px ' + BODY; ctx.textAlign = 'right'; ctx.fillStyle = '#1d1a16'; ctx.fillText(v, W - P, y); y += 56;
+  });
+  y -= 14; ctx.fillRect(P, y, W - P * 2, 3); ctx.fillRect(P, y + 8, W - P * 2, 3); y += 62;
+  ctx.font = '26px ' + MONO; ctx.textAlign = 'left'; ctx.fillText('합 계', P, y);
+  ctx.font = '40px ' + DISP; ctx.textAlign = 'right';
+  tL.forEach(l => { ctx.fillText(l, W - P, y); y += 50; });
+  y += 30;
+  const sx = P + 70, sy = y + 60;
+  ctx.save(); ctx.translate(sx, sy); ctx.rotate(-0.21); ctx.strokeStyle = '#c0392b'; ctx.fillStyle = '#c0392b';
+  ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, 66, 0, 7); ctx.stroke(); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 57, 0, 7); ctx.stroke();
+  ctx.font = '32px ' + DISP; ctx.textAlign = 'center'; ctx.fillText('정산', 0, -4); ctx.fillText('완료', 0, 32); ctx.restore();
+  ctx.fillStyle = '#1d1a16'; ctx.font = '500 30px ' + BODY; ctx.textAlign = 'left';
+  let ny = y + 60 - (nL.length - 1) * 22 + 10;
+  nL.forEach(l => { ctx.fillText(l, P + 170, ny); ny += 44; });
+  y += Math.max(150, nL.length * 44) + 20;
+  let x = P; const pat = [5, 4, 2, 6, 7, 4, 3, 5, 2, 3, 6, 5];
+  for (let i = 0; x < W - P; i++) { const w = pat[i % pat.length]; if (i % 2 === 0) ctx.fillRect(x, y, w, 60); x += w; }
+  y += 100; ctx.font = '24px ' + MONO; ctx.textAlign = 'center'; ctx.fillStyle = '#6b6353';
+  ctx.fillText('말값 계산기 · 마이더스의 손', W / 2, y);
+  return cv.toDataURL('image/png');
+}
+$('btnShot').onclick = async () => {
+  $('shotImg').src = await makeImage();
+  $('shot').classList.add('on');
+  $('shot').scrollIntoView({behavior:'smooth', block:'nearest'});
+};
+
+drawChips(); drawKeys(); fill(cur);
+</script>
+</body>
+</html>
