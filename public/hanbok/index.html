@@ -1550,49 +1550,12 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
 </div>
 </section>
 
-<section class="scene showcase" id="music" aria-label="Ice Records">
- <div id="monologue" class="ir-room">
-  <div class="ir-head">
-   <div class="eyebrow">02<i class="dash"></i>ICE RECORDS</div>
-   <h2>Songs from<br>the ice<span class="period">.</span></h2>
-   <button type="button" id="irMode" aria-expanded="false" aria-controls="irShelf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16m5-16v16m4-16v16m3.5-15L21 20" stroke-width="2.1"/></svg><span>Shelf</span></button>
-  </div>
-  <div class="ir-stage">
-   <div id="irStack" role="group" aria-label="Choose a record. Swipe, or tap the cover to open it">
-    <div class="ir-halo" aria-hidden="true"></div>
-    <div id="irJackets">
-     <div class="ir-item" data-slot="0">
-      <img class="moving" src="./hws/music/northern.webp" alt="The girl touches a shark under the northern lights" draggable="false" decoding="async">
-     </div>
-     <div class="ir-item" data-slot="1">
-      <img class="moving" src="./hws/art/maru.webp" alt="Maru, the little white dog in a blue hanbok" draggable="false" decoding="async">
-     </div>
-     <div class="ir-item" data-slot="2">
-      <img class="moving" src="./hws/music/gat.webp" alt="A black gat on the ice" draggable="false" decoding="async">
-     </div>
-     
-    </div>
-    <button id="irFlip" type="button" aria-expanded="false" aria-controls="irJackets"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7 3 4v13l9 3 9-3V4l-9 3v13"/></svg><span>Open case</span></button>
-   </div>
-   <div id="irShelf" role="group" aria-label="Record shelf" hidden>
-    <div id="irFilters" role="group" aria-label="Filter"></div>
-    <div id="irRows" tabindex="0" role="group" aria-label="Record list"></div>
-   </div>
-  </div>
-  <div class="ir-now">
-   <button type="button" class="ir-step" id="irPrev" aria-label="Previous record"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5v14M19 5l-11 7 11 7Z" fill="currentColor"/></svg></button>
-   <div id="irLine" aria-live="polite" aria-atomic="true">
-    <div class="ir-meta"><b id="irTrack"></b><span id="irVersion" hidden></span><span id="irTime"></span></div>
-    <h3 id="irName"></h3>
-    <p id="irCaption"></p>
-   </div>
-   <button type="button" class="ir-step" id="irNext" aria-label="Next record"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z" fill="currentColor"/></svg></button>
-  </div>
-  <div class="ir-actions">
-   <button class="solid" id="irWatch"><svg aria-hidden="true"><use href="#play"/></svg>Play</button>
-   <button id="playPair"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h16M2 10h11M2 15h7M15 13l6 4-6 4Z"/></svg>Play all</button>
-  </div>
- </div>
+<section class="scene" id="library" aria-label="The Playroom">
+<div class="backdrop" id="libBg"></div>
+<template id="still40"><video class="moving" data-reel="7"  muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" poster="./hws/arctic/entrance.webp"></video></template><div class="libtop"><div class="copy"><div class="eyebrow">02<i class="dash"></i>HANBOK WITH SHARKS</div><h2>The playroom.</h2><p class="lib47"><b>Nine</b> doors to try.<br><small>Pictures and films made with AI.</small></p></div>
+<div class="arrows"><button class="circle prev" aria-label="Previous room"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button class="circle next" aria-label="Next room"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
+<div id="shelf" tabindex="0" aria-label="Swipe to choose a room"></div>
+<div class="librow"><div><h3 id="libtitle"></h3><p id="libdesc"></p></div><output id="libcount"></output></div>
 </section>
 <section class="scene showcase" id="studio" aria-label="Frozen City">
  <div class="feature">
@@ -1646,12 +1609,49 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
  </div>
 </section>
 
-<section class="scene" id="library" aria-label="The Playroom">
-<div class="backdrop" id="libBg"></div>
-<template id="still40"><video class="moving" data-reel="7"  muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" poster="./hws/arctic/entrance.webp"></video></template><div class="libtop"><div class="copy"><div class="eyebrow">05<i class="dash"></i>HANBOK WITH SHARKS</div><h2>The playroom.</h2><p class="lib47"><b>Nine</b> doors to try.<br><small>Pictures and films made with AI.</small></p></div>
-<div class="arrows"><button class="circle prev" aria-label="Previous room"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button class="circle next" aria-label="Next room"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
-<div id="shelf" tabindex="0" aria-label="Swipe to choose a room"></div>
-<div class="librow"><div><h3 id="libtitle"></h3><p id="libdesc"></p></div><output id="libcount"></output></div>
+<section class="scene showcase" id="music" aria-label="Ice Records">
+ <div id="monologue" class="ir-room">
+  <div class="ir-head">
+   <div class="eyebrow">05<i class="dash"></i>ICE RECORDS</div>
+   <h2>Songs from<br>the ice<span class="period">.</span></h2>
+   <button type="button" id="irMode" aria-expanded="false" aria-controls="irShelf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16m5-16v16m4-16v16m3.5-15L21 20" stroke-width="2.1"/></svg><span>Shelf</span></button>
+  </div>
+  <div class="ir-stage">
+   <div id="irStack" role="group" aria-label="Choose a record. Swipe, or tap the cover to open it">
+    <div class="ir-halo" aria-hidden="true"></div>
+    <div id="irJackets">
+     <div class="ir-item" data-slot="0">
+      <img class="moving" src="./hws/music/northern.webp" alt="The girl touches a shark under the northern lights" draggable="false" decoding="async">
+     </div>
+     <div class="ir-item" data-slot="1">
+      <img class="moving" src="./hws/art/maru.webp" alt="Maru, the little white dog in a blue hanbok" draggable="false" decoding="async">
+     </div>
+     <div class="ir-item" data-slot="2">
+      <img class="moving" src="./hws/music/gat.webp" alt="A black gat on the ice" draggable="false" decoding="async">
+     </div>
+     
+    </div>
+    <button id="irFlip" type="button" aria-expanded="false" aria-controls="irJackets"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7 3 4v13l9 3 9-3V4l-9 3v13"/></svg><span>Open case</span></button>
+   </div>
+   <div id="irShelf" role="group" aria-label="Record shelf" hidden>
+    <div id="irFilters" role="group" aria-label="Filter"></div>
+    <div id="irRows" tabindex="0" role="group" aria-label="Record list"></div>
+   </div>
+  </div>
+  <div class="ir-now">
+   <button type="button" class="ir-step" id="irPrev" aria-label="Previous record"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5v14M19 5l-11 7 11 7Z" fill="currentColor"/></svg></button>
+   <div id="irLine" aria-live="polite" aria-atomic="true">
+    <div class="ir-meta"><b id="irTrack"></b><span id="irVersion" hidden></span><span id="irTime"></span></div>
+    <h3 id="irName"></h3>
+    <p id="irCaption"></p>
+   </div>
+   <button type="button" class="ir-step" id="irNext" aria-label="Next record"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z" fill="currentColor"/></svg></button>
+  </div>
+  <div class="ir-actions">
+   <button class="solid" id="irWatch"><svg aria-hidden="true"><use href="#play"/></svg>Play</button>
+   <button id="playPair"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h16M2 10h11M2 15h7M15 13l6 4-6 4Z"/></svg>Play all</button>
+  </div>
+ </div>
 </section>
 <section class="scene exhibit" id="below" aria-label="The Storeroom">
 <div class="shaft"><div class="gridfloor"></div><button id="lift" aria-label="Take the lift under the ice"><span class="digits">B1 <b>↓</b></span><span class="lobby"><img class="still61" src="./hws/shark/cover.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><i></i><i></i></span><span class="glow"></span></button></div>
@@ -1886,7 +1886,7 @@ const iceQ=[['I sewed the sea','into my skirt.'],['When I turn,','the sharks swi
 
 const basementHTML='';
 const $=id=>document.getElementById(id),one=(s,e=document)=>e.querySelector(s),all=(s,e=document)=>Array.from(e.querySelectorAll(s)),pad=n=>String(n).padStart(2,'0'),icon=n=>'<svg aria-hidden="true"><use href="#'+n+'"/></svg>',reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const mainLoop=$('mainLoop'),pages=$('pages'),scenes=all('.scene',pages),foot=one('footer'),birth=$('birth'),film=$('movie'),door=$('door'),shelf=$('shelf'),labels=['COVER','FROZEN ARCHIVE','HANBOK 360','ICE RECORDS','FROZEN CITY','GARDEN','PLAYROOM','UNDER THE ICE','BEYOND','HOME'];
+const mainLoop=$('mainLoop'),pages=$('pages'),scenes=all('.scene',pages),foot=one('footer'),birth=$('birth'),film=$('movie'),door=$('door'),shelf=$('shelf'),labels=['COVER','FROZEN ARCHIVE','HANBOK 360','PLAYROOM','FROZEN CITY','GARDEN','ICE RECORDS','UNDER THE ICE','BEYOND','HOME'];
 const works=[{name:'Ice Carver',desc:'One last tap, and she stepped out of the ice.',poster:mainLoop.poster,id:34,dur:'00:20'},...data.map((d,i)=>({name:d.name,desc:d.desc,poster:covers[d.k],id:[38,3,2][i],dur:['02:48','00:40','00:15'][i]})),...XC.map(d=>({...d,dur:d.dur}))];
 let active=-1,from=0,entered=0,navigating=-1,navTimer,playing=false,closing=false,birthResume=false,movieResume=false,liftTimer=[],localURL='',queue=[],introRelease,cinemaGeneration=0,which=0;
 let previews={},endTextures={},tickAt=0,needsPaint=true,showMotion=!reduced;
@@ -2109,7 +2109,7 @@ function irSetupRows(){
   row.innerHTML='<span class="ir-thumb">'+icon('play')+'</span><span><small>YouTube · '+dur+'</small><strong>'+name+'</strong></span>'+icon('external38');
   irRows.append(row);
  }
- irRows.insertAdjacentHTML('beforeend','<button id="toStudio" data-go="6" type="button">The playroom '+icon('external38')+'</button>');
+ irRows.insertAdjacentHTML('beforeend','<button id="toStudio" data-go="3" type="button">The playroom '+icon('external38')+'</button>');
  irBrowse('all');
 }
 function irDisplay(shelf,key){
@@ -2117,7 +2117,7 @@ function irDisplay(shelf,key){
  if(shelf)irBrowse(key||((irFilter===irTopic(irPos))?irFilter:'all'),!key);
 }
 function irWatchAll(allSongs){
- if(active!==3||blocked())return;
+ if(active!==6||blocked())return;
  if(!irShelf.hidden)irDisplay(false);
  watch(irFilms[irPos],allSongs?irFilms.slice(irPos+1):[]);
 }
@@ -2175,7 +2175,7 @@ function irStream(w){
 function irCancelFX(){if(irCutFX){irCutFX.remove();irCutFX=null}}
 function irReveal(i){
  irCancelFX();
- if(reduced||!film.animate||!irDialog.open||active!==3||document.hidden)return;
+ if(reduced||!film.animate||!irDialog.open||active!==6||document.hidden)return;
  const r=(film.hidden?irListen:film).getBoundingClientRect(),box=irDialog.getBoundingClientRect(),wide=r.width/r.height>9/16;
  const w=wide?r.height*9/16:r.width,h=w*16/9;
  if(w<40)return;
@@ -2566,7 +2566,7 @@ function activate(i){
   if(Math.abs(i-n)>2)for(const c of all('canvas.full, .frame canvas',scene)){if(c.width>2)c.width=c.height=2}
  }
  if(i===2){spinStart=performance.now();spinLast=spinStart;turnClock=0}
- if(i===6)syncShelf();syncMedia();drawActive(entered)
+ if(i===3)syncShelf();syncMedia();drawActive(entered)
 }
 // Only the replay button opens the film. Scrolling to the portrait never starts it.
 function startBirth(){
@@ -2617,7 +2617,7 @@ function syncShelf(){
  const dx=shelf.children[1].offsetLeft-shelf.children[0].offsetLeft;if(!dx)return;
  let n=cl(Math.round(shelf.scrollLeft/dx),0,studioItems.length-1);which=n;let w={name:studioItems[n].name,desc:studioItems[n].detail,poster:studioItems[n].poster};
  if(shelf.dataset.index!==String(n)){
- shelf.dataset.index=n;if(active===6)syncArt40();$('libtitle').textContent=w.name;$('libdesc').textContent=w.desc;$('libcount').textContent=pad(n+1)+' / '+studioItems.length;$('libBg').style.backgroundImage='url("'+w.poster+'")';all('.tile').forEach((b,i)=>b.setAttribute('aria-current',n===i))
+ shelf.dataset.index=n;if(active===3)syncArt40();$('libtitle').textContent=w.name;$('libdesc').textContent=w.desc;$('libcount').textContent=pad(n+1)+' / '+studioItems.length;$('libBg').style.backgroundImage='url("'+w.poster+'")';all('.tile').forEach((b,i)=>b.setAttribute('aria-current',n===i))
  }
 }
 function moveShelf(d){if(!shelf.children[1])return;let i=(which+d+studioItems.length)%studioItems.length;shelf.scrollTo({left:shelf.children[i].offsetLeft-shelf.children[0].offsetLeft,behavior:reduced?'instant':'smooth'})}
@@ -2676,21 +2676,21 @@ function init(){
   if($('theater').open&&current40>=0&&!e.target.matches('video,input')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();nextCover40(e.key==='ArrowLeft'?-1:1);return}
   if(blocked()||e.target.matches('input,video,textarea'))return;
   if(active===0&&e.code==='Space'&&!e.target.closest('button')){e.preventDefault();tapCover();return}
-  if(active===3&&!irShelf.hidden&&['ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key)){
+  if(active===6&&!irShelf.hidden&&['ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key)){
    const rows=all('.ir-row:not([hidden])',irRows);
    const k=rows.indexOf(document.activeElement);
    const step=Math.max(1,Math.floor(irRows.clientHeight/Math.max(1,rows[0].offsetHeight)));
    const at={Home:0,End:rows.length-1,ArrowUp:k-1,ArrowDown:k+1,PageUp:k-step,PageDown:k+step}[e.key];
    e.preventDefault();rows[cl(at,0,rows.length-1)].focus();return
   }
-  if(active===3){
+  if(active===6){
    if(e.key==='Escape'){if(!irShelf.hidden)irDisplay(false);else if(irOpen)irToggle();return}
    if(['ArrowLeft','ArrowRight'].includes(e.key)){
     e.preventDefault();irPick(irPos+(e.key==='ArrowLeft'?-1:1));return
    }
   }
   if(active===4&&$('studio').classList.contains('cards43')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();scrollDeck(sheet38+(e.key==='ArrowRight'?1:-1));return}
-  if(active===6&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();moveShelf(e.key==='ArrowRight'?1:-1);return}
+  if(active===3&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();moveShelf(e.key==='ArrowRight'?1:-1);return}
   if(active===2&&!playing&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){spinStep(e.key==='ArrowRight'?1:-1);return}
   if(playing&&e.code==='Space'&&!e.target.closest('button')){e.preventDefault();toggleBirth();return}
   let n={ArrowDown:active+1,PageDown:active+1,ArrowUp:active-1,PageUp:active-1,Home:0,End:9}[e.key];if(n!==undefined){e.preventDefault();go(n)}
@@ -2714,10 +2714,10 @@ function init(){
   const disc=location.hash.match(/^#cd-(\d{1,3})$/);
   if(disc&&+disc[1]>=1&&+disc[1]<=irTotal){irPick(+disc[1]-1,false);return 3}
   if(location.hash==='#records'||location.hash==='#money'){
-   const m=location.hash==='#money';irPick(m?irOriginalCount:irStart,false);irDisplay(true,m?'money':'all');return 3
+   const m=location.hash==='#money';irPick(m?irOriginalCount:irStart,false);irDisplay(true,m?'money':'all');return 6
   }
-  if(location.hash==='#monologue'){irPick(1,false);return 3}
-  return location.hash==='#collection'?6:location.hash==='#studio'?4:location.hash==='#music'?3:0
+  if(location.hash==='#monologue'){irPick(1,false);return 6}
+  return location.hash==='#collection'?3:location.hash==='#studio'?4:location.hash==='#music'?6:0
  };
  const firstScene=locationScene();
  if(firstScene)go(firstScene,true);else activate(0);
