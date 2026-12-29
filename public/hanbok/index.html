@@ -1529,7 +1529,7 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
 <button id="walklink" aria-label="Watch the polar bear family" data-family><canvas id="walk" width="300" height="112" aria-hidden="true"></canvas></button></div>
 </section>
 <section class="scene exhibit" id="house" aria-label="The Warmest Igloo">
-<div class="frontispiece"><video class="moving" data-reel="6"  muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" poster="./hws/arctic/entrance.webp"></video></div><canvas class="full tundra" id="snowland" aria-label="An igloo of moving pictures under the northern lights"></canvas>
+<div class="frontispiece"><video class="moving" data-reel="6"  muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" poster="./hws/cuts/door.webp"></video></div><canvas class="full tundra" id="snowland" aria-label="An igloo of moving pictures under the northern lights"></canvas>
 <div class="copy"><div class="eyebrow">00<i class="dash"></i>THE FROZEN ARCHIVE</div><h2>The warmest<br><span class="gap"> </span>igloo.</h2>
 <p>Footprints crossed the snow<br>and stopped at a little door.</p><button type="button" class="sub" id="enter47" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#arrow"/></svg> Go inside the igloo</button></div>
 <div class="under"><button class="sub" id="rebuild"><svg aria-hidden="true"><use href="#again"/></svg> <span id="title40">Build the igloo</span><span id="titleReplay40">Build it again</span></button><button class="solid" data-go="2" id="toBirth">Meet her <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
@@ -1597,13 +1597,13 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
     <span class="g44-enter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Enter the garden</span>
   </button>
   <div class="g44-films">
-   <button data-film="3" aria-label="Play Back to Silk">
-    <span class="g44-screen"><video class="moving" data-reel="3" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" poster="./hws/art/hanbok.webp"></video><svg aria-hidden="true"><use href="#play"/></svg></span>
-    <span>Back to Silk<small>00:15</small></span>
+   <button data-film="10" aria-label="Play Shark Weather">
+    <span class="g44-screen"><video class="moving" data-reel="3" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" poster="./hws/cuts/weather.webp"></video><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span>Shark Weather<small>00:10</small></span>
    </button>
-   <button data-film="7" aria-label="Play Enter the Igloo">
-    <span class="g44-screen"><img loading="lazy" src="./hws/arctic/entrance.webp" alt=""><svg aria-hidden="true"><use href="#play"/></svg></span>
-    <span>Enter the Igloo<small>00:10</small></span>
+   <button data-film="11" aria-label="Play First Light">
+    <span class="g44-screen"><img loading="lazy" src="./hws/cuts/dawn.webp" alt=""><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span>First Light<small>00:10</small></span>
    </button>
   </div>
   <button type="button" class="fam61" id="open61" aria-haspopup="dialog"><img src="./hws/art/family-sm.webp" alt="" loading="lazy"><span><b>Meet the family</b><small>Seven friends, one portrait</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -1686,7 +1686,7 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
   <span class="play45"><svg aria-hidden="true"><use href="#play"/></svg>Start the zoom</span>
  </button>
  <div class="g44-films">
-  <button id="old45"><span class="g44-screen"><img alt="" loading="lazy" src="./hws/arctic/family.webp"><svg aria-hidden="true"><use href="#play"/></svg></span><span>Home<small>The last scene</small></span></button>
+  <button id="old45"><span class="g44-screen"><img alt="" loading="lazy" src="./hws/cuts/blanket.webp"><svg aria-hidden="true"><use href="#play"/></svg></span><span>Home<small>The last scene</small></span></button>
   <button data-family><span class="g44-screen"><img alt="" loading="lazy" src="./hws/arctic/family.webp"><svg aria-hidden="true"><use href="#play"/></svg></span><span>The family<small>00:20</small></span></button>
  </div>
 </div>
@@ -1815,7 +1815,7 @@ const images={};for(const k in covers){images[k]=new Image();images[k].src=cover
 const ICE_ASSETS=["./hws/turn/0.webp", "./hws/turn/1.webp", "./hws/turn/2.webp", "./hws/turn/3.webp", "./hws/turn/4.webp", "./hws/turn/5.webp", "./hws/turn/6.webp", "./hws/turn/7.webp"];
 // Eight-view photo turntable. No facial interpolation or AI generation in the browser.
 const iceFrames=ICE_ASSETS.map(src=>{const im=new Image();im.src=src;return im});
-const XC=[{"name": "Living Portrait", "desc": "Who yawns first in the family photo?", "poster": "./hws/arctic/family.webp", "id": "22", "dur": "00:10"}, {"name": "The Family Call", "desc": "Mom tried. So did his sister.", "poster": "./hws/cub/called.webp", "id": "24", "dur": "00:03"}, {"name": "Snooze Again", "desc": "Just one more minute.", "poster": "./hws/cub/poster.webp", "id": "26", "dur": "00:02"}, {"name": "Enter the Igloo", "desc": "Follow the lanterns. Everyone is waiting.", "poster": "./hws/arctic/entrance.webp", "id": "28", "dur": "00:10"}, {"name": "Sharks on Duty", "desc": "When the alarm fails, send in the sharks.", "poster": "./hws/cub/sharks.webp", "id": "30", "dur": "00:10"}, {"name": "Oh My Gat!", "desc": "One hat. One block of tofu.", "poster": "./hws/music/gat.webp", "id": "32", "dur": "00:40"}];
+const XC=[{"name": "Living Portrait", "desc": "Who yawns first in the family photo?", "poster": "./hws/arctic/family.webp", "id": "22", "dur": "00:10"}, {"name": "The Family Call", "desc": "Mom tried. So did his sister.", "poster": "./hws/cub/called.webp", "id": "24", "dur": "00:03"}, {"name": "Snooze Again", "desc": "Just one more minute.", "poster": "./hws/cub/poster.webp", "id": "26", "dur": "00:02"}, {"name": "Enter the Igloo", "desc": "Follow the lanterns. Everyone is waiting.", "poster": "./hws/arctic/entrance.webp", "id": "28", "dur": "00:10"}, {"name": "Sharks on Duty", "desc": "When the alarm fails, send in the sharks.", "poster": "./hws/cub/sharks.webp", "id": "30", "dur": "00:10"}, {"name": "Oh My Gat!", "desc": "One hat. One block of tofu.", "poster": "./hws/music/gat.webp", "id": "32", "dur": "00:40"}, {"name": "Shark Weather", "desc": "Cloudy, with sharks from the west.", "poster": "./hws/cuts/weather.webp", "id": "51", "dur": "00:10"}, {"name": "First Light", "desc": "One lantern, one cub, and a fin behind them.", "poster": "./hws/cuts/dawn.webp", "id": "52", "dur": "00:10"}, {"name": "Good Night, Sharks", "desc": "She tucks them in. They let her.", "poster": "./hws/cuts/blanket.webp", "id": "53", "dur": "00:10"}, {"name": "Harvest", "desc": "It came down from the sky to be petted.", "poster": "./hws/cuts/harvest.webp", "id": "54", "dur": "00:10"}, {"name": "A Bow for a Shark", "desc": "He asked for the white one.", "poster": "./hws/cuts/bow.webp", "id": "55", "dur": "00:10"}, {"name": "She Didn’t Blink", "desc": "Neither did you.", "poster": "./hws/cuts/profile.webp", "id": "56", "dur": "00:09"}, {"name": "The Little Door", "desc": "Two sharks walked her home.", "poster": "./hws/cuts/door.webp", "id": "57", "dur": "00:10"}, {"name": "Upside-Down City", "desc": "She took the shark. The traffic was terrible.", "poster": "./hws/cuts/upside.webp", "id": "58", "dur": "00:08"}, {"name": "The Letters Swim", "desc": "She wrote on her skirt. The words left.", "poster": "./hws/cuts/letters.webp", "id": "59", "dur": "00:10"}];
 const R=2.15,blocks=[];let bootStart=null,bootDone=false,heroMode=false,wire=0,assemble=1,heroTime=0;let id=0;
 // Spherical shell: each archive object is one of the actual curved shell blocks.
 for(let r=0;r<4;r++){let n=[12,9,7,4][r],lo=r*pi/8+.010,hi=(r+1)*pi/8-.010,lat=(lo+hi)/2;for(let j=0;j<n;j++){let lon=(j+((r%2)||r===0?.5:0))*2*pi/n;let key=-1;if(r===0){if(j===0)key=0;if(j===1)key=1;if(j===11)key=2}blocks.push({id:id++,lat,lon,u:pi/n-.013,v:(hi-lo)/2,key})}}
@@ -1892,7 +1892,7 @@ const works=[{name:'Ice Carver',desc:'One last tap, and she stepped out of the i
 let active=-1,from=0,entered=0,navigating=-1,navTimer,playing=false,closing=false,birthResume=false,movieResume=false,liftTimer=[],localURL='',queue=[],introRelease,cinemaGeneration=0,which=0;
 let previews={},endTextures={},tickAt=0,needsPaint=true,showMotion=!reduced;
 const blocked=()=>document.hidden||!!one('dialog[open]');
-const CLIPS={34:'art/ice-carver.mp4',38:'music/light.mp3',3:'music/run.m4a',2:'art/back-to-silk.mp4',22:'arctic/family.mp4',24:'cub/call.mp4',26:'cub/ring.mp4',28:'arctic/entrance.mp4',30:'cub/dive.mp4',32:'music/gat.m4a',407:'arctic/entrance.mp4',406:'arctic/entrance.mp4',401:'art/ice-carver.mp4',402:'arctic/family.mp4',409:'art/back-to-silk.mp4',404:'art/back-to-silk.mp4',403:'art/back-to-silk.mp4',410:'cub/dive.mp4',408:'arctic/family.mp4',17:'arctic/family.mp4',18:'arctic/entrance.mp4',19:'art/back-to-silk.mp4'};
+const CLIPS={51:'cuts/weather.mp4',52:'cuts/dawn.mp4',53:'cuts/blanket.mp4',54:'cuts/harvest.mp4',55:'cuts/bow.mp4',56:'cuts/profile.mp4',57:'cuts/door.mp4',58:'cuts/upside.mp4',59:'cuts/letters.mp4',34:'art/ice-carver.mp4',38:'music/light.mp3',3:'music/run.m4a',2:'art/back-to-silk.mp4',22:'arctic/family.mp4',24:'cub/call.mp4',26:'cub/ring.mp4',28:'arctic/entrance.mp4',30:'cub/dive.mp4',32:'music/gat.m4a',407:'arctic/entrance.mp4',406:'cuts/door.mp4',401:'art/ice-carver.mp4',402:'cuts/snowday.mp4',409:'art/back-to-silk.mp4',404:'cuts/letters.mp4',403:'cuts/weather.mp4',410:'cub/dive.mp4',408:'arctic/family.mp4',17:'arctic/family.mp4',18:'arctic/entrance.mp4',19:'art/back-to-silk.mp4'};
 const resolve=id=>CLIPS[Number(id)]?'./hws/'+CLIPS[Number(id)]:'./media/clip-'+Number(id)+'.mp4';
 function useVideo(v,id){if(!v.getAttribute('src'))v.src=resolve(id)}
 function tryPlay(v){return v.play().catch(e=>{if(e.name==='NotAllowedError'&&!v.muted){v.muted=true;return v.play().catch(()=>{})}})}
@@ -1949,11 +1949,11 @@ function initLoop(){
 }
 
 // The GIIB card order doubles as the page order. All posters are bundled for offline use.
-const studioItems=[{"name": "Enter the Igloo", "url": "#room-entrance", "kind": "Film", "official": false, "detail": "Follow the lanterns. Everyone is waiting.", "pos": "50% 30%", "poster": "./hws/arctic/entrance.webp"}, {"name": "Hanbok in 360°", "url": "#room-spin", "kind": "Play", "official": false, "detail": "Turn the silk and find the sharks.", "pos": "50% 30%", "poster": "./hws/art/jade.webp"}, {"name": "Living Portrait", "url": "#room-living", "kind": "Film", "official": false, "detail": "Who yawns first in the family photo?", "pos": "50% 30%", "poster": "./hws/arctic/family.webp"}, {"name": "Wake Up, Cub!", "url": "#room-cub", "kind": "Game", "official": false, "detail": "Can two sharks wake one sleepy cub?", "pos": "50% 30%", "poster": "./hws/cub/poster.webp"}, {"name": "Shark Dash", "url": "#room-shark", "kind": "Game", "official": false, "detail": "Dodge the ice. Collect 30 gold coins.", "pos": "50% 30%", "poster": "./hws/art/sharks.webp"}, {"name": "Igloo of Memories", "url": "#room-igloo", "kind": "Play", "official": false, "detail": "A photo hides behind every ice block.", "pos": "50% 30%", "poster": "./hws/igloo/night.webp"}, {"name": "Ice Records", "url": "#room-music", "kind": "Music", "official": false, "detail": "Open a CD case and press play.", "pos": "50% 30%", "poster": "./hws/music/northern.webp"}, {"name": "Ice Carver", "url": "#room-carver", "kind": "Film", "official": false, "detail": "One last tap, and she stepped out.", "pos": "50% 30%", "poster": "./hws/art/ice-cover.webp"}, {"name": "Back to Silk", "url": "#room-film", "kind": "Film", "official": false, "detail": "The frozen hanbok turns back to silk.", "pos": "50% 30%", "poster": "./hws/art/aurora.webp"}];
+const studioItems=[{"name": "Enter the Igloo", "url": "#room-entrance", "kind": "Film", "official": false, "detail": "Follow the lanterns. Everyone is waiting.", "pos": "50% 30%", "poster": "./hws/arctic/entrance.webp"}, {"name": "Hanbok in 360°", "url": "#room-spin", "kind": "Play", "official": false, "detail": "Turn the silk and find the sharks.", "pos": "50% 30%", "poster": "./hws/art/jade.webp"}, {"name": "Snow Day", "url": "#room-living", "kind": "Film", "official": false, "detail": "Everybody run.", "pos": "50% 30%", "poster": "./hws/cuts/snowday.webp"}, {"name": "Wake Up, Cub!", "url": "#room-cub", "kind": "Game", "official": false, "detail": "Can two sharks wake one sleepy cub?", "pos": "50% 30%", "poster": "./hws/cub/poster.webp"}, {"name": "Shark Dash", "url": "#room-shark", "kind": "Game", "official": false, "detail": "Dodge the ice. Collect 30 gold coins.", "pos": "50% 30%", "poster": "./hws/art/sharks.webp"}, {"name": "Igloo of Memories", "url": "#room-igloo", "kind": "Play", "official": false, "detail": "A photo hides behind every ice block.", "pos": "50% 30%", "poster": "./hws/igloo/night.webp"}, {"name": "The Letters Swim", "url": "#room-music", "kind": "Film", "official": false, "detail": "She wrote on her skirt. The words left.", "pos": "50% 30%", "poster": "./hws/cuts/letters.webp"}, {"name": "Upside-Down City", "url": "#room-carver", "kind": "Film", "official": false, "detail": "She took the shark. The traffic was terrible.", "pos": "50% 30%", "poster": "./hws/cuts/upside.webp"}, {"name": "Low Tide Walk", "url": "#room-film", "kind": "Film", "official": false, "detail": "Four sharks, two hands, no hurry.", "pos": "50% 30%", "poster": "./hws/cuts/beach.webp"}];
 const irMedia=all('#irJackets .moving'),irArt=i=>irMedia[i].poster||irMedia[i].src,deck=$('decks38'),catalog=$('catalog38');
 const perPage=6,pageCount=Math.ceil(studioItems.length/perPage);
 let sheet38=0;
-const gallery=works.map((_,i)=>i).filter(i=>i!==1&&i!==2);
+const gallery=[3,0,7,8,10,11,12,13,14,15,16,17,18];
 const musicFilm=n=>irIndex(n)>=0;
 // Chapter footage is rendered inside its own section. No overlay on scroll.
 const cycle40=[[7, "The Playroom", "Nine doors to try.", "00:10"], [6, "The Warmest Igloo", "Footprints stopped at a little door.", "00:10"], [1, "Ice Carver", "One last tap.", "00:20"], [2, "Living Portrait", "Who yawns first?", "00:10"], [9, "Back to Silk", "The frozen hanbok turns back to silk.", "00:15"], [4, "Frozen City", "A story in each house.", "00:15"], [3, "Four Seasons", "Always in bloom.", "00:15"], [10, "Under the Ice", "Hold your breath.", "00:10"], [5, "Beyond the Ice", "Every story, in orbit.", "00:10"], [8, "Home", "The family stays.", "00:10"]];
@@ -2368,7 +2368,7 @@ function getSiteLink(s,i,small){
 let city43,loading43;
 function cityFilms47(){
  const rows=studioItems.map(s=>({name:s.name,detail:s.detail,poster:s.poster,url:'#',sign:s.name,play:()=>openRoom60(s.url.slice(6))}));
- for(const i of [1,2,9,6,5,8])rows.push({name:works[i].name,detail:works[i].dur+' · '+works[i].desc,poster:works[i].poster,url:'#',sign:works[i].name,play:()=>watch(i)});
+ for(const i of [13,14,15,6,5,8])rows.push({name:works[i].name,detail:works[i].dur+' · '+works[i].desc,poster:works[i].poster,url:'#',sign:works[i].name,play:()=>watch(i)});
  rows.push({name:'Meet the Family',detail:'Seven friends, one portrait.',poster:'./hws/art/family-sm.webp',url:'#',sign:'Meet the Family',play:()=>openFamily61(0)},{name:'Maru 037',detail:'He insisted on keeping his number.',poster:'./hws/art/maru.webp',url:'#',sign:'Maru 037',play:()=>openFamily61(2)});
  return rows
 }
@@ -2641,7 +2641,7 @@ function init(){
  $('prev').onclick=()=>go(active-1);$('next').onclick=()=>go((active+1)%10);
  all('[data-go]').forEach(b=>b.onclick=()=>{let n=+b.dataset.go;if(n===1&&windOn)startWind();go(n)});
  all('[data-film]').forEach(b=>b.onclick=()=>watch(+b.dataset.film));
- all('[data-family]').forEach(b=>b.onclick=()=>watch(4,[7]));
+ all('[data-family]').forEach(b=>b.onclick=()=>watch(4,[12]));
  all('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
  all('dialog').forEach(d=>d.addEventListener('close',()=>{
   if(d.id==='theater'){irCancelFX();irDetach();syncTitles40();queue=[];movieResume=false;film.pause();film.removeAttribute('src');film.load();if(localURL)URL.revokeObjectURL(localURL);localURL=''}
@@ -2665,7 +2665,7 @@ function init(){
  shelf.addEventListener('wheel',e=>{if(e.shiftKey||Math.abs(e.deltaX)>4)return;if((e.deltaY>0&&which<collection40.length-1)||(e.deltaY<0&&which>0)){e.preventDefault();shelf.scrollLeft+=e.deltaY}},{passive:false});
  $('down').onclick=$('lift').onclick=openB1;
  addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='hws-room'&&$('basement').open&&/^(shark|cub|spin)$/.test(e.data.key))openRoom60(e.data.key)});
- addEventListener('message',e=>{if(!$('basement').open||e.source!==$('world').contentWindow)return;if(e.data?.type==='junk-hidden-exit')$('basement').close();if(e.data?.type==='junk-hidden-video')openRoom60('film')});
+ addEventListener('message',e=>{if(!$('basement').open||e.source!==$('world').contentWindow)return;if(e.data?.type==='junk-hidden-exit')$('basement').close();if(e.data?.type==='junk-hidden-video')openRoom60('tower')});
  $('portalReplay').onclick=()=>{useVideo(door,405);door.dataset.manual='true';door.currentTime=0;tryPlay(door)};
  $('openSpace').onclick=one('.doorhit').onclick=openOrbit;
  pages.onscroll=scrollCheck;
@@ -3066,7 +3066,7 @@ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disco
 <dialog id="room60" aria-label="Room"><button type="button" class="x60" data-back60 aria-label="Back to the playroom"><svg aria-hidden="true"><use href="#close"/></svg></button><div id="slot60"></div></dialog>
 <script>/* V60 · 05 놀이방: 카드를 누르면 방이 열린다 */(()=>{
 const room=document.getElementById('room60'),slot=document.getElementById('slot60'),sync=()=>{try{syncMedia()}catch{}};
-const films={entrance:['arctic/entrance','arctic/entrance'],living:['arctic/family','arctic/family'],carver:['art/ice-carver','art/ice-cover'],film:['art/back-to-silk','art/hanbok']};
+const films={entrance:['arctic/entrance','arctic/entrance'],living:['cuts/snowday','cuts/snowday'],music:['cuts/letters','cuts/letters'],carver:['cuts/upside','cuts/upside'],film:['cuts/beach','cuts/beach'],tower:['cuts/village','cuts/village']};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#room-"]');if(!a)return;e.preventDefault();window.openRoom60(a.getAttribute('href').slice(6))});
 window.openRoom60=(k=>{const m=films[k];slot.replaceChildren();
  if(m){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.autoplay=true;v.poster='./hws/'+m[1]+'.webp';v.src='./hws/'+m[0]+'.mp4';slot.append(v);v.play().catch(()=>{})}
