@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#021216">
+<title>Frozen Hanbok · Back to Silk · 360°</title>
+<style>@font-face{font-family:SerifA;src:url("../fonts/CormorantGaramond_400Regular.woff");font-display:swap}@font-face{font-family:SerifI;src:url("../fonts/CormorantGaramond_400Regular_Italic.woff");font-display:swap}@font-face{font-family:Studio;src:url("../fonts/Jost_400Regular.woff");font-display:swap}@font-face{font-family:Meter;src:url("../fonts/DMMono_400Regular.woff");font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fffaeb;--gold:#f2d499;--base:#021115;--muted:#c5dcd9;--W:min(100vw,56.25vh);--H:min(100vh,218vw)}
+@supports(height:100dvh){:root{--W:min(100vw,56.25dvh);--H:min(100dvh,218vw)}}
+html,body{margin:0;width:100%;height:100%;overscroll-behavior:none}
+body{display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#0b343b 0%,#041a20 47%,#010a0f 92%);font:14px Studio,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--paper);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+main{position:relative;width:var(--W);height:var(--H);isolation:isolate;overflow:hidden;background:var(--base);box-shadow:0 0 75px #020e139c}
+#art,#stage,.veil{position:absolute;inset:0;display:block;width:100%}
+#art{touch-action:none;cursor:grab}
+#art:active{cursor:grabbing}
+#stage{height:auto;top:50%;transform:translateY(-50%);pointer-events:none}
+.veil{height:100%;background:linear-gradient(180deg,#021115 0%,rgba(2,17,21,.76) 6%,transparent 17%,transparent 74%,rgba(2,17,21,.26) 79%,#021115ed 89%,#021115 100%);pointer-events:none}
+header{position:absolute;top:max(env(safe-area-inset-top),calc(var(--H)*.026));width:100%;text-align:center;pointer-events:none;text-shadow:0 1px 8px #000a}
+header p,h1{margin:0;font-weight:400}
+header p{font-size:clamp(9px,calc(var(--W)*.026),15px);letter-spacing:.27em;color:var(--gold);padding-left:.27em;line-height:1.25}
+h1{font-family:SerifA,Georgia,serif;font-size:calc(var(--W)*.1);line-height:1.09;padding-top:calc(var(--W)*.012);letter-spacing:-.02em}
+h1.end{font-family:SerifI,Georgia,serif;color:#ffe4a6}
+button,input{margin:0;padding:0;cursor:pointer;background:none;color:inherit;font:inherit;touch-action:manipulation}
+button{border:0;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;border-radius:50%;transition:color .2s,background-color .2s}
+button:active{background:#f5e3bd30}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button svg,.hint svg{height:21px;width:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#sound{position:absolute;right:3.7%;top:max(env(safe-area-inset-top),calc(var(--H)*.026));width:40px;height:40px;border:1px solid #f2d49960;background:#01181a59;color:var(--paper)}
+#sound[aria-pressed="true"]{background:#f8d99d;color:#0b2b2c}
+#sound[aria-pressed="true"] .off,#sound[aria-pressed="false"] .on,#play[aria-pressed="true"] .on,#play[aria-pressed="false"] .off{display:none}
+footer{position:absolute;left:0;right:0;bottom:0;padding:0 6% max(calc(var(--H)*.017),env(safe-area-inset-bottom));font-size:13px}
+.deck,.selector,.controls,.hint{display:flex;align-items:center;justify-content:center}
+.deck{height:clamp(40px,calc(var(--H)*.056),60px);gap:calc(var(--W)*.018);font:clamp(21px,calc(var(--W)*.056),34px)/1 Meter,monospace;color:var(--gold);text-shadow:0 1px 5px #021115}
+.deck button{width:48px;color:var(--paper)}
+#degree{text-align:center;letter-spacing:.025em;min-width:3.15em;padding-left:.16em}
+.scale{height:clamp(28px,calc(var(--H)*.04),42px);position:relative;margin:0 2.5%;--portion:0%;display:flex;align-items:center}
+.scale::before,.scale::after{content:'';position:absolute;left:0;right:0;pointer-events:none}
+.scale::before{height:1px;background:linear-gradient(to right,var(--gold) var(--portion),#f7e8c056 var(--portion))}
+.scale::after{height:11px;background:repeating-linear-gradient(to right,#ffe4aaac 0 1px,transparent 1px 12.5%);border-right:1px solid #ffe4aaac}
+#angle{-webkit-appearance:none;appearance:none;height:100%;position:relative;width:calc(100% + 14px);margin:0 -7px;z-index:1;touch-action:none}
+#angle::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--gold);border:1px solid #fff0d9;width:14px;height:14px;transform:rotate(45deg);box-shadow:0 0 10px #ffc25070;border-radius:2px}
+#angle::-moz-range-thumb{background:var(--gold);border:1px solid #fff0d9;width:13px;height:13px;transform:rotate(45deg);border-radius:2px}
+.controls{gap:4%;justify-content:space-between;padding-top:calc(var(--H)*.006)}
+#play,#reset{width:clamp(40px,calc(var(--W)*.118),54px);aspect-ratio:1/1;flex-shrink:0}
+#play{background:var(--gold);color:#031616;box-shadow:0 0 16px #fac36f20}
+#play svg{fill:currentColor;stroke:none}
+#reset{border:1px solid #c3dbde65;color:#e3f1eb}
+.selector{flex:1;border:1px solid #b3d2d246;border-radius:40px;padding:3px;max-width:310px}
+.selector button{border-radius:40px;min-height:35px;flex:1;min-width:0;font-size:clamp(11px,calc(var(--W)*.032),15px);font-weight:500;white-space:nowrap;color:#dcf1ed}
+.selector button:last-child{flex:1.44}
+.selector [aria-pressed="true"]{background:#f8dfa51d;box-shadow:inset 0 0 0 1px #eed39463;color:#ffe3a3}
+.hint{position:relative;gap:6px;font-size:clamp(10px,calc(var(--W)*.029),13px);letter-spacing:.015em;color:var(--muted);margin:clamp(6px,calc(var(--H)*.016),14px) 0 0;min-height:16px}
+.hint svg{width:17px;height:14px;color:var(--gold)}
+.mark{position:absolute;left:0;font:12px Studio,sans-serif;color:#e9d3a0;letter-spacing:.07em}
+.ed{position:absolute;right:0;color:#adc1bc;font:10px Meter,monospace}
+#loading{position:absolute;inset:0;background:#021115;display:grid;place-content:center;text-align:center;color:var(--gold);font-size:14px;line-height:1.8;padding:26px}
+#loading[hidden]{display:none}
+#loading i{font:34px SerifI,Georgia,serif;color:var(--paper)}
+@media (max-height:735px) and (orientation:portrait){
+ .hint{margin-top:5px}.controls{padding-top:0}.deck{height:36px}.scale{height:25px}
+ footer{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
+@media (max-height:590px) and (orientation:portrait){.hint{display:none}.scale{height:22px}#sound{top:8px;right:2%}}
+@media (orientation:landscape) and (min-aspect-ratio:6/5){
+ main{width:min(96vw,calc(var(--W) + 408px));background:none;box-shadow:none;display:grid;grid-template-columns:var(--W) 1fr;grid-template-rows:1fr 1fr;align-items:center;column-gap:0}
+ #art{width:var(--W);grid-column:1;grid-row:1/3;align-self:stretch;position:relative;mask-image:linear-gradient(180deg,transparent,#000 10%,#000 87%,transparent)}
+ .veil{display:none}
+ header,footer{position:relative;grid-column:2;top:auto;bottom:auto}
+ header{grid-row:1;align-self:end;padding:0 0 min(4vh,38px)}
+ h1{font-size:clamp(28px,4.4vw,55px)}
+ header p{font-size:clamp(10px,1.05vw,13px)}
+ footer{grid-row:2;align-self:start;padding:0 7%}
+ #sound{right:3%;top:max(env(safe-area-inset-top),12px)}
+ .selector button,.hint{font-size:12px}
+ .controls{gap:8px}
+ .scale{height:36px}
+}
+@media (orientation:landscape) and (max-height:360px){.hint{display:none}.scale{height:27px}.controls{padding:0}header{padding-bottom:3px}#sound{top:5px}}
+@media (hover:hover){button:hover{color:var(--gold);background-color:#fff1c618}#play:hover{background:#fff0cc}}
+
+#loading{background:linear-gradient(#04121897,#031218fa),url(../art/hanbok.webp) 50% 20% / cover}
+#loading i{font-size:42px}#retry{font:inherit;color:#ffefbf;min-height:44px;text-decoration:underline}
+#sound{top:max(env(safe-area-inset-top),13px);width:42px;height:42px}
+@media (orientation:portrait){.selector button{font-size:clamp(12px,3.65vw,15px)}.hint{font-size:clamp(11px,3.3vw,14px)}}
+@media (max-width:410px){h1{font-size:min(9vw,38px)}header p{font-size:8.7px}.selector{padding:2px}.controls{gap:2.3%}}
+@media (min-aspect-ratio:6/5) and (orientation:landscape){#sound{right:2%}.selector button{font-size:13px}}
+@media(max-width:340px){#sound{width:36px;height:36px;min-width:36px;min-height:36px;right:7px}.selector button{font-size:11px}}
+</style>
+</head>
+<body>
+<main aria-label="Frozen Hanbok 한복 회전 전시">
+<div id="art">
+<canvas id="stage" width="720" height="1280" role="img" aria-label="얼음 동굴의 금빛 원 앞에서 비취색 한복을 입은 여성이 한 바퀴 돌고, 상어 두 마리가 치마 자수에서 나와 헤엄칩니다."></canvas>
+<div class="veil"></div>
+</div>
+<header><p>HANBOK WITH SHARKS</p><h1 id="title">Frozen Hanbok</h1></header>
+<button id="sound" type="button" aria-label="효과음" aria-pressed="false" title="효과음 켜기">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M15.6 8.6a5 5 0 0 1 0 6.8M18.3 5.8a9 9 0 0 1 0 12.4"/></svg>
+</button>
+<footer>
+<div class="deck">
+<button type="button" id="prev" title="이전 45도" aria-label="이전 45도"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+<span id="degree" aria-hidden="true">000°</span>
+<button type="button" id="next" title="다음 45도" aria-label="다음 45도"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+<div id="scale" class="scale"><input id="angle" type="range" aria-label="수동 회전 각도" min="0" max="360" step="0.25" value="0"></div>
+<div class="controls">
+<button type="button" id="play" aria-label="자동 재생" aria-pressed="true" title="일시정지"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M6.8 4.5 19.2 12 6.8 19.5Z"/><path class="off" d="M5.9 5h4.6v14H5.9zM13.5 5h4.6v14h-4.6z"/></svg></button>
+<div class="selector" role="group" aria-label="확대 부위">
+<button type="button" id="whole" aria-pressed="true">전체</button>
+<button type="button" id="detail" aria-pressed="false">자수</button>
+<button type="button" id="hair" aria-pressed="false">머리 장식</button>
+</div>
+<button type="button" id="reset" aria-label="처음부터 재생" title="처음부터 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.4 9.7a8 8 0 1 1 .4 6.1"/></svg></button>
+</div>
+<p class="hint"><span class="mark">HWS</span><svg viewBox="0 0 21 12" aria-hidden="true"><path d="m5 2-4 4 4 4M16 2l4 4-4 4M1 6h19"/></svg><span id="hint">좌우로 밀어 회전</span><span class="ed">360°</span></p>
+</footer>
+<div id="loading" role="status"><i>Back to Silk</i><span>전시를 준비하고 있습니다</span><noscript>브라우저에서 자바스크립트를 허용해 주세요.</noscript></div>
+<audio id="soundtrack" loop playsinline preload="metadata" src="audio.mp3"></audio>
+</main>
+<script src="../shark/frames.js"></script>
+<script src="frames.js"></script>
+<script src="exhibit.js"></script>
+</body></html>

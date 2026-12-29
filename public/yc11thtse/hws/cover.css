@@ -1,0 +1,101 @@
+#bars{width:20px;height:18px;display:flex;gap:2px;justify-content:center;align-items:center}#bars i{background:var(--sky);width:2px;height:30%;border-radius:2px}#bars i:nth-child(even){height:66%;animation-delay:-.34s}#bars i:nth-child(3){height:97%;animation-delay:-.56s}#bars i:nth-child(4){animation-delay:-.16s}#bars i:nth-child(5){animation-delay:-.71s}
+[aria-pressed=true] #bars i{animation-name:wave;animation-duration:.7s;animation-iteration-count:infinite;animation-direction:alternate}@keyframes wave{to{transform:scaleY(.25)}from{transform:scaleY(1.23)}}
+#walklink{width:clamp(114px,12vw,200px);overflow:hidden;justify-content:start;min-height:44px}#walk{width:100%;display:block}
+.scroll{gap:14px;height:44px;font-size:10px;letter-spacing:.2em;color:#d5edff}.scroll i{height:42px;width:1px;background:#b0ceeb55;position:relative;overflow:hidden}.scroll i:after{content:'';position:absolute;inset:0;background:#e5faff;animation:scrollMark 2.6s ease-in-out infinite}
+@keyframes scrollMark{0%{transform:translateY(-102%)}70%,100%{transform:translateY(103%)}}
+#bars{position:relative}#sound[aria-pressed=false] #bars:after{content:'';position:absolute;width:22px;height:1px;transform:rotate(-46deg);background:#e7f7ff;box-shadow:0 1px 1px #112a40}
+#cover .cover-art{inset:0 max(0px,calc((54vw - 67vh)/2)) 0 auto;width:min(65vw,67vh);mask-image:linear-gradient(90deg,transparent,#000 21%,#000 86%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 21%,#000 86%,transparent)}
+#cover #mainLoop{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 0;mask-image:none;-webkit-mask-image:none;background:transparent}
+#menu span{background:var(--print);box-shadow:none}
+#bars i,#sound[aria-pressed=true] #bars i{background:var(--accent);box-shadow:none}
+#sound[aria-pressed=true] #bars i{box-shadow:0 1px 6px #46f1ffb3}
+/* Retain JUNK's layered portrait, snow, polar bear sprites and sound control. */
+:root{--ink:#081727;--paper:#bbd0dc;--accent:#b9e5ff;--safe:env(safe-area-inset-bottom,0px)}
+#cover{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:580px;max-height:1300px;overflow:hidden;background:radial-gradient(ellipse at 70% 37%,#153654 0%,#0d2238 46%,var(--ink) 83%)}
+#cover .cover-art{position:absolute;z-index:-2;overflow:hidden;top:0;width:min(59vw,66svh);right:max(0px,calc(25vw - 33svh));--fade:linear-gradient(90deg,transparent,#000 24%,#000 79%,transparent);mask-image:var(--fade);-webkit-mask-image:var(--fade)}
+#cover #mainLoop{--mist:linear-gradient(180deg,transparent,#000 9%,#000 78%,transparent 100%);mask-image:var(--mist);-webkit-mask-image:var(--mist)}
+#cover:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(0deg,var(--ink),transparent 19%),linear-gradient(180deg,#071525ad,transparent 12%)}
+#flakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.73}
+#soundLabel{font:700 .8rem var(--s);letter-spacing:.07em}
+#sound{gap:10px}
+#coverfoot{position:absolute;bottom:calc(25px + var(--safe));left:0;right:0;display:flex;align-items:center;margin:auto;width:min(100% - 2 * var(--edge),1540px)}
+#walklink{margin-left:auto;filter:drop-shadow(0 4px 12px #00112c)}
+#walk{height:auto}
+#hold,#loopNotice:not([hidden]){display:grid;place-items:center;border-radius:50%;background:#0c213ab0;border:1px solid #b6eaff50;color:var(--accent);width:44px;height:44px}
+#hold{margin-left:28px}#hold svg{width:16px}
+#loopNotice{position:absolute;top:48%;right:23%;width:54px;height:54px;transform:translate(50%,-50%)}
+.scroll{display:inline-flex;align-items:center;font:500 1rem var(--s);letter-spacing:.01em;gap:14px}
+.cover-copy{width:min(100% - 2 * var(--edge),1540px);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cover-copy .actions{pointer-events:auto;width:fit-content}
+.cover-copy h1{font-size:clamp(82px,min(9.6vw,15.8svh),169px);line-height:.86;text-shadow:0 6px 20px #0310202b}
+.cover-copy .eyebrow{font-size:.88rem;letter-spacing:.24em}
+html[lang=ko] .cover-copy .eyebrow{font-size:1.04rem;letter-spacing:.145em}
+#cover .actions{margin-top:clamp(28px,5svh,60px)}
+#cover .film{text-shadow:0 2px 6px #061220}
+#cover .film .mini{background:#09193088}
+#cover .start{background:#f7d9a0}
+#cover .start:hover{background:#ffeac4}
+#adventures{margin-top:0;padding-top:clamp(30px,5vw,78px)}
+.reel .photo img{object-position:77% 38%}
+@media(min-width:701px){.tile.igloo,.tile.music{grid-column:span 2}.tile.igloo .photo,.tile.music .photo{aspect-ratio:1.69}}
+@media(min-width:701px) and (max-width:1080px){.tile.igloo .photo,.tile.music .photo{aspect-ratio:1.46}}
+@media(max-width:990px){#soundLabel{display:none}#sound{width:36px}.family-link{display:none}.cover-copy h1{font-size:min(10vw,15svh)}#cover .actions{gap:18px}#cover .actions button{font-size:.94rem}}
+@media(max-aspect-ratio:1/1){
+ #cover{min-height:535px;background:radial-gradient(ellipse at center top,#123950 0%,#081727 73%)}
+ #cover .cover-art{--fade:linear-gradient(180deg,#000 0%,#000 58%,transparent 100%);inset:0 0 auto;width:100%;height:min(87svh,153vw);left:50%;transform:translateX(-50%);max-width:68svh}
+ #cover #mainLoop{object-fit:cover;object-position:50% 0;--mist:none}
+ #cover:after{background:linear-gradient(0deg,var(--ink) 9%,#081727d6 23%,transparent 49%),linear-gradient(180deg,#020e20b8,transparent 14%)}
+ #coverfoot{bottom:calc(12px + var(--safe))}
+ .cover-copy{top:auto;bottom:calc(10.7% + var(--safe));transform:translateX(-50%)}
+ .cover-copy h1{font-size:min(17vw,8.9svh);margin-top:13px;line-height:.85;text-shadow:0 2px 12px #00112399}
+ #cover .actions{margin-top:clamp(17px,2.75svh,35px)}
+ #cover #loopNotice{top:32%;right:50%}
+ .cover-copy .eyebrow,html[lang=ko] .cover-copy .eyebrow{font-size:.88rem;text-shadow:0 2px 12px #010a18}
+ #walklink{width:clamp(96px,27vw,154px)}
+ .scroll{font-size:.94rem;letter-spacing:0;gap:11px}.scroll i{height:29px}
+ #hold{margin-left:18px}
+}
+@media(min-aspect-ratio:7/10) and (max-aspect-ratio:1/1){
+ #cover .cover-art{--fade:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);height:95%;width:68svh;left:58%}
+ #cover #mainLoop{--mist:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}
+ #cover:after{background:linear-gradient(0deg,var(--ink) 8%,transparent 48%),linear-gradient(35deg,#061427aa 19%,transparent 60%),linear-gradient(180deg,#04142a99,transparent 18%)}
+}
+@media(max-width:700px){
+ .bar{top:max(12px,env(safe-area-inset-top))}
+ .bar nav{gap:11px}.bar nav button,.bar nav a,#sound{min-width:38px}
+ .bar nav .listen,.bar nav .listen svg{display:flex}
+ .bar .mark{font-size:.66rem}
+ .bar nav .yt{width:35px}
+ .bar .family-link{display:none}
+ #cover .actions button{gap:8px}
+ .cover-copy .eyebrow{letter-spacing:.18em}
+}
+@media(max-width:402px){
+ .bar nav{gap:4px}.bar .mark{font-size:.61rem}
+ #cover .actions{gap:16px}
+ #cover .actions button{font-size:.9rem}
+ .scroll{font-size:.9rem}#hold{margin-left:10px}
+ .cover-copy .eyebrow,html[lang=ko] .cover-copy .eyebrow{font-size:.82rem}
+}
+@media(max-width:350px){.bar nav button,.bar nav a,#sound{min-width:34px}.bar .mark{font-size:.56rem}#walklink{width:80px}#cover .actions{gap:13px}#cover .actions .start{padding:0 13px}#coverfoot{bottom:3px}.bar nav{gap:1px}}
+@media(orientation:landscape) and (max-height:580px){
+ #cover{height:100svh;min-height:340px}
+ .bar{top:5px}.bar .mark img{width:31px;height:31px}.bar .mark{font-size:.6rem}
+ #coverfoot{bottom:6px}.scroll{font-size:.88rem}.scroll i{height:26px}
+ .cover-copy h1{font-size:min(9.6vw,14svh);margin-top:10px}
+ .cover-copy .eyebrow,html[lang=ko] .cover-copy .eyebrow{font-size:.8rem}
+ #cover .actions{margin-top:18px;gap:17px}#cover .actions button{min-height:43px;font-size:.89rem}
+ .actions .start{padding:0 14px}.film small{display:none}
+ #walklink{width:105px}.bar .listen span{display:none}
+}
+/* Clear the hammer and the silver hairpins below the top bar. */
+@media(max-aspect-ratio:1/1){
+ #cover .cover-art{top:max(43px,env(safe-area-inset-top));height:min(82svh,151vw)}
+ #cover #mainLoop{--mist:linear-gradient(180deg,transparent,#000 6%,#000 100%)}
+ #cover .cover-copy{bottom:max(65px,calc(10.7% + var(--safe)))}
+}
+@media(min-aspect-ratio:7/10) and (max-aspect-ratio:1/1){
+ #cover #mainLoop{--mist:linear-gradient(180deg,transparent,#000 7%,#000 55%,transparent)}
+ #cover .cover-art{height:90%}
+}
+@media(max-width:350px){.bar nav{gap:1px}.bar nav a,.bar nav button,#sound{min-width:34px}.bar .mark{gap:4px}}
