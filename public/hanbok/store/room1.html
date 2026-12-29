@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>HANBOK / ROOM 01</title><style>
+*{box-sizing:border-box}body{margin:0;background:#1c1e22;color:#c1dae0;font:14px system-ui,sans-serif}main{max-width:1200px;margin:auto}.scene{height:clamp(390px,70vh,740px);position:relative;overflow:hidden;background:#1d2026;isolation:isolate}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.grain{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px 20px #171b2399;background:linear-gradient(transparent 60%,#191c227d)}.top{position:absolute;top:16px;left:17px;right:17px;display:flex;justify-content:space-between;align-items:start;gap:12px;pointer-events:none}.top small{font:10px monospace;letter-spacing:2px;color:#87adb6}.top button{pointer-events:auto}.title{position:absolute;left:18px;bottom:20px;pointer-events:none;text-shadow:0 3px 18px #1a1a1a}.title p{font:10px monospace;letter-spacing:3px;color:#8bbac4;margin:0 0 6px}.title h1{font:400 clamp(37px,7vw,76px) Georgia,serif;letter-spacing:-2px;line-height:.88;margin:0;color:#cae2e8}.title h2{font-weight:400;font-size:15px;letter-spacing:5px;color:#b8d4db;margin:10px 0 0}.subtitle{font-size:11px;margin:10px 0 0;color:#96abb0}.hot{position:absolute;transform:translate(-50%,-50%);border:1px solid #a6ced7a0;background:#1e2332dc;color:#c4dfe5;padding:7px 10px;font:10px monospace;letter-spacing:1px;white-space:nowrap;border-radius:40px;box-shadow:0 0 22px #69abb935}.hot::before{content:"+";margin-right:6px;color:#b6d7df}.hot[hidden]{display:none}.panel{padding:14px 18px 18px;border-top:1px solid #282e3f;background:linear-gradient(115deg,#21242e,#1f2024);display:flex;flex-direction:column;gap:10px}.eyebrow{font:10px monospace;color:#719aa2;letter-spacing:2px}.controls{display:flex;gap:7px;flex-wrap:wrap}button,label,.link{font:12px system-ui;color:#bad6dd;background:#252934;border:1px solid #434c66;border-radius:3px;padding:9px 12px;cursor:pointer;text-decoration:none}button:hover,label:hover{border-color:#80b6c2}button[aria-pressed=true]{background:#303956;color:#e2eff2}input{display:none}.desc{font-size:12px;color:#9ab3b8;line-height:1.6;margin:0}.media{display:flex;gap:10px;flex-direction:column}.media[hidden]{display:none}.media video{width:min(100%,500px);max-height:260px;background:#191c22}.media audio{width:min(100%,500px)}.media video[hidden],.media audio[hidden]{display:none}.error{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:#1d2029}.error[hidden]{display:none}@media(max-width:480px){.scene{height:clamp(390px,64vh,570px)}.title h1{font-size:43px}.hot{padding:6px 8px;font-size:9px}.subtitle{max-width:260px}}
+body{background:#040d19;color:#e4f3ff}main .panel{background:linear-gradient(125deg,#112538,#051325);padding-bottom:max(25px,env(safe-area-inset-bottom))}
+.top{top:max(17px,env(safe-area-inset-top));right:72px}.top small,.panel .eyebrow{color:#a7deff}.panel button,.top button,.panel label{border-radius:24px;min-height:39px;padding-inline:13px;border-color:#a8d4f24d;color:#dcefff;background-color:#0e2a42}.scene .title h1{color:#effaff}.scene .title h2{color:#c5e8ff}.scene .subtitle{color:#cee4f4}.scene .grain{background:linear-gradient(transparent 56%,#010a15d1)}.scene .hot{background:#051a30a6;border-color:#a7e8ff8c}
+@media(max-width:620px){main .scene{height:clamp(325px,63dvh,620px)}.top small{font-size:9px}.scene .title h1{font-size:37px}.controls{flex-wrap:wrap}.panel button{font-size:12px}.scene .title{pointer-events:none}}
+
+body{--cyan:#46f1ff;--signal:#c6ff68;background:#05060a;color:#edf5f7}
+main .scene{background:#090d13}
+main .panel{background:radial-gradient(ellipse at 90% 0,#46f1ff0d,transparent 70%),#080b11;border-color:#46f1ff47}
+.top small,.panel .eyebrow,.scene .title p{color:var(--cyan);text-shadow:0 1px 4px #000}
+.scene .title h1{color:#fff}.scene .title h2{color:#c2faff}
+.scene .subtitle,.panel p{color:#d5e0e4}
+.panel button,.top button,.panel label,.scene .hot{background:#0b121be0;color:#e3fcff;border-color:#46f1ff61;box-shadow:inset 0 1px #fff1,0 2px 15px #05060a33}
+.scene .hot:before,.panel button[aria-pressed=true],.panel button.active{color:var(--signal)}
+.scene .grain{background:linear-gradient(transparent 50%,#05060ae8)}
+button:focus-visible{outline-color:var(--signal)}
+
+/* JUNK 37 · Silver. Change --archive-paper once in the main page, including B1. */
+:root{
+ color-scheme:light;
+ --archive-paper:#c2cbd1; /* fallback for detached previews */
+ --archive-ground:radial-gradient(ellipse 88% 67% at 76% 23%,rgba(255,255,255,.53),transparent 79%),linear-gradient(174deg,#5668770b 1%,#ffffff14 48%,#f3faff38 66%,#5366742e 100%),var(--archive-paper);
+ --print:#182e39;--secondary:#314855;--accent:#075866;--hair:#23495848;--ink:var(--print);--dim:var(--secondary);
+ --glass:linear-gradient(135deg,#ffffff87,#ffffff21),#e7f0f342;
+ --glass-sh:inset 0 1px 0 #ffffffa3,0 4px 12px #1b354011;
+ --steel:repeating-linear-gradient(0deg,#ffffff0b 0 1px,transparent 1px 3px),linear-gradient(114deg,#82909a,#e9eff2 23%,#a0aeb7 43%,#667782 72%,#bac3c8);
+}
+
+html,body,main .panel{background:var(--archive-ground);color:var(--print);border-color:var(--hair)}
+.panel .eyebrow,.panel p,.panel .desc,.panel output{color:var(--secondary);text-shadow:none}
+.panel button,.panel label,.panel .link{color:var(--print);background:var(--glass);border-color:var(--hair);box-shadow:var(--glass-sh)}
+.panel button[aria-pressed=true],.panel button.active,.panel button:hover{background:#193643;color:#dbffff}
+.panel button:focus-visible{outline-color:var(--accent)}
+html,body{min-height:100vh;min-height:100dvh}
+main .panel{background:transparent}
+
+
+/* B1 얼음+호박빛 */
+:root{--archive-paper:#c3d6ec;--print:#12283c;--secondary:#34506a;--accent:#9a5a12;--hair:#1f4a7040}
+main .scene{background:#c3d6ec}
+.scene .grain{background:linear-gradient(transparent 50%,#e6effaf5 92%);box-shadow:none}
+.scene .title{text-shadow:none}
+.scene .title h1{color:#12283c}.scene .title h2{color:#24415c}.scene .subtitle{color:#34506a}
+.top small,.scene .title p,.panel .eyebrow{color:#9a5a12;text-shadow:none}
+.scene .hot,.top button{background:#ffffffd4;color:#12283c;border-color:#fff;box-shadow:0 2px 12px #1f4a7030}
+.scene .hot:before{color:#c97a16}
+.panel button[aria-pressed=true],.panel button.active,.panel button:hover{background:#c97a16;color:#fff;border-color:#c97a16}
+.panel textarea{background:#ffffffb8;color:#12283c;border:1px solid #1f4a7040}
+.panel textarea::placeholder{color:#34506a}
+
+.media img{width:min(100%,340px);border-radius:14px;display:block}.media img[hidden]{display:none}.media video{border-radius:12px}.title h1{letter-spacing:-1.5px}.scene .title h2{display:none}.panel .desc{font-size:15px;line-height:1.55}.panel button{font-size:14px;min-height:42px}.panel .eyebrow{font-size:11px}
+/**/</style><script>(()=>{try{const paper=getComputedStyle(top.document.documentElement).getPropertyValue('--b1-paper');if(paper.trim())document.documentElement.style.setProperty('--archive-paper',paper)}catch(e){}})()</script></head><body><main><section class="scene" id="scene"><canvas id="roomCanvas" aria-label="A small stage in 3D"></canvas><div class="grain"></div><div class="top"><small>HANBOK / ROOM 01<br>AFTER THE LAST GUEST</small><button id="exit">← Back</button></div><div class="title"><p>THE SEVEN WORLDS / 01</p><h1>The Last<br>Song.</h1><h2></h2><div class="subtitle">The hall is empty. She sings anyway.</div></div><button class="hot" id="micHot" hidden>MIC</button><button class="hot" id="chairHot" hidden>EMPTY SEAT</button><button class="hot" id="recordHot" hidden>RECORD</button><div class="error" id="error" hidden>This browser cannot show the 3D room.</div></section><section class="panel"><span class="eyebrow" id="sceneStatus" role="status">01 / THE EMPTY STAGE</span><div class="controls"><button id="stageView">The singer</button><button id="seatView">Empty seat</button><button id="recordView">Record</button><button id="lamp" aria-pressed="true">Lights on</button><button id="home">Whole room</button></div><p class="desc" id="story">One singer, one microphone, no audience. Drag to look around.</p><div class="controls" id="acts"><button data-a="0">Northern Light</button><button data-a="1">Run, Maru, Run!</button><button data-a="2">Oh My Gat!</button></div><div class="media" id="media" hidden><img id="photo" alt="" hidden><audio id="audio" controls hidden></audio><video id="video" controls playsinline hidden></video></div><p class="desc" id="mediaStatus">Choose a song and she will sing it.</p></section></main><script>const $=id=>document.getElementById(id),canvas=$('roomCanvas');
+const gl=canvas.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,s)=>a.map(v=>v*s),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),norm=a=>mul(a,1/(Math.hypot(...a)||1)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function matmul(a,b){let m=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)m[c*4+r]+=a[k*4+r]*b[c*4+k];return m}
+function view(eye,target,aspect){let z=norm(sub(eye,target)),x=norm(cross([0,1,0],z)),y=cross(z,x),v=[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1],f=1/Math.tan(Math.PI/6.7),n=.05,F=50;return matmul([f/aspect,0,0,0,0,f,0,0,0,0,(F+n)/(n-F),-1,0,0,2*F*n/(n-F),0],v)}
+const verts=[];
+function triangle(a,b,c,col,kind=0){const n=norm(cross(sub(b,a),sub(c,a)));for(const p of [a,b,c])verts.push(...p,...n,...col,kind)}
+function quad(a,b,c,d,col,kind=0){triangle(a,b,c,col,kind);triangle(a,c,d,col,kind)}
+function box(x,y,z,w,h,d,col,kind=0){let a=x-w/2,b=x+w/2,c=y-h/2,e=y+h/2,f=z-d/2,g=z+d/2;quad([a,c,g],[b,c,g],[b,e,g],[a,e,g],col,kind);quad([b,c,f],[a,c,f],[a,e,f],[b,e,f],col,kind);quad([a,c,f],[a,c,g],[a,e,g],[a,e,f],col,kind);quad([b,c,g],[b,c,f],[b,e,f],[b,e,g],col,kind);quad([a,e,g],[b,e,g],[b,e,f],[a,e,f],col,kind);quad([a,c,f],[b,c,f],[b,c,g],[a,c,g],col,kind)}
+function rod(a,b,r,col,kind=0,n=18,r2=r){let axis=norm(sub(b,a)),u=norm(cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),v=cross(axis,u);for(let i=0;i<n;i++){let t=i*2*Math.PI/n,j=(i+1)*2*Math.PI/n;let s=add(mul(u,Math.cos(t)),mul(v,Math.sin(t))),q=add(mul(u,Math.cos(j)),mul(v,Math.sin(j)));let p=add(a,mul(s,r)),P=add(a,mul(q,r)),R=add(b,mul(q,r2)),Q=add(b,mul(s,r2));quad(p,P,R,Q,col,kind);triangle(a,P,p,col,kind);triangle(b,Q,R,col,kind)}}
+function sphere(c,r,col,kind=0,sy=1){let at=(i,j)=>{let a=i*Math.PI/12,b=j*Math.PI*2/24;return add(c,[r*Math.sin(a)*Math.cos(b),r*Math.cos(a)*sy,r*Math.sin(a)*Math.sin(b)])};for(let i=0;i<12;i++)for(let j=0;j<24;j++)quad(at(i,j),at(i+1,j),at(i+1,j+1),at(i,j+1),col,kind)}
+const wood=[.22,.085,.037],dark=[.048,.029,.026],brass=[.62,.37,.13],red=[.30,.024,.046],black=[.025,.022,.025],ivory=[.75,.61,.43];
+// Floor, walls, coffered ceiling, carved stage.
+box(0,-.12,0,12,.24,13,[.86,.90,.97]);
+box(0,2.75,-5.8,12,5.5,.22,[.80,.86,.96]);
+box(-6,2.75,0,.22,5.5,13,[.80,.86,.96]);box(6,2.75,0,.22,5.5,13,[.80,.86,.96]);
+box(0,5.6,0,12,.22,13,[.80,.86,.96]);
+for(let z=-5;z<6;z+=1.5)box(0,5.40,z,12,.16,.12,wood,1);
+for(let x=-5.5;x<6;x+=1){box(x,.75,-5.63,.055,1.45,.1,wood);box(x,3.4,-5.63,.045,3.25,.09,brass)}
+box(0,1.48,-5.60,12,.10,.14,wood);box(0,4.98,-5.60,12,.12,.16,wood);
+box(0,.27,-3.25,7.9,.54,4.3,[.19,.065,.037],1);box(0,.53,-3.25,7.94,.08,4.33,[.30,.125,.05],1);
+box(0,.08,-.79,3.4,.16,.55,wood,1);box(0,.20,-1.08,3.4,.24,.44,wood,1);
+// Ribbed burgundy theater curtain, real folded geometry.
+for(let i=0;i<112;i++){let x=-4.3+8.6*i/112,xx=-4.3+8.6*(i+1)/112;let z=-5.25+.15*Math.sin(i*.72),zz=-5.25+.15*Math.sin((i+1)*.72);quad([x,.58,z],[xx,.58,zz],[xx,4.88,zz],[x,4.88,z],red,2)}
+rod([-4.45,4.95,-5.16],[4.45,4.95,-5.16],.045,brass);
+for(let x of [-4.25,4.25]){box(x,2.7,-4.95,.14,4.4,.12,brass);sphere([x,.83,-4.76],.12,brass)}
+// Microphone stand and capsule.
+rod([0,.61,-2.55],[0,.68,-2.55],.29,black,0,32);
+rod([0,.68,-2.55],[0,2.06,-2.55],.026,brass);
+rod([0,1.99,-2.55],[.15,2.10,-2.23],.027,brass);
+rod([.15,2.1,-2.23],[.15,2.3,-2.18],.071,[.24,.26,.24],0,24);sphere([.15,2.31,-2.18],.075,[.46,.44,.39]);
+for(let i=0;i<7;i++)rod([.15-.064,2.12+i*.023,-2.14],[.15+.064,2.12+i*.023,-2.14],.006,black);
+// Empty red velvet chair.
+function chair(x,z,s=1){let c=red;for(let dx of [-.31,.31])for(let dz of [-.29,.29])rod([x+dx*s,.57,z+dz*s],[x+dx*s,.99,z+dz*s],.055*s,wood);box(x,1.02,z,.82*s,.19*s,.76*s,c,2);box(x,1.49,z-.34*s,.85*s,.88*s,.18*s,c,2);for(let i=0;i<5;i++)sphere([x+(i-2)*.13*s,1.49,z-.23*s],.025*s,brass);for(let dx of [-.48,.48]){rod([x+dx*s,1.02,z+.18*s],[x+dx*s,1.30,z+.18*s],.055*s,wood);box(x+dx*s,1.33,z,.15*s,.11*s,.7*s,c,2)}}
+chair(1.75,-3.35);
+// Record player, shelf, LP grooves and needle.
+box(-2.25,1.15,-3.45,1.52,1.15,.87,wood,1);box(-2.25,1.76,-3.45,1.64,.13,.95,black);
+rod([-2.35,1.84,-3.45],[-2.35,1.875,-3.45],.37,black,0,48);
+for(let k=0;k<7;k++)rod([-2.35,1.875+k*.0008,-3.45],[-2.35,1.879+k*.0008,-3.45],.33-k*.028,[.07+k*.003,.064,.061],0,48);
+rod([-2.35,1.889,-3.45],[-2.35,1.9,-3.45],.11,red,0,32);box(-2.30,1.904,-3.45,.07,.003,.025,ivory,4);rod([-1.76,1.84,-3.76],[-1.76,1.98,-3.76],.04,brass);rod([-1.76,1.98,-3.76],[-2.18,1.91,-3.52],.016,brass);
+// Round cafe tables, stools and candle lamps.
+function table(x,z){rod([x,.02,z],[x,.08,z],.40,black);rod([x,.08,z],[x,.82,z],.06,brass);rod([x,.79,z],[x,.88,z],.62,wood,1,40);rod([x,.89,z],[x,.98,z],.075,brass);rod([x,.98,z],[x,1.10,z],.06,ivory);sphere([x,1.14,z],.045,[1,.55,.15],3,1.4);for(let a of [0,Math.PI]){let X=x+Math.cos(a)*.92;rod([X,.02,z],[X,.48,z],.045,wood);rod([X,.47,z],[X,.57,z],.27,red,2)}}
+table(-3.1,1.0);table(3.15,.65);table(-2.7,3.5);table(2.8,3.6);
+// Vintage wall sconces and a bar counter on right.
+for(let x of [-4.6,4.6]){box(x,2.75,-5.56,.22,.38,.09,brass);sphere([x,2.9,-5.37],.13,[.99,.55,.21],3)}
+box(5.13,.68,1.5,1.35,1.36,5.8,wood,1);box(5.05,1.42,1.5,1.55,.14,6,wood,1);
+for(let i=0;i<8;i++){let z=-.9+i*.57;rod([5.25,1.5,z],[5.25,1.77,z],.065,[.22,.32,.18],0,14);rod([5.25,1.77,z],[5.25,1.88,z],.025,brass)}
+// A black doorway and velvet rope on left.
+box(-5.88,1.5,1.7,.10,3,1.9,black);for(let z of [.76,2.64])box(-5.8,1.5,z,.12,3.1,.08,brass);
+for(let x of [-1.0,1.0]){rod([x,4.98,-1.8],[x,5.4,-1.8],.02,black);rod([x,4.65,-1.8],[x,4.98,-1.8],.18,black,0,24,.12);rod([x,4.62,-1.8],[x,4.66,-1.8],.16,[1,.67,.27],3)}
+const SLOTS=[["turn/0.webp", 720, 720]],texs=[],LIVE=false;
+function put(i,c){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,texs[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);dirty=true}
+function show(i,src,w,h,ax=.5,ay=.5,fit){const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const r=(fit?Math.min:Math.max)(w/im.width,h/im.height);c.getContext('2d').drawImage(im,(w-im.width*r)*ax,(h-im.height*r)*ay,im.width*r,im.height*r);put(i,c)};im.src='../hws/'+src}
+function hang(){gl.useProgram(program);for(let i=0;i<3;i++){texs[i]=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,texs[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]));for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR);for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);gl.uniform1i(gl.getUniformLocation(program,'t'+i),i)}setTimeout(()=>SLOTS.forEach((a,i)=>a&&show(i,...a)))}
+function pic(x,y,z,w,h,slot,u0=0,v0=0,u1=1,v1=1){const p=[[x-w/2,y-h/2,z,u0,v1],[x+w/2,y-h/2,z,u1,v1],[x+w/2,y+h/2,z,u1,v0],[x-w/2,y+h/2,z,u0,v0]];for(const i of [0,1,2,0,2,3]){const q=p[i];verts.push(q[0],q[1],q[2],0,0,1,q[3],q[4],0,20+slot)}}
+pic(-.12,1.80,-2.92,2.55,2.55,0);
+let program,vao,U,count=verts.length/10;
+function shader(t,s){let sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
+if(gl)try{
+program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,`#version 300 es
+layout(location=0)in vec3 a;layout(location=1)in vec3 n;layout(location=2)in vec3 c;layout(location=3)in float k;uniform mat4 m;uniform float time;out vec3 P,N,C;out float K;void main(){P=a;N=n;C=c;K=k;if(k>3.5&&k<4.5){float t=time*1.8;vec2 q=a.xz-vec2(-2.35,-3.45);P.xz=mat2(cos(t),sin(t),-sin(t),cos(t))*q+vec2(-2.35,-3.45);}gl_Position=m*vec4(P,1.);}`));
+gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;uniform sampler2D t0,t1,t2;in vec3 P,N,C;in float K;uniform vec3 eye;uniform float lamp,time;out vec4 frag;
+void main(){if(K>19.5){vec4 q=K<20.5?textureLod(t0,C.xy,0.):K<21.5?textureLod(t1,C.xy,0.):textureLod(t2,C.xy,0.);if(q.a<.5)discard;frag=vec4(q.rgb*(.34+.66*lamp),1.);return;}vec3 n=normalize(N),view=normalize(eye-P);vec3 base=C;
+if(K>.5&&K<1.5){float g=.88+.12*sin(P.x*23.+sin(P.z*5.)*2.);base*=g;}
+if(K>1.5&&K<2.5){base*=.8+.2*sin(P.x*31.+P.y*8.);}
+vec3 lightPos=vec3(0.,4.75,-1.7),L=lightPos-P;float dist=length(L);vec3 l=L/dist;float spot=exp(-dot((P.xz-vec2(0.,-2.65))/vec2(2.05,1.9),(P.xz-vec2(0.,-2.65))/vec2(2.05,1.9)));float diffuse=max(dot(n,l),0.);
+vec3 warm=vec3(1.,.63,.24);float fill=max(dot(n,normalize(vec3(.1,.8,1.))),0.);vec3 illum=vec3(.40,.46,.59)*(1.-.7*spot*lamp)+warm*(.14+1.35*spot)*diffuse*lamp+vec3(.28,.18,.13)*fill*lamp;
+vec3 color=base*illum;float stagePool=exp(-dot((P.xz-vec2(0.,-2.6))/vec2(1.3,1.3),(P.xz-vec2(0.,-2.6))/vec2(1.3,1.3)));if(P.y<.60&&n.y>.7)color+=vec3(.13,.065,.022)*stagePool*lamp;float spec=pow(max(dot(n,normalize(l+view)),0.),22.);color+=warm*spec*.07*spot*lamp;
+if(K>2.5&&K<3.5)color=base*(.75+.22*sin(time*1.7+P.x*8.))*lamp;
+float fog=1.-exp(-length(eye-P)*.035);color=mix(color,vec3(.52,.60,.76),fog*.22);color=pow(max(color,0.),vec3(.55));frag=vec4(color,1.);}`));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+vao=gl.createVertexArray();gl.bindVertexArray(vao);let buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);for(let [i,n,o] of [[0,3,0],[1,3,12],[2,3,24],[3,1,36]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,40,o)}U=Object.fromEntries(['m','eye','lamp','time'].map(n=>[n,gl.getUniformLocation(program,n)]));gl.enable(gl.DEPTH_TEST);gl.clearColor(.76,.83,.93,1);hang()
+}catch(e){console.error(e);$('error').hidden=false}else $('error').hidden=false;
+const shots={home:{eye:[0,2.55,6.8],target:[0,1.85,-3.2],label:'01 / THE EMPTY STAGE',story:'One singer, one microphone, no audience.'},mic:{eye:[.55,2.15,1.3],target:[0,1.75,-2.55],label:'02 / THE MICROPHONE',story:'She always looks at the microphone first, as if it were an old friend.'},seat:{eye:[3.15,2.3,.2],target:[1.75,1.32,-3.35],label:'03 / THE EMPTY SEAT',story:'The best seat in the house. Tonight it is yours.'},record:{eye:[-3.2,2.8,-.2],target:[-2.25,1.67,-3.45],label:'04 / THE OLD RECORD',story:'Three songs were cut in the ice. Pick one below.'}};
+let eye=[...shots.home.eye],target=[...shots.home.target],move=null,lamp=true,dirty=true,last=0,mat=null,drag=null;
+function go(k){let s=shots[k];$('sceneStatus').textContent=s.label;$('story').textContent=s.story;move={start:performance.now(),eye:[...eye],target:[...target],to:s};if(reduce){eye=[...s.eye];target=[...s.target];move=null}dirty=true}
+$('stageView').onclick=$('micHot').onclick=()=>go('mic');$('seatView').onclick=$('chairHot').onclick=()=>go('seat');$('recordView').onclick=$('recordHot').onclick=()=>go('record');$('home').onclick=()=>go('home');
+$('lamp').onclick=()=>{lamp=!lamp;$('lamp').textContent=lamp?'Lights on':'Lights off';$('lamp').setAttribute('aria-pressed',String(lamp));dirty=true};
+canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];move=null;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;let d=sub(eye,target),r=Math.hypot(d[0],d[2]),a=Math.atan2(d[0],d[2])-(e.clientX-drag[0])*.005;a=clamp(a,-.88,.88);eye=[clamp(target[0]+Math.sin(a)*r,-5.5,5.5),clamp(eye[1]+(e.clientY-drag[1])*.012,1.4,4.6),Math.max(-.8,target[2]+Math.cos(a)*r)];drag=[e.clientX,e.clientY];dirty=true});for(let e of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(e,()=>drag=null);
+function hotspot(id,p){let m=mat,x=p[0],y=p[1],z=p[2],w=m[3]*x+m[7]*y+m[11]*z+m[15],u=.5+.5*(m[0]*x+m[4]*y+m[8]*z+m[12])/w,v=.5-.5*(m[1]*x+m[5]*y+m[9]*z+m[13])/w,el=$(id);el.hidden=w<=0||u<.08||u>.92||v<.08||v>.84;if(!el.hidden){el.style.left=u*100+'%';el.style.top=v*100+'%'}}
+function draw(t){if(!gl||!program)return;if(move){let k=clamp((t-move.start)/1150,0,1),f=k*k*(3-2*k);eye=move.eye.map((v,i)=>v+(move.to.eye[i]-v)*f);target=move.target.map((v,i)=>v+(move.to.target[i]-v)*f);if(k===1)move=null;dirty=true}if(dirty||(!reduce&&t-last>85)){last=t;dirty=false;let w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,1.5);if(canvas.width!==Math.round(w*d))canvas.width=Math.round(w*d);if(canvas.height!==Math.round(h*d))canvas.height=Math.round(h*d);gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);mat=view(eye,target,w/h);gl.useProgram(program);gl.uniformMatrix4fv(U.m,false,mat);gl.uniform3fv(U.eye,eye);gl.uniform1f(U.lamp,lamp?1:.17);gl.uniform1f(U.time,reduce?0:t/1000);gl.bindVertexArray(vao);gl.drawArrays(gl.TRIANGLES,0,count);hotspot('micHot',[.95,1.55,-2.18]);hotspot('chairHot',[1.75,2.17,-3.25]);hotspot('recordHot',[-2.25,2.2,-3.45])}requestAnimationFrame(draw)}
+new ResizeObserver(()=>dirty=true).observe(canvas);if(program)requestAnimationFrame(draw);
+const audio=$('audio'),video=$('video'),photo=$('photo'),ACTS=[["Northern Light", "audio", "music/light.mp3", "Now singing: Follow the Northern Light", "mic"], ["Run, Maru, Run!", "audio", "music/run.m4a", "Now singing: Run, Maru, Run!", "mic"], ["Oh My Gat!", "audio", "music/gat.m4a", "Now singing: Oh My Gat!", "mic"]];
+function clear(){for(const m of [audio,video]){m.pause();m.removeAttribute('src');m.load();m.hidden=true}photo.hidden=true;$('media').hidden=true;document.querySelectorAll('#acts button').forEach(b=>b.setAttribute('aria-pressed','false'))}
+document.querySelectorAll('#acts button').forEach(b=>b.onclick=()=>{const a=ACTS[b.dataset.a],on=b.getAttribute('aria-pressed')==='true';clear();if(on)return;if(a[1]==='room'){top.postMessage({type:'hws-room',key:a[2]},location.origin);return}
+ b.setAttribute('aria-pressed','true');if(a[3])$('mediaStatus').textContent=a[3];if(a[4]!=null)try{go(a[4])}catch(e){}
+ if(a[1]==='photo'){photo.src='../hws/'+a[2];photo.hidden=false;$('media').hidden=false;show(0,a[2],512,620,.5,.2);return}
+ if(a[1]==='video')setTimeout(()=>$('media').scrollIntoView({block:'nearest',behavior:'smooth'}),60);
+ const m=a[1]==='video'?video:audio;m.src='../hws/'+a[2];m.hidden=false;$('media').hidden=false;m.play().catch(()=>{$('mediaStatus').textContent='Tap the play button.'})});
+if(LIVE){const c=document.createElement('canvas');c.width=768;c.height=360;const k=c.getContext('2d');setInterval(()=>{if(video.paused||video.readyState<2)return;k.fillStyle='#0b1418';k.fillRect(0,0,768,360);const r=Math.min(768/video.videoWidth,360/video.videoHeight),w=video.videoWidth*r,h=video.videoHeight*r;k.drawImage(video,(768-w)/2,(360-h)/2,w,h);put(0,c)},70)}
+
+$('exit').onclick=()=>{clear();parent.postMessage({type:'junk-room-exit',room:1},'*')};
+</script><script>addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();document.getElementById('exit').click()}})</script></body></html>

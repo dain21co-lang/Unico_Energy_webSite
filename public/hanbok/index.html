@@ -1653,10 +1653,10 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
 <div id="shelf" tabindex="0" aria-label="Swipe to choose a room"></div>
 <div class="librow"><div><h3 id="libtitle"></h3><p id="libdesc"></p></div><output id="libcount"></output></div>
 </section>
-<section class="scene exhibit" id="below" aria-label="Under the Ice">
+<section class="scene exhibit" id="below" aria-label="The Storeroom">
 <div class="shaft"><div class="gridfloor"></div><button id="lift" aria-label="Take the lift under the ice"><span class="digits">B1 <b>↓</b></span><span class="lobby"><img class="still61" src="./hws/shark/cover.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><i></i><i></i></span><span class="glow"></span></button></div>
-<div class="copy"><div class="eyebrow">06<i class="dash"></i>SHARK DASH</div><h2>Under<br><span class="gap"> </span>the ice.</h2><p>Two sharks. Thirty gold coins. Hold your breath.</p></div>
-<div class="under"><button class="solid" id="down">Dive in <span class="down"><svg aria-hidden="true"><use href="#arrow"/></svg></span></button></div>
+<div class="copy"><div class="eyebrow">06<i class="dash"></i>THE STOREROOM</div><h2>Do not<br><span class="gap"> </span>open.</h2><p>Seven rooms are stacked in boxes under the ice.</p></div>
+<div class="under"><button class="solid" id="down">Go down <span class="down"><svg aria-hidden="true"><use href="#arrow"/></svg></span></button></div>
 </section>
 <section class="scene exhibit" id="portal" aria-label="Beyond the Ice">
 <template id="portalStill40"><img alt="" src="./media/still-5.jpg"></template><div class="portalview"><video class="moving" data-reel="5" id="door" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" poster="./media/still-5.jpg"></video></div>
@@ -1798,7 +1798,7 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
 <video controls preload="none" id="movie" playsinline></video>
 <div class="movieinfo"><div><h3 id="filmName"></h3><p id="filmDesc"></p></div><div id="coverNav40" hidden><button class="circle prev" id="coverPrev40" aria-label="Previous"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button class="circle next" id="coverNext40" aria-label="Next"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div><div id="irTransport" hidden><button id="irPreviousSong" aria-label="Previous song"></button><button id="changeSong" aria-label="Next song"></button></div><label for="pick" hidden><input type="file" id="pick" accept="video/*"></label></div>
 </dialog>
-<dialog id="basement" aria-label="Under the ice"><iframe title="Under the ice" id="world"></iframe><button data-close aria-label="Back to the snow" id="return" class="circle"><svg aria-hidden="true"><use href="#close"/></svg></button><div id="elevator"><i></i><i></i><span>G</span></div></dialog>
+<dialog id="basement" aria-label="The storeroom"><iframe title="The storeroom" allow="autoplay" id="world"></iframe><button data-close aria-label="Back to the snow" id="return" class="circle"><svg aria-hidden="true"><use href="#close"/></svg></button><div id="elevator"><i></i><i></i><span>G</span></div></dialog>
 <dialog id="cosmos" aria-label="Galaxy">
 <div class="modalbar"><span>HANBOK. &nbsp; / &nbsp; THE COSMIC PORTAL</span><button class="circle" data-close aria-label="Leave the galaxy"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
 <div id="field"><canvas class="full" id="stars"></canvas></div>
@@ -2621,7 +2621,10 @@ function syncShelf(){
  }
 }
 function moveShelf(d){if(!shelf.children[1])return;let i=(which+d+studioItems.length)%studioItems.length;shelf.scrollTo({left:shelf.children[i].offsetLeft-shelf.children[0].offsetLeft,behavior:reduced?'instant':'smooth'})}
-function openB1(){openRoom60('shark')}
+function openB1(){
+ const b=$('basement'),f=$('world'),e=$('elevator');e.hidden=false;e.classList.remove('open');one('span',e).textContent='G';modal(b);f.src='./store/index.html';
+ liftTimer=[setTimeout(()=>one('span',e).textContent='B1',reduced?0:440),setTimeout(()=>e.classList.add('open'),reduced?0:890),setTimeout(()=>e.hidden=true,reduced?5:1710)]
+}
 function init(){
  for(let [i,d] of scenes.entries()){
  let b=document.createElement('button');b.innerHTML='<small>'+(i?pad(i-1):'✳')+'</small>'+d.getAttribute('aria-label')+icon('arrow');
@@ -2641,7 +2644,7 @@ function init(){
  all('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
  all('dialog').forEach(d=>d.addEventListener('close',()=>{
   if(d.id==='theater'){irCancelFX();irDetach();syncTitles40();queue=[];movieResume=false;film.pause();film.removeAttribute('src');film.load();if(localURL)URL.revokeObjectURL(localURL);localURL=''}
-  if(d.id==='basement'){liftTimer.forEach(clearTimeout);$('world').removeAttribute('srcdoc')}
+  if(d.id==='basement'){liftTimer.forEach(clearTimeout);$('world').src='about:blank'}
   if(d.id==='cosmos')stopOrbit();
   syncMedia()
  }));
@@ -2660,7 +2663,8 @@ function init(){
  one('.libtop .prev').onclick=()=>moveShelf(-1);one('.libtop .next').onclick=()=>moveShelf(1);shelf.onscroll=syncShelf;syncShelf();
  shelf.addEventListener('wheel',e=>{if(e.shiftKey||Math.abs(e.deltaX)>4)return;if((e.deltaY>0&&which<collection40.length-1)||(e.deltaY<0&&which>0)){e.preventDefault();shelf.scrollLeft+=e.deltaY}},{passive:false});
  $('down').onclick=$('lift').onclick=openB1;
- addEventListener('message',e=>{if(!$('basement').open||e.source!==$('world').contentWindow)return;if(e.data?.type==='junk-hidden-exit')$('basement').close();if(e.data?.type==='junk-hidden-video'){$('basement').close();go(3,true)}});
+ addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='hws-room'&&$('basement').open&&/^(shark|cub|spin)$/.test(e.data.key))openRoom60(e.data.key)});
+ addEventListener('message',e=>{if(!$('basement').open||e.source!==$('world').contentWindow)return;if(e.data?.type==='junk-hidden-exit')$('basement').close();if(e.data?.type==='junk-hidden-video')openRoom60('film')});
  $('portalReplay').onclick=()=>{useVideo(door,405);door.dataset.manual='true';door.currentTime=0;tryPlay(door)};
  $('openSpace').onclick=one('.doorhit').onclick=openOrbit;
  pages.onscroll=scrollCheck;
