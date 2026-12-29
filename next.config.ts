@@ -2,10 +2,23 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return [{ source: "/yc11thtse", destination: "/yc11thtse/index.html", permanent: false }];
+    return [
+      { source: "/yc11thtse", destination: "/yc11thtse/index.html", permanent: false },
+      // Hanbok With Sharks lives on the GIIB address only; every other host is sent there.
+      {
+        source: "/hanbok/:path*",
+        missing: [{ type: "host", value: "(?:www\\.)?giibhub\\.co\\.kr" }],
+        destination: "https://giibhub.co.kr/hanbok/:path*",
+        permanent: false,
+      },
+      { source: "/hanbok", destination: "/hanbok/index.html", permanent: false },
+    ];
   },
   async headers() {
-    return [{ source: "/yc11thtse/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] }];
+    return [
+      { source: "/yc11thtse/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      { source: "/hanbok/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+    ];
   },
   async rewrites() {
     return {

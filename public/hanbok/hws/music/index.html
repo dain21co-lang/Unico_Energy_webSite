@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#031a23">
+<title>Ice Records · Hanbok With Sharks</title>
+<link rel="stylesheet" href="jewel.css">
+<link rel="stylesheet" href="player.css">
+<script defer src="tracks.js"></script><script defer src="player.js"></script>
+</head>
+<body class="live">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5Q6 3 7.4 3.75L20 11.1Q21.4 12 20 12.9L7.4 20.25Q6 21 6 19.5Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="4" rx="1" width="5" height="16"/><rect x="14" y="4" rx="1" width="5" height="16"/></symbol>
+<symbol id="skip" viewBox="0 0 24 24"><path d="M4.5 5q0-1.6 1.4-.7l10.3 6.8q1.1.9 0 1.8L5.9 19.7q-1.4.9-1.4-.7Z"/><rect x="17" y="4" width="2.6" height="16" rx="1"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5v6h6M3.6 10.3a8.6 8.6 0 1 1 1.55 7"/></symbol>
+</defs></svg>
+<main>
+<header><div class="brand">HANBOK WITH SHARKS</div><h1>Ice <em>Records</em></h1></header>
+<div class="scene"><div id="albums" role="group"><div id="sleeves"></div></div></div>
+<section class="panel">
+<button type="button" id="fold" aria-expanded="false"><svg viewBox="0 0 22 22" width="19" height="19" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.4" aria-hidden="true"><path d="M2 4l9 2 9-2v13l-9 2-9-2ZM11 6v13"/><circle cx="15.5" cy="11" r="2.2"/></svg><span id="foldText"></span></button>
+<h2 id="title" aria-live="polite"></h2>
+<p id="error" role="alert" hidden></p>
+<div class="seek"><output id="elapsed">0:00</output><input id="seek" type="range" value="0" min="0" max="1" step="0.01" disabled><output id="length">–:––</output></div>
+<div class="controls">
+<button id="previous" type="button"><svg class="reverse" aria-hidden="true"><use href="#skip"/></svg></button>
+<button id="toggle" type="button"><svg aria-hidden="true"><use href="#play"/></svg></button>
+<button id="next" type="button"><svg aria-hidden="true"><use href="#skip"/></svg></button>
+</div>
+<div id="list" role="group"></div>
+</section>
+</main>
+<audio id="music" preload="metadata" playsinline></audio>
+<template id="case">
+<div class="cd-item">
+<span class="cd-slab cd-plastic"></span>
+<button type="button" class="cd-disk"><span class="cd-disc" aria-hidden="true"><i class="cd-glint"></i>
+<svg viewBox="0 0 200 200"><defs><path d="M100 100 m0 -87a87 87 0 1 1 0 174a87 87 0 1 1 0 -174"/></defs><text style="font:6.4px monospace;letter-spacing:1px"><textPath textLength="542"></textPath></text></svg></span>
+<span class="cd-cap"><svg aria-hidden="true"><use href="#play"/></svg></span></button>
+<button type="button" class="cd-lid"><span class="cd-inside cd-plastic" aria-hidden="true"><span class="cd-notes"><small>ICE RECORDS</small><strong></strong><svg viewBox="0 0 260 40"><path/></svg></span></span>
+<span class="cd-face cd-plastic" aria-hidden="true"><span class="cd-spine"></span><span class="cd-sleeve"><span class="mark">ICE RECORDS</span><span class="name"></span><span class="code">HANBOK WITH SHARKS</span><span class="cd-barcode"></span></span></span></button>
+</div>
+</template>
+</body></html>

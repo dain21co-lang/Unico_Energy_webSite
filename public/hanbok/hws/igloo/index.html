@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#031525">
+<title>Igloo of Memories · Hanbok With Sharks</title>
+<style>
+@font-face{font-family:Silk;src:url(../fonts/CormorantGaramond_400Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:Body;src:url(../fonts/dm400Regular.woff) format("woff");font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--ivory:#fffbec;--gold:#ffe1a8}
+body{margin:0;color:var(--ivory);background:#051326;font:16px Body,system-ui,sans-serif;text-align:center;user-select:none;-webkit-user-select:none;overflow:hidden;overscroll-behavior:none}
+main,canvas,#view{inset:0;width:100%;height:100%;position:absolute}
+canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer{position:absolute;left:0;right:0;pointer-events:none;text-shadow:0 2px 12px #02182d,0 1px 3px #011825}
+header{top:max(env(safe-area-inset-top),10%)}footer{bottom:max(env(safe-area-inset-bottom),5%);padding:0 12px}
+h1,h2,p{margin:0;font-weight:400}
+#brand{font-size:clamp(12px,1.65vh,16px);letter-spacing:.22em;color:var(--gold)}
+h1{margin-top:6px;font:clamp(36px,min(10vw,8.1vh),96px)/1.05 Silk,Georgia,serif;letter-spacing:-.025em}
+:lang(ko) h1{font:400 clamp(30px,min(8vw,6.2vh),70px)/1.2 Batang,serif}
+button{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:46px;padding:8px 20px;border-radius:50px;font:inherit;color:inherit;pointer-events:auto;cursor:pointer;background:#091f34ca;border:1px solid #bfebff85;touch-action:manipulation;box-shadow:0 4px 18px #01172a35}
+button:hover{background:#19394f}button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#open{background:var(--gold);border-color:#ffeccb;color:#142b36}#open:hover{background:#fff0c6}
+#hint{font-size:clamp(15px,1.85vh,19px);margin-bottom:17px;line-height:1.45}
+.actions{display:flex;justify-content:center;gap:10px}
+#view{background:radial-gradient(ellipse at center,#061426b0,#000d1aef);display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:min(2.4vh,24px);padding:60px 18px max(30px,env(safe-area-inset-bottom));backdrop-filter:blur(7px)}
+[hidden]{display:none!important}
+#art{display:block;min-width:0;width:auto;max-width:96%;max-height:calc(100dvh - 265px);object-fit:contain;border:1px solid #e0f9ff99;box-shadow:0 0 28px #ffcd7220,0 12px 42px #0007;border-radius:3px}
+#name{font:clamp(29px,4.8vh,56px)/1 Silk,serif}
+:lang(ko) #name{font:24px Batang,serif}
+#rail{display:flex;justify-content:center;gap:3px}
+#rail button{padding:1px;background:transparent;height:44px;width:min(11.9vw,52px);min-height:38px;border:1px solid transparent;border-radius:50%;box-shadow:none}
+#rail button[aria-current=true]{border-color:var(--gold)}
+#rail img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+@media(max-height:595px){header{top:5%}h1{font-size:32px}footer{bottom:4%}#hint{margin-bottom:8px;font-size:14px}#brand{font-size:12px}button{min-height:42px;padding:6px 14px}#view{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10px;padding:20px 16px 16px 60px}#art{max-height:86dvh;grid-row:1/4}#rail button{width:min(5.5vw,42px);height:min(5.5vw,42px);min-height:0}}
+@media(max-height:428px){header{top:16px}#brand{display:none}#hint{display:none}h1{font-size:28px}footer{bottom:10px}}
+@media(max-width:380px){button{font-size:14px;padding:6px 14px}}
+</style>
+</head>
+<body>
+<main><canvas id="scene" aria-label="Rotating ice dome" tabindex="0"></canvas>
+<header><p id="brand">HANBOK WITH SHARKS</p><h1 id="title">Igloo of Memories</h1></header>
+<footer><p id="hint">Drag to rotate. Tap an ice block to explore.</p>
+<div class="actions"><button type="button" id="build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM2 13l10 5 10-5M2 17l10 5 10-5"/></svg><span id="buildtext">Rebuild</span></button>
+<button type="button" id="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V11a9 9 0 0 1 18 0v10ZM8 21V11a4 4 0 0 1 8 0v10M3 12h5m8 0h5M5.5 5l3.4 3.4M18.5 5l-3.4 3.4M12 2v5"/></svg><span id="opentext">Visit inside</span></button></div></footer>
+<div id="view" role="dialog" aria-modal="true" aria-labelledby="name" hidden><img id="art" alt=""><h2 id="name"></h2><div id="rail"></div><button type="button" id="back">Back to the igloo</button></div>
+</main>
+<script src="dome.js"></script>
+</body></html>

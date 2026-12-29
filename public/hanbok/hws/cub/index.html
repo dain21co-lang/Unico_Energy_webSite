@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wake Up, Cub! · Hanbok With Sharks</title>
+<style>
+@font-face{font-family:Snow;src:url(bold.woff) format("woff");font-weight:700;font-display:swap}
+:root{--ice:#f6fbff;--sun:#ffda6b;--blue:#071b38;--night:0;--gap:max(14px,env(safe-area-inset-bottom))}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:radial-gradient(ellipse at 50% 47%,#4792b6 0%,#113d69 34%,#061934 78%);display:grid;place-items:center;font:700 1rem Snow,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ice);user-select:none;-webkit-user-select:none;height:100vh;height:100dvh}
+main{height:100%;width:min(100%,60vh);width:min(100%,60dvh);isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(180deg,#132f61,#437ead 31%,#dcf8fc 68%,#062048);box-shadow:0 0 55px #00123587;container-type:size}
+main::before,main::after,main>section{position:absolute;inset:0}
+main::before,main::after{content:'';pointer-events:none}
+main::before{opacity:var(--night);background:linear-gradient(#070f30,#172859 48%,#766280 76%,#061936);transition:opacity .45s;z-index:0}
+main::after{background:linear-gradient(180deg,#071430db,rgba(6,19,54,.38) 9%,transparent 18%,transparent 71%,rgba(4,18,52,.28) 82%,#041635f5 98%);z-index:2}
+#picture{display:grid;place-items:center;cursor:pointer;touch-action:manipulation;z-index:1}
+.media{position:relative;width:100%;height:auto;aspect-ratio:9/16;max-height:100%;overflow:hidden;mask-image:linear-gradient(180deg,transparent,#000 9%,#000 86%,transparent)}
+.media>*{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+video{pointer-events:none}
+#poster{z-index:2;opacity:1}
+#picture.playing #poster{opacity:0}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;border:none;padding:0;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #53ffee;outline-offset:3px}
+button svg{fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;width:22px;height:22px}
+button:active{transform:scale(.97)}
+#sound{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));z-index:6;width:44px;height:44px;border:1px solid #d7f6ff57;background:#0829588f;color:#effdff}
+#sound[aria-pressed="true"] .mute,#sound[aria-pressed="false"] .hearing{display:none}
+header,footer{position:absolute;z-index:4;display:flex;align-items:center;justify-content:center;flex-direction:column;left:0;right:0;text-align:center;pointer-events:none}
+header{top:max(14px,env(safe-area-inset-top));padding-inline:58px;gap:7px}
+h1,p{margin:0}
+h1{font-size:clamp(1.16rem,6.5cqw,2.26rem);font-weight:700;letter-spacing:-.045em;line-height:1.2;text-shadow:0 2px 8px #00133766;text-wrap:balance}
+h1 b{color:var(--sun)}
+#path{height:4px;display:flex;gap:5px}
+#path span{height:4px;width:clamp(20px,7cqw,38px);border-radius:9px;background:#d8edff5c;position:relative;overflow:hidden}
+#path span::before{content:'';position:absolute;inset:0;background:var(--sun);transform:scaleX(var(--fill,0));transform-origin:left}
+#path span[data-now="true"]{background:#f8f7f8bf}
+footer{bottom:var(--gap);min-height:min(16cqh,138px);padding-inline:14px;gap:clamp(7px,1.5cqh,13px)}
+footer::before{content:'';position:absolute;z-index:-1;inset:-45% 0 calc(-1 * var(--gap));background:linear-gradient(#04133200,#041834b5 48%,#041634ee)}
+button[hidden],svg[hidden]{display:none!important}
+footer button{pointer-events:auto}
+#act{min-height:clamp(48px,7.3cqh,64px);min-width:74%;padding:10px 20px;color:var(--blue);font-size:clamp(1rem,4.2cqw,1.25rem);letter-spacing:-.02em;background:linear-gradient(#ffe692,#ffc847);box-shadow:0 4px 0 #af7017,0 8px 20px #050d2480,inset 0 1px 2px #fff9cc}
+#act:active{translate:0 2px;box-shadow:0 2px 0 #af7017}
+#act svg{width:24px;height:24px}
+#act:not([hidden]) svg{animation:call 2.8s ease-in-out infinite}
+#caption{font-size:clamp(1rem,4.4cqw,1.3rem);letter-spacing:-.025em;line-height:1.25;text-wrap:balance;text-shadow:0 2px 6px #031332a8;word-break:keep-all}
+#pause{height:44px;padding:0 18px;background:#0316379e;border:1px solid #d6f0ff61;font-size:1rem}
+#pause svg{width:17px;height:17px;fill:currentColor;stroke:none}
+footer.running #caption{font-size:clamp(1.13rem,5.4cqw,1.65rem);color:var(--sun)}
+@keyframes call{0%,78%,100%{transform:rotate(0)}82%,92%{transform:rotate(11deg)}87%,97%{transform:rotate(-11deg)}}
+@media(orientation:landscape) and (min-aspect-ratio:6/5){
+  main{width:min(100%,1090px);display:grid;grid-template-columns:min(53%,56.25dvh) 1fr;grid-template-rows:1fr 1fr;align-items:center;justify-content:center;box-shadow:none;background:linear-gradient(110deg,#0a295a80,#021532b0);padding-inline:2vw;border-radius:0}
+  main::before{background:#08142d}
+  main::after,footer::before{display:none}
+  #picture{grid-column:1;grid-row:1/-1;position:relative;height:100%;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  header,footer{position:relative;top:auto;bottom:auto;grid-column:2;padding:0 6%;align-self:end}
+  header{grid-row:1;gap:14px;padding-bottom:min(4vh,36px)}
+  h1{font-size:clamp(1.55rem,4vw,3.05rem)}
+  footer{grid-row:2;align-self:start;gap:min(4vh,34px)}
+  #caption{font-size:clamp(1rem,2.5vw,1.3rem)}
+  #act{font-size:clamp(1rem,2.5vw,1.25rem);min-width:76%;padding:10px 17px}
+}
+@media(max-height:600px) and (orientation:portrait){footer{gap:5px}#act{min-height:44px}header{top:10px;gap:5px}#sound{top:8px;right:8px}}
+
+@font-face{font-family:Sea;src:url(../fonts/CormorantGaramond_400Regular_Italic.woff) format("woff");font-display:swap}
+#gallery{position:fixed;inset:0;z-index:3;pointer-events:none;display:grid;place-items:center;opacity:0;background:linear-gradient(180deg,#03142199,#09334574 45%,#041b2add),url('../art/arctic.webp') center 20%/cover no-repeat;overflow:hidden;transition:opacity .32s}
+#gallery::before{content:'';position:absolute;inset:0;background:#04152c40;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#gallery::after{content:'';position:absolute;inset:0;opacity:.4;background-image:radial-gradient(1px 1px at 10% 25%,#fbfbeb,transparent),radial-gradient(2px 2px at 61% 44%,#fffded,transparent),radial-gradient(1px 1px at 40% 63%,#fff,transparent);background-size:104px 88px,177px 167px,117px 138px;animation:drift 19s linear infinite;z-index:0}
+@keyframes drift{to{background-position:0 88px,0 167px,0 138px}}
+#gallery figure{margin:0;width:min(88vw,70dvh,810px);position:relative;z-index:1;transform:translateY(-4dvh) rotate(-3deg);padding:clamp(8px,1.4vmin,16px);background:linear-gradient(115deg,#fffdf5,#ebe2d0 35%,#fffdf4 80%,#e3d2ac) padding-box,linear-gradient(145deg,#ffe9a2,#9e6936,#fffaca 40%,#c88731,#ffd58c) border-box;border:3px solid transparent;box-shadow:0 20px 42px #0013258c,0 2px 4px #00132488}
+#gallery figure::after{content:'';position:absolute;inset:-3px;background:linear-gradient(115deg,transparent 36%,#fffae045 46%,transparent 55%) 125% 0/300% 100% no-repeat;animation:gleam 6s ease-in-out infinite}
+@keyframes gleam{0%,40%{background-position:125% 0}72%,100%{background-position:-25% 0}}
+#family{display:block;aspect-ratio:3/2;width:100%;object-fit:contain}
+#familyNames{padding:.55em 4% .23em;color:#343128;font:400 clamp(1.1rem,4.7vmin,1.9rem)/1.15 Sea,serif;text-align:center;word-spacing:.1em}
+html:lang(ko) #familyNames{font:600 clamp(.94rem,4vmin,1.35rem)/1.5 serif;word-spacing:.52em}
+body[data-scene] #gallery{opacity:1;pointer-events:auto;cursor:pointer}
+body[data-scene] main{width:100%;display:block;background:#031824}
+body[data-scene] #picture{position:absolute;opacity:0;pointer-events:none}
+body[data-scene] header{position:absolute;top:max(20px,env(safe-area-inset-top));left:0;right:0;bottom:auto;padding:0 60px}
+body[data-scene] footer{position:absolute;left:0;right:0;bottom:var(--gap);top:auto;padding:0 10px;gap:min(1.5dvh,12px);min-height:0}
+body[data-scene] footer::before{display:none}
+body[data-scene] #act{min-width:min(76vw,300px);min-height:clamp(44px,6.9dvh,58px);font-size:clamp(.98rem,2.1dvh,1.21rem)}
+body[data-scene] #caption{font-size:clamp(1rem,2.6dvh,1.3rem)}
+body[data-scene="end"] #gallery{background:linear-gradient(#02111f4d,#00112036 60%,#041627eb),url('../art/bears.webp') center/cover;animation:arrival 1.35s cubic-bezier(.24,.1,.12,1) both}
+body[data-scene="end"] #gallery::before{background:#021c2b68;backdrop-filter:blur(22px)}
+body[data-scene="end"] #gallery figure{width:min(100vw,82dvh,1360px);border:none;padding:0;background:none;box-shadow:none;transform:translateY(-4dvh);animation:open 1.6s cubic-bezier(.17,.73,.19,1) both}
+body[data-scene="end"] #gallery figure::after{display:none}
+body[data-scene="end"] #family{box-shadow:0 12px 34px #00132c38}
+body[data-scene="end"] #familyNames{color:#fff8e4;text-shadow:0 2px 5px #020814}
+body[data-scene="end"] #path{display:none}
+#album{border:1px solid #f3dfab90;background:#092541aa;padding:9px 18px;min-height:42px;font-size:.94rem;color:#fff0c8}
+body.phone #actions{gap:6px}
+body.phone #caption{display:none}
+@keyframes arrival{from{opacity:0}to{opacity:1}}
+@keyframes open{from{opacity:.01;transform:translateY(-2dvh) scale(.89);filter:brightness(1.55)}to{opacity:1;transform:translateY(-4dvh) scale(1);filter:brightness(1)}}
+@media(max-height:720px){body[data-scene="end"] #gallery figure{width:min(100vw,80dvh)}body[data-scene="end"] #caption{display:none}body[data-scene] header{top:15px}body[data-scene] #familyNames{padding:.3em 0 0;font-size:1rem}}
+@media(orientation:landscape) and (max-height:610px){
+ body[data-scene] #gallery figure{width:77dvh}body[data-scene="end"] #gallery figure{width:87dvh}
+ body[data-scene] header{top:9px}
+ body[data-scene] h1{font-size:1.36rem}
+ body[data-scene] #path,body[data-scene] #caption{display:none}
+ body[data-scene] footer{flex-direction:row;bottom:max(8px,env(safe-area-inset-bottom))}
+ body[data-scene] #act{min-width:min(46vw,210px);padding:8px 15px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<main>
+<section id="picture" aria-label="Kkubeok, the little polar bear with a red scarf">
+<div class="media"><img id="poster" alt="" src="poster.webp" draggable="false"><video id="movie" preload="auto" playsinline webkit-playsinline disablepictureinpicture src="ring.mp4" aria-hidden="true"></video></div>
+</section>
+<div id="gallery" aria-hidden="true"><figure><img id="family" src="../art/bears.webp" alt="Song-i, Pogeuni and Kkubeok in hanbok" draggable="false"><figcaption id="familyNames"></figcaption></figure></div>
+<header><h1 id="heading">Wake Up, <b>Cub!</b></h1><div id="path" aria-hidden="true"><span></span><span></span><span></span></div></header>
+<button id="sound" aria-label="Sound effects" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="hearing" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5a9.8 9.8 0 0 1 0 14"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg></button>
+<footer id="actions">
+<p id="caption" aria-live="polite">Can you wake him up?</p>
+<button id="act">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 1M2 6l4-4m16 4-4-4M5 22l2-2m12 2-2-2"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-4v12l-6-4z"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M3 15c3-1 6-5 6-12 6 2 9 6 10 12M2 18q2 3 5 0 2 3 5 0 2 3 5 0 2 3 5 0"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 4v6h6M4 10a8 8 0 1 1 .6 6"/></svg>
+<span id="label">Ring the alarm</span></button>
+<button id="pause" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path id="control" d="M3 2h4v12H3zm6 0h4v12H9z"/></svg><span id="state">Pause</span></button>
+<button id="album" hidden></button>
+</footer>
+</main>
+<script>
+'use strict';
+const id=s=>document.getElementById(s), clip=id('movie'), act=id('act'),pause=id('pause'),sound=id('sound'),pic=id('picture'),poster=id('poster'),txt=id('caption'),meter=[...id('path').children],icons=[...act.querySelectorAll('svg')];
+const ko=new URLSearchParams(location.search).get('lang')==='ko';
+const line=(a,b)=>ko?b:a;
+if(ko){document.documentElement.lang='ko';document.title='일어나, 꾸벅아! · 한복소녀와 상어';id('heading').innerHTML='일어나, <b>꾸벅아!</b>';pic.setAttribute('aria-label','빨간 목도리를 한 아기 북극곰 꾸벅이')}
+const shots=['poster','called','sharks','sleepy'].map(src=>{const frame=new Image();frame.src=src+'.webp';return frame});
+const acts=[
+  ['ring.mp4',line('Can you wake him up?','꾸벅이를 깨워 볼까요?'),line('Ring the alarm','알람 울리기'),[[0,'Just one more minute…','딱 1분만 더…'],[1.16,'Rise and shine!','일곱 시야, 일어나!']]],
+  ['call.mp4',line('He hit snooze. Now what?','알람을 끄고 또 잔다고?'),line('Call his family','가족에게 영상 통화'),[[0,'Mom tried.','엄마가 불러 봤어요.'],[1.45,'So did his sister.','누나 송이도 불렀죠.']]],
+  ['dive.mp4',line('He slept through both calls.','두 번 다 꿈쩍도 안 하네.'),line('Send in the sharks','상어 출동!'),[[0,'Time for backup.','이제 상어들 차례!'],[1.12,'Tug that scarf!','목도리를 당겨 봐!'],[2.23,'Seriously?','이래도 안 일어나?'],[3.1,'Full volume!','볼륨을 최대로!'],[4.8,'Was that a snore?','방금 코 곤 거야?'],[6.41,'Even the alarm…','알람시계마저…'],[7.57,'…fell asleep.','잠들어 버렸다.'],[9.55,'Sweet dreams.','잘 자, 꾸벅아.']]],
+  [null,line('Sweet dreams, everyone.','다들 좋은 꿈 꿔.'),line('Play again','다시 하기')]
+];
+let step=0,mode='ready',ticket=0,raf=0,capIndex=-1,enabled=true,hasFrame=false,errored=false;
+const family=id('family'),album=id('album'),gallery=id('gallery'),body=document.body;
+id('familyNames').textContent=line('Song-i  ·  Pogeuni  ·  Kkubeok','송이  ·  포근이  ·  꾸벅이');
+if(ko)family.alt='한복을 입은 송이, 포근이, 꾸벅이';
+const opening=id('heading').innerHTML;
+let archive=false,portraitReady=false;
+function showPhoto(){
+  const final=step===3&&mode==='ready',visible=portraitReady&&mode==='ready'&&(step===0||final&&!archive);
+  if(visible)body.dataset.scene=final?'end':'start';else delete body.dataset.scene;
+  body.classList.toggle('phone',final&&archive);
+  album.hidden=!portraitReady||!final;
+  sound.hidden=final;
+  album.textContent=archive?line('Hanbok portrait','한복 가족사진'):line('Original phone flip','원본 뒤집기 보기');
+  id('heading').innerHTML=final?line('Family <b>Portrait</b>','꾸벅이네 <b>가족사진</b>'):opening;
+  gallery.setAttribute('aria-hidden',String(!visible));pic.setAttribute('aria-hidden',String(visible))
+}
+function received(){portraitReady=family.naturalWidth>0;showPhoto()}
+family.addEventListener('load',received);family.addEventListener('error',received);
+if(family.complete)received();
+function say(s){if(txt.textContent!==s)txt.textContent=s}
+function drawProgress(fraction){
+ meter.forEach((el,i)=>{el.style.setProperty('--fill',i<step?'1':(i===step?String(fraction):'0'));el.dataset.now=String(i===step)})
+}
+function rest(){
+ archive=false;
+ mode='ready';ticket++;hasFrame=false;errored=false;cancelAnimationFrame(raf);
+ showPhoto();pic.classList.remove('playing');poster.src=shots[step].src;clip.pause();
+ act.hidden=false;pause.hidden=true;id('actions').classList.remove('running');
+ icons.forEach((el,i)=>el.toggleAttribute('hidden',i!==step));
+ id('label').textContent=acts[step][2];say(acts[step][1]);capIndex=-1;drawProgress(0);
+ document.documentElement.style.setProperty('--night',step===3?1:0);
+ if(step<3&&clip.getAttribute('src')!==acts[step][0]){clip.src=acts[step][0];clip.load()}
+}
+function update(){
+ if(mode!=='running')return;
+ const t=clip.currentTime;
+ drawProgress(clip.duration?Math.min(1,t/clip.duration):0);
+ const cues=acts[step][3];let j=0;
+ while(j+1<cues.length&&cues[j+1][0]<=t)j++;
+ if(j!==capIndex){say(cues[j][ko?2:1]);capIndex=j}
+ if(step===2&&t>4.7)document.documentElement.style.setProperty('--night',1);
+ if(!clip.paused)raf=requestAnimationFrame(update)
+}
+function pauseUi(stopped){
+ id('state').textContent=stopped?line('Resume','계속 보기'):line('Pause','일시정지');
+ id('control').setAttribute('d',stopped?'M3 1l11 7-11 7z':'M3 2h4v12H3zm6 0h4v12H9z')
+}
+function failed(token){
+ if(mode==='flip'){freezeOriginal();return}
+ if(token!==ticket||mode!=='running')return;
+ mode='ready';errored=true;clip.pause();cancelAnimationFrame(raf);id('actions').classList.remove('running');pause.hidden=true;act.hidden=false;
+ say(line('The clip couldn’t load.','영상을 불러오지 못했어요.'));id('label').textContent=line('Try again','다시 불러오기')
+}
+function run(){
+ const token=++ticket;mode='running';capIndex=-1;pauseUi(false);act.hidden=true;pause.hidden=false;
+ showPhoto();id('actions').classList.add('running');
+ if(clip.error||errored){clip.load();errored=false}
+ clip.muted=!enabled;
+ if(!hasFrame)say(line('One moment…','잠시만요…'));
+ try{const p=clip.play();if(p)p.catch(()=>failed(token))}catch(e){failed(token)}
+}
+function toggle(){
+ if(step===3){freezeOriginal();step=0;rest();return}
+ if(mode==='ready'){run()}
+ else if(mode==='running'){ticket++;mode='paused';clip.pause();cancelAnimationFrame(raf);pauseUi(true)}
+ else run()
+}
+clip.addEventListener('playing',()=>{
+ if(mode==='flip'){pic.classList.add('playing');return}
+ if(mode!=='running')return;
+ hasFrame=true;pic.classList.add('playing');cancelAnimationFrame(raf);update()
+});
+function freezeOriginal(){
+ if(mode!=='flip')return;
+ mode='ready';pic.classList.remove('playing');clip.pause();showPhoto()
+}
+album.addEventListener('click',()=>{
+ if(mode!=='ready'||step!==3)return;
+ archive=!archive;showPhoto();
+ if(!archive)return;
+ mode='flip';clip.currentTime=9.18;clip.muted=!enabled;
+ try{const p=clip.play();if(p)p.catch(freezeOriginal)}catch(e){freezeOriginal()}
+});
+clip.addEventListener('ended',()=>{if(mode==='flip'){freezeOriginal();return}if(mode==='running'&&step<3){step++;rest()}});
+clip.addEventListener('error',()=>failed(ticket));
+clip.addEventListener('pause',()=>{if(mode==='running'&&!clip.ended&&clip.paused&&!clip.error){mode='paused';pauseUi(true)}});
+function setSound(){
+ clip.muted=!enabled;sound.setAttribute('aria-pressed',String(enabled));sound.setAttribute('aria-label',line('Sound effects','효과음'));sound.title=enabled?line('Mute','소리 끄기'):line('Sound on','소리 켜기')
+}
+sound.addEventListener('click',()=>{enabled=!enabled;setSound()});
+for(const el of [pic,pause,act,gallery])el.addEventListener('click',()=>{
+ const focus=el!==pic&&el!==gallery;toggle();if(focus)(mode==='ready'?act:pause).focus({preventScroll:true})
+});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.closest('button'))return;
+ if(e.code==='Space'||e.code==='Enter'){e.preventDefault();toggle()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='running')toggle();else freezeOriginal()}});
+rest();setSound();
+</script>
+</body></html>
