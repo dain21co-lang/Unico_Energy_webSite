@@ -93,13 +93,13 @@ function initMotion(){
 }
 function labels(){
  const ko=document.documentElement.lang==='ko',paused=coverHeld||mainLoop.paused;
- $('soundLabel').textContent=windOn?'SOUND ON':'SOUND OFF';
+ $('soundLabel').textContent=windOn?(ko?'소리 켜짐':'SOUND ON'):(ko?'소리 꺼짐':'SOUND OFF');
  $('sound').setAttribute('aria-label',windOn?(ko?'소리 끄기':'Mute'):(ko?'소리 켜기':'Enable sound'));
  $('sound').setAttribute('aria-pressed',String(windOn));
  $('hold').setAttribute('aria-label',paused?(ko?'영상 재생':'Play'):(ko?'영상 정지':'Pause'));
- $('hold').querySelector('use').setAttribute('href',paused?'#play':'#pause');
+ $('hold').querySelector('use').setAttribute('href',(atGB?location.pathname+location.search:'')+(paused?'#play':'#pause'));
  $('loopNotice').setAttribute('aria-label',ko?'영상 재생':'Play');
- $('walklink').setAttribute('aria-label',ko?'가족사진 크게 보기':'Open family portrait');
+ $('walklink').setAttribute('aria-label',ko?'살아 움직이는 가족사진':'Living family portrait');
 }
 function setSound(v){
  windOn=v;mainLoop.muted=!v;

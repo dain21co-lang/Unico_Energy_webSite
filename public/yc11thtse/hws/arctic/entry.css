@@ -1,0 +1,96 @@
+/* Two primary paths, with the original cover and controls behind them. */
+#cover .actions{gap:clamp(12px,1.4vw,24px)}
+#cover .actions button{font-weight:700;min-height:54px;padding-inline:clamp(19px,1.6vw,30px);gap:10px}
+#cover .start{background:linear-gradient(110deg,#ffe8bc,#edc280 95%);letter-spacing:.065em;box-shadow:0 4px 22px #020c1690,0 1px 0 #fff8d5 inset}
+#cover .start:hover{background:#ffe7bb;color:#05192d;box-shadow:0 0 28px #f6ca7c4a}
+#cover .start svg{height:20px;width:20px}
+#cover .turn{border-radius:32px;border:1px solid #dae9fb8a;font-weight:400;background:#091d33a6;backdrop-filter:blur(7px)}
+#cover .turn svg{width:26px;height:26px;color:#ffda9d}
+.bar nav .share svg{display:block}
+.yt svg,.ytReturn svg{color:#fff}
+.yt:hover svg,.ytReturn:hover svg{color:var(--gold)}
+.bar nav button,.bar nav a{min-height:44px}
+.entrance .photo>img{object-position:50% 31%}
+.living .photo>img{object-position:50% 40%}
+.tile.entrance .icon,.tile.living .icon{background:#101d2c9e;color:#ffe7b8}
+.tile.entrance .icon svg,.tile.living .icon svg{width:54%;height:54%}
+.tiles .tile .name,.tiles .tile .desc{text-wrap:pretty;word-break:keep-all}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.1vw,40px);margin-top:clamp(25px,3vw,50px);border-block:1px solid var(--line)}
+.extras button{display:flex;text-align:left;min-height:86px;padding:14px 0;align-items:center;gap:14px;line-height:1.3}
+.extras img{width:55px;height:55px;border-radius:50%;object-fit:cover}
+.extras button:nth-child(2) img{object-position:50% 26%}
+.extras button:nth-child(3) img{object-position:80% center}
+.extras svg{margin-left:auto;margin-right:6px;color:var(--gold);width:20px}
+footer.wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:22px 10px;padding:32px 0 calc(38px + var(--safe));font-size:1rem}
+footer .ytReturn{justify-self:start}
+#shareIt{grid-column:3;justify-self:end}
+.sponsor{grid-area:1/2;display:flex;flex-direction:column-reverse;gap:11px;align-items:center;text-align:center}
+.sponsor span{font-size:.81rem;letter-spacing:.09em;color:var(--gold)}
+.sponsor img{height:auto;width:116px;opacity:.95}
+#feedback{max-width:92vw;width:max-content}
+#viewer.story[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#viewer.story #slot{min-height:0}
+#viewer.story video{background:radial-gradient(ellipse at center,#163249,#04111e 84%)}
+#next:not([hidden]){display:flex;justify-content:center;align-items:center;gap:16px;padding:14px 10px calc(14px + var(--safe));border-top:1px solid var(--line)}
+#next button:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #bed3ea55;border-radius:24px;min-height:46px;padding:0 20px;color:var(--ice)}
+#next svg{width:21px;height:21px;color:var(--gold)}
+#next #nextGames{background:#f9d9a1;color:#081828;border-color:transparent;font-weight:700}
+#nextGames svg{color:inherit}
+@media(hover:hover){#next button:hover{border-color:#f6dcad}#next #nextGames:hover{background:#ffe8c2}}
+@media(max-width:1160px){.bar nav{gap:1.5vw}.bar .family-link{display:none}}
+@media(max-width:990px){#cover .actions button{padding-inline:16px;min-height:50px}#cover .actions{gap:11px}.extras button{gap:10px;font-size:.94rem}.extras img{width:42px;height:42px}}
+@media(max-width:880px){.share span{display:none}.bar nav{gap:12px}.bar nav #sound,.bar nav .share{min-width:42px}footer.wrap{font-size:.94rem}}
+@media(max-width:700px){
+ .bar nav{gap:5px}
+ .bar nav button,.bar nav #sound,.bar nav .share,.bar nav .yt{min-width:44px}
+ .bar nav .listen{display:none}
+ .bar nav .yt svg{width:26px;height:21px}
+ .bar nav .share svg{width:21px;height:21px}
+ #cover .actions button{padding-inline:16px;min-height:51px;gap:7px;font-size:clamp(.88rem,3.85vw,1rem)}
+ #cover .actions .start{font-size:clamp(.87rem,3.75vw,1rem);letter-spacing:.045em}
+ #cover .actions{gap:10px}
+ #cover .actions .turn svg{width:23px;height:23px}
+ #cover .actions .start svg{width:17px;height:17px}
+ .extras{grid-template-columns:1fr;margin-top:0;gap:0;border-top:0}
+ .extras button{min-height:66px;padding:12px 0;font-size:.97rem;gap:14px}
+ .extras button+button{border-top:1px solid #90c5c028}
+ .extras button svg{margin-right:12px}
+ .entrance .photo img{object-position:50% 27%}
+ .living .photo img{object-position:50% 43%}
+ footer.wrap{grid-template-columns:1fr auto;padding-top:12px}
+ #shareIt{grid-column:2}
+ .sponsor{grid-area:2/1/3/-1;justify-self:center;padding:10px 20px}
+ .sponsor img{width:106px}
+ #next:not([hidden]){padding:8px 8px calc(8px + var(--safe));gap:7px}
+ #next button:not([hidden]){flex:1;max-width:180px;flex-direction:column;padding:6px 0;gap:1px;border-radius:15px;min-height:57px;font-size:clamp(.77rem,3.34vw,.94rem);line-height:1.3}
+ #next button svg{width:23px;height:23px}
+}
+@media(max-width:415px){
+ #cover .actions{width:100%}
+ #cover .actions button{padding-inline:11px;font-size:.9rem;gap:6px}
+ #cover .actions .start{flex:1.35}
+ #cover .actions .turn{flex:1}
+ .bar nav{gap:2px}
+ .bar nav #lang svg{display:none}
+}
+@media(max-width:365px){
+ #cover .actions{gap:8px}
+ #cover .actions button,#cover .actions .start{font-size:.82rem;padding-inline:7px;min-height:48px;letter-spacing:.015em;gap:5px}
+ #cover .actions .start svg{width:15px;display:block}
+ #cover .actions .turn svg{width:20px}
+ .bar .mark{letter-spacing:.08em;gap:4px}
+ .bar nav{gap:0}
+ .bar nav button,.bar nav #sound,.bar nav .share,.bar nav .yt{min-width:41px}
+ footer.wrap{font-size:.85rem}
+}
+@media(max-width:314px){
+ .bar .mark span,#cover .actions .turn svg,footer .ytReturn svg{display:none}
+ #cover .actions button,#cover .actions .start{font-size:.76rem}
+ footer.wrap{font-size:.78rem}
+}
+@media(orientation:landscape) and (max-height:580px){
+ #cover .actions button,#cover .actions .start{min-height:44px;font-size:.84rem;gap:6px;padding-inline:14px}
+ .bar nav .listen,.bar nav .share span{display:none}
+ #next:not([hidden]){padding:6px}
+ #next button:not([hidden]){min-height:42px;flex-direction:row;gap:8px;font-size:.86rem;border-radius:24px;padding:0 15px}
+}

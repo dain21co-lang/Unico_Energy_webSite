@@ -6,24 +6,32 @@
 <meta name="theme-color" content="#081727">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="description" content="Step into Hanbok With Sharks. Turn a silk hanbok in 360°, steer a shark through the ice, wake a polar bear cub, build an igloo and play the original songs.">
-<meta property="og:title" content="Hanbok With Sharks · Play 360°">
+<meta property="og:title" content="Hanbok With Sharks · Play the Arctic">
 <meta property="og:description" content="A living hanbok, two sharks and a very sleepy cub. Watch the ice shatter and explore the Arctic.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://unicoenergygroup.com/yc11thtse/hws/art/share.jpg">
+<meta property="og:image" content="https://www.unicoenergygroup.com/yc11thtse/hws/art/share.jpg">
+<script>
+// The GB LABS alias has no trailing slash. Keep its assets within the exhibition.
+const atGB=/^\/hanbok(?:\/|$)/.test(location.pathname);
+if(atGB){
+ const base=document.createElement('base');base.href='/hanbok/';document.head.appendChild(base)
+}
+</script>
 <link rel="icon" href="hws/art/crest.svg" type="image/svg+xml">
 <link rel="stylesheet" href="hws/gallery.css">
 <link rel="stylesheet" href="hws/cover.css">
+<link rel="stylesheet" href="hws/arctic/entry.css">
 <link rel="preload" as="font" type="font/woff" crossorigin href="hws/fonts/CormorantGaramond_400Regular.woff">
 <link rel="preload" as="font" type="font/woff" crossorigin href="hws/fonts/CormorantGaramond_400Regular_Italic.woff">
-<title>Hanbok With Sharks · Play 360°</title>
+<title>Hanbok With Sharks · Play the Arctic</title>
 <script>
 // Keep saved links to individual JUNK chapters working at this address.
-if(/^#(?:cd-\d{1,3}|infinity|epilogue|seasons|garden|city|records|money|monologue|collection|studio|music)$/.test(location.hash)||new URLSearchParams(location.search).has('xmas')){
+if(!atGB&&(/^#(?:cd-\d{1,3}|infinity|epilogue|seasons|garden|city|records|money|monologue|collection|studio|music)$/.test(location.hash)||new URLSearchParams(location.search).has('xmas'))){
  location.replace('./archive.html'+location.search+location.hash);
 }
 let language=new URLSearchParams(location.search).get('lang');
 if(!['en','ko'].includes(language)){try{language=localStorage.getItem('hws.lang')}catch{}}
-if(!['en','ko'].includes(language))language=/^ko/i.test(navigator.language)?'ko':'en';
+if(!['en','ko'].includes(language))language='en';
 document.documentElement.lang=language
 </script>
 </head>
@@ -46,12 +54,13 @@ document.documentElement.lang=language
 <main id="home">
 <header class="bar wrap">
 <a href="#home" id="brand" class="mark"><img src="hws/art/crest.svg" width="45" height="45" alt=""><span>HANBOK<br>WITH SHARKS</span></a>
-<nav aria-label="Channel and language">
-<button id="sound" type="button" aria-label="소리 켜기" aria-pressed="false"><span id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="soundLabel">SOUND OFF</span></button>
+<nav aria-label="Gallery controls">
+<button id="sound" type="button" aria-label="Enable sound" aria-pressed="false"><span id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="soundLabel">SOUND OFF</span></button>
 <button type="button" class="listen" data-open="music" aria-label="Ice Records"><svg><use href="#record"/></svg><span data-en="Music" data-ko="음악">Music</span></button>
 <a class="family-link" href="#family" data-ko="가족사진" data-en="Family album">Family album</a>
 <button id="lang" aria-label="한국어로 보기" type="button"><svg><use href="#globe"/></svg><span id="switch">한국어</span></button>
 <span class="vline"></span>
+<button type="button" class="share" data-share aria-label="Share"><svg aria-hidden="true"><use href="#share"/></svg><span data-en="Share" data-ko="공유">Share</span></button>
 <a class="yt" href="https://www.youtube.com/@hanbokwithsharks" target="_blank" rel="noopener noreferrer"><svg><use href="#yt"/></svg><span>YouTube</span></a>
 </nav>
 </header>
@@ -62,48 +71,53 @@ document.documentElement.lang=language
 <div class="eyebrow"><i class="dash"></i><span data-en="ARCTIC PLAYROOM" data-ko="한복소녀와 상어 · 북극 체험관">ARCTIC PLAYROOM</span></div>
 <h1 lang="en">Hanbok<br><em>with Sharks</em></h1>
 <div class="actions">
-<button class="start" type="button" data-open="spin"><svg><use href="#orbit"/></svg><span data-en="Explore in 360°" data-ko="한복 360° 체험">Explore in 360°</span></button>
-<button class="film" type="button" data-open="carver"><span class="mini"><svg><use href="#play"/></svg></span><span data-en="Watch film" data-ko="영상 보기">Watch film</span><small>0:20</small></button>
+<button class="start" type="button" data-open="entrance"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="PLAY THE ARCTIC" data-ko="북극 체험 시작">PLAY THE ARCTIC</span></button>
+<button class="turn" type="button" data-open="spin"><svg aria-hidden="true"><use href="#orbit"/></svg><span data-en="360° Hanbok" data-ko="한복 360° 체험">360° Hanbok</span></button>
 </div>
 </div>
 <button id="loopNotice" hidden type="button" aria-label="Play"><svg><use href="#play"/></svg></button>
-<div id="coverfoot"><a href="#adventures" class="scroll"><i></i><span data-ko="체험관 둘러보기" data-en="Explore the gallery">Explore the gallery</span></a>
+<div id="coverfoot"><a href="#adventures" class="scroll"><i></i><span data-ko="체험 둘러보기" data-en="Explore all">Explore all</span></a>
 <button type="button" id="hold" aria-label="Pause"><svg><use href="#pause"/></svg></button>
-<button id="walklink" aria-label="Family portrait" type="button" data-open="portrait"><canvas id="walk" width="300" height="112" aria-hidden="true"></canvas></button></div>
+<button id="walklink" aria-label="Living family portrait" type="button" data-open="living"><canvas id="walk" width="300" height="112" aria-hidden="true"></canvas></button></div>
 </section>
 <section id="adventures" class="adventures wrap" aria-labelledby="choose">
 <div class="row"><h2 id="choose" data-en="Choose an adventure" data-ko="어떤 모험을 떠날까요?">Choose an adventure</h2><span class="silk"></span><svg><use href="#star"/></svg></div>
 <div class="tiles">
-<button type="button" class="tile look" data-open="spin">
-<span class="photo"><img src="hws/art/hanbok.webp" alt=""><span class="icon"><svg><use href="#orbit"/></svg></span></span>
-<span class="name" data-en="Frozen Hanbok" data-ko="한복 한 바퀴">Frozen Hanbok</span>
-<span class="desc" data-en="Spin the silk and find the embroidered sharks." data-ko="한복을 돌려 치마에 수놓은 상어를 찾아보세요.">Spin the silk and find the embroidered sharks.</span>
+<button type="button" class="tile entrance" data-open="entrance">
+<span class="photo"><img loading="lazy" src="hws/arctic/entrance.webp" alt=""><span class="icon"><svg aria-hidden="true"><use href="#play"/></svg></span></span>
+<span class="name" data-en="Enter the Igloo" data-ko="이글루 입장">Enter the Igloo</span>
+<span class="desc" data-en="Follow the lanterns through the ice." data-ko="한복소녀와 함께 등불이 켜진 얼음길을 따라가요.">Follow the lanterns through the ice.</span>
 </button>
 <button type="button" class="tile dash" data-open="shark">
 <span class="photo"><img src="hws/shark/depth.webp" alt=""><img class="swimmer" src="hws/shark/fins/4.webp" alt=""><span class="coins" aria-hidden="true"><i></i><i></i><i></i></span><span class="icon"><svg><use href="#game"/></svg></span></span>
-<span class="name" data-en="Shark Dash" data-ko="상어의 질주">Shark Dash</span>
+<span class="name" data-en="Shark Dash" data-ko="상어 동전 모으기">Shark Dash</span>
 <span class="desc" data-en="Dodge the ice and collect 30 gold coins." data-ko="얼음을 피해 금화 30개를 모아 보세요.">Dodge the ice and collect 30 gold coins.</span>
 </button>
 <button type="button" class="tile doze" data-open="cub">
 <span class="photo"><img src="hws/art/sleep.webp" alt=""><span class="icon"><svg><use href="#clock"/></svg></span></span>
-<span class="name" data-en="Wake Up, Cub!" data-ko="일어나, 꾸벅아!">Wake Up, Cub!</span>
-<span class="desc" data-en="Can two sharks wake one sleepy cub?" data-ko="알람도 안 통하는 꾸벅이에게 상어를 보내 보세요.">Can two sharks wake one sleepy cub?</span>
+<span class="name" data-en="Wake Up, Cub!" data-ko="꾸벅이 깨우기">Wake Up, Cub!</span>
+<span class="desc" data-en="Send two sharks to wake a sleepy cub." data-ko="상어 두 마리와 함께 잠꾸러기 꾸벅이를 깨워 보세요.">Send two sharks to wake a sleepy cub.</span>
 </button>
-<button type="button" class="tile igloo" data-open="igloo">
-<span class="photo"><img loading="lazy" src="hws/igloo/cover.webp" alt=""><span class="icon"><svg><use href="#icehouse"/></svg></span></span>
-<span class="name" data-en="Igloo of Memories" data-ko="추억의 이글루">Igloo of Memories</span>
-<span class="desc" data-en="Build a 3D igloo and tap the ice to reveal family photos." data-ko="이글루를 쌓고 돌려 보세요. 얼음마다 사진이 숨어 있어요.">Build a 3D igloo and tap the ice to reveal family photos.</span>
+<button type="button" class="tile look" data-open="spin">
+<span class="photo"><img src="hws/art/hanbok.webp" alt=""><span class="icon"><svg><use href="#orbit"/></svg></span></span>
+<span class="name" data-en="Hanbok in 360°" data-ko="360° 한복 전시">Hanbok in 360°</span>
+<span class="desc" data-en="Turn the silk to find the embroidered sharks." data-ko="한복을 돌려 치마에 수놓은 상어를 찾아보세요.">Turn the silk to find the embroidered sharks.</span>
+</button>
+<button type="button" class="tile living" data-open="living">
+<span class="photo"><img loading="lazy" src="hws/arctic/family.webp" alt=""><span class="icon"><svg aria-hidden="true"><use href="#play"/></svg></span></span>
+<span class="name" data-en="Living Portrait" data-ko="살아 움직이는 가족사진">Living Portrait</span>
+<span class="desc" data-en="Who yawns first in this family photo?" data-ko="가족사진을 찍는 동안 누가 먼저 하품할까요?">Who yawns first in this family photo?</span>
 </button>
 <button type="button" class="tile music" data-open="music">
 <span class="photo"><span class="sleeve"><i></i><img src="hws/music/northern.webp" alt=""></span><span class="icon"><svg><use href="#record"/></svg></span></span>
-<span class="name" data-en="Ice Records" data-ko="주제곡 감상관">Ice Records</span>
-<span class="desc" data-en="Open a CD case and play the original theme or Maru’s songs." data-ko="CD 케이스를 열고 주제곡과 마루의 노래를 들어 보세요.">Open a CD case and play the original theme or Maru’s songs.</span>
+<span class="name" data-en="Ice Records" data-ko="오리지널 CD 감상관">Ice Records</span>
+<span class="desc" data-en="Open a CD case to play the original songs." data-ko="CD 케이스를 열고 주제곡과 마루의 노래를 들어 보세요.">Open a CD case to play the original songs.</span>
 </button>
-<button type="button" class="tile reel" data-open="film">
-<span class="photo"><img loading="lazy" src="hws/art/aurora.webp" alt=""><span class="icon"><svg><use href="#play"/></svg></span></span>
-<span class="name" data-en="Back to Silk" data-ko="다시, 비단으로">Back to Silk</span>
-<span class="desc" data-en="Watch the sharks slip free of the silver embroidery in this 15-second film." data-ko="상어가 은빛 자수를 빠져나와 헤엄치는 순간을 15초 영상으로 만나 보세요.">Watch the sharks slip free of the silver embroidery in this 15-second film.</span>
-</button>
+</div>
+<div class="extras">
+<button type="button" data-open="igloo"><img loading="lazy" src="hws/igloo/cover.webp" alt=""><span data-en="Build a 3D igloo" data-ko="3D 이글루 만들기">Build a 3D igloo</span><svg aria-hidden="true"><use href="#icehouse"/></svg></button>
+<button type="button" data-open="carver"><img loading="lazy" src="hws/art/ice-cover.webp" alt=""><span data-en="Ice Carver · 0:20" data-ko="얼음 조각가 · 0:20">Ice Carver · 0:20</span><svg aria-hidden="true"><use href="#play"/></svg></button>
+<button type="button" data-open="film"><img loading="lazy" src="hws/art/aurora.webp" alt=""><span data-en="Back to Silk · 0:15" data-ko="다시, 비단으로 · 0:15">Back to Silk · 0:15</span><svg aria-hidden="true"><use href="#play"/></svg></button>
 </div>
 </section>
 
@@ -119,16 +133,22 @@ document.documentElement.lang=language
 </div>
 </section>
 <footer class="wrap">
-<a href="https://www.youtube.com/@hanbokwithsharks/shorts" target="_blank" rel="noopener noreferrer"><svg><use href="#yt"/></svg><span>@hanbokwithsharks</span></a>
-<button type="button" id="shareIt"><svg><use href="#share"/></svg><span data-en="Share" data-ko="체험관 공유">Share</span></button>
+<a class="ytReturn" href="https://www.youtube.com/@hanbokwithsharks" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#yt"/></svg><span data-en="Back to YouTube" data-ko="유튜브 채널로 돌아가기">Back to YouTube</span></a>
+<button type="button" id="shareIt" data-share><svg aria-hidden="true"><use href="#share"/></svg><span data-en="Share the gallery" data-ko="체험관 공유">Share the gallery</span></button>
+<a class="sponsor" href="https://gblabs.co.kr/" target="_blank" rel="noopener noreferrer" aria-label="Supported by GB LABS"><span>Supported by GB LABS</span><img src="hws/arctic/gb-labs.png" width="1094" height="331" loading="lazy" alt=""></a>
 </footer>
 <div id="feedback" hidden role="status"></div>
 </main>
 <dialog id="viewer" aria-label="Hanbok With Sharks">
 <button id="exit" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
 <div id="slot"></div>
+<div id="next" hidden>
+<button type="button" data-open="igloo"><svg aria-hidden="true"><use href="#icehouse"/></svg><span data-en="Build in 3D" data-ko="이글루 만들기">Build in 3D</span></button>
+<button type="button" data-open="living"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Living portrait" data-ko="가족사진 보기">Living portrait</span></button>
+<button type="button" id="nextGames"><svg aria-hidden="true"><use href="#game"/></svg><span data-en="Mini games" data-ko="미니게임">Mini games</span></button>
+</div>
 </dialog>
-<script src="hws/gallery.js"></script>
-<script src="hws/cover.js"></script>
+<script src="hws/gallery.js?v=arctic3"></script>
+<script src="hws/cover.js?v=arctic3"></script>
 </body>
 </html>
