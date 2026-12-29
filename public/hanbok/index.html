@@ -1593,6 +1593,7 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
   </div>
   <button id="openGarden" class="g44-frame" aria-label="Enter the garden" aria-haspopup="dialog">
     <canvas id="glade44" aria-hidden="true"></canvas>
+    <canvas id="fin67" aria-hidden="true"></canvas>
     <span class="g44-enter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Enter the garden</span>
   </button>
   <div class="g44-films">
@@ -3085,11 +3086,13 @@ window.openFamily61=i=>{pick(i);if(!d.open)d.showModal();try{syncMedia()}catch{}
 #fin64{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1;transform-origin:50% 47%}
 #studio.live:not(.cards43) #fin64{animation:walk46 18s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){#studio.live:not(.cards43) #fin64{animation:none}}
+#fin67{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
+#openGarden .g44-enter{bottom:auto;top:21%;transform:translate(-50%,-50%);z-index:2}
 </style>
 <script>
-/* V64 · fin in the wet street */
-(()=>{
-const c=document.getElementById('fin64'),im=document.getElementById('lane46'),box=document.getElementById('entry43');if(!c||!im)return;
+/* V64 · fin in the wet street, V67 · and one between the flowers */
+(()=>{const swim=(cid,sid,bid,o2)=>{
+const c=document.getElementById(cid),im=document.getElementById(sid),box=document.getElementById(bid);if(!c||!im)return;
 const x=c.getContext('2d'),o=document.createElement('canvas'),q=o.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let W=0,H=0,D=1,on=false,raf=0,t0=0;
 const size=()=>{W=box.clientWidth;H=box.clientHeight;D=Math.min(2,devicePixelRatio||1);c.width=W*D;c.height=H*D};
@@ -3105,12 +3108,12 @@ function fin(s,f,dim){
  for(const[a,b]of[[-.20,.10],[-.02,.02],[.14,-.02]]){x.beginPath();x.moveTo(a*s,.02*s);x.quadraticCurveTo((a+.10)*s,-.34*s,(a+.30+b*.4)*s,-.72*s);x.stroke()}
  x.restore();
  x.beginPath();x.moveTo(-.47*s,.02*s);x.bezierCurveTo(-.29*s,-.21*s,-.10*s,-.65*s,.31*s,-.895*s);x.strokeStyle='rgba(214,230,244,.6)';x.lineWidth=Math.max(.8,.016*s);x.stroke();
- x.beginPath();x.moveTo(.375*s,-.80*s);x.bezierCurveTo(.25*s,-.49*s,.31*s,-.20*s,.50*s,.0);x.strokeStyle='rgba(255,190,112,.62)';x.lineWidth=Math.max(.8,.016*s);x.stroke();
+ x.beginPath();x.moveTo(.375*s,-.80*s);x.bezierCurveTo(.25*s,-.49*s,.31*s,-.20*s,.50*s,.0);x.strokeStyle=o2.rim;x.lineWidth=Math.max(.8,.016*s);x.stroke();
  x.restore()}
 /* the cobbles themselves bend where the back passes */
 function swell(cx,cy,rx,ry,t){
- const iw=im.naturalWidth,ih=im.naturalHeight;if(!iw)return;
- const k=Math.max(W/iw,H/ih),ox=(W-iw*k)*.5,oy=(H-ih*k)*.43;
+ const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;if(iw<2)return;
+ const k=Math.max(W/iw,H/ih),ox=(W-iw*k)*.5,oy=(H-ih*k)*o2.oy;
  const w=Math.ceil(rx*2),h=Math.ceil(ry*2);o.width=w*D;o.height=h*D;q.setTransform(D,0,0,D,0,0);
  const X=cx-rx,Y=cy-ry;
  for(let y=0;y<h;y+=1.5){const v=(y/h-.5)*2,a=Math.max(0,1-v*v);
@@ -3120,14 +3123,14 @@ function swell(cx,cy,rx,ry,t){
  q.globalCompositeOperation='source-over';x.drawImage(o,X,Y,w,h)}
 function draw(t){
  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
- const T=15,p=t/T*Math.PI*2,m=Math.sin(p),v=Math.cos(p),f=v>0?-1:1;
+ const T=o2.T,p=t/T*Math.PI*2,m=Math.sin(p),v=Math.cos(p),f=v>0?-1:1;
  const turn=Math.min(1,Math.abs(v)*3.2),face=f*(.16+.84*turn);
- const S=Math.min(W*.255,H*.2),cx=W*.5+m*W*.27,cy=H*.885+Math.sin(p*2)*H*.018,bob=Math.sin(t*1.7)*S*.035,sink=(1-turn)*S*.30;
+ const S=Math.min(W*.255,H*o2.s),cx=W*.5+m*W*.27,cy=H*o2.y+Math.sin(p*2)*H*.018,bob=Math.sin(t*1.7)*S*.035,sink=(1-turn)*S*.30;
  swell(cx-f*-S*.35,cy+S*.05,S*1.75,S*.42,t);
  /* wake opening behind it */
  x.save();x.translate(cx,cy);x.scale(f,1);x.lineCap='round';
  for(let i=0;i<5;i++){const L=S*(1.0+i*.42)*turn,sp=S*(.05+i*.05),a=(.62-i*.1)*turn;
-  for(const d of[-1,1]){const g=x.createLinearGradient(-.5*S,0,L,0);g.addColorStop(0,'rgba(226,240,252,'+a+')');g.addColorStop(.5,'rgba(255,206,148,'+a*.6+')');g.addColorStop(1,'rgba(255,206,148,0)');
+  for(const d of[-1,1]){const g=x.createLinearGradient(-.5*S,0,L,0);g.addColorStop(0,'rgba(226,240,252,'+a+')');g.addColorStop(.5,'rgba('+o2.wake+','+a*.6+')');g.addColorStop(1,'rgba('+o2.wake+',0)');
    x.beginPath();x.moveTo(-.54*S+i*S*.10,S*.05);x.bezierCurveTo(S*.05,S*.05+d*sp*1.1+Math.sin(t*3+i)*1.2,L*.55,S*.05+d*sp*2+Math.sin(t*2.6+i*1.7)*1.8,L,S*.05+d*sp*2.7);x.strokeStyle=g;x.lineWidth=1.7-i*.2;x.stroke()}}
  x.restore();
  /* tail tip, then the fin, both cut off at the waterline */
@@ -3137,12 +3140,21 @@ function draw(t){
  /* foam at the cut */
  x.save();x.translate(cx,cy+S*.055);x.scale(face,1);
  for(let i=0;i<22;i++){const u=-.56+i/21*1.12,j=Math.sin(i*7.3+t*5)*.5+.5;x.beginPath();x.ellipse(u*S,Math.sin(i*2.1+t*3)*S*.016+Math.abs(u)*S*.02,S*(.020+j*.030),S*(.004+j*.005),0,0,7);x.fillStyle='rgba(236,246,253,'+(.20+j*.34)+')';x.fill()}
- x.restore()}
+ x.restore();o2.front?.(x,W,H,t,cx,S)}
 const loop=n=>{raf=0;if(!on)return;t0=t0||n;draw((n-t0)/1000+13.4);if(!still)raf=requestAnimationFrame(loop)};
 const go=()=>{if(on&&!raf)raf=requestAnimationFrame(loop)};
 new ResizeObserver(()=>{size();go()}).observe(box);
 new IntersectionObserver(e=>{on=e[e.length-1].isIntersecting;go()}).observe(box);
-im.addEventListener('load',go);size()
+im.addEventListener('load',go);size()};
+swim('fin64','lane46','entry43',{rim:'rgba(255,190,112,.62)',wake:'255,206,148',oy:.43,y:.885,s:.2,T:15});
+/* ice blooms in front of the fin; they lean away as it goes by */
+const pic=new Image();pic.src='./garden/blooms.webp';
+const B=[[.09,.97,.155,3],[.30,.93,.12,1],[.52,1.0,.15,2],[.71,.92,.115,0],[.91,.985,.165,1]];
+swim('fin67','glade44','openGarden',{rim:'rgba(150,214,246,.6)',wake:'176,222,250',oy:0,y:.86,s:.25,T:18,front(x,W,H,t,cx,S){
+ if(!pic.naturalWidth)return;const d=pic.naturalWidth/4;
+ for(const [u,v,z,k] of B){const X=u*W,s=z*W,g=(X-cx)/(S*1.1),push=Math.sign(g||1)*Math.exp(-g*g)*.42,a=push+Math.sin(t*1.1+u*9)*.045,L=H*.30,Y=H*1.10-(1.0-v)*H*.5;
+  x.save();x.translate(X,Y);x.rotate(a);x.strokeStyle='rgba(120,176,186,.75)';x.lineWidth=1.6;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(-push*18,-L*.5,0,-L);x.stroke();
+  x.translate(0,-L);x.rotate(-a*.5+Math.sin(t*.9+u*5)*.06);x.drawImage(pic,d*k,d*3,d,d,-s/2,-s/2,s,s);x.restore()}}})
 })();
 </script>
 </body></html>
