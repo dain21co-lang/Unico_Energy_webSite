@@ -10,7 +10,7 @@
 .bezel45 text{font:500 13px var(--mono);letter-spacing:3px;text-anchor:middle;fill:#153c4e;stroke:#d5dfe5;stroke-width:5;paint-order:stroke}
 .lens45{display:block;position:absolute;inset:6.5%;border-radius:50%;overflow:hidden;isolation:isolate;background:#22282b;box-shadow:0 10px 23px #112e3d33,0 0 0 2px #faffffab,0 0 0 4px #13344478}
 .lens45:before,.lens45:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit}
-.lens45:before{animation:approach46 11s ease-in-out infinite alternate}
+.lens45:before{background:url(../hws/art/jade.webp) 50% 9% / 150% auto no-repeat;animation:approach46 11s ease-in-out infinite alternate}
 .lens45:after{box-shadow:inset 0 0 1px 1px #ffffff72,inset 0 0 4cqw #06162499;background:radial-gradient(circle,transparent 51%,#0a1b2538)}
 @keyframes approach46{to{transform:scale(1.12)}}
 .play45{position:absolute;z-index:2;bottom:3%;min-height:48px;padding:0 23px;display:inline-flex;align-items:center;gap:9px;color:#f4fdff;background:linear-gradient(135deg,#203f4ef5,#0e2a36f5);border:1px solid #effcffaa;border-radius:35px;box-shadow:0 6px 15px #06233736;font-weight:650;font-size:16px;letter-spacing:-.045em;backdrop-filter:blur(11px)}
@@ -46,7 +46,7 @@
 }
 @media(max-height:665px){#ending #poster45{top:calc(var(--top) + 52px);bottom:calc(var(--safe) + 62px)}}
 @media(max-height:480px){#ending #poster45{top:calc(var(--top) + 44px);bottom:calc(var(--safe) + 48px)}}
-@media(prefers-reduced-motion:reduce){.lens45:before{animation:none}}
+@media(prefers-reduced-motion:reduce){.lens45:before{background:url(../hws/art/jade.webp) 50% 9% / 150% auto no-repeat;animation:none}}
 #infinite45{position:fixed;inset:0;width:100%;height:100%;margin:0;isolation:isolate;color:white;overscroll-behavior:none;background:#163346;user-select:none;touch-action:none}
 #infinite45[open]{animation:none}
 #proj45,#zoom45,#glass45{position:absolute;inset:0;width:100%;height:100%}

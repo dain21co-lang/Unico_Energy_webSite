@@ -1450,7 +1450,7 @@ h1 .ko50,.copy h2 .ko50{display:block;font-size:.42em;letter-spacing:-.02em;marg
 #room60 .x60 svg{width:18px;height:18px}#room60 .x60:focus{outline:none}
 a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:none!important}
 .lib47 small{font-size:.86em}
-#new45,#poster45{display:none!important}
+
 #brand .ko50{color:var(--print)}
 </style>
 <style>.skyline40{mask-image:none!important;-webkit-mask-image:none!important;overflow:visible}
@@ -1669,8 +1669,8 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
 <div class="feature memory45" id="poster45">
  <div class="heading38">
   <div class="eyebrow">08<i class="dash"></i>THE FAMILY</div>
-  <h2>Home<span class="period">.</span></h2>
-  <p>Everyone is here.</p>
+  <h2>No end <span>in sight<span class="period">.</span></span></h2>
+  <p>Into her skirt, and out the other side.</p>
  </div>
  <button id="launch45" aria-label="Endless zoom" aria-haspopup="dialog">
   <span class="optics45">
@@ -1682,10 +1682,10 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
    </svg>
    <span class="lens45" aria-hidden="true"></span>
   </span>
-  <span class="play45"><svg aria-hidden="true"><use href="#play"/></svg>Zoom</span>
+  <span class="play45"><svg aria-hidden="true"><use href="#play"/></svg>Start the zoom</span>
  </button>
  <div class="g44-films">
-  <button id="old45"><span class="g44-screen"><img alt="" loading="lazy" src="./hws/arctic/family.webp"><svg aria-hidden="true"><use href="#play"/></svg></span><span>Home<small></small></span></button>
+  <button id="old45"><span class="g44-screen"><img alt="" loading="lazy" src="./hws/arctic/family.webp"><svg aria-hidden="true"><use href="#play"/></svg></span><span>Home<small>The last scene</small></span></button>
   <button data-family><span class="g44-screen"><img alt="" loading="lazy" src="./hws/arctic/family.webp"><svg aria-hidden="true"><use href="#play"/></svg></span><span>The family<small>00:20</small></span></button>
  </div>
 </div>
@@ -1700,12 +1700,12 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
 <dialog id="passage47" aria-label="Ice passage, into the igloo"><iframe title="Ice passage" allow="autoplay"></iframe><button class="circle" id="leave47" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></dialog>
 <dialog id="chapters" aria-label="Index"><div class="modalbar"><span>HANBOK WITH SHARKS &nbsp; / &nbsp; INDEX</span><button class="circle" data-close aria-label="Close the index"><svg aria-hidden="true"><use href="#close"/></svg></button></div><nav></nav><p style="padding:18px var(--pad) 26px"><a class="yt50" href="https://www.youtube.com/@hanbokwithsharks" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>YouTube channel</a></p></dialog>
 
-<dialog id="infinite45" aria-label="Zoom">
- <div id="proj45"><canvas id="zoom45" aria-hidden="true"></canvas><p id="line45"><br></p></div>
+<dialog id="infinite45" aria-label="Endless zoom">
+ <div id="proj45"><canvas id="zoom45" aria-hidden="true"></canvas><p id="line45">Everything she loves<br>is sewn into her skirt.</p></div>
  <div id="glass45">
   <div class="bar45">
    <button id="exit45" aria-label="Close" title="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
-   <strong>Zoom</strong>
+   <strong>No end in sight</strong>
    <button id="sound45" aria-label="Music" aria-pressed="false" title="Music"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4 5.5 9H3v6h2.5l5.5 5z"/><path class="on45" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="off45" d="m16 10 5 5m0-5-5 5"/></svg></button>
   </div>
   <div class="rail45">
@@ -2462,9 +2462,9 @@ function showGarden44(){
  $('exit44').focus({preventScroll:true});loadGarden44();gardenSync44()
 }
 let stream45,loading45,home45=false;
-function prepare45(){return Promise.resolve();
+function prepare45(){
  if(!loading45)loading45=import('./infinite/player.js').then(async m=>{
-  stream45=await m.connect({wind:()=>windOn,reduced,url:resolve(3),finish:()=>{
+  stream45=await m.connect({wind:()=>windOn,reduced,url:'./hws/music/light.mp3',finish:()=>{
     if(!$('infinite45').open)return;
     home45=true;coverHeld=false;
     if(location.hash==='#infinity')history.replaceState(null,'',location.pathname+location.search);
@@ -2706,7 +2706,7 @@ function init(){
  });
  initLoop();initMotion();initOrbit();spinSync();
  const locationScene=()=>{
-  if(location.hash==='#infinity')return 9;
+  if(location.hash==='#infinity'){requestAnimationFrame(enter45);return 9}
   if(location.hash==='#epilogue')return 9;
   if(location.hash==='#garden'){requestAnimationFrame(showGarden44);return 5}
   if(location.hash==='#seasons')return 5;
