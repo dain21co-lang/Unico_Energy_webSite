@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><script src="./ko.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#c2cbd1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A girl in jade silk, two sharks and a family of polar bears. Step into the ice and play.">
@@ -3070,7 +3070,7 @@ const films={entrance:['arctic/entrance','arctic/entrance'],living:['cuts/snowda
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#room-"]');if(!a)return;e.preventDefault();window.openRoom60(a.getAttribute('href').slice(6))});
 window.openRoom60=(k=>{const m=films[k];slot.replaceChildren();
  if(m){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.autoplay=true;v.poster='./hws/'+m[1]+'.webp';v.src='./hws/'+m[0]+'.mp4';slot.append(v);v.play().catch(()=>{})}
- else{const f=document.createElement('iframe');f.allow='autoplay; fullscreen';f.title=k;f.src='./hws/'+k+'/index.html?lang=en';slot.append(f)}
+ else{const f=document.createElement('iframe');f.allow='autoplay; fullscreen';f.title=k;f.src='./hws/'+k+'/index.html?lang='+(window.HWS_LANG||'en');slot.append(f)}
  if(!room.open)room.showModal();sync()});
 document.querySelector('[data-back60]').onclick=()=>room.close();
 room.addEventListener('close',()=>{const v=slot.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}slot.replaceChildren();sync()});
