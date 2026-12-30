@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" as="image" fetchpriority="high" href="./hws/art/ice-awakens-v1.webp">
-<script src="./ko.js"></script>
+<script src="./ko.js?v=rooftops"></script>
 <meta name="theme-color" content="#c2cbd1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A girl in jade silk, two sharks and a family of polar bears. Step into the ice and play.">
@@ -1606,11 +1606,16 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
 @media(max-width:400px){#brand{gap:7px!important}#brand .ko50{font-size:.5em;margin-left:.35em}}
 @media(max-width:345px){#brand .ko50{display:none}}
 /* Memory Garden · screening row */
-#seasons .g44-films{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(7px,2.4vw,16px);flex:none}
+#seasons .g44-films{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:clamp(7px,2.4vw,16px);flex:none}
 #seasons .g44-films button{display:flex;flex-direction:column;align-items:stretch;min-width:0;gap:8px;font-size:clamp(13px,3.5vw,17px);letter-spacing:-.035em;text-align:center}
 #seasons .g44-screen{width:100%;height:clamp(65px,min(29vw,14.8dvh),176px);border-radius:10px}
 #seasons .g44-screen svg{inset:auto 7px 7px auto;width:21px;height:21px;padding:4px;background:#071c2f94}
 #seasons #firstBreath img{object-position:50% 59%}
+#seasons #seaOfRooftops img{object-position:50% 18%}
+@media(max-width:380px),(orientation:landscape) and (max-width:870px){
+ #seasons .g44-films{gap:6px}
+ #seasons .g44-films button{font-size:clamp(12px,3.45vw,13px)}
+}
 #seasons .g44-films button>span:last-child{display:flex;flex-direction:column;flex:1;justify-content:space-between;text-wrap:balance}
 #seasons .g44-films small{margin-top:4px}
 @media(max-aspect-ratio:1/1) and (max-height:670px){
@@ -1802,6 +1807,10 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
    <button id="firstBreath" type="button" aria-label="Play First Breath">
     <span class="g44-screen"><img alt="" loading="lazy" decoding="async" src="./hws/cuts/first-breath.webp"><svg aria-hidden="true"><use href="#play"/></svg></span>
     <span>First Breath<small>00:10</small></span>
+   </button>
+   <button id="seaOfRooftops" type="button" aria-label="Play A Sea of Rooftops">
+    <span class="g44-screen"><img alt="" loading="lazy" decoding="async" src="./hws/cuts/sea-of-rooftops.webp"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span>A Sea of Rooftops<small>00:10</small></span>
    </button>
    <button data-film="10" aria-label="Play Shark Weather">
     <span class="g44-screen"><video class="moving" data-reel="3" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" poster="./hws/cuts/weather.webp"></video><svg aria-hidden="true"><use href="#play"/></svg></span>
@@ -2098,7 +2107,7 @@ const works=[{name:'Ice Carver',desc:'One last tap, and she stepped out of the i
 let active=-1,from=0,entered=0,navigating=-1,navTimer,playing=false,closing=false,birthResume=false,movieResume=false,liftTimer=[],localURL='',queue=[],introRelease,cinemaGeneration=0,which=0;
 let previews={},endTextures={},tickAt=0,needsPaint=true,showMotion=!reduced;
 const blocked=()=>document.hidden||!!one('dialog[open]');
-const CLIPS={60:'cuts/first-breath.mp4',51:'cuts/weather.mp4',52:'cuts/dawn.mp4',53:'cuts/blanket.mp4',54:'cuts/harvest.mp4',55:'cuts/bow.mp4',56:'cuts/profile.mp4',57:'cuts/door.mp4',58:'cuts/upside.mp4',59:'cuts/letters.mp4',34:'art/ice-carver.mp4',38:'music/light.mp3',3:'music/run.m4a',2:'art/back-to-silk.mp4',22:'arctic/family.mp4',24:'cub/call.mp4',26:'cub/ring.mp4',28:'arctic/entrance.mp4',30:'cub/dive.mp4',32:'music/gat.m4a',407:'arctic/entrance.mp4',406:'cuts/door.mp4',401:'art/ice-carver.mp4',402:'cuts/snowday.mp4',409:'art/back-to-silk.mp4',404:'cuts/letters.mp4',403:'cuts/weather.mp4',410:'cub/dive.mp4',408:'arctic/family.mp4',17:'arctic/family.mp4',18:'arctic/entrance.mp4',19:'art/back-to-silk.mp4'};
+const CLIPS={60:'cuts/first-breath.mp4',61:'cuts/sea-of-rooftops.mp4',51:'cuts/weather.mp4',52:'cuts/dawn.mp4',53:'cuts/blanket.mp4',54:'cuts/harvest.mp4',55:'cuts/bow.mp4',56:'cuts/profile.mp4',57:'cuts/door.mp4',58:'cuts/upside.mp4',59:'cuts/letters.mp4',34:'art/ice-carver.mp4',38:'music/light.mp3',3:'music/run.m4a',2:'art/back-to-silk.mp4',22:'arctic/family.mp4',24:'cub/call.mp4',26:'cub/ring.mp4',28:'arctic/entrance.mp4',30:'cub/dive.mp4',32:'music/gat.m4a',407:'arctic/entrance.mp4',406:'cuts/door.mp4',401:'art/ice-carver.mp4',402:'cuts/snowday.mp4',409:'art/back-to-silk.mp4',404:'cuts/letters.mp4',403:'cuts/weather.mp4',410:'cub/dive.mp4',408:'arctic/family.mp4',17:'arctic/family.mp4',18:'arctic/entrance.mp4',19:'art/back-to-silk.mp4'};
 const resolve=id=>CLIPS[Number(id)]?'./hws/'+CLIPS[Number(id)]:'./media/clip-'+Number(id)+'.mp4';
 function useVideo(v,id){if(!v.getAttribute('src'))v.src=resolve(id)}
 function tryPlay(v){return v.play().catch(e=>{if(e.name==='NotAllowedError'&&!v.muted){v.muted=true;return v.play().catch(()=>{})}})}
@@ -2243,6 +2252,7 @@ irEditions.forEach((rec,j)=>{
  irWaves.push(Array.from({length:86},(_,x)=>Math.round(3+8*Math.abs(Math.sin(x*.14+j))+7*Math.abs(Math.sin(x*(.4+j*.03))))));
 });
 const firstBreathIndex=works.push({name:'First Breath',desc:'A tiny shark swims inside a drop of melting ice.',poster:'./hws/cuts/first-breath.webp',id:60,dur:'00:10'})-1;
+const seaOfRooftopsIndex=works.push({name:'A Sea of Rooftops',desc:'Two sharks rise from a sea of tiled roofs.',poster:'./hws/cuts/sea-of-rooftops.webp',id:61,dur:'00:10'})-1;
 const irParts=all('.ir-item'), irStack=$('irStack'),irShelf=$('irShelf'),irJackets=$('irJackets');
 const irIndex=n=>irFilms.indexOf(n);
 const irDialog=$('theater');
@@ -2849,6 +2859,7 @@ function init(){
  $('prev').onclick=()=>go(active-1);$('next').onclick=()=>go((active+1)%10);
  all('[data-go]').forEach(b=>b.onclick=()=>{let n=+b.dataset.go;if(n===1&&windOn)startWind();go(n)});
  $('firstBreath').onclick=()=>watch(firstBreathIndex);
+ $('seaOfRooftops').onclick=()=>watch(seaOfRooftopsIndex);
  all('[data-film]').forEach(b=>b.onclick=()=>watch(+b.dataset.film));
  all('[data-family]').forEach(b=>b.onclick=()=>watch(4,[12]));
  all('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
