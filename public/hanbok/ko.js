@@ -562,7 +562,7 @@ window.hwsText=s=>ko&&tr(String(s))||s;
 if(ko){
  root.lang='ko';
  const css=document.createElement('style');
- css.textContent='html[lang=ko] body{word-break:keep-all}html[lang=ko] :is(h1,h2,h3){letter-spacing:-.045em;line-height:1.16}html[lang=ko] #book header .ko50{display:none}html[lang=ko] .eyebrow{letter-spacing:.06em}';
+ css.textContent='html[lang=ko] body{word-break:keep-all}html[lang=ko] :is(h1,h2,h3){letter-spacing:-.045em;line-height:1.16}html[lang=ko] .eyebrow{letter-spacing:.06em}';
  (document.head||root).append(css);
 
  /* 사이트의 원래 프로그램이 글자를 다시 읽을 때는 영어 원문을 돌려준다 */
@@ -597,13 +597,18 @@ if(ko){
  walk(root)
 }
 
-/* 위쪽 한 / EN 단추 (첫 페이지에만) */
+/* 첫 화면 소개 문장 아래의 한국어 / English 단추 */
 document.addEventListener('DOMContentLoaded',()=>{
- const tools=document.querySelector('#book header .tools');if(!tools)return;
- const b=document.createElement('button');b.type='button';b.id='lang70';b.lang=ko?'en':'ko';
- b.textContent=ko?'EN':'한';b.setAttribute('aria-label',ko?'Switch to English':'한국어로 보기');
- b.onclick=()=>{const n=ko?'en':'ko';try{localStorage.setItem(KEY,n)}catch{}const u=new URL(location.href);u.searchParams.set('lang',n);location.replace(u)};
- const st=document.createElement('style');st.textContent='#lang70{min-width:42px;height:44px;padding:0;margin:0;font:700 16px system-ui,sans-serif;background:none;border:0;color:inherit;cursor:pointer}@media(max-width:400px){#brand .ko50{display:none!important}}';
- document.head.append(st);tools.prepend(b)
+ const p=document.querySelector('#cover .cover-copy p');if(!p)return;
+ const st=document.createElement('style');
+ st.textContent='#lang70{display:inline-flex;margin-top:14px;padding:3px;border-radius:999px;background:#ffffff8c;border:1px solid #14333c2e;pointer-events:auto;position:relative;z-index:3}#lang70 button{min-width:84px;height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:#14333c;font:700 14.5px system-ui,sans-serif;letter-spacing:0;cursor:pointer}#lang70 button[aria-pressed=true]{background:#14333c;color:#f3f9fb}';
+ document.head.append(st);
+ const box=document.createElement('div');box.id='lang70';box.setAttribute('role','group');box.setAttribute('aria-label','한국어 / English');
+ for(const [k,t] of [['ko','한국어'],['en','English']]){
+  const b=document.createElement('button');b.type='button';b.lang=k;b.textContent=t;b.setAttribute('aria-pressed',String(k===lang));
+  b.onclick=e=>{e.stopPropagation();if(k===lang)return;try{localStorage.setItem(KEY,k)}catch{}const u=new URL(location.href);u.searchParams.set('lang',k);location.replace(u)};
+  box.append(b)
+ }
+ p.after(box)
 })
 })();
