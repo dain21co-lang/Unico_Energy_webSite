@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#03192f">
 <title>Shark Dash · Hanbok With Sharks</title>
+<meta name="description" content="She dropped 30 coins. Bring them home.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hanbok With Sharks">
+<meta property="og:url" content="https://giibhub.co.kr/hanbok/hws/shark/index.html">
+<meta property="og:title" content="Shark Dash · Hanbok With Sharks">
+<meta property="og:description" content="She dropped 30 coins. Bring them home.">
+<meta property="og:image" content="https://giibhub.co.kr/hanbok/hws/shark/shark-dash-1200x630.jpg">
+<meta property="og:image:secure_url" content="https://giibhub.co.kr/hanbok/hws/shark/shark-dash-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A blue shark swims toward three golden coins under the ice.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shark Dash · Hanbok With Sharks">
+<meta name="twitter:description" content="She dropped 30 coins. Bring them home.">
+<meta name="twitter:image" content="https://giibhub.co.kr/hanbok/hws/shark/shark-dash-1200x630.jpg">
+<meta name="twitter:image:alt" content="A blue shark swims toward three golden coins under the ice.">
 <style>
 @font-face{font-family:Sea;src:url(Jost_400Regular.woff)}@font-face{font-family:Count;src:url(DMMono_400Regular.woff)}@font-face{font-family:Wave;src:url(CormorantGaramond_400Regular_Italic.woff)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -17,8 +34,8 @@ button:focus-visible{outline:3px solid white;outline-offset:3px}
 header button{background:#02173083;border-radius:50%;height:42px;width:42px;border:1px solid #d3f3fa72;flex-shrink:0}
 button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #hud{display:flex;align-items:center;gap:clamp(8px,3vw,30px);margin-right:auto;opacity:0;transition:opacity .2s}
-#life{font:clamp(15px,2.1vw,18px) Arial;letter-spacing:1px;color:#ff9788;white-space:nowrap}
-#life span{color:#c4deed67}#coins{display:flex;align-items:center;gap:6px;font:clamp(15px,2.1vw,18px) Count,monospace;white-space:nowrap}
+#life{font:clamp(22.5px,3.15vw,27px) Arial;letter-spacing:1px;color:#ff9788;white-space:nowrap}
+#life span{color:#c4deed67}#coins{display:flex;align-items:center;gap:6px;font:clamp(22.5px,3.15vw,27px) Count,monospace;white-space:nowrap}
 #coins:before{content:'';width:15px;height:15px;display:block;box-shadow:inset 0 0 0 2px #fff3a0,0 2px 4px #522d08;background:linear-gradient(140deg,#ffffaf,#f1a225);border-radius:50%}
 .panel{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;z-index:3;padding:clamp(68px,16vh,210px) 16px max(7vh,20px,env(safe-area-inset-bottom));text-shadow:0 2px 10px #00163492;pointer-events:none}
 .panel header{display:none}
@@ -34,10 +51,79 @@ h1{font:clamp(46px,min(19vw,11vh),128px)/1 Wave,Georgia,serif;letter-spacing:-.0
 [hidden],#sound[aria-pressed=true] .muted,#sound[aria-pressed=false] .ring{display:none!important}
 @media(max-height:590px){.panel{padding-top:63px;padding-bottom:15px}#lower{gap:8px}#go{min-height:44px}#best{font-size:13px}}
 @media(max-height:550px) and (orientation:landscape){.panel{display:flex;align-items:center;justify-content:center;gap:18px;padding:34px 8px 10px 45vw}h1{font-size:clamp(38px,10vh,66px)}#copy{font-size:16px}#go{min-height:42px;font-size:16px}#tag,#best{font-size:12px}}
-@media(max-width:355px){header{gap:4px;left:57px;right:6px}header button{width:38px;height:38px}#coins{gap:4px;font-size:14px}#life{letter-spacing:0;font-size:13px}}
-:lang(ko) #tag{letter-spacing:.12em}
-html[lang=ko] .panel h1{font-size:clamp(32px,min(14vw,9.5vh),110px);word-break:keep-all;line-height:1.15}
-html[lang=ko] #copy{word-break:keep-all}
+@media(max-width:355px){header{gap:4px;left:57px;right:6px}header button{width:38px;height:38px}#coins{gap:4px;font-size:21px}#life{letter-spacing:0;font-size:19.5px}}
+/* Keep the enlarged counters clear of the gallery close control. */
+#hud{gap:clamp(8px,2.7vw,24px)}
+#life{font-family:Arial,sans-serif;display:flex;align-items:center;line-height:1}
+#life svg{height:1em;width:2.82em;display:block}
+#coins{font-variant-numeric:tabular-nums}
+#language{font-size:15px}
+#app[data-state=start] #copy{max-width:min(100%,19em);word-break:keep-all}
+#app[lang=ko] #copy{word-break:keep-all}
+#app[lang=ko] #copy,#app[lang=ko] #lower{font-family:Sea,system-ui,sans-serif}
+#app[lang=ko] .end h1{font:500 clamp(24px,7vw,42px)/1.25 Sea,system-ui,sans-serif;letter-spacing:-.05em}
+#app[data-state=won] #hud{visibility:hidden}
+#app[data-state=won] #language{display:none}
+#app[data-state=won] header{justify-content:flex-end}
+#app[data-state=won] #sound{background:#02173052}
+#app[data-state=won] #tag{color:#f3d797}
+#app[data-state=won] #best{display:none}
+.end{justify-content:flex-end;top:auto;height:auto;gap:clamp(12px,2.6vh,22px);padding:4px 15px max(4.4vh,18px,env(safe-area-inset-bottom))}
+.end h1{color:#fff8de;font-size:clamp(35px,min(11.8vw,7.15vh),74px);line-height:1.08}
+.end #tag{font-size:clamp(12px,1.6vh,16px);letter-spacing:.22em;margin-bottom:3px}
+.end #lower{width:min(100%,366px);gap:6px}
+.end a,.end button{color:inherit;display:flex;justify-content:center;align-items:center;gap:7px;pointer-events:auto;text-decoration:none;cursor:pointer}
+.end a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.end a:active,.end #share:active{transform:translateY(1px);opacity:.8}
+.end #go,.end #run{min-width:0;padding:8px 5px;min-height:49px;font-size:clamp(16px,4.45vw,18px);white-space:nowrap}
+.end #go{color:#052340}
+.end #run{border:1px solid #9ecbdf94;border-radius:40px;background:rgba(16,57,83,.48);color:#edf7ff}
+.end #run svg{width:14px;color:#a4dfef}
+.end #replay,#outlets{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.end #outlets{position:relative}
+.end #outlets:after{content:"";width:1px;height:16px;background:#add9ed5c;position:absolute;top:50%;left:50%;transform:translateY(-50%)}
+.end #outlets>*{font-size:clamp(14px,3.95vw,16px);min-height:46px;white-space:nowrap;color:#e1f2fa}
+.end #outlets svg{width:19px;height:19px}
+.end #outlets #share{color:#99e1eb}
+.end #outlets #share svg{fill:currentColor}
+.end #outlets #share path{fill:none}
+#app[data-state=lost] .end{top:0;justify-content:space-between;padding-top:max(80px,15vh)}
+#app[data-state=lost] .end #copy{margin-bottom:10px;font-size:clamp(15px,2.1vh,20px)}
+#app[data-state=lost] #lower{gap:8px}
+#app[data-state=lost] .end h1{font-size:clamp(48px,min(17vw,10vh),112px)}
+#app[data-state=lost][lang=ko] .end h1{font-size:clamp(32px,8vw,52px)}
+#app[data-state=won] .end{opacity:1;visibility:visible;animation:none;transition:none}
+@media(max-width:389px){header{gap:5px}#hud{gap:6px}#coins{gap:4px}}
+@media(max-width:365px){#coins{letter-spacing:-.04em}#hud{gap:4px}}
+@media(max-width:337px){header{gap:3px;right:5px}#coins{letter-spacing:-.06em;gap:3px}#coins:before{width:12px;height:12px}.end #outlets>*{gap:5px}}
+@media(max-height:630px){.end{gap:12px;padding-bottom:max(11px,env(safe-area-inset-bottom))}.end #go,.end #run{min-height:44px}.end #lower{gap:4px}.end #tag{margin-bottom:0}}
+@media(min-aspect-ratio:6/5) and (min-width:500px){
+ #app .end{width:49%;left:auto;top:0;justify-content:center;padding:54px max(15px,env(safe-area-inset-right)) 14px 4px;gap:clamp(7px,2.8vh,24px)}
+ #app .end h1{font-size:clamp(28px,min(6.5vw,9vh),76px)}
+ #app[lang=ko] .end h1{font-size:clamp(22px,min(4vw,8vh),48px)}
+ #app .end #copy{margin:0;font-size:14px;line-height:1.25}
+ #app .end #outlets>*{font-size:clamp(13px,2.3vw,16px);gap:5px;min-height:42px}
+ #app .end #go,#app .end #run{font-size:clamp(14px,2.5vw,18px)}
+ #app .end #lower{gap:4px}
+}
+@media(max-height:359px) and (orientation:landscape){
+ #app .end #outlets>*{min-height:35px}
+ #app .end #run,#app .end #go{min-height:38px;padding:4px}
+ #app .end #tag{display:none}
+ #app[data-state=start] .panel{gap:6px}
+}
+/* Keep the hook inside the dark water between the two ice edges. */
+#app[data-state=start] #copy{max-width:min(100%,14em)}
+#app[data-state=start][lang=ko] #copy{max-width:min(100%,12.4em)}
+@media(min-aspect-ratio:6/5) and (min-width:500px){
+ #app[data-state=lost] .end{background:linear-gradient(90deg,transparent,#00162869 21%,#00162891 90%)}
+ #app[data-state=lost] .end #copy{margin:0;padding:2px 0;line-height:1.35;font-size:14px}
+}
+@media(max-height:359px) and (orientation:landscape){
+ #app[data-state=won] .end #tag{display:block}
+ #app[data-state=start] .panel{gap:7px}
+}
+
 </style>
 </head>
 <body>
@@ -45,15 +131,35 @@ html[lang=ko] #copy{word-break:keep-all}
 <canvas id="sea" aria-label="Shark Dash"></canvas>
 <header>
 <div id="hud"><div id="life"></div><div id="coins"></div></div>
+<button type="button" id="language" hidden aria-label="한국어로 전환">한</button>
 <button id="sound" type="button" aria-label="Sound" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z"/><path class="muted" d="m16 10 5 5m0-5-5 5"/><path class="ring" d="M15.6 8.6a5 5 0 0 1 0 6.8M18.3 5.8a9 9 0 0 1 0 12.4"/></svg></button>
 <button id="pause" type="button" aria-label="Pause" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="3.5"/></svg></button>
 </header>
 <section class="panel" id="panel" aria-live="polite">
 <div><p id="tag">HANBOK WITH SHARKS</p><h1 id="title">Shark Dash</h1></div>
-<div id="lower"><p id="copy"></p><button id="go" type="button" disabled>Loading…</button><p id="best"></p></div>
+
+<div id="lower">
+ <p id="copy"></p>
+ <div id="replay">
+  <button id="go" type="button" disabled>Loading…</button>
+  <a id="run" href="https://maru-037-ice-run.appreciativeberyl16.chatgpt.site" target="_blank" rel="noopener noreferrer" hidden>
+   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.8a1 1 0 0 1 1.5-.9l12 7.3a1 1 0 0 1 0 1.6l-12 7.3A1 1 0 0 1 4 17z" fill="currentColor"/></svg>
+   <span id="runText">Play Ice Run</span></a>
+ </div>
+ <div id="outlets" hidden>
+  <a id="channel" href="https://www.youtube.com/@hanbokwithsharks" target="_blank" rel="noopener noreferrer">
+   <svg viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="16.7" rx="4.8" y=".65" fill="#ea3443"/><path fill="white" d="M10 5.2 16 9l-6 3.8z"/></svg>
+   <span id="channelText">Meet the sharks</span></a>
+  <button type="button" id="share">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.7"/><circle cx="18" cy="5" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="M7.4 10.7l8.2-4.4m-8.2 7 8.2 4.4"/></svg>
+   <span id="shareText">Share score</span></button>
+ </div>
+ <p id="best"></p>
+</div>
 </section>
 <p id="tip" hidden></p>
 </main>
 <script src="frames.js"></script>
-<script src="game.js"></script>
+<script src="water.js"></script>
+<script src="game.js?v=waiting"></script>
 </body></html>

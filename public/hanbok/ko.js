@@ -83,7 +83,7 @@ const T={
 "Open":"열기",
 "Behind":"문을 열 때마다",
 "every door":"이야기 하나",
-"A little town with a story in each house.":"집집마다 이야기가 하나씩 숨어 있는 작은 마을이에요.",
+"A little town with a story in each house.":"집집마다 이야기가 숨어 있는 마을이에요.",
 "Walk into Frozen City":"얼음 도시로 걸어 들어가기",
 "Walk into town":"마을로 들어가기",
 "Story cards, swipe sideways":"이야기 카드, 옆으로 밀어 보세요",
@@ -519,6 +519,10 @@ const T={
 "Follow the light. The sharks know the way.":"빛을 따라가요. 길은 상어들이 알아요.",
 "Prisoner? Who, me? 037 has left the building.":"죄수라니, 제가요? 037, 방금 건물을 떠났습니다.",
 "A fine black hat and a very hungry dog.":"근사한 검은 갓 하나와 몹시 배고픈 강아지.",
+"Ten":"열 개의",
+"Ten doors to try.":"열 개의 문이 기다려요.",
+"Ice Run":"아이스 런",
+"Save Cub in 30 seconds.":"30초 안에 꾸벅이를 구해 주세요.",
 "02 / THE ICE HOUSE":"02 / 얼음집",
 "03 / THE THRESHOLD":"03 / 문턱",
 "04 / THE MEMORY":"04 / 기억"
@@ -558,7 +562,7 @@ window.hwsText=s=>ko&&tr(String(s))||s;
 if(ko){
  root.lang='ko';
  const css=document.createElement('style');
- css.textContent='html[lang=ko] body{word-break:keep-all}html[lang=ko] :is(h1,h2,h3){letter-spacing:-.045em;line-height:1.16}html[lang=ko] #book header .ko50{display:none}html[lang=ko] .eyebrow{letter-spacing:.06em}html[lang=ko] #studio .copy p{max-width:15em}';
+ css.textContent='html[lang=ko] body{word-break:keep-all}html[lang=ko] :is(h1,h2,h3){letter-spacing:-.045em;line-height:1.16}html[lang=ko] #book header .ko50{display:none}html[lang=ko] .eyebrow{letter-spacing:.06em}';
  (document.head||root).append(css);
 
  /* 사이트의 원래 프로그램이 글자를 다시 읽을 때는 영어 원문을 돌려준다 */
