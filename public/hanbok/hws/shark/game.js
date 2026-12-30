@@ -222,6 +222,7 @@ function setMode(m){
  $('best').textContent=L('BEST  ','최고 기록  ')+best+' / '+goal;
  $('outlets').hidden=$('run').hidden=!end;
  $('runText').textContent=L('Play Ice Run','아이스 런 하기');
+ {const u=new URL($('run').href);u.searchParams.set('lang',ko?'ko':'en');$('run').href=u.href}
  $('channelText').textContent=L('Meet the sharks','상어 만나러 가기');
  $('shareText').textContent=L('Share score','점수 자랑');
  if(loaded)go.textContent=menu?L('Dive in','시작하기'):p?L('Resume','계속하기'):L('Play again','다시 하기');

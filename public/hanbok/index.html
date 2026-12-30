@@ -2392,7 +2392,7 @@ function open43(){
 }
 function initCity43(){
  const d=$('town43'),b=$('mode43'),studio=$('studio');
- $('entry43').onclick=()=>{if(location.hash!=='#city')history.pushState({junk43:true},'','#city');open43()};
+ $('entry43').onclick=()=>{if(location.hash!=='#city'){history.replaceState(history.state,'','#studio');history.pushState({junk43:true},'','#city')};open43()};
  $('leave43').onclick=()=>d.close();
  d.addEventListener('close',()=>{
   $('entry43').prepend($('view43'));city43?.preview();
@@ -2485,7 +2485,7 @@ function enter45(){
 function init45(){
  const d=$('infinite45'),s=$('ending');
  $('launch45').onclick=()=>{
-   if(location.hash!=='#infinity')history.pushState({infinite:true},'','#infinity');
+   if(location.hash!=='#infinity'){history.replaceState(history.state,'','#epilogue');history.pushState({infinite:true},'','#infinity')};
    enter45()
  };
  $('old45').onclick=()=>{s.classList.add('old45');$('poster45').hidden=true;replayIntro40(s);$('new45').focus({preventScroll:true})};
@@ -2502,7 +2502,7 @@ function init45(){
 function initGarden44(){
  const d=$('garden44');
  $('openGarden').onclick=()=>{
-  if(location.hash!=='#garden')history.pushState({garden:true},'','#garden');
+  if(location.hash!=='#garden'){history.replaceState(history.state,'','#seasons');history.pushState({garden:true},'','#garden')};
   showGarden44()
  };
  $('exit44').onclick=()=>d.close();

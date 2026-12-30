@@ -11,7 +11,7 @@ else{
  if(!lang)lang=/^ko\b/i.test(navigator.language||'')?'ko':'en'
 }
 window.HWS_LANG=lang;
-const ko=lang==='ko';
+let ko=lang==='ko';
 
 const T={
 "Hanbok With Sharks · Frozen Archive":"한복소녀와 상어 · 얼음 보관소",
@@ -373,7 +373,7 @@ const T={
 "SEVEN BOXES · SEVEN ROOMS · TWO SHARKS":"상자 일곱 · 방 일곱 · 상어 둘",
 "THE BOX TOWER":"상자 탑",
 "ORBIT CONTROL":"돌려 보기",
-"◎ RESET":"◎ 처음으로",
+"◎ RESET":"◎ 처음",
 "Drag to spin":"끌어서 돌리기",
 "Tap a box to go in":"상자를 누르면 들어가요",
 "The Last Song":"마지막 노래",
@@ -530,7 +530,8 @@ const T={
 
 const norm=s=>s.replace(/[\s\u00a0]+/g,' ').trim().replace(/[\u2019]/g,"'");
 const has=k=>Object.prototype.hasOwnProperty.call(T,k);
-const memo=new Map();
+const memo=new Map(),back=new Map();
+for(const k in T)if(!back.has(T[k]))back.set(T[k],k);
 function look(k){
  if(has(k))return T[k];
  let m;
@@ -559,56 +560,81 @@ function tr(s){
 }
 window.hwsText=s=>ko&&tr(String(s))||s;
 
-if(ko){
- root.lang='ko';
- const css=document.createElement('style');
- css.textContent='html[lang=ko] body{word-break:keep-all}html[lang=ko] :is(h1,h2,h3){letter-spacing:-.045em;line-height:1.16}html[lang=ko] .eyebrow{letter-spacing:.06em}';
- (document.head||root).append(css);
+const css=document.createElement('style');
+css.textContent='html[lang=ko] body{word-break:keep-all}html[lang=ko] :is(h1,h2,h3){letter-spacing:-.045em;line-height:1.16}html[lang=ko] .eyebrow{letter-spacing:.06em}';
+(document.head||root).append(css);
 
- /* 사이트의 원래 프로그램이 글자를 다시 읽을 때는 영어 원문을 돌려준다 */
- const was=new WeakMap(),desc=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');
- const origin=n=>{const o=was.get(n);return o&&o[1]===n.data?o[0]:null};
- Object.defineProperty(Node.prototype,'textContent',{configurable:true,enumerable:desc.enumerable,set:desc.set,get(){
-  const t=this.nodeType===3?this:this.nodeType===1&&this.childNodes.length===1&&this.firstChild.nodeType===3?this.firstChild:null;
-  if(t){const o=origin(t);if(o!==null)return o}
-  return desc.get.call(this)
- }});
- const skip=/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/,attrs=['aria-label','title','alt','placeholder'];
- function text(n){
-  const p=n.parentNode;if(!p||skip.test(p.nodeName))return;
-  if(origin(n)!==null)return;
-  let v=tr(n.data);
-  if(norm(n.data)==='Home'&&p.id==='title')v='드디어';
-  if(v){was.set(n,[n.data,v]);n.data=v}
+/* 사이트의 원래 프로그램이 글자를 다시 읽을 때는 영어 원문을 돌려준다 */
+const was=new WeakMap(),had=new WeakMap(),desc=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');
+const origin=n=>{const o=was.get(n);return o&&o[1]===n.data?o[0]:null};
+Object.defineProperty(Node.prototype,'textContent',{configurable:true,enumerable:desc.enumerable,set:desc.set,get(){
+ const t=this.nodeType===3?this:this.nodeType===1&&this.childNodes.length===1&&this.firstChild.nodeType===3?this.firstChild:null;
+ if(t){const o=origin(t);if(o!==null)return o}
+ return desc.get.call(this)
+}});
+const skip=/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/,attrs=['aria-label','title','alt','placeholder'];
+function text(n){
+ const p=n.parentNode;if(!p||skip.test(p.nodeName))return;
+ const o=origin(n);
+ if(!ko){const b=o!==null?o:back.get(n.data.trim());if(b!==undefined&&!p.closest('#lang70')){was.delete(n);n.data=b}return}
+ if(o!==null)return;
+ let v=tr(n.data);
+ if(norm(n.data)==='Home'&&p.id==='title')v='드디어';
+ if(v){was.set(n,[n.data,v]);n.data=v}
+}
+function mark(e){
+ const m=had.get(e)||{};
+ for(const a of attrs){
+  const s=e.getAttribute(a);if(!s)continue;
+  if(!ko){const b=m[a]&&m[a][1]===s?m[a][0]:back.get(s);delete m[a];if(b)e.setAttribute(a,b);continue}
+  if(m[a]&&m[a][1]===s)continue;
+  const v=tr(s);if(v){m[a]=[s,v];had.set(e,m);e.setAttribute(a,v)}
  }
- function mark(e){for(const a of attrs){const s=e.getAttribute(a);if(s){const v=tr(s);if(v)e.setAttribute(a,v)}}}
- function walk(n){
-  if(n.nodeType===3)return text(n);
-  if(n.nodeType!==1||skip.test(n.nodeName))return;
-  mark(n);
-  const w=document.createTreeWalker(n,5);
-  while(w.nextNode()){const c=w.currentNode;c.nodeType===3?text(c):mark(c)}
- }
- new MutationObserver(list=>{for(const m of list){
-  if(m.type==='childList')m.addedNodes.forEach(walk);
-  else if(m.type==='characterData')text(m.target);
-  else mark(m.target)
- }}).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
+}
+function walk(n){
+ if(n.nodeType===3)return text(n);
+ if(n.nodeType!==1||skip.test(n.nodeName))return;
+ mark(n);
+ const w=document.createTreeWalker(n,5);
+ while(w.nextNode()){const c=w.currentNode;c.nodeType===3?text(c):mark(c)}
+}
+const eye=new MutationObserver(list=>{for(const m of list){
+ if(m.type==='childList')m.addedNodes.forEach(walk);
+ else if(m.type==='characterData')text(m.target);
+ else mark(m.target)
+}});
+const HOME_GAME='maru-037-ice-run.appreciativeberyl16.chatgpt.site';
+/* 다른 주소에 있는 게임에도 고른 언어를 알려 준다 */
+function links(){document.querySelectorAll('a[href*="'+HOME_GAME+'"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',lang);if(a.href!==u.href)a.href=u.href})}
+function apply(){
+ root.lang=lang;window.HWS_LANG=lang;
+ if(ko)eye.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
+ else{eye.takeRecords();eye.disconnect()}
  walk(root)
 }
+if(ko)apply();
+document.addEventListener('click',links,true);
+document.addEventListener('DOMContentLoaded',links);
 
-/* 첫 화면 소개 문장 아래의 한국어 / English 단추 */
+/* 첫 화면 소개 문장 아래의 한국어 / English 단추 · 화면은 그대로 두고 글자만 바꾼다 */
 document.addEventListener('DOMContentLoaded',()=>{
  const p=document.querySelector('#cover .cover-copy p');if(!p)return;
  const st=document.createElement('style');
  st.textContent='#lang70{display:inline-flex;margin-top:14px;padding:3px;border-radius:999px;background:#ffffff8c;border:1px solid #14333c2e;pointer-events:auto;position:relative;z-index:3}#lang70 button{min-width:84px;height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:#14333c;font:700 14.5px system-ui,sans-serif;letter-spacing:0;cursor:pointer}#lang70 button[aria-pressed=true]{background:#14333c;color:#f3f9fb}';
  document.head.append(st);
  const box=document.createElement('div');box.id='lang70';box.setAttribute('role','group');box.setAttribute('aria-label','한국어 / English');
+ const show=()=>[...box.children].forEach(b=>b.setAttribute('aria-pressed',String(b.lang===lang)));
  for(const [k,t] of [['ko','한국어'],['en','English']]){
-  const b=document.createElement('button');b.type='button';b.lang=k;b.textContent=t;b.setAttribute('aria-pressed',String(k===lang));
-  b.onclick=e=>{e.stopPropagation();if(k===lang)return;try{localStorage.setItem(KEY,k)}catch{}const u=new URL(location.href);u.searchParams.set('lang',k);location.replace(u)};
+  const b=document.createElement('button');b.type='button';b.lang=k;b.textContent=t;
+  b.onclick=e=>{
+   e.stopPropagation();if(k===lang)return;
+   lang=k;ko=k==='ko';
+   try{localStorage.setItem(KEY,k)}catch{}
+   try{const u=new URL(location.href);u.searchParams.set('lang',k);u.hash='';history.replaceState(history.state,'',u)}catch{}
+   apply();links();show()
+  };
   box.append(b)
  }
- p.after(box)
+ show();p.after(box)
 })
 })();
