@@ -5,11 +5,10 @@
 const KEY='hws.lang',root=document.documentElement;
 let lang;
 try{lang=new URLSearchParams(location.search).get('lang')}catch{}
-if(lang==='ko'||lang==='en'){try{localStorage.setItem(KEY,lang)}catch{}}
-else{
- lang='';try{lang=localStorage.getItem(KEY)||''}catch{}
- if(!lang)lang=/^ko\b/i.test(navigator.language||'')?'ko':'en'
-}
+/* 처음 들어온 손님은 언제나 영어. 고른 언어는 그 창을 닫을 때까지만 기억한다 */
+if(lang==='ko'||lang==='en'){try{sessionStorage.setItem(KEY,lang)}catch{}}
+else{lang='';try{lang=sessionStorage.getItem(KEY)||''}catch{}if(lang!=='ko')lang='en'}
+try{localStorage.removeItem(KEY)}catch{}
 window.HWS_LANG=lang;
 let ko=lang==='ko';
 
@@ -622,14 +621,14 @@ document.addEventListener('DOMContentLoaded',()=>{
  const st=document.createElement('style');
  st.textContent='#lang70{display:inline-flex;margin-top:14px;padding:3px;border-radius:999px;background:#ffffff8c;border:1px solid #14333c2e;pointer-events:auto;position:relative;z-index:3}#lang70 button{min-width:84px;height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:#14333c;font:700 14.5px system-ui,sans-serif;letter-spacing:0;cursor:pointer}#lang70 button[aria-pressed=true]{background:#14333c;color:#f3f9fb}';
  document.head.append(st);
- const box=document.createElement('div');box.id='lang70';box.setAttribute('role','group');box.setAttribute('aria-label','한국어 / English');
+ const box=document.createElement('div');box.id='lang70';box.setAttribute('role','group');box.setAttribute('aria-label','English / 한국어');
  const show=()=>[...box.children].forEach(b=>b.setAttribute('aria-pressed',String(b.lang===lang)));
- for(const [k,t] of [['ko','한국어'],['en','English']]){
+ for(const [k,t] of [['en','English'],['ko','한국어']]){
   const b=document.createElement('button');b.type='button';b.lang=k;b.textContent=t;
   b.onclick=e=>{
    e.stopPropagation();if(k===lang)return;
    lang=k;ko=k==='ko';
-   try{localStorage.setItem(KEY,k)}catch{}
+   try{sessionStorage.setItem(KEY,k)}catch{}
    try{const u=new URL(location.href);u.searchParams.set('lang',k);u.hash='';history.replaceState(history.state,'',u)}catch{}
    apply();links();show()
   };
