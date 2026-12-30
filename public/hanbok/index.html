@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preload" fetchpriority="high" as="image" href="./hws/art/touch-ice-portrait.webp" media="not all and (min-aspect-ratio: 4/5)">
-<link rel="preload" fetchpriority="high" as="image" href="./hws/art/touch-ice-wide.webp" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" as="image" fetchpriority="high" href="./hws/art/ice-awakens-v1.webp">
 <script src="./ko.js"></script>
 <meta name="theme-color" content="#c2cbd1">
 <meta name="robots" content="noindex,nofollow">
@@ -1436,35 +1435,7 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
  text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
  transition:opacity .55s .13s cubic-bezier(.55,.06,.26,.98);
 }
-#gate .glacier,#gate .glacier img,#gate .frost,#gate #iceEntry{
- position:absolute;inset:0;display:block;width:100%;height:100%;margin:0
-}
-#gate .glacier img{object-fit:cover;object-position:var(--tip-x) var(--tip-y)}
-#gate .glacier:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(180deg,#0010195e,transparent 31%,transparent 61%,#0010204d 71%,#000d18bd 92%,#000a12de)
-}
-#gate .frost{pointer-events:none;overflow:hidden}
-#gate .frost:before{
- content:"";position:absolute;inset:0;
- background:radial-gradient(ellipse 22% 73% at 57% 5%,#7ce6ee24,transparent 88%),
- radial-gradient(ellipse 44% 17% at 74% 35%,#84e9ff1a,transparent);
- animation:iceLightShift 9s ease-in-out infinite alternate;
-}
-#gate .gleam,#gate .tide{
- position:absolute;left:var(--tip-x);top:var(--tip-y);translate:-50% -50%;
- border-radius:50%;pointer-events:none
-}
-#gate .gleam{
- width:clamp(104px,20vh,250px);aspect-ratio:1;
- background:radial-gradient(closest-side,#fffdf6 0%,#fff7c4c9 5%,#ffbf668c 17%,#ffab522b 43%,transparent 100%);
- animation:iceBreath calc(2 * var(--pulse)) ease-in-out infinite
-}
-#gate .gleam:after{
- content:"";position:absolute;left:-19%;right:-19%;top:49.45%;height:1.1%;
- background:linear-gradient(90deg,transparent 0%,#ffc8763d 36%,#fffed9 50%,#ffc8763d 64%,transparent 100%);
- transform:rotate(-8deg)
-}
+#gate .tide{position:absolute;left:var(--tip-x);top:var(--tip-y);translate:-50% -50%;border-radius:50%;pointer-events:none}
 #gate .tide{width:clamp(105px,20vmin,240px);aspect-ratio:1;opacity:0}
 #gate .insignia{
  position:absolute;inset-inline:0;top:max(5.6%,calc(env(safe-area-inset-top) + 14px));
@@ -1524,8 +1495,6 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 html[lang=ko] #gate #gatemsg{letter-spacing:.08em;padding-left:.08em;font-size:clamp(14px,1.9vh,18px)}
 html[lang=ko] #gate .enterFace{letter-spacing:.04em;font-size:clamp(16px,2vh,20px);gap:14px}
 html[lang=ko] #gate .edition span{letter-spacing:.1em;font-size:1.15em}
-@keyframes iceLightShift{from{opacity:.16;transform:translateX(-6%)}to{opacity:.88;transform:translateX(4%)}}
-@keyframes iceBreath{0%,100%{opacity:.16;transform:scale(.8)}40%{opacity:.88;transform:scale(1.1)}}
 @keyframes iceBeacon{0%,100%{opacity:.13}45%{opacity:1}58%{opacity:.92}}
 @keyframes iceRelease{
  0%{opacity:0;transform:scale(.12)}
@@ -1538,7 +1507,6 @@ html[lang=ko] #gate .edition span{letter-spacing:.1em;font-size:1.15em}
  animation:iceRelease .68s cubic-bezier(.16,.55,.4,1) both
 }
 @media(min-aspect-ratio:4/5){
- #gate{--tip-x:48.98%;--tip-y:49.3%}
  #gate .insignia{top:max(4.3%,calc(env(safe-area-inset-top) + 10px))}
  #gate .invitation{bottom:max(11%,calc(env(safe-area-inset-bottom) + 43px))}
  #gate .edition{bottom:max(3.5%,calc(env(safe-area-inset-bottom) + 8px))}
@@ -1558,15 +1526,61 @@ html[lang=ko] #gate .edition span{letter-spacing:.1em;font-size:1.15em}
  #gate .byline{font-size:9px;margin-top:4px}
  #gate .invitation{bottom:max(6.5%,calc(env(safe-area-inset-bottom) + 8px));gap:10px}
  #gate .enterFace{min-width:152px;height:44px}
- #gate .glacier:after{background:linear-gradient(180deg,#00101978,transparent 33%,transparent 59%,#000b16db)}
 }
 @media(max-height:345px){#gate #gatemsg{display:none}}
 @media(min-aspect-ratio:5/2){
  #gate .insignia{left:5%;right:auto;top:max(7%,env(safe-area-inset-top))}
  #gate .invitation{left:auto;right:6%;transform:none;bottom:max(10%,env(safe-area-inset-bottom))}
 }
+
+/* Ice Awakens. Artwork is silent and caption-free, all UI remains in the document. */
+#gate #iceEntry{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;z-index:1}
+#gate{--tip-x:51.54%;--tip-y:45.72%;--warm:0;--gold:0;background:#9caec1}
+#gate .iceStage,#gate .iceStage:after,#gate .iceStage:before,#gate .iceVeil,#gate .iceVeil:after{
+ position:absolute;inset:0;pointer-events:none;overflow:hidden
+}
+#gate .iceStage:before{content:"";background:radial-gradient(ellipse 90% 68% at 55% 50%,#225c6a 2%,#042c3a 45%,#00131e 87%);opacity:var(--warm)}
+#gate .iceStage:after{content:"";background:radial-gradient(ellipse 68% 93% at 50% 50%,transparent 50%,#19334829 94%,#0a17261f)}
+#gate .iceFilm,#gate .iceStill{display:block;position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:var(--tip-x) var(--tip-y)}
+#gate .iceFilm{opacity:0;pointer-events:none}
+#gate.underway .iceFilm{opacity:1}
+#gate.underway .iceStill{visibility:hidden}
+#gate .iceVeil{background:linear-gradient(180deg,#2c465e63,#304d661d 17%,transparent 27%,transparent 64%,#2645583c 75%,#1e3a527e 83%,#293e5282)}
+#gate .iceVeil:after{content:"";background:linear-gradient(180deg,#000a125e,transparent 31%,transparent 61%,#00081256 72%,#000913dd 95%);opacity:var(--warm)}
+#gate .insignia svg{color:color-mix(in srgb,#effcff,#ffdda0 calc(100% * var(--warm)))}
+#gate .edition i{background:color-mix(in srgb,#edfaff,#efcd91 calc(100% * var(--gold)))}
+#gate .edition{color:color-mix(in srgb,#f0faff,#c2d2dd calc(100% * var(--warm)));text-shadow:0 1px 6px #00223a88}
+#gate .enterFace{
+ --amount:calc(100% * var(--gold));
+ --shine:color-mix(in srgb,#c4eaff,#ffcf77 var(--amount));
+ --halo:color-mix(in srgb,#ddf6ff,#ffdf9e var(--amount));
+ color:#142e42;border-color:color-mix(in srgb,#f1fdff,#fff3cf var(--amount));
+ background:linear-gradient(110deg,color-mix(in srgb,#c6e6fa,#e9b96d var(--amount)),color-mix(in srgb,#e2f4ff,#ffe4ad var(--amount)) 54%,color-mix(in srgb,#b4d6ee,#f2c679 var(--amount)));
+}
+#gate .enterFace:before{border-color:var(--halo);box-shadow:0 0 15px color-mix(in srgb,var(--shine) 48%,transparent),0 0 35px color-mix(in srgb,var(--shine) 80%,transparent),inset 0 0 13px color-mix(in srgb,var(--shine) 53%,transparent)}
+#gate .enterFace:after{background:linear-gradient(100deg,color-mix(in srgb,#eaf8ff,#fff0c0 var(--amount)),color-mix(in srgb,#f1fbff,#fff9db var(--amount)) 45%,color-mix(in srgb,#cdeaff,#ffdead var(--amount)))}
+@media(min-aspect-ratio:17/25){
+ #gate .iceFilm,#gate .iceStill{width:min(100vw,81vh);height:auto;aspect-ratio:9/16;inset:45.72% auto auto 51.54%;transform:translate(-51.54%,-45.72%)}
+}
+@media(min-aspect-ratio:81/100){
+ #gate .iceFilm,#gate .iceStill{width:81vh;height:144vh;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+ #gate .insignia{top:max(3.7%,calc(env(safe-area-inset-top) + 8px))}
+ #gate .insignia svg{width:clamp(26px,4.7vh,54px);margin-bottom:.7vh}
+ #gate .wordmark{font-size:clamp(30px,5.7vh,74px)}
+ #gate .byline{margin-top:.7vh;font-size:clamp(10.5px,1.37vh,16px)}
+ #gate .invitation{bottom:max(10%,calc(env(safe-area-inset-bottom) + 40px))}
+ #gate .iceStage:after{background:radial-gradient(ellipse 50% 76% at 50% 43%,transparent 32%,#152d4245 86%,#04162470)}
+}
+@media(min-aspect-ratio:81/100) and (max-height:510px){
+ #gate .insignia svg,#gate .edition{display:none}
+ #gate .wordmark{font-size:clamp(22px,6.4vh,32px)}
+ #gate .byline{font-size:10px;margin-top:4px}
+ #gate .invitation{bottom:max(6%,calc(env(safe-area-inset-bottom) + 8px));gap:7px}
+}
 @media(prefers-reduced-motion:reduce){
- #gate .gleam{opacity:.3}#gate .frost:before{opacity:.25}#gate .enterFace:before{opacity:.5}
+ #gate .iceFilm{display:none}
+ #gate .enterFace:before,#gate .enterFace:after{animation:none;opacity:.65}
+ #gate .iceStill{visibility:visible}
 }
 </style><style>/* V47 보관함 사이트 카드 */#shelf a.tile{display:flex;text-decoration:none;color:#fff}#shelf a.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}#shelf a.tile span svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}</style><style>/* V48: 마을(영상) 섹션에서는 사이트 목록 단추 숨김 */#studio .studioBar{display:none!important}</style><style>/* V48 얼음 통로(ChatGPT 시연본) */#passage47{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071726}#passage47 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#passage47 #leave47{position:absolute;right:14px;top:max(58px,calc(env(safe-area-inset-top) + 50px));z-index:2;background:#0b2035c8;color:#f6fbff;border:1px solid #c2edff55}#house .copy #enter47{pointer-events:auto;margin-top:14px;padding:9px 14px 9px 10px;border:1px solid var(--hair,#23495848);border-radius:999px;background:#ffffff66;font-weight:700;font-size:13px}#house .copy #enter47 svg{width:15px;height:15px;transform:rotate(-90deg)}</style><style>/* B1 문: 얼음+호박빛 */#elevator i{background:linear-gradient(115deg,#a9c3e0,#e9f2fb 30%,#b9d0ea 60%,#93b1d3);border-color:#fff}#elevator span{background:#fff8ec;color:#9a5a12;border-color:#ffc57a;box-shadow:0 0 34px #ffb45e99}#basement{background:#c3d6ec}</style></head>
 <style>/* V60 · 최초판 얼음빛 회색으로 되돌림 */
@@ -1612,12 +1626,11 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
 #family61 p{margin:0;font-size:16.5px;line-height:1.6;color:var(--secondary);min-height:6.4em}
 </style><body>
 <div id="gate">
-  <picture class="glacier" aria-hidden="true">
-    <source media="(min-aspect-ratio: 4/5)" srcset="./hws/art/touch-ice-wide.webp">
-    <img alt="" fetchpriority="high" src="./hws/art/touch-ice-portrait.webp">
-  </picture>
-  <div class="frost" aria-hidden="true">
-    <span class="gleam"></span><span class="tide"></span>
+  <div class="iceStage" aria-hidden="true">
+    <img class="iceStill" alt="" src="./hws/art/ice-awakens-v1.webp" fetchpriority="high">
+    <video class="iceFilm" data-clip="./hws/art/ice-awakens-v1.mp4" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" tabindex="-1"></video>
+    <div class="iceVeil"></div>
+    <span class="tide"></span>
   </div>
   <div class="insignia" aria-hidden="true">
     <svg viewBox="0 0 64 64"><path d="M7 37a25 25 0 1 1 50 0M4 42q7-7 17-5C30 36 31 23 29 14c10 3 14 14 16 22q8-2 15 6M6 47c16-17 34 14 51-4M12 52c13-11 26 11 40-1M19 56q11 3 24 1"/><path fill="currentColor" d="m19 20 1.5 5L25 26l-4.5 1-1.5 5-1.5-5-4.5-1 4.5-1Z"/></svg>
@@ -3166,6 +3179,59 @@ window.addEventListener("DOMContentLoaded",init,{once:true})</script>
  if(book)book.inert=true;
  if(theme)theme.content='#021620';
  let leaving=false,backstop;
+/* Synchronise on video time, including stalls, rewinds and a suspended mobile tab. */
+const reel=gate.querySelector('.iceFilm');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let queued=0,failed=false,last=-1;
+const ramp=(a,b,v)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return f*f*(3-2*f)};
+function tint(now){
+ const age=Math.min(now-3.504,(10.74-now)*.915);
+ const wet=ramp(.89,1.56,age);
+ if(wet===last)return;
+ last=wet;
+ gate.style.setProperty('--warm',wet.toFixed(3));
+ gate.style.setProperty('--gold',ramp(.9,1.38,age).toFixed(3))
+}
+function colorTick(){
+ queued=0;
+ if(leaving||document.hidden||reel.paused||!gate.isConnected)return;
+ tint(reel.currentTime);
+ queued=requestAnimationFrame(colorTick)
+}
+function stopTick(){cancelAnimationFrame(queued);queued=0}
+function still(){
+ stopTick();gate.classList.remove('underway');tint(0)
+}
+function resume(){
+ if(failed||leaving||!gate.isConnected)return;
+ if(reduce.matches){reel.pause();still();return}
+ if(document.hidden){reel.pause();return}
+ if(!reel.hasAttribute('src'))reel.src=reel.dataset.clip;
+ reel.muted=true;
+ const p=reel.play();
+ if(p)p.catch(e=>{if(e.name!=='AbortError'&&reel.paused)still()})
+}
+function startReel(){
+ if(!reel)return;
+ reel.addEventListener('playing',()=>{
+   if(leaving||document.hidden||reduce.matches){reel.pause();return}
+   gate.classList.add('underway');stopTick();colorTick()
+ });
+ reel.addEventListener('pause',stopTick);
+ reel.addEventListener('error',()=>{failed=true;still()});
+ document.addEventListener('visibilitychange',resume);
+ window.addEventListener('pageshow',resume);
+ if(reduce.addEventListener)reduce.addEventListener('change',resume);
+ resume()
+}
+function finishReel(){
+ stopTick();
+ document.removeEventListener('visibilitychange',resume);
+ window.removeEventListener('pageshow',resume);
+ if(reduce.removeEventListener)reduce.removeEventListener('change',resume);
+ if(reel){reel.pause();reel.removeAttribute('src');reel.load()}
+}
+
  function restore(){
   if(!gate.isConnected)return;
   clearTimeout(backstop);
@@ -3173,11 +3239,12 @@ window.addEventListener("DOMContentLoaded",init,{once:true})</script>
   if(book)book.inert=wasInert;
   if(theme)theme.content=normalColor;
   gate.remove();
+  finishReel();
   try{if(typeof syncMedia==='function')syncMedia()}catch{}
  }
  function enter(){
   if(leaving)return;
-  leaving=true;
+  leaving=true;stopTick();if(reel)reel.pause();
   try{if(typeof setSound==='function'&&typeof windOn!=='undefined'&&!windOn)setSound(true)}catch{}
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){restore();return}
   gate.addEventListener('transitionend',e=>{
@@ -3195,7 +3262,8 @@ window.addEventListener("DOMContentLoaded",init,{once:true})</script>
   }
  }
  entry.addEventListener('click',enter);
- window.addEventListener('keydown',keys,true)
+ window.addEventListener('keydown',keys,true);
+ startReel()
 })();
 </script>
 <script>/* V48 얼음 통로 열고 닫기 */(()=>{const d=document.getElementById('passage47'),b=document.getElementById('enter47');if(!d||!b)return;const f=d.querySelector('iframe');b.onclick=()=>{f.src='./igloo/passage.en.html';d.showModal();try{syncMedia()}catch(e){}};const off=()=>{f.removeAttribute('src');try{syncMedia()}catch(e){}};document.getElementById('leave47').onclick=()=>d.close();d.addEventListener('close',off)})();</script>
