@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="./ko.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" fetchpriority="high" as="image" href="./hws/art/touch-ice-portrait.webp" media="not all and (min-aspect-ratio: 4/5)">
+<link rel="preload" fetchpriority="high" as="image" href="./hws/art/touch-ice-wide.webp" media="(min-aspect-ratio: 4/5)">
+<script src="./ko.js"></script>
 <meta name="theme-color" content="#c2cbd1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A girl in jade silk, two sharks and a family of polar bears. Step into the ice and play.">
@@ -1424,19 +1427,150 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 @media(max-height:445px) and (orientation:landscape){#irFilters{padding:0 0 2px}#irFilters button{min-height:32px;font-size:12px;padding:0 8px}#theater.musicOpen .movieinfo{min-height:37px}#irTransport button{width:36px;height:36px}}
 
 </style>
-<style>/* V47 엔딩 전환 단추 */#ending #new45{width:auto!important;height:38px!important;padding:0 14px 0 11px!important;border-radius:999px!important;display:inline-flex;align-items:center;gap:6px;font:700 12px/1 Inter,"Noto Sans KR",sans-serif;letter-spacing:-.01em;white-space:nowrap}#ending #new45 svg{width:14px;height:14px}</style><style>/* V40: 입구 — 선으로 그려지는 북극곰 가족. 투명도 애니메이션 없음(위로 걷힘). */
-#gate{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;background-color:#98a0ab;background-image:repeating-linear-gradient(118deg,rgba(255,255,255,.07) 0 1px,transparent 1px 6px),repeating-linear-gradient(28deg,rgba(255,255,255,.045) 0 1px,transparent 1px 13px);color:#f6fbff;transition:transform 1s cubic-bezier(.7,0,.2,1);cursor:pointer;touch-action:none}
-#gate.leaving{transform:translateY(-101%)}
-#gate canvas{display:block}
-#gate .g1{margin:14px 0 0;font:11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.24em;text-shadow:0 1px 8px #2b364355}
-#gate .g2{margin:16px 0 0;border:1.4px solid #f6fbff;border-radius:100px;padding:11px 22px;font:10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.26em;transform:scale(0);transition:transform .5s cubic-bezier(.2,.9,.3,1.3)}
-#gate.ready .g2{transform:scale(1)}
-#gate .g3{position:absolute;left:24px;bottom:max(30px,calc(18px + env(safe-area-inset-bottom)));font:10px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#eef4fb;text-align:left}
-#gate .g4{position:absolute;right:24px;top:26px;font:10px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#eef4fb;text-align:right}
-@media(prefers-reduced-motion:reduce){#gate,#gate .g2{transition:none}}
+<style>/* V47 엔딩 전환 단추 */#ending #new45{width:auto!important;height:38px!important;padding:0 14px 0 11px!important;border-radius:999px!important;display:inline-flex;align-items:center;gap:6px;font:700 12px/1 Inter,"Noto Sans KR",sans-serif;letter-spacing:-.01em;white-space:nowrap}#ending #new45 svg{width:14px;height:14px}</style><style>/* Hanbok With Sharks · The first touch */
+@font-face{font-family:IceTitle;src:url(./hws/fonts/CormorantGaramond_400Regular.woff) format("woff");font-weight:400;font-display:swap}
+#gate{
+ --tip-x:51.45%;--tip-y:45.65%;--pulse:2.8s;
+ position:fixed;inset:0;overflow:hidden;isolation:isolate;z-index:2147483000;
+ color:#fffaf1;background:radial-gradient(ellipse at 50% 44%,#124c5a,#031623 58%,#020a12 95%);
+ text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ transition:opacity .55s .13s cubic-bezier(.55,.06,.26,.98);
+}
+#gate .glacier,#gate .glacier img,#gate .frost,#gate #iceEntry{
+ position:absolute;inset:0;display:block;width:100%;height:100%;margin:0
+}
+#gate .glacier img{object-fit:cover;object-position:var(--tip-x) var(--tip-y)}
+#gate .glacier:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,#0010195e,transparent 31%,transparent 61%,#0010204d 71%,#000d18bd 92%,#000a12de)
+}
+#gate .frost{pointer-events:none;overflow:hidden}
+#gate .frost:before{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse 22% 73% at 57% 5%,#7ce6ee24,transparent 88%),
+ radial-gradient(ellipse 44% 17% at 74% 35%,#84e9ff1a,transparent);
+ animation:iceLightShift 9s ease-in-out infinite alternate;
+}
+#gate .gleam,#gate .tide{
+ position:absolute;left:var(--tip-x);top:var(--tip-y);translate:-50% -50%;
+ border-radius:50%;pointer-events:none
+}
+#gate .gleam{
+ width:clamp(104px,20vh,250px);aspect-ratio:1;
+ background:radial-gradient(closest-side,#fffdf6 0%,#fff7c4c9 5%,#ffbf668c 17%,#ffab522b 43%,transparent 100%);
+ animation:iceBreath calc(2 * var(--pulse)) ease-in-out infinite
+}
+#gate .gleam:after{
+ content:"";position:absolute;left:-19%;right:-19%;top:49.45%;height:1.1%;
+ background:linear-gradient(90deg,transparent 0%,#ffc8763d 36%,#fffed9 50%,#ffc8763d 64%,transparent 100%);
+ transform:rotate(-8deg)
+}
+#gate .tide{width:clamp(105px,20vmin,240px);aspect-ratio:1;opacity:0}
+#gate .insignia{
+ position:absolute;inset-inline:0;top:max(5.6%,calc(env(safe-area-inset-top) + 14px));
+ display:grid;justify-items:center;pointer-events:none;text-shadow:0 2px 18px #00121f9c
+}
+#gate .insignia svg{
+ color:#ffdda0;stroke-width:2.1;width:clamp(33px,5.7vh,60px);height:auto;aspect-ratio:1;
+ margin-bottom:clamp(5px,1vh,13px)
+}
+#gate .wordmark{
+ font:400 clamp(36px,min(13vw,6.65vh),86px)/.98 IceTitle,Georgia,serif;
+ letter-spacing:.075em;padding-left:.075em
+}
+#gate .byline{
+ margin-top:clamp(7px,1.05vh,14px);font:500 clamp(10.5px,1.5vh,16px)/1.3 Inter,Arial,sans-serif;
+ letter-spacing:.45em;padding-left:.45em;color:#e4f4f6
+}
+#gate #iceEntry{
+ appearance:none;-webkit-appearance:none;border:0;padding:0;outline:none;scale:1;
+ touch-action:manipulation;color:inherit;background:none;cursor:pointer
+}
+#gate .invitation{
+ position:absolute;bottom:max(12%,calc(env(safe-area-inset-bottom) + 52px));
+ left:50%;transform:translateX(-50%);display:grid;justify-items:center;
+ gap:clamp(14px,2.25vh,24px);white-space:nowrap
+}
+#gate #gatemsg{
+ color:#f7faff;font:500 clamp(12px,1.6vh,16px)/1.4 Inter,system-ui,sans-serif;
+ letter-spacing:.28em;padding-left:.28em;text-shadow:0 1px 8px #000,0 1px 20px #00101b
+}
+#gate .enterFace{
+ position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+ min-width:clamp(174px,23vh,224px);height:clamp(52px,6.9vh,68px);padding:0 29px;
+ gap:17px;border:1px solid #fff3cf;border-radius:999px;
+ font:700 clamp(14px,1.8vh,17px)/1 Inter,system-ui,sans-serif;
+ letter-spacing:.17em;color:#132833;background:linear-gradient(110deg,#e9b96d,#ffe4ad 54%,#f2c679);
+ box-shadow:0 3px 21px #02101880,inset 0 1px 2px #fff9e0a6;transition:transform .2s ease
+}
+#gate .enterFace svg{width:21px;height:21px;stroke-width:1.7}
+#gate .enterFace:before,#gate .enterFace:after{
+ content:"";position:absolute;border-radius:inherit;z-index:-1;pointer-events:none;
+ animation:iceBeacon var(--pulse) ease-in-out infinite
+}
+#gate .enterFace:before{
+ inset:-6px;border:1px solid #ffdf9ee3;
+ box-shadow:0 0 10px #ffcf7780,0 0 34px #ffb65ca6,inset 0 0 9px #ffa64059;
+}
+#gate .enterFace:after{inset:0;background:linear-gradient(100deg,#fff0c0,#fff9db 44%,#ffdead)}
+#gate #iceEntry:focus-visible .enterFace{outline:2px solid #fff;outline-offset:9px}
+#gate #iceEntry:active .enterFace{transform:scale(.96)}
+#gate .edition{
+ position:absolute;left:0;right:0;bottom:max(4.3%,calc(env(safe-area-inset-bottom) + 11px));
+ display:flex;align-items:center;justify-content:center;gap:13px;pointer-events:none;
+ color:#c2d2dd;font:400 clamp(10px,1.26vh,13px)/1.4 var(--mono);letter-spacing:.19em
+}
+#gate .edition i{width:4px;height:4px;transform:rotate(45deg);background:#efcd91}
+html[lang=ko] #gate #gatemsg{letter-spacing:.08em;padding-left:.08em;font-size:clamp(14px,1.9vh,18px)}
+html[lang=ko] #gate .enterFace{letter-spacing:.04em;font-size:clamp(16px,2vh,20px);gap:14px}
+html[lang=ko] #gate .edition span{letter-spacing:.1em;font-size:1.15em}
+@keyframes iceLightShift{from{opacity:.16;transform:translateX(-6%)}to{opacity:.88;transform:translateX(4%)}}
+@keyframes iceBreath{0%,100%{opacity:.16;transform:scale(.8)}40%{opacity:.88;transform:scale(1.1)}}
+@keyframes iceBeacon{0%,100%{opacity:.13}45%{opacity:1}58%{opacity:.92}}
+@keyframes iceRelease{
+ 0%{opacity:0;transform:scale(.12)}
+ 24%{opacity:.88}
+ 100%{opacity:0;transform:scale(4.5)}
+}
+#gate.leaving{opacity:0}
+#gate.leaving .tide{
+ background:radial-gradient(closest-side,#fff5c950,transparent 62%,#c0faff15 81%,#ffeac657 91%,transparent 96%);
+ animation:iceRelease .68s cubic-bezier(.16,.55,.4,1) both
+}
+@media(min-aspect-ratio:4/5){
+ #gate{--tip-x:48.98%;--tip-y:49.3%}
+ #gate .insignia{top:max(4.3%,calc(env(safe-area-inset-top) + 10px))}
+ #gate .invitation{bottom:max(11%,calc(env(safe-area-inset-bottom) + 43px))}
+ #gate .edition{bottom:max(3.5%,calc(env(safe-area-inset-bottom) + 8px))}
+}
+@media(max-height:660px){
+ #gate .insignia{top:max(4%,calc(env(safe-area-inset-top) + 6px))}
+ #gate .insignia svg{width:29px}
+ #gate .byline{margin-top:5px}
+ #gate .invitation{gap:12px;bottom:max(10%,calc(env(safe-area-inset-bottom) + 39px))}
+ #gate .enterFace{height:48px}
+ #gate .edition{bottom:max(3.3%,calc(env(safe-area-inset-bottom) + 6px))}
+}
+@media(max-height:510px){
+ #gate .insignia{top:max(4.5%,env(safe-area-inset-top))}
+ #gate .insignia svg,#gate .edition{display:none}
+ #gate .wordmark{font-size:clamp(26px,8vh,36px)}
+ #gate .byline{font-size:9px;margin-top:4px}
+ #gate .invitation{bottom:max(6.5%,calc(env(safe-area-inset-bottom) + 8px));gap:10px}
+ #gate .enterFace{min-width:152px;height:44px}
+ #gate .glacier:after{background:linear-gradient(180deg,#00101978,transparent 33%,transparent 59%,#000b16db)}
+}
+@media(max-height:345px){#gate #gatemsg{display:none}}
+@media(min-aspect-ratio:5/2){
+ #gate .insignia{left:5%;right:auto;top:max(7%,env(safe-area-inset-top))}
+ #gate .invitation{left:auto;right:6%;transform:none;bottom:max(10%,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+ #gate .gleam{opacity:.3}#gate .frost:before{opacity:.25}#gate .enterFace:before{opacity:.5}
+}
 </style><style>/* V47 보관함 사이트 카드 */#shelf a.tile{display:flex;text-decoration:none;color:#fff}#shelf a.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}#shelf a.tile span svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}</style><style>/* V48: 마을(영상) 섹션에서는 사이트 목록 단추 숨김 */#studio .studioBar{display:none!important}</style><style>/* V48 얼음 통로(ChatGPT 시연본) */#passage47{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071726}#passage47 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#passage47 #leave47{position:absolute;right:14px;top:max(58px,calc(env(safe-area-inset-top) + 50px));z-index:2;background:#0b2035c8;color:#f6fbff;border:1px solid #c2edff55}#house .copy #enter47{pointer-events:auto;margin-top:14px;padding:9px 14px 9px 10px;border:1px solid var(--hair,#23495848);border-radius:999px;background:#ffffff66;font-weight:700;font-size:13px}#house .copy #enter47 svg{width:15px;height:15px;transform:rotate(-90deg)}</style><style>/* B1 문: 얼음+호박빛 */#elevator i{background:linear-gradient(115deg,#a9c3e0,#e9f2fb 30%,#b9d0ea 60%,#93b1d3);border-color:#fff}#elevator span{background:#fff8ec;color:#9a5a12;border-color:#ffc57a;box-shadow:0 0 34px #ffb45e99}#basement{background:#c3d6ec}</style></head>
 <style>/* V60 · 최초판 얼음빛 회색으로 되돌림 */
-#gate .g4 b,.gold50{color:#fff}
+.gold50{color:#fff}
 .hand50{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.12em}
 #brand .ko50{font-size:.62em;font-weight:700;letter-spacing:-.02em;margin-left:.45em;color:var(--accent);vertical-align:.12em}
 h1 .ko50,.copy h2 .ko50{display:block;font-size:.42em;letter-spacing:-.02em;margin-top:.35em;color:var(--accent)}
@@ -1457,10 +1591,6 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
 #brand{white-space:nowrap}#brand>span{white-space:nowrap}
 @media(max-width:400px){#brand{gap:7px!important}#brand .ko50{font-size:.5em;margin-left:.35em}}
 @media(max-width:345px){#brand .ko50{display:none}}
-/* V63 · the way in sits between the sky and the snow */
-#gate .g1{position:absolute;left:0;right:0;top:calc(50% + var(--gap,0px) - 34px);margin:0;text-align:center}
-#gate .g2{position:absolute;left:50%;top:calc(50% + var(--gap,0px) - 3px);margin:0;transform:translateX(-50%) scale(0)}
-#gate.ready .g2{transform:translateX(-50%) scale(1)}
 /* V61 · 04 Meet the family */
 .fam61{display:flex;align-items:center;gap:13px;flex:none;width:100%;padding:9px 14px 9px 9px;border:1px solid var(--hair);border-radius:14px;background:var(--glass);box-shadow:var(--glass-sh);color:var(--print);text-align:left}
 .fam61 img{width:74px;height:50px;border-radius:9px;object-fit:cover;flex:none}
@@ -1480,7 +1610,28 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
 #family61 nav button[aria-pressed=true]{background:#14333c;color:#f3f9fb;border-color:transparent}
 #family61 h3{margin:0 0 8px;font-size:25px;letter-spacing:-.045em;color:var(--accent)}
 #family61 p{margin:0;font-size:16.5px;line-height:1.6;color:var(--secondary);min-height:6.4em}
-</style><body><div id="gate" role="button" tabindex="0" aria-label="Touch the screen to begin"><div class="g4"><b>HANBOK</b><br>WITH SHARKS</div><canvas id="gatec" width="10" height="10" role="img" aria-label="A shark swims overhead with Maru riding on its back, while the girl in hanbok leads a polar bear family"></canvas><p class="g1" id="gatemsg">TOUCH THE ICE</p><p class="g2" aria-hidden="true">ENTER</p><p class="g3">FROZEN ARCHIVE<br>2026</p></div>
+</style><body>
+<div id="gate">
+  <picture class="glacier" aria-hidden="true">
+    <source media="(min-aspect-ratio: 4/5)" srcset="./hws/art/touch-ice-wide.webp">
+    <img alt="" fetchpriority="high" src="./hws/art/touch-ice-portrait.webp">
+  </picture>
+  <div class="frost" aria-hidden="true">
+    <span class="gleam"></span><span class="tide"></span>
+  </div>
+  <div class="insignia" aria-hidden="true">
+    <svg viewBox="0 0 64 64"><path d="M7 37a25 25 0 1 1 50 0M4 42q7-7 17-5C30 36 31 23 29 14c10 3 14 14 16 22q8-2 15 6M6 47c16-17 34 14 51-4M12 52c13-11 26 11 40-1M19 56q11 3 24 1"/><path fill="currentColor" d="m19 20 1.5 5L25 26l-4.5 1-1.5 5-1.5-5-4.5-1 4.5-1Z"/></svg>
+    <span class="wordmark">HANBOK</span>
+    <span class="byline">WITH SHARKS</span>
+  </div>
+  <button id="iceEntry" type="button" aria-label="Touch the screen to begin">
+    <span class="invitation">
+      <span id="gatemsg">TOUCH THE ICE</span>
+      <span class="enterFace"><span>ENTER</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+    </span>
+  </button>
+  <div class="edition" aria-hidden="true"><span>FROZEN ARCHIVE</span><i></i>2026</div>
+</div>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <filter id="iceLight" x="-85%" y="-85%" width="270%" height="270%" color-interpolation-filters="sRGB">
@@ -3005,52 +3156,46 @@ window.addEventListener("DOMContentLoaded",init,{once:true})</script>
 
 
 
-<script>/* V62 · Entrance parade: Maru on the shark's back, the girl leading the bears */
-(function(){
- const gate=document.getElementById('gate');if(!gate)return;
- const cv=document.getElementById('gatec'),c=cv.getContext('2d'),cz=v=>v<0?0:v>1?1:v,hs=n=>{const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)};
- const still=matchMedia('(prefers-reduced-motion:reduce)').matches,W=300,H=430,GROUND=410,COL=1.8;
- const css=Math.min(400,Math.round(innerWidth*.95),Math.round((innerHeight-150)*W/H)),dp=Math.min(2,devicePixelRatio||1),Wc=Math.round(css*dp),sc=Wc/W,Hc=Math.round(H*sc);
- cv.width=Wc;cv.height=Hc;cv.style.width=css+'px';cv.style.height=Math.round(Hc/dp)+'px';gate.style.setProperty('--gap',Math.round((232/H-.5)*Hc/dp)+'px');
- const off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d',{willReadFrequently:true});
- const load=s=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=s});
- let art=null,leaving=false,raf=0,last=0,t0=0;
- Promise.all(['./media/b87eb1d45dee29d1.webp','./hws/gate/shark.webp','./hws/gate/girl.webp','./hws/gate/maru.png'].map(load)).then(([b,shark,girl,maru])=>{
-  const bears=document.createElement('canvas');bears.width=b.naturalWidth;bears.height=b.naturalHeight;const x=bears.getContext('2d');x.drawImage(b,0,0);
-  const d=x.getImageData(0,0,bears.width,bears.height),q=d.data;for(let i=0;i<q.length;i+=4){const L=q[i];q[i+3]=L<14?0:255;q[i]=q[i+1]=q[i+2]=Math.min(255,L*1.12+22)}x.putImageData(d,0,0);
-  art={bears,shark,girl,maru};t0=performance.now()
- }).catch(()=>{gate.classList.add('ready')});
- function swim(x,y,w,t,speed,phase){const n=Math.floor(t*speed+phase)%12;o.drawImage(art.shark,(n%4)*360,Math.floor(n/4)*158,360,158,x,y,w,w*158/360)}
- function compose(t,k){
-  o.clearRect(0,0,W,H);const come=(1-k)*(1-k);
-  const bx=3+come*300+4*Math.sin(t*.4),by=44+4*Math.sin(t*.75),tilt=.03*Math.sin(t*.75+1);
-  o.save();o.translate(bx+148,by+65);o.rotate(tilt);o.imageSmoothingEnabled=false;o.drawImage(art.maru,-94,-14-art.maru.naturalHeight);o.imageSmoothingEnabled=true;{const mx=-94,my=-14-art.maru.naturalHeight;o.fillStyle='#0f0';for(const [ex,ey,er] of [[28.1, 24.6, 2], [41.2, 24.6, 2], [34.5, 28.0, 1.8]]){o.beginPath();o.arc(mx+ex,my+ey,er,0,7);o.fill()}}swim(-148,-65,296,t,12,0);o.fillStyle='#0f0';o.beginPath();o.arc(-112.5,-4.6,2.2,0,7);o.fill();o.restore();
-  const f=Math.floor(t*17)%37;o.drawImage(art.bears,(f%10)*300,Math.floor(f/10)*114,300,114,112,GROUND-67,176,67);
-  o.save();o.translate(52,GROUND);o.rotate(.012*Math.sin(t*2.1));o.drawImage(art.girl,-40,-118+Math.abs(Math.sin(t*2.1))*-1.4,80,118);o.restore()
+<script>
+/* The entry is live on the first paint, independent of artwork or animation. */
+(()=>{
+ const gate=document.getElementById('gate'),entry=document.getElementById('iceEntry');
+ const book=document.getElementById('book'),theme=document.querySelector('meta[name="theme-color"]');
+ const normalColor=theme?.content,wasInert=book?.inert;
+ if(!gate||!entry)return;
+ if(book)book.inert=true;
+ if(theme)theme.content='#021620';
+ let leaving=false,backstop;
+ function restore(){
+  if(!gate.isConnected)return;
+  clearTimeout(backstop);
+  window.removeEventListener('keydown',keys,true);
+  if(book)book.inert=wasInert;
+  if(theme)theme.content=normalColor;
+  gate.remove();
+  try{if(typeof syncMedia==='function')syncMedia()}catch{}
  }
- const mk2=(a,b)=>{const l=c.createLinearGradient(0,a*sc,0,b*sc);l.addColorStop(0,'#e3f3ff');l.addColorStop(.55,'#b5dcfb');l.addColorStop(1,'#8cc6f5');return l},sky=mk2(6,184),ink=mk2(288,GROUND);
- function draw(p,t){
-  compose(t,p);const px=o.getImageData(0,0,W,H).data,cw=COL*dp,cols=Math.floor(Wc/cw);
-  c.clearRect(0,0,Wc,Hc);c.fillStyle=ink;const gold=[];
-  for(let ci=0;ci<cols;ci++){
-   const sx=Math.min(W-1,Math.floor((ci+.5)*cw/sc)),h=hs(ci+3),ph=Math.floor(h*7),top=H*(1-cz(p*1.6-h*.35));let run=-1,rw=0,low=-1;
-   const flush=y=>{if(run>=0){c.fillStyle=run<215?sky:ink;c.fillRect(ci*cw+(cw-rw)/2,run*sc,rw,(y-run)*sc+.4);run=-1}};
-   for(let y=0;y<H;y++){
-    const k=(y*W+sx)*4;let w=0;
-    if(y>=top&&px[k+3]>110){const L=px[k]/255;low=y;const R=px[k],G=px[k+1],Q=px[k+2],mk=R>190&&G>190&&Q<120?0:G-R>90&&G-Q>90?1:Q-R>90&&Q-G>90?2:-1;if(mk>=0){flush(y);rw=0;gold.push(mk,ci*cw,y*sc);continue}if(L>=.17&&!(L<.33&&(y+ph)%3)&&!(L<.52&&(y+ph)%3===1))w=Math.min(cw*.96,Math.round((.35+L*2.1)*2)/2*dp)}
-    if(w!==rw||!w){flush(y);if(w){run=y;rw=w}else rw=0}
-   }
-   flush(H);
-   if(low>GROUND-7){c.fillStyle=ink;const n=(3+h*17)*cz(p*1.3-.3);for(let a=2;a<n;a+=2)c.fillRect(ci*cw+cw/2-.45*dp,(low+a)*sc,.9*dp,sc*(h>.5?1.1:.7))}
+ function enter(){
+  if(leaving)return;
+  leaving=true;
+  try{if(typeof setSound==='function'&&typeof windOn!=='undefined'&&!windOn)setSound(true)}catch{}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){restore();return}
+  gate.addEventListener('transitionend',e=>{
+   if(e.target===gate&&e.propertyName==='opacity')restore()
+  });
+  backstop=setTimeout(restore,740);
+  gate.classList.add('leaving')
+ }
+ function keys(e){
+  if(document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='Enter'||e.key===' '){
+   e.preventDefault();e.stopPropagation();if(!e.repeat)enter()
+  }else if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key)){
+   e.stopPropagation()
   }
-  for(let i=0;i<gold.length;i+=3){c.fillStyle=['#fff','#5d7186','#5d7186'][gold[i]];c.fillRect(gold[i+1],gold[i+2],cw*(gold[i]===2?.8:1),sc+.5)}
  }
- function tick(now){raf=requestAnimationFrame(tick);if(!art||now-last<42)return;last=now;const k=still?1:cz((now-t0)/2300),p=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;draw(p,still?1:(now-t0)/1000);if(still)cancelAnimationFrame(raf)}
- raf=requestAnimationFrame(tick);gate.classList.add('ready');
- function enter(){if(leaving)return;leaving=true;gate.classList.add('leaving');
-  try{if(typeof setSound==='function'&&typeof windOn!=='undefined'&&!windOn)setSound(true)}catch(e){}
-  setTimeout(()=>{cancelAnimationFrame(raf);gate.remove();try{if(typeof syncMedia==='function')syncMedia()}catch(e){}},still?0:1080)}
- gate.addEventListener('click',enter);gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')enter()});
+ entry.addEventListener('click',enter);
+ window.addEventListener('keydown',keys,true)
 })();
 </script>
 <script>/* V48 얼음 통로 열고 닫기 */(()=>{const d=document.getElementById('passage47'),b=document.getElementById('enter47');if(!d||!b)return;const f=d.querySelector('iframe');b.onclick=()=>{f.src='./igloo/passage.en.html';d.showModal();try{syncMedia()}catch(e){}};const off=()=>{f.removeAttribute('src');try{syncMedia()}catch(e){}};document.getElementById('leave47').onclick=()=>d.close();d.addEventListener('close',off)})();</script>
