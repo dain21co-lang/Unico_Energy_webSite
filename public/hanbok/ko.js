@@ -296,6 +296,7 @@ const T={
 "Cured It All":"(영문판)",
 "English version":"영문판",
 "An English folk-funk song with Korean rhythms.":"신명 나는 국악 장단을 살린 영어 노래.",
+"A tiny tail turns a statement into a caring question.":"작은 꼬리 하나가 마침표를 따뜻한 물음표로 바꿉니다.",
 "A tiny tail turns a statement":"작은 꼬리 하나가 마침표를",
 "into a caring question.":"따뜻한 물음표로 바꿉니다.",
 "A golden question mark on the ice":"얼음 위의 황금빛 물음표",
@@ -548,6 +549,8 @@ for(const k in T)if(!back.has(T[k]))back.set(T[k],k);
 function look(k){
  if(has(k))return T[k];
  let m;
+ if(m=k.match(/^ICE RECORDS \/ (\d+) · (\d+:\d\d)$/))return '얼음 음반 / '+m[1]+' · '+m[2];
+ if(m=k.match(/^ICE RECORDS \/ (IR–\d+)$/))return '얼음 음반 / '+m[1];
  if(m=k.match(/^(.+) Drag to look around\.$/))return look(m[1])&&look(m[1])+' 끌어서 둘러보세요.';
  if(m=k.match(/^Now singing: (.+)$/))return '지금 부르는 노래: '+(look(m[1])||m[1]);
  if(m=k.match(/^(.+), (play|walk here)$/)){const a=look(m[1])||m[1];return a+(m[2]==='play'?', 재생':', 여기로 걸어가기')}
@@ -625,7 +628,7 @@ function apply(){
  else{eye.takeRecords();eye.disconnect()}
  walk(root)
 }
-if(ko)apply();
+if(ko)apply();else root.lang='en';
 document.addEventListener('click',links,true);
 document.addEventListener('DOMContentLoaded',links);
 

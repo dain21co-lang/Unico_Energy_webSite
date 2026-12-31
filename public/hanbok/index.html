@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" as="image" fetchpriority="high" href="./hws/art/ice-awakens-v1.webp">
-<script src="./ko.js?v=ice-records-4"></script>
+<script src="./ko.js?v=hws-qa1"></script>
 <meta name="theme-color" content="#c2cbd1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A girl in jade silk, two sharks and a family of polar bears. Step into the ice and play.">
@@ -1108,7 +1108,7 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 #irMode{margin-top:18px;padding:0 16px;min-height:40px;border:1px solid var(--hair);border-radius:30px;box-shadow:var(--glass-sh);background:#ffffff35}
 #irMode svg,#irFlip svg,#toStudio svg{width:18px;height:18px}
 #irMode[aria-expanded=true]{color:white;background:var(--ink)}
-.ir-now{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;max-width:100%;width:max-content}
+.ir-now{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;max-width:100%;width:max-content}
 #irLine{grid-column:1/-1;grid-row:1;display:grid;gap:10px;min-width:0}
 .ir-step{width:44px;height:44px;border:1px solid var(--hair);background:var(--glass);border-radius:100%;box-shadow:var(--glass-sh)}
 .ir-step svg{width:17px;height:17px}
@@ -1312,7 +1312,12 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 .ir-meta>*{white-space:nowrap}
 #irStack{--box:min(55.5cqw,70cqh)}
 #irJackets{margin-left:1.8%}
-#irLine{align-self:center}
+#irLine{align-self:center;grid-template-columns:minmax(0,1fr)}
+#irLine .ir-meta{min-width:0;max-width:100%;flex-wrap:wrap;row-gap:3px}
+@media(max-width:450px),(orientation:landscape) and (max-height:680px){
+ #irLine .ir-meta{justify-content:center}
+ #irVersion:not([hidden]){order:1;flex-basis:100%;text-align:center}
+}
 .ir-item .ir-inside{padding:0}
 .ir-item .ir-sleeve{isolation:isolate}
 .ir-item button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
@@ -1582,13 +1587,13 @@ html[lang=ko] #gate .edition span{letter-spacing:.1em;font-size:1.15em}
  #gate .enterFace:before,#gate .enterFace:after{animation:none;opacity:.65}
  #gate .iceStill{visibility:visible}
 }
-</style><style>/* V47 보관함 사이트 카드 */#shelf a.tile{display:flex;text-decoration:none;color:#fff}#shelf a.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}#shelf a.tile span svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}</style><style>/* V48: 마을(영상) 섹션에서는 사이트 목록 단추 숨김 */#studio .studioBar{display:none!important}</style><style>/* V48 얼음 통로(ChatGPT 시연본) */#passage47{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071726}#passage47 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#passage47 #leave47{position:absolute;right:14px;top:max(58px,calc(env(safe-area-inset-top) + 50px));z-index:2;background:#0b2035c8;color:#f6fbff;border:1px solid #c2edff55}#house .copy #enter47{pointer-events:auto;margin-top:14px;padding:9px 14px 9px 10px;border:1px solid var(--hair,#23495848);border-radius:999px;background:#ffffff66;font-weight:700;font-size:13px}#house .copy #enter47 svg{width:15px;height:15px;transform:rotate(-90deg)}</style><style>/* B1 문: 얼음+호박빛 */#elevator i{background:linear-gradient(115deg,#a9c3e0,#e9f2fb 30%,#b9d0ea 60%,#93b1d3);border-color:#fff}#elevator span{background:#fff8ec;color:#9a5a12;border-color:#ffc57a;box-shadow:0 0 34px #ffb45e99}#basement{background:#c3d6ec}</style></head>
+</style><style>/* V47 보관함 사이트 카드 */#shelf a.tile{display:flex;text-decoration:none;color:#fff}#shelf a.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}#shelf a.tile span svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}</style><style>/* V48: 마을(영상) 섹션에서는 사이트 목록 단추 숨김 */#studio:not(.cards43) .studioBar{display:none!important}</style><style>/* V48 얼음 통로(ChatGPT 시연본) */#passage47{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071726}#passage47 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#passage47 #leave47{position:absolute;right:14px;top:max(58px,calc(env(safe-area-inset-top) + 50px));z-index:2;background:#0b2035c8;color:#f6fbff;border:1px solid #c2edff55}#house .copy #enter47{pointer-events:auto;margin-top:14px;padding:9px 14px 9px 10px;border:1px solid var(--hair,#23495848);border-radius:999px;background:#ffffff66;font-weight:700;font-size:13px}#house .copy #enter47 svg{width:15px;height:15px;transform:rotate(-90deg)}</style><style>/* B1 문: 얼음+호박빛 */#elevator i{background:linear-gradient(115deg,#a9c3e0,#e9f2fb 30%,#b9d0ea 60%,#93b1d3);border-color:#fff}#elevator span{background:#fff8ec;color:#9a5a12;border-color:#ffc57a;box-shadow:0 0 34px #ffb45e99}#basement{background:#c3d6ec}</style></head>
 <style>/* V60 · 최초판 얼음빛 회색으로 되돌림 */
 .gold50{color:#fff}
 .hand50{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.12em}
 #brand .ko50{font-size:.62em;font-weight:700;letter-spacing:-.02em;margin-left:.45em;color:var(--accent);vertical-align:.12em}
 h1 .ko50,.copy h2 .ko50{display:block;font-size:.42em;letter-spacing:-.02em;margin-top:.35em;color:var(--accent)}
-.yt50{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:#16323b;color:#f2f8fa;font-size:14px;font-weight:700;text-decoration:none}
+.yt50{pointer-events:auto;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:#16323b;color:#f2f8fa;font-size:14px;font-weight:700;text-decoration:none}
 .yt50 svg{width:16px;height:16px;fill:currentColor;stroke:none}
 /* V60 · 05 놀이방(억병이 체험방) */
 #room60{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#0a1820}
@@ -2114,7 +2119,7 @@ const resolve=id=>CLIPS[Number(id)]?'./hws/'+CLIPS[Number(id)]:'./media/clip-'+N
 function useVideo(v,id){if(!v.getAttribute('src'))v.src=resolve(id)}
 function tryPlay(v){return v.play().catch(e=>{if(e.name==='NotAllowedError'&&!v.muted){v.muted=true;return v.play().catch(()=>{})}})}
 let coverHeld=false,coverToken=0;
-function coverVisible(){return active===0&&!coverHeld&&!blocked()}
+function coverVisible(){const gate=$('gate');return active===0&&!coverHeld&&!blocked()&&(!gate||gate.classList.contains('leaving'))}
 function syncLoop(){
  const token=++coverToken;
  if(!coverVisible()){mainLoop.autoplay=false;mainLoop.pause();return}
@@ -2340,14 +2345,16 @@ function irDisplay(shelf,key){
  irStack.hidden=shelf;irShelf.hidden=!shelf;irOpen=false;irPaint();
  if(shelf)irBrowse(key||((irFilter===irTopic(irPos))?irFilter:'all'),!key);
 }
+// Play every record once, wrapping at the end of the shelf.
+function irFollowing(i){return irFilms.slice(i+1).concat(irFilms.slice(0,i))}
 function irWatchAll(allSongs){
  if(active!==6||blocked())return;
  if(!irShelf.hidden)irDisplay(false);
- watch(irFilms[irPos],allSongs?irFilms.slice(irPos+1):[]);
+ watch(irFilms[irPos],allSongs?irFollowing(irPos):[]);
 }
 function irNextVideo(d){
  const next=irWrap(irPos+d);
- if(queue.length)queue=irFilms.slice(next+1);
+ if(queue.length)queue=irFollowing(next).slice(0,queue.length-d);
  changeFilm(irFilms[next],true)
 }
 // A direct link stays usable even if an in-app browser blocks the player.
@@ -2410,7 +2417,7 @@ function irReveal(i){
  const x=r.left-box.left+(r.width-w)/2,y=r.top-box.top+(r.height-h)/2;
  photo.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
  picture.src=irArt(i);
- const gat=i===3&&works[irFilms[i]].id===32;
+ const gat=Number(works[irFilms[i]].id)===32;
  if(gat){photo.append(picture);layer.append(photo)}
  cap.className='ir-fly '+(gat?'gat':i===2?'moon':'silver');
  if(i>=irOriginalCount){
@@ -2579,10 +2586,10 @@ function scrollDeck(n,instant=false){
 function getSiteLink(s,i,small){
  const a=document.createElement('a');
  a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';a.className=small?'siteRow':'siteCard';
- a.setAttribute('aria-label',s.name+' · '+s.detail+' Open');
+ a.setAttribute('aria-label',s.name+' · '+s.detail);
  a.style.setProperty('--order',i%perPage);
  const art='<span class="webCover"><img alt="" decoding="async">'+(s.official?'<span class="official">Official</span>':'')+'</span>';
- const title='<span class="webName">'+(small?s.name:s.name.replace('','AI<br>').replace('','The K<br>'))+'</span>';
+ const title='<span class="webName">'+s.name+'</span>';
  const arrow='<span class="exit38">'+icon('external38')+'</span>';
  a.innerHTML=small?'<span class="webNo">'+pad(i+1)+'</span>'+art+'<span class="siteCopy">'+title+'<small>'+s.detail+'</small></span>'+arrow:art+arrow+title;
  one('img',a).src=s.poster;
@@ -2597,7 +2604,7 @@ function cityFilms47(){
 }
 function prepare43(){
  if(loading43)return loading43;
- loading43=import('./city/js/ui.en.js').then(m=>m.start(cityFilms47(),openOrbit,modal)).then(t=>{
+ loading43=import('./city/js/ui.en.js?v=hws-qa1').then(m=>m.start(cityFilms47(),openOrbit,modal)).then(t=>{
    city43=t;if($('town43').open)t.enter();else t.preview()
  }).catch(error=>{
    console.error('Frozen City',error);
@@ -2646,6 +2653,7 @@ function init38(){
   rows.scrollTop=0
  }
  for(let kind of ['All','Film','Play','Game','Music']){
+  if(kind!=='All'&&!studioItems.some(s=>s.kind===kind))continue;
   const b=document.createElement('button');b.dataset.kind=kind;
   b.innerHTML=kind+' <small>'+studioItems.filter(s=>kind==='All'||s.kind===kind).length+'</small>';
   b.onclick=()=>select(kind);filters.append(b)
@@ -2761,6 +2769,7 @@ function setSound(v){
  if(v)startWind();birth.muted=!v;syncMedia()
 }
 function go(i,instant=false){
+ if(!Number.isInteger(i))return;
  i=cl(i,0,9);const jump=instant||reduced||Math.abs(active-i)>1;
  if(active===i&&Math.abs(pages.scrollTop-scenes[i].offsetTop)<2)return;
  navigating=i;clearTimeout(navTimer);pages.scrollTo({top:scenes[i].offsetTop,behavior:jump?'instant':'smooth'});
@@ -2781,7 +2790,7 @@ function activate(i){
  scenes.forEach((el,n)=>el.inert=n!==i);entered=performance.now();scenes[i].classList.add('live');foot.hidden=i===0;
  $('chapterNo').textContent=pad(i-1);$('chapter').textContent=labels[i];$('next').setAttribute('aria-label',i===9?'Back to the cover':'Next scene');$('next').className=i===9?'circle home46':'circle down';
  $('next').querySelector('use').setAttribute('href',i===9?'#home46':'#arrow');
- all('nav button').forEach((b,n)=>b.setAttribute('aria-current',n===i));all('#track button').forEach((b,n)=>b.setAttribute('aria-current',n===i-1));
+ all('#chapters nav button').forEach((b,n)=>b.setAttribute('aria-current',n===i));all('#track button').forEach((b,n)=>b.setAttribute('aria-current',n===i-1));
  beginScene40(i);
  if(i===4)$('lane46').loading='eager';
  if(i===5)loadGarden44();
@@ -2846,7 +2855,7 @@ function syncShelf(){
 }
 function moveShelf(d){if(!shelf.children[1])return;let i=(which+d+studioItems.length)%studioItems.length;shelf.scrollTo({left:shelf.children[i].offsetLeft-shelf.children[0].offsetLeft,behavior:reduced?'instant':'smooth'})}
 function openB1(){
- const b=$('basement'),f=$('world'),e=$('elevator');e.hidden=false;e.classList.remove('open');one('span',e).textContent='G';modal(b);f.src='./store/index.html';
+ const b=$('basement'),f=$('world'),e=$('elevator');e.hidden=false;e.classList.remove('open');one('span',e).textContent='G';modal(b);f.src='./store/index.html?lang='+(window.HWS_LANG||'en');
  liftTimer=[setTimeout(()=>one('span',e).textContent='B1',reduced?0:440),setTimeout(()=>e.classList.add('open'),reduced?0:890),setTimeout(()=>e.hidden=true,reduced?5:1710)]
 }
 function init(){
@@ -2862,7 +2871,7 @@ function init(){
  $('birth').poster=mainLoop.poster;one('.screenback').style.backgroundImage='url("'+mainLoop.poster+'")';
  $('menu').onclick=$('index').onclick=()=>modal($('chapters'));$('sound').onclick=()=>setSound(!windOn);
  $('prev').onclick=()=>go(active-1);$('next').onclick=()=>go((active+1)%10);
- all('[data-go]').forEach(b=>b.onclick=()=>{let n=+b.dataset.go;if(n===1&&windOn)startWind();go(n)});
+ all('#book [data-go]').forEach(b=>b.onclick=()=>{let n=+b.dataset.go;if(n===1&&windOn)startWind();go(n)});
  $('firstBreath').onclick=()=>watch(firstBreathIndex);
  $('seaOfRooftops').onclick=()=>watch(seaOfRooftopsIndex);
  all('[data-film]').forEach(b=>b.onclick=()=>watch(+b.dataset.film));
@@ -2938,9 +2947,9 @@ function init(){
   if(location.hash==='#seasons')return 5;
   if(location.hash==='#city'){requestAnimationFrame(open43);return 4}
   const disc=location.hash.match(/^#cd-(\d{1,3})$/);
-  if(disc&&+disc[1]>=1&&+disc[1]<=irTotal){irPick(+disc[1]-1,false);return 3}
+  if(disc&&+disc[1]>=1&&+disc[1]<=irTotal){irPick(+disc[1]-1,false);return 6}
   if(location.hash==='#records'||location.hash==='#money'){
-   const m=location.hash==='#money';irPick(m?irOriginalCount:irStart,false);irDisplay(true,m?'money':'all');return 6
+   irPick(irStart,false);irDisplay(true,'all');return 6
   }
   if(location.hash==='#monologue'){irPick(1,false);return 6}
   return location.hash==='#collection'?3:location.hash==='#studio'?4:location.hash==='#music'?6:0
@@ -3304,14 +3313,13 @@ function finishReel(){
  }
  function enter(){
   if(leaving)return;
-  leaving=true;stopTick();if(reel)reel.pause();
+  leaving=true;stopTick();if(reel)reel.pause();gate.classList.add('leaving');
   try{if(typeof setSound==='function'&&typeof windOn!=='undefined'&&!windOn)setSound(true)}catch{}
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){restore();return}
   gate.addEventListener('transitionend',e=>{
    if(e.target===gate&&e.propertyName==='opacity')restore()
   });
   backstop=setTimeout(restore,740);
-  gate.classList.add('leaving')
  }
  function keys(e){
   if(document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return;
@@ -3326,11 +3334,11 @@ function finishReel(){
  startReel()
 })();
 </script>
-<script>/* V48 얼음 통로 열고 닫기 */(()=>{const d=document.getElementById('passage47'),b=document.getElementById('enter47');if(!d||!b)return;const f=d.querySelector('iframe');b.onclick=()=>{f.src='./igloo/passage.en.html';d.showModal();try{syncMedia()}catch(e){}};const off=()=>{f.removeAttribute('src');try{syncMedia()}catch(e){}};document.getElementById('leave47').onclick=()=>d.close();d.addEventListener('close',off)})();</script>
+<script>/* V48 얼음 통로 열고 닫기 */(()=>{const d=document.getElementById('passage47'),b=document.getElementById('enter47');if(!d||!b)return;const f=d.querySelector('iframe');b.onclick=()=>{f.src='./igloo/passage.en.html?lang='+(window.HWS_LANG||'en');d.showModal();try{syncMedia()}catch(e){}};const off=()=>{f.removeAttribute('src');try{syncMedia()}catch(e){}};document.getElementById('leave47').onclick=()=>d.close();d.addEventListener('close',off)})();</script>
 <script>/* V47 · 마을 미리 데우기: 공작소 앞 장면에 오면 3D 마을 파일을 미리 받아 둠 */
 (()=>{let done=false;const lite=matchMedia('(pointer:coarse)').matches||innerWidth<1024;
 function warm(){if(done)return;done=true;const H=document.head,add=(rel,href,as)=>{const l=document.createElement('link');l.rel=rel;l.href=href;if(as)l.as=as;H.append(l)};
-['ui.en','town.en','routes','kit','street.en','buildings','canvas','post','list'].concat(window.JUNK_XMAS?['xmas']:[]).forEach(n=>add('modulepreload','./city/js/'+n+'.js'));add('modulepreload','./city/vendor/three.module.min.js');
+['ui.en','town.en','routes','kit','street.en','buildings','canvas','post','list'].concat(window.JUNK_XMAS?['xmas']:[]).forEach(n=>add('modulepreload','./city/js/'+n+'.js'+(n==='ui.en'?'?v=hws-qa1':'')));add('modulepreload','./city/vendor/three.module.min.js');
 ['brick','stonewall','rooftile','planks','grass','cobble','cobble_nor'].concat(lite?[]:['brick_nor']).forEach(n=>add('preload','./city/tex/'+n+'.webp','image'));
 ['px','nx','py','ny','pz','nz'].forEach(f=>add('preload','./city/sky/'+f+(lite?'_s':'')+'.jpg','image'))}
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();(window.requestIdleCallback||setTimeout)(warm,{timeout:1500})}},{threshold:.25});
@@ -3343,11 +3351,17 @@ const room=document.getElementById('room60'),slot=document.getElementById('slot6
 const films={entrance:['arctic/entrance','arctic/entrance'],living:['cuts/snowday','cuts/snowday'],music:['cuts/letters','cuts/letters'],carver:['cuts/upside','cuts/upside'],film:['cuts/beach','cuts/beach'],tower:['cuts/village','cuts/village']};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#room-"]');if(!a)return;e.preventDefault();window.openRoom60(a.getAttribute('href').slice(6))});
 window.openRoom60=(k=>{const m=films[k];slot.replaceChildren();
- if(m){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.autoplay=true;v.poster='./hws/'+m[1]+'.webp';v.src='./hws/'+m[0]+'.mp4';slot.append(v);v.play().catch(()=>{})}
- else{const f=document.createElement('iframe');f.allow='autoplay; fullscreen';f.title=k;f.src='./hws/'+k+'/index.html?lang='+(window.HWS_LANG||'en');slot.append(f)}
+ if(m){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.autoplay=true;v.muted=!windOn;v.poster='./hws/'+m[1]+'.webp';v.src='./hws/'+m[0]+'.mp4';slot.append(v);tryPlay(v)}
+ else{const f=document.createElement('iframe');f.allow='autoplay; fullscreen';f.title=cityRooms.find(s=>s.url==='#room-'+k)?.name||k;f.src='./hws/'+k+'/index.html?lang='+(window.HWS_LANG||'en');slot.append(f)}
  if(!room.open)room.showModal();sync()});
 document.querySelector('[data-back60]').onclick=()=>room.close();
-room.addEventListener('close',()=>{const v=slot.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}slot.replaceChildren();sync()});
+let resume=null;
+document.addEventListener('visibilitychange',()=>{
+ const v=slot.querySelector('video');
+ if(document.hidden){resume=v&&!v.paused?v:null;if(resume)resume.pause()}
+ else{if(v&&v===resume&&room.open)tryPlay(v);resume=null}
+});
+room.addEventListener('close',()=>{resume=null;const v=slot.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}slot.replaceChildren();sync()});
 })();</script>
 <dialog id="family61" aria-label="Meet the family"><div class="in61"><div class="top61"><h2>Meet the family<span class="period">.</span></h2><button type="button" class="x61" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div><div class="ph61 wide"><img alt=""></div><nav aria-label="Family members"></nav><h3></h3><p aria-live="polite"></p></div></dialog>
 <script>/* V61 · Meet the family */(()=>{const team=[["Family", "A night at the igloo", "Seven friends, one family portrait. Look closely at the little navy bundle in the snow. Whose waves are stitched in gold?", "family-sm", 1, "50% 50%"], ["The girl", "The girl in jade", "She sewed her sharks into the waves on her jade silk skirt. When she turns, watch which one swims out first.", "jade", 1, "50% 12%"], ["Maru 037", "Maru 037", "The wave pattern gives his little blue robe a royal air. The yellow bow is all his. He insisted on keeping his number, too.", "maru", 1, "50% 20%"], ["Kkubeok", "Kkubeok", "The youngest fell asleep while his red scarf was being tied. His ivory baeja, a quilted Korean vest, makes a very good blanket.", "bears", 2.23, "100% 91%"], ["Song-i", "Song-i", "One paw up means she has spotted something. The colored bands on her peach sleeves are called saekdong.", "bears", 2.15, "0% 67%"], ["Pogeun", "Pogeun", "The silver peonies on her plum jacket catch the last rays of sun. She counts two little noses before she rests.", "bears", 1.44, "59% 6%"], ["Meokbit", "Meokbit", "The larger shark always waits for the last swimmer. The navy bojagi beside Maru carries his colors and a gold wave for every journey home.", "sharks", 1.025, "50% 0%"], ["Eunbit", "Eunbit", "Look for the pale tip on the smaller shark’s fin. Eunbit scouts the path through the ice, then turns to see who is following.", "sharks", 1.07, "50% 100%"]],d=document.getElementById('family61'),q=s=>d.querySelector(s),im=q('.ph61 img'),nav=q('nav');

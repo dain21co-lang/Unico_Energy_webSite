@@ -11,7 +11,7 @@ export async function start(rows,orbit,modal){
  const hud=el('hud'),hover=el('hover'),ruler=el('ruler').firstChild;
  let timer,dragId=null,visible=null;
  ruler.innerHTML=Array.from({length:13},(_,i)=>'<span>'+['N','E','S','W'][i%4]+'</span>').join('');
- const canMove=()=>d.open&&!map.open&&!document.getElementById('cosmos').open;
+ const canMove=()=>d.open&&!document.querySelector('dialog[open]:not(#town43)');
  const showHint=(text,ms=3200)=>{clearTimeout(timer);hint.hidden=false;hint.textContent=text;if(ms)timer=setTimeout(()=>hint.hidden=true,ms)};
  function near(s){
   if(s===visible)return;
@@ -85,10 +85,14 @@ export async function start(rows,orbit,modal){
   item.querySelector('button').onclick=()=>walk(s);item.querySelector('img').src=p.poster;
   {const A=item.querySelector('a');if(p.play){A.removeAttribute('target');A.href='#';A.textContent='Open';A.onclick=e=>{e.preventDefault();map.close();town.pause(true);p.play()}}else{A.href=p.url;A.setAttribute('aria-label',p.name+' in a new tab')}}el('addresses').append(item)
  }
- {const th=document.getElementById('theater');if(th)th.addEventListener('close',()=>{if(d.open&&canMove()){town.pause(false);canvas.focus({preventScroll:true})}})}
+ // Each door pauses the town. Resume only when the last overlay has closed.
+ for(const id of ['theater','room60','family61','cosmos']){
+  document.getElementById(id)?.addEventListener('close',()=>{
+   if(canMove()){town.pause(false);canvas.focus({preventScroll:true})}
+  });
+ }
  const cosmos=document.getElementById('cosmos');
  sun.onclick=()=>{town.pause(true);orbit()};
- cosmos.addEventListener('close',()=>{if(d.open){town.pause(false);canvas.focus({preventScroll:true})}});
  stop.onclick=()=>{
   if(town.walking){town.setStick(0,.01);town.setStick(0,0);hint.hidden=true;stop.lastChild.textContent='To the square';stop.classList.remove('cancel43');town.refresh();return}
   walk(stop.lastChild.textContent==='To sunset point'?st.sunset:stop.lastChild.textContent==='To the gate'?st.gate:st.center)
