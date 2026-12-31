@@ -83,7 +83,7 @@ export async function start(rows,orbit,modal){
   item.innerHTML='<button><span>'+num(p.index)+'</span><img alt=""><div><b></b><small></small></div></button><a target="_blank" rel="noreferrer noopener">Open</a>';
   item.querySelector('b').textContent=p.name;item.querySelector('small').textContent=(s.wing?s.wing<0?'West Lane':'East Lane':'Main Street')+' · walk';
   item.querySelector('button').onclick=()=>walk(s);item.querySelector('img').src=p.poster;
-  {const A=item.querySelector('a');if(p.play){A.removeAttribute('target');A.href='#';A.textContent='Open';A.onclick=e=>{e.preventDefault();map.close();town.pause(true);p.play()}}else{A.href=p.url;A.setAttribute('aria-label',p.name+' in a new tab')}}el('addresses').append(item)
+  {const A=item.querySelector('a');if(p.play){A.removeAttribute('target');A.href='#';A.textContent='Open';A.setAttribute('aria-label','Open '+p.name);A.onclick=e=>{e.preventDefault();map.close();town.pause(true);p.play()}}else{A.href=p.url;A.setAttribute('aria-label',p.name+' in a new tab')}}el('addresses').append(item)
  }
  // Each door pauses the town. Resume only when the last overlay has closed.
  for(const id of ['theater','room60','family61','cosmos']){

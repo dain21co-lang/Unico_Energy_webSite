@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" as="image" fetchpriority="high" href="./hws/art/ice-awakens-v1.webp">
-<script src="./ko.js?v=hws-qa1"></script>
+<script src="./ko.js?v=hws-qa2"></script>
 <meta name="theme-color" content="#c2cbd1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A girl in jade silk, two sharks and a family of polar bears. Step into the ice and play.">
@@ -1313,6 +1313,8 @@ header{background:linear-gradient(180deg,#d6dde2b3,#d8e0e66b 46%,transparent 95%
 #irStack{--box:min(55.5cqw,70cqh)}
 #irJackets{margin-left:1.8%}
 #irLine{align-self:center;grid-template-columns:minmax(0,1fr)}
+/* The localized track title already includes the edition. */
+html[lang=ko] #irVersion{display:none}
 #irLine .ir-meta{min-width:0;max-width:100%;flex-wrap:wrap;row-gap:3px}
 @media(max-width:450px),(orientation:landscape) and (max-height:680px){
  #irLine .ir-meta{justify-content:center}
@@ -2604,7 +2606,7 @@ function cityFilms47(){
 }
 function prepare43(){
  if(loading43)return loading43;
- loading43=import('./city/js/ui.en.js?v=hws-qa1').then(m=>m.start(cityFilms47(),openOrbit,modal)).then(t=>{
+ loading43=import('./city/js/ui.en.js?v=hws-qa2').then(m=>m.start(cityFilms47(),openOrbit,modal)).then(t=>{
    city43=t;if($('town43').open)t.enter();else t.preview()
  }).catch(error=>{
    console.error('Frozen City',error);
@@ -3338,7 +3340,7 @@ function finishReel(){
 <script>/* V47 · 마을 미리 데우기: 공작소 앞 장면에 오면 3D 마을 파일을 미리 받아 둠 */
 (()=>{let done=false;const lite=matchMedia('(pointer:coarse)').matches||innerWidth<1024;
 function warm(){if(done)return;done=true;const H=document.head,add=(rel,href,as)=>{const l=document.createElement('link');l.rel=rel;l.href=href;if(as)l.as=as;H.append(l)};
-['ui.en','town.en','routes','kit','street.en','buildings','canvas','post','list'].concat(window.JUNK_XMAS?['xmas']:[]).forEach(n=>add('modulepreload','./city/js/'+n+'.js'+(n==='ui.en'?'?v=hws-qa1':'')));add('modulepreload','./city/vendor/three.module.min.js');
+['ui.en','town.en','routes','kit','street.en','buildings','canvas','post','list'].concat(window.JUNK_XMAS?['xmas']:[]).forEach(n=>add('modulepreload','./city/js/'+n+'.js'+(n==='ui.en'?'?v=hws-qa2':'')));add('modulepreload','./city/vendor/three.module.min.js');
 ['brick','stonewall','rooftile','planks','grass','cobble','cobble_nor'].concat(lite?[]:['brick_nor']).forEach(n=>add('preload','./city/tex/'+n+'.webp','image'));
 ['px','nx','py','ny','pz','nz'].forEach(f=>add('preload','./city/sky/'+f+(lite?'_s':'')+'.jpg','image'))}
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();(window.requestIdleCallback||setTimeout)(warm,{timeout:1500})}},{threshold:.25});
@@ -3351,6 +3353,8 @@ const room=document.getElementById('room60'),slot=document.getElementById('slot6
 const films={entrance:['arctic/entrance','arctic/entrance'],living:['cuts/snowday','cuts/snowday'],music:['cuts/letters','cuts/letters'],carver:['cuts/upside','cuts/upside'],film:['cuts/beach','cuts/beach'],tower:['cuts/village','cuts/village']};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#room-"]');if(!a)return;e.preventDefault();window.openRoom60(a.getAttribute('href').slice(6))});
 window.openRoom60=(k=>{const m=films[k];slot.replaceChildren();
+ const back=document.getElementById('town43').open?'Back to Frozen City':document.getElementById('basement').open?'Back to the storeroom':'Back to the playroom';
+ room.querySelector('[data-back60]').setAttribute('aria-label',back);
  if(m){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.autoplay=true;v.muted=!windOn;v.poster='./hws/'+m[1]+'.webp';v.src='./hws/'+m[0]+'.mp4';slot.append(v);tryPlay(v)}
  else{const f=document.createElement('iframe');f.allow='autoplay; fullscreen';f.title=cityRooms.find(s=>s.url==='#room-'+k)?.name||k;f.src='./hws/'+k+'/index.html?lang='+(window.HWS_LANG||'en');slot.append(f)}
  if(!room.open)room.showModal();sync()});
