@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" as="image" fetchpriority="high" href="./hws/art/ice-awakens-v1.webp">
-<script src="./ko.js?v=rooftops"></script>
+<script src="./ko.js?v=ice-records-4"></script>
 <meta name="theme-color" content="#c2cbd1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A girl in jade silk, two sharks and a family of polar bears. Step into the ice and play.">
@@ -1845,7 +1845,9 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
      <div class="ir-item" data-slot="2">
       <img class="moving" src="./hws/music/gat.webp" alt="A black gat on the ice" draggable="false" decoding="async">
      </div>
-     
+     <div class="ir-item" data-slot="3">
+      <img class="moving" src="./hws/music/tail.svg" alt="A golden question mark on the ice" draggable="false" decoding="async">
+     </div>
     </div>
     <button id="irFlip" type="button" aria-expanded="false" aria-controls="irJackets"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7 3 4v13l9 3 9-3V4l-9 3v13"/></svg><span>Open case</span></button>
    </div>
@@ -2107,7 +2109,7 @@ const works=[{name:'Ice Carver',desc:'One last tap, and she stepped out of the i
 let active=-1,from=0,entered=0,navigating=-1,navTimer,playing=false,closing=false,birthResume=false,movieResume=false,liftTimer=[],localURL='',queue=[],introRelease,cinemaGeneration=0,which=0;
 let previews={},endTextures={},tickAt=0,needsPaint=true,showMotion=!reduced;
 const blocked=()=>document.hidden||!!one('dialog[open]');
-const CLIPS={60:'cuts/first-breath.mp4',61:'cuts/sea-of-rooftops.mp4',51:'cuts/weather.mp4',52:'cuts/dawn.mp4',53:'cuts/blanket.mp4',54:'cuts/harvest.mp4',55:'cuts/bow.mp4',56:'cuts/profile.mp4',57:'cuts/door.mp4',58:'cuts/upside.mp4',59:'cuts/letters.mp4',34:'art/ice-carver.mp4',38:'music/light.mp3',3:'music/run.m4a',2:'art/back-to-silk.mp4',22:'arctic/family.mp4',24:'cub/call.mp4',26:'cub/ring.mp4',28:'arctic/entrance.mp4',30:'cub/dive.mp4',32:'music/gat.m4a',407:'arctic/entrance.mp4',406:'cuts/door.mp4',401:'art/ice-carver.mp4',402:'cuts/snowday.mp4',409:'art/back-to-silk.mp4',404:'cuts/letters.mp4',403:'cuts/weather.mp4',410:'cub/dive.mp4',408:'arctic/family.mp4',17:'arctic/family.mp4',18:'arctic/entrance.mp4',19:'art/back-to-silk.mp4'};
+const CLIPS={60:'cuts/first-breath.mp4',61:'cuts/sea-of-rooftops.mp4',62:'music/tail.m4a',51:'cuts/weather.mp4',52:'cuts/dawn.mp4',53:'cuts/blanket.mp4',54:'cuts/harvest.mp4',55:'cuts/bow.mp4',56:'cuts/profile.mp4',57:'cuts/door.mp4',58:'cuts/upside.mp4',59:'cuts/letters.mp4',34:'art/ice-carver.mp4',38:'music/light.mp3',3:'music/run.m4a',2:'art/back-to-silk.mp4',22:'arctic/family.mp4',24:'cub/call.mp4',26:'cub/ring.mp4',28:'arctic/entrance.mp4',30:'cub/dive.mp4',32:'music/gat.m4a',407:'arctic/entrance.mp4',406:'cuts/door.mp4',401:'art/ice-carver.mp4',402:'cuts/snowday.mp4',409:'art/back-to-silk.mp4',404:'cuts/letters.mp4',403:'cuts/weather.mp4',410:'cub/dive.mp4',408:'arctic/family.mp4',17:'arctic/family.mp4',18:'arctic/entrance.mp4',19:'art/back-to-silk.mp4'};
 const resolve=id=>CLIPS[Number(id)]?'./hws/'+CLIPS[Number(id)]:'./media/clip-'+Number(id)+'.mp4';
 function useVideo(v,id){if(!v.getAttribute('src'))v.src=resolve(id)}
 function tryPlay(v){return v.play().catch(e=>{if(e.name==='NotAllowedError'&&!v.muted){v.muted=true;return v.play().catch(()=>{})}})}
@@ -2184,15 +2186,17 @@ const collection40=[edition40,...gallery,oldDoor40];
 const editionInfo40={name:'Ten Covers',desc:'All ten cover films, one after another.',poster:works[edition40].poster,dur:'01:52'};
 let artwork40=[],current40=-1;
 // Works in V40 keep their existing keys, including the ten cover films.
-const irFilms=[1,2,9];
-const irNames=['Follow the\nNorthern Light','Run,\nMaru, Run!','Oh My\nGat!'];
-const irNotes=['Two sharks lead the way home.','One small dog. One very big escape.','One hat. One block of tofu.'];
-const irPaper=['Follow the light.\nThe sharks know the way.','Prisoner? Who, me?\n037 has left the building.','A fine black hat\nand a very hungry dog.'];
+const tailRecordIndex=works.push({id:62,name:'The Tail That Cured It All',desc:'An English folk-funk song with Korean rhythms.',dur:'03:16',poster:'./hws/music/tail.svg'})-1;
+const irFilms=[1,2,9,tailRecordIndex];
+const irNames=['Follow the\nNorthern Light','Run,\nMaru, Run!','Oh My\nGat!','The Tail That\nCured It All'];
+const irNotes=['Two sharks lead the way home.','One small dog. One very big escape.','One hat. One block of tofu.','An English folk-funk song with Korean rhythms.'];
+const irPaper=['Follow the light.\nThe sharks know the way.','Prisoner? Who, me?\n037 has left the building.','A fine black hat\nand a very hungry dog.','A tiny tail turns a statement\ninto a caring question.'];
 const irWaves=[[9, 13, 12, 14, 13, 14, 14, 15, 15, 15, 17, 15, 15, 14, 15, 17, 16, 16, 17, 16, 18, 16, 16, 17, 15, 15, 14, 15, 15, 16, 16, 16, 15, 16, 15, 16, 16, 16, 16, 16, 16, 17, 17, 16, 17, 16, 16, 17, 12, 12, 16, 16, 18, 14, 11, 12, 18, 18, 18, 16, 17, 18, 18, 19, 19, 17, 17, 17, 17, 17, 17, 17, 18, 17, 18, 17, 17, 17, 17, 10, 14, 13, 15, 13, 11, 13], [7, 8, 6, 10, 6, 14, 14, 18, 14, 15, 14, 16, 14, 16, 16, 11, 14, 17, 16, 15, 14, 12, 16, 17, 18, 17, 15, 17, 18, 17, 16, 17, 14, 14, 16, 15, 16, 16, 13, 16, 16, 15, 15, 18, 16, 16, 14, 18, 18, 16, 18, 17, 17, 17, 17, 17, 16, 17, 14, 14, 17, 16, 17, 17, 15, 17, 18, 18, 17, 17, 16, 18, 17, 17, 16, 15, 17, 18, 13, 13, 19, 16, 14, 19, 13, 4], [9, 12, 14, 9, 8, 13, 11, 13, 14, 14, 11, 15, 10, 13, 12, 11, 8, 14, 15, 6, 11, 11, 11, 10, 10, 9, 10, 10, 8, 9, 9, 9, 14, 11, 11, 12, 9, 8, 11, 10, 11, 12, 6, 10, 10, 13, 12, 6, 9, 8, 11, 9, 13, 12, 11, 13, 11, 19, 12, 11, 11, 14, 15, 11, 15, 14, 13, 10, 13, 9, 13, 11, 13, 14, 12, 11, 9, 9, 11, 11, 10, 9, 9, 15, 10, 6]];
 // ICE RECORDS · the four local cuts stay in their original slots.
 // Each entry has its own sleeve, booklet, duration and the channel's video ID.
+irWaves.push([14,15,13,12,10,8,14,15,15,15,13,14,14,14,14,11,15,14,15,13,15,18,17,17,16,11,16,16,17,17,17,16,17,15,10,15,17,17,17,17,16,15,16,15,16,16,16,16,16,15,11,11,8,9,13,13,14,12,16,17,17,16,16,16,17,19,18,18,18,18,18,13,11,13,12,14,14,12,15,15,10,15,16,18,18,15]);
 const irOriginalCount=irFilms.length;
-const irPublished=[null,null,null];
+const irPublished=[null,null,null,null];
 const irEditions=[];
 const irExtras=[];
 const irURL=id=>'https://www.youtube.com/watch?v='+id;
@@ -2282,7 +2286,8 @@ function irPaint(){
  $('irTrack').dataset.no=pad(irPos+1)+' / '+pad(irTotal);
  $('irTime').textContent=w.dur;
  $('irName').textContent=w.name;
- $('irVersion').hidden=irPos!==3;
+ $('irVersion').hidden=w.id!==62;
+ $('irVersion').textContent=w.id===62?'English version':'';
  $('irCaption').textContent=irNotes[irPos];
  $('irWatch').setAttribute('aria-label',w.name+' Play');
  irParts.forEach((el,k)=>{
@@ -2405,7 +2410,7 @@ function irReveal(i){
  const x=r.left-box.left+(r.width-w)/2,y=r.top-box.top+(r.height-h)/2;
  photo.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
  picture.src=irArt(i);
- const gat=i===3;
+ const gat=i===3&&works[irFilms[i]].id===32;
  if(gat){photo.append(picture);layer.append(photo)}
  cap.className='ir-fly '+(gat?'gat':i===2?'moon':'silver');
  if(i>=irOriginalCount){
