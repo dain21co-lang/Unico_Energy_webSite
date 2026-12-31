@@ -4,15 +4,16 @@
    callback when the visitor stands at a door. It knows nothing about the page around it, so the same file runs
    inside plain HTML, React or anything else that can hand it a <canvas>. */
 import * as THREE from '../vendor/three.module.min.js';
-import { makeMats, flagTex, grainTex, glowTex } from './kit.js';
-import { makeShared } from './buildings.js';
-import { buildStreet, constrain, HW, DEPTH, APRON } from './street.en.js';
+import { makeMats, flagTex, grainTex, glowTex } from './kit.js?v=frost1';
+import { makeShared } from './buildings.js?v=frost1';
+import { buildStreet, constrain, HW, DEPTH, APRON } from './street.en.js?v=frost1';
 import {route} from './routes.js';
+import { polarSky } from './polar-sky.js?v=frost1';
 import { makePost } from './post.js';
 
 const SUN_IN_SKY = new THREE.Vector3(-30, 23.3, -380).normalize();   // where the sun sits in the six sky pictures
 const SKY_TURN = .055;                                                // the sky is turned so the low sun stands ahead and to the left of the lane
-const FOG = '#aba6a4';
+const FOG = '#6499cc';
 const FONTS = [['DM Serif Display', 'dmserif', {}], ['Bebas Neue', 'bebas', {}], ['Pacifico', 'pacifico', {}], ['Manrope', 'manrope', { weight: '200 800' }]];
 
 export async function createTown(o) {
@@ -38,11 +39,13 @@ export async function createTown(o) {
   const manager = new THREE.LoadingManager(), loaded = new Promise(r => { manager.onLoad = r; }); manager.onProgress = (u, n, t) => progress(.05 + .75 * n / t);
   const tl = new THREE.TextureLoader(manager), aniso = soft ? 1 : Math.min(lite ? 8 : 8, renderer.capabilities.getMaxAnisotropy());
   const tex = (name, srgb = true) => { const t = tl.load(`${base}tex/${name}.webp${V}`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = aniso; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
-  const T = { brick: tex('brick'), stonewall: tex('stonewall'), rooftile: tex('rooftile'), planks: tex('planks'), grass: tex('grass'), cobble: tex('cobble'), brickN: lite ? null : tex('brick_nor', false), cobbleN: soft ? null : tex('cobble_nor', false) };
-  const sky = new THREE.CubeTextureLoader(manager).setPath(base + 'sky/').load(['px', 'nx', 'py', 'ny', 'pz', 'nz'].map(f => f + (lite ? '_s' : '') + '.jpg' + V), t => {
-    t.colorSpace = THREE.SRGBColorSpace; scene.background = t; scene.backgroundRotation.y = SKY_TURN; scene.environmentRotation.y = SKY_TURN;
-    if(soft)return; const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromCubemap(t).texture; scene.environmentIntensity = .85; pm.dispose();
-  });
+  const T = { brick: tex('brick'), stonewall: tex('stonewall'), rooftile: tex('rooftile'), planks: tex('planks'), cobble: tex('cobble'), brickN: lite ? null : tex('brick_nor', false), cobbleN: soft ? null : tex('cobble_nor', false) };
+  const sky=polarSky(lite);
+  scene.background=sky;scene.backgroundRotation.y=SKY_TURN;scene.environmentRotation.y=SKY_TURN;
+  if(!soft){
+    const pm=new THREE.PMREMGenerator(renderer);
+    scene.environment=pm.fromCubemap(sky).texture;scene.environmentIntensity=.74;pm.dispose()
+  }
   await Promise.all([fontsReady, loaded]);
   T.flag = flagTex(); T.grain = grainTex(); T.flag.anisotropy = T.grain.anisotropy = aniso;
 
@@ -55,10 +58,10 @@ export async function createTown(o) {
   /* ---------- light ---------- */
   const sunFlat = SUN_IN_SKY.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), SKY_TURN).setY(0).normalize(), elev = .40;
   const sunDir = new THREE.Vector3(sunFlat.x * Math.cos(elev), Math.sin(elev), sunFlat.z * Math.cos(elev));
-  scene.add(new THREE.HemisphereLight('#cfc8ee', '#806a58', .95));
+  scene.add(new THREE.HemisphereLight('#a7d6ff', '#708cbf', .96));
   const mid = new THREE.Vector3(0, 0, (APRON - st.len - st.plaza.r * 2) / 2);
-  const sun = new THREE.DirectionalLight('#ffb478', 2.5); sun.position.copy(mid).addScaledVector(sunDir, 140); sun.target.position.copy(mid); scene.add(sun, sun.target);
-  const fill = new THREE.DirectionalLight('#ffdcc6', .6); fill.position.set(-sunFlat.x * 60 + 20, 55, -sunFlat.z * 60); scene.add(fill);
+  const sun = new THREE.DirectionalLight('#e8edff', 1.45); sun.position.copy(mid).addScaledVector(sunDir, 140); sun.target.position.copy(mid); scene.add(sun, sun.target);
+  const fill = new THREE.DirectionalLight('#c5e5ff', .7); fill.position.set(-sunFlat.x * 60 + 20, 55, -sunFlat.z * 60); scene.add(fill);
   if (!lite) {
     sun.castShadow = true; sun.shadow.mapSize.set(o.phone ? 1536 : 2048, o.phone ? 1536 : 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; sun.updateMatrixWorld(); sun.target.updateMatrixWorld();
     const view = new THREE.Matrix4().lookAt(sun.position, mid, new THREE.Vector3(0, 1, 0)).setPosition(sun.position).invert(), b = new THREE.Box3(), v = new THREE.Vector3(), x = 46, z0 = APRON + 3, z1 = -st.len - st.plaza.r * 2 - 2;
@@ -102,15 +105,19 @@ export async function createTown(o) {
     } look = null; };
   on(canvas,'pointerleave',()=>{hover=null;onHover(null)});on(canvas, 'pointerup', endLook); on(canvas, 'pointercancel', endLook);
 
-  st.gate={doorW:new THREE.Vector3(0,0,st.spawn.z),yaw:0,pitch:.115,ground:true};
+  st.gate={doorW:new THREE.Vector3(0,0,st.spawn.z),yaw:0,pitch:.158,ground:true};
   st.center={doorW:new THREE.Vector3(0,0,st.plaza.z+6.6),yaw:0,pitch:.12,ground:true};
+  // Face into either lane, leaving the visitor free to pick a door.
+  for(const [name,side] of [['west',-1],['east',1]]){
+   st[name]={doorW:new THREE.Vector3(side*13.4,0,st.plaza.z),yaw:-side*Math.PI/2,pitch:.115,ground:true};
+  }
   st.sunset={doorW:new THREE.Vector3(0,0,st.plaza.z-6),yaw:.132,pitch:.075,ground:true};
   const siteOf = q => (typeof q === 'number' ? sites[q] : typeof q === 'string' ? sites.find(s => s.slug === q) : q) || null;
   function placeAt(s) { selected=s.project?s:null;player.pos.copy(s.approach||s.doorW); player.yaw = s.yaw; player.pitch = s.pitch??.265; vel.set(0, 0); auto = null; face = null; }
   function walkTo(q) {
     const s = siteOf(q); if (!s) return false;
     if (reduced) { placeAt(s); onArrive(s); resume(); return true; }                           // reduced motion: no camera ride, you are simply there
-    selected=null;const path=route(player.pos,s.approach||s.doorW,st.plaza);
+    force=2;selected=null;const path=route(player.pos,s.approach||s.doorW,st.plaza);
     auto = { site:s, path, k:0 }; face = null; stuck = 0; return true;
   }
 
@@ -181,7 +188,7 @@ export async function createTown(o) {
   on(document,'visibilitychange',()=>{if(document.hidden)rest();else resume()});
   on(window,'blur',rest);
   await Promise.all(sites.map(s=>s.picture.userData.ready));
-  if(soft){const {createCanvasRenderer}=await import('./canvas.js');cpu=createCanvasRenderer(canvas,sky,st,scene,SKY_TURN)}
+  if(soft){const {createCanvasRenderer}=await import('./canvas.js?v=frost1');cpu=createCanvasRenderer(canvas,sky,st,scene,SKY_TURN)}
   else renderer.compile(scene,camera);
   ro.observe(canvas);progress(1);resume();
   return {
@@ -192,8 +199,9 @@ export async function createTown(o) {
     pause(b){sleeping=b;rest();if(!b){resize();resume()}},
     relocate(q){placeAt(siteOf(q));onArrive(siteOf(q));resume()},
     refresh(){resize();resume()},
+    stop(){auto=null;face=null;vel.set(0,0);resume()},
     walkTo,
-    setStick(x,y){stick.x=x;stick.y=y;if(x||y){auto=null;face=null}},
+    setStick(x,y){stick.x=x;stick.y=y;if(x||y){if(auto)force=2;auto=null;face=null}},
     dispose(){disposed=true;ro.disconnect();cancelAnimationFrame(raf);listeners.forEach(f=>f());post?.dispose();renderer?.dispose()}
   };
 }

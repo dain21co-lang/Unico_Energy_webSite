@@ -3,8 +3,8 @@
    from the project's name and painted in the project's colour. The name goes on the sign, the image on the front.
    Local space: x runs along the facade, y is up, the facade is the plane z = 0 and faces +z (the street). Metres. */
 import * as THREE from '../vendor/three.module.min.js';
-import { Batch, rng, hashStr, shade, luma, rgba, canvas, canvasTex, fontCSS, spaced, spacedWidth, roomTex, paneTex, stripeTex, projectPicture, posterCanvas, pool, flowers, leafBall } from './kit.js';
-import { initials } from './list.js';
+import { Batch, rng, hashStr, shade, luma, rgba, canvas, canvasTex, fontCSS, spaced, spacedWidth, roomTex, paneTex, stripeTex, projectPicture, posterCanvas, pool, flowers, leafBall } from './kit.js?v=frost1';
+const houseNo = p => String(p.index + 1).padStart(2,'0');
 
 export const STYLES = ['terrace', 'gable', 'gallery', 'marquee'];
 const ORDER = ['terrace', 'gable', 'gallery', 'marquee', 'gable', 'terrace', 'marquee', 'gallery'];   // so neighbours on either side never match
@@ -17,7 +17,7 @@ const CREAM = '#f3ead6', INK = '#1f1b17';
 /* ---------- shared, cached per town ---------- */
 export function makeShared(M, lite) {
   const S = { M, lite, halos: [], blocks: [], picW: lite ? 480 : 768 };
-  const litPanes = [0, 1, 2, 3].map(i => M.lit(paneTex(31 + i * 7, true, ['#ffc878', '#ffd9a0', '#ffb86a', '#ffe2b8'][i]), 1.15)), darkPane = M.sign(paneTex(5, false));
+  const litPanes = [0, 1, 2, 3].map(i => M.lit(paneTex(31 + i * 7, true, ['#ffc878', '#ffd9a0', '#ffb86a', '#ffe2b8'][i]), 1.15)), darkPane = M.lit(paneTex(5, true, '#e69853'),.51);
   darkPane.roughness = .15; darkPane.envMapIntensity = 1.4;
   S.pane = (r, lit) => (lit ? litPanes[(r() * 4) | 0] : darkPane);
   const rooms = [0, 1, 2].map(i => M.lit(roomTex(11 + i * 5, ['#ffcf8a', '#ffd8a6', '#ffc27a'][i]), 1.0));
@@ -66,6 +66,11 @@ function sash(S, B, r, cx, y, w, h, { trim, lintel = null, sill = true, lit = .6
   if (shutters) for (const sx of [-1, 1]) { const x = cx + sx * (w / 2 + .25); B.box(shutters, .44, h + .06, .05, x, y - .03, .025); for (let i = 0; i < 6; i++) B.box(M.paint('#000000', 1), .32, .02, .01, x, y + .12 + i * (h - .2) / 6, .055); }
   if (planter) { B.box(planter, w + .1, .2, .26, cx, y - .3, .15); flowers(B, M, cx, y - .1, .15, w, .2, r); }
 }
+function ringHandle(B,M,x,z){
+  B.box(M.brass(),.153,.153,.052,x,1.145,z,{rz:Math.PI/4});
+  B.sph(M.glow('#ffcb67',1.2),.041,x,1.22,z+.043,{seg:8,rings:5});
+  B.push(M.brass(),new THREE.TorusGeometry(.094,.018,5,16),x,1.13,z+.062);
+}
 function door(S, B, r, x, { w = 1.3, h = 2.9, leaf, trim, side = 1, double = false }) {
   const M = S.M, z = -T + .08, lh = Math.min(2.25, h - .5);
   B.box(M.sill, w + .34, .07, .62, x, 0, .06);                                    // the step
@@ -75,7 +80,7 @@ function door(S, B, r, x, { w = 1.3, h = 2.9, leaf, trim, side = 1, double = fal
     B.box(M.paint(shade('#' + leaf.color.getHexString(), -.05), .5), lw - .3, .5, .02, lx, .24, z + .035);
     B.panel(S.pane(r, true), lw - .3, lh - 1.12, lx, .95, z + .034);
     B.box(leaf, .04, lh - 1.12, .03, lx, .95, z + .04);
-    B.box(M.brass(), .04, .3, .06, lx + hs * (lw / 2 - .13), 1.02, z + .06);
+    ringHandle(B,M,lx + hs*(lw/2-.13),z+.07);
   }
   B.box(trim, w, .09, .12, x, lh + .07, z);                                       // transom bar and the fanlight over it
   if (h - lh - .22 > .1) B.panel(S.pane(r, true), w - .1, h - lh - .2, x, lh + .16, z);
@@ -88,7 +93,7 @@ function lantern(S, B, x, y, z = .0) {
 /* a small lamp on an arm that washes a sign from above */
 function gooseneck(S, B, x, y, z = 0) { const M = S.M; B.box(M.dark, .03, .03, .5, x, y + .32, z + .25); B.box(M.dark, .03, .2, .03, x, y + .15, z + .5); B.cyl(M.dark, .05, .13, .1, x, y + .06, z + .5, 8); B.sph(M.glow('#ffe3b0', 3), .05, x, y + .06, z + .5, { seg: 6, rings: 4 }); S.halos.push([x, y + .04, z + .5, .7]); }
 function awning(S, B, x, y, w, color, { out = 1.25, drop = .62 } = {}) {
-  const cloth = S.stripe(color, CREAM), n = Math.max(3, Math.round(w / .6)), g = new THREE.BufferGeometry(), v = .26;
+  const cloth = S.M.ice, n = Math.max(3, Math.round(w / .6)), g = new THREE.BufferGeometry(), v = .26;
   const P = [[-w / 2, 0, 0], [w / 2, 0, 0], [w / 2, -drop, out], [-w / 2, -drop, out], [-w / 2, -drop - v, out], [w / 2, -drop - v, out]];
   const pos = [], uv = [], q = (a, b, c, d2, ua, ub, va, vb) => { for (const [p, u, vv] of [[a, ua, va], [b, ub, va], [c, ub, vb], [a, ua, va], [c, ub, vb], [d2, ua, vb]]) { pos.push(...P[p]); uv.push(u, vv); } };
   q(3, 2, 1, 0, 0, n, 0, 1); q(4, 5, 2, 3, 0, n, 0, .3);
@@ -100,7 +105,7 @@ function awning(S, B, x, y, w, color, { out = 1.25, drop = .62 } = {}) {
 
 /* ---------- signs ---------- */
 function nameSign(p, wM, hM, { bg = null, fg = CREAM, kind = 'serif', caps = false, border = true, gap = 0, pad = .08 } = {}) {
-  const W = 1024, H = Math.max(72, Math.round(W * hM / wM)), text = p.sign || (caps ? p.name.toUpperCase() : p.name);
+  const W = 1024, H = Math.max(72, Math.round(W * hM / wM)), text = houseNo(p) + ' · ' + (p.sign || (caps ? p.name.toUpperCase() : p.name));
   return canvasTex(canvas(W, H, x => {
     if (bg) { x.fillStyle = bg; x.fillRect(0, 0, W, H); }
     if (border) { x.strokeStyle = rgba(fg, .7); x.lineWidth = Math.max(2, H * .028); x.strokeRect(H * .13, H * .13, W - H * .26, H - H * .26); }
@@ -111,10 +116,11 @@ function nameSign(p, wM, hM, { bg = null, fg = CREAM, kind = 'serif', caps = fal
     if (gap) spaced(x, text, W / 2, y, gap * size); else x.fillText(text, W / 2, y);
   }));
 }
-/* round hanging sign with the project's initials, on an iron bracket, seen from both ways along the street */
+/* round hanging sign with the street number, on an iron bracket, seen from both ways along the street */
 function hangingSign(S, B, p, x, y, color, side = 1) {
+  if(p.index===1||p.index===15)y+=.56; // clear the upturned tile tips
   const M = S.M, fg = luma(color) > .35 ? INK : CREAM;
-  const tex = canvasTex(canvas(256, 256, c => { c.fillStyle = color; c.beginPath(); c.arc(128, 128, 126, 0, 7); c.fill(); c.strokeStyle = rgba(fg, .8); c.lineWidth = 6; c.beginPath(); c.arc(128, 128, 108, 0, 7); c.stroke(); c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; const t = initials(p.name); c.font = fontCSS('serif', t.length > 1 ? 112 : 140); c.fillText(t, 128, 136); }));
+  const tex = canvasTex(canvas(256, 256, c => { c.fillStyle = color; c.beginPath(); c.arc(128, 128, 126, 0, 7); c.fill(); c.strokeStyle = rgba(fg, .8); c.lineWidth = 6; c.beginPath(); c.arc(128, 128, 108, 0, 7); c.stroke(); c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; const t = houseNo(p); c.font = fontCSS('sans', 110); c.fillText(t, 128, 132, 179); }));
   const m = M.cut(tex, .18), R = .42, out = .95;
   B.box(M.dark, .04, .04, out + .1, x, y + R + .12, out / 2 + .02); B.box(M.dark, .03, .5, .03, x, y + R - .3, .03, { rx: -.9 });
   B.push(m, new THREE.CircleGeometry(R, 28), x + .022, y, out * .62, 0, Math.PI / 2, 0); B.push(m, new THREE.CircleGeometry(R, 28), x - .022, y, out * .62, 0, -Math.PI / 2, 0);
@@ -124,7 +130,7 @@ function hangingSign(S, B, p, x, y, color, side = 1) {
 /* an A-board on the pavement */
 function aBoard(S, B, p, x, z, color, r) {
   const M = S.M, fg = luma(color) > .35 ? INK : CREAM;
-  const tex = canvasTex(canvas(256, 384, c => { c.fillStyle = color; c.fillRect(0, 0, 256, 384); c.strokeStyle = rgba(fg, .7); c.lineWidth = 5; c.strokeRect(14, 14, 228, 356); c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = fontCSS('serif', 150); c.fillText(initials(p.name)[0], 128, 150); c.font = fontCSS('caps', 54); spaced(c, 'OPEN', 128, 292, 8); }));
+  const tex = canvasTex(canvas(256, 384, c => { c.fillStyle = color; c.fillRect(0, 0, 256, 384); c.strokeStyle = rgba(fg, .7); c.lineWidth = 5; c.strokeRect(14, 14, 228, 356); c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = fontCSS('serif', 150); c.fillText(houseNo(p), 128, 150, 200); c.font = fontCSS('caps', 54); spaced(c, 'OPEN', 128, 292, 8); }));
   const m = M.sign(tex, .12), ry = (r() - .5) * .5;
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; const b = new Batch(); S.blocks.push([x, z, .42]);
   b.box(M.dark, .58, .95, .03, 0, .02, .13, { rx: -.2 }); b.box(M.dark, .58, .95, .03, 0, .02, -.13, { rx: .2 });
@@ -142,13 +148,13 @@ function tub(S, B, x, z, r, color) {
    The four styles. Each returns { h, doorX } and draws into B (merged later) and g (things that stay separate).
    ============================================================================================================ */
 
-/* 1. TERRACE: brick over a painted timber shopfront, striped awning, the picture standing in the shop window */
+/* 1. TERRACE: ice over a painted timber shopfront, glass awning, the picture standing in the shop window */
 function terrace(S, B, g, p, w, d, r, pic) {
   const M = S.M, col = p.color, paint = M.paint(col, .5), paintD = M.paint(shade(col, -.08), .5), trim = M.cream, side = r() < .5 ? -1 : 1;
-  const tint = ['#ffffff', '#dcc7a2', '#c9b7ad', '#f0d9c8'][(r() * 4) | 0], brick = M.brick(tint), gh = 3.2, fa = .9, floors = r() < .45 ? 2 : 1, fh = 3.05;
+  const tint = ['#e6fbff','#a8dbff','#c2fcff','#c8eaff'][(r() * 4) | 0], brick = M.frozen(tint), gh = 3.2, fa = .9, floors = r() < .45 ? 2 : 1, fh = 3.05;
   const dx = side * (w / 2 - 1.2), wl = -side * (w / 2 - .55), wr = dx - side * 1.0, wx = (wl + wr) / 2, ww = Math.abs(wr - wl);
   // shopfront
-  storey(B, paint, w, 0, gh, [{ x: wx, w: ww, y: .55, h: 2.35 }, { x: dx, w: 1.3, y: 0, h: 2.9 }]);
+  storey(B, brick, w, 0, gh, [{ x: wx, w: ww, y: .55, h: 2.35 }, { x: dx, w: 1.3, y: 0, h: 2.9 }],{tile:2.2});
   shopRoom(S, B, r, w, gh + fa + .15, d, brick, { tile: 2.2 }); storey(B, brick, w, gh, fa + .15, [], { tile: 2.2 });
   for (const sx of [-1, 1]) { B.box(paintD, .36, gh, .12, sx * (w / 2 - .18), 0, .06); B.box(paintD, .44, .2, .18, sx * (w / 2 - .18), 0, .09); B.box(paintD, .42, .3, .3, sx * (w / 2 - .18), gh + fa - .28, .15); }
   const np = Math.max(2, Math.round(ww / 1.5)); for (let i = 0; i < np; i++) B.box(paintD, ww / np - .2, .32, .03, wl + side * (ww / np) * (i + .5), .12, .015);   // panels under the window
@@ -188,18 +194,22 @@ function terrace(S, B, g, p, w, d, r, pic) {
   return { h: y + .7, doorX: dx };
 }
 
-/* 2. GABLE: a plastered house with its gable to the street, shutters, flower boxes, the picture framed upstairs */
+/* 2. GABLE: an ice house with its gable to the street, shutters, flower boxes, the picture framed upstairs */
 function gable(S, B, g, p, w, d, r, pic) {
-  const M = S.M, col = p.color, wallC = ['#efe2c8', '#e9d7c0', '#dfe3d2', '#f2e6d8', '#e6dccb'][(r() * 5) | 0], wall = M.render(wallC), paint = M.paint(col, .5), paintD = M.paint(shade(col, -.1), .5), side = r() < .5 ? -1 : 1;
+  const M = S.M, col = p.color, wallC = ['#daf5ff','#c3deff','#cafffc','#c0edff','#addaff'][(r() * 5) | 0], wall = M.frozen(wallC), paint = M.paint(col, .5), paintD = M.paint(shade(col, -.1), .5), side = r() < .5 ? -1 : 1;
   const gh = 3.3, fh = 3.0, timber = M.paint(shade(col, -.28, -.1), .7);
   const dx = side * .15 * 0 + side * (w / 2 - 2.9), bx = -side * (w / 2 - 2.0), bw = 2.5, sx2 = side * (w / 2 - 1.05);
   // ground floor: a bay window, the door, a small side window
   storey(B, wall, w, 0, gh, [{ x: bx, w: bw, y: .6, h: 2.1 }, { x: dx, w: 1.3, y: 0, h: 2.75 }, { x: sx2, w: .9, y: 1.0, h: 1.5 }], { tile: 3 });
   shopRoom(S, B, r, w, gh, d, wall, { tile: 3 });
-  B.box(M.stone('#b9b0a2'), w + .04, .5, .06, 0, 0, .03, { tile: 1.6 });                                                                              // stone plinth
+  // Two sections leave the threshold open.
+  for(const k of [-1,1]){
+    const span=w/2-k*dx-.67;
+    B.box(wall,span,.5,.06,k*(w-span)/2,0,.03,{tile:3});
+  }
   // the bay: a glazed box standing proud of the wall with its own little roof
   S.blocks.push([bx - bw * .3, .2, .5], [bx + bw * .3, .2, .5], [bx, .2, .5]);
-  B.box(paint, bw + .2, .6, .5, bx, 0, .25); B.box(paint, bw + .3, .12, .6, bx, 2.7, .28); B.box(M.tile('#c9b9a8'), bw + .4, .08, .72, bx, 2.86, .3, { rx: .22 });
+  B.box(paint, bw + .2, .6, .5, bx, 0, .25); B.box(paint, bw + .3, .12, .6, bx, 2.7, .28); B.box(M.ice, bw + .4, .08, .72, bx, 2.86, .3, { rx: .22 });
   B.panel(S.glass, bw, 2.1, bx, .6, .46); for (const k of [-1, 1]) { B.panel(S.glass, .46, 2.1, bx + k * bw / 2, .6, .23, { ry: k * Math.PI / 2 }); B.box(paint, .07, 2.1, .07, bx + k * bw / 2, .6, .46); }
   for (let i = 1; i < 3; i++) B.box(paint, .04, 2.1, .05, bx - bw / 2 + bw * i / 3, .6, .46); B.box(paint, bw, .05, .05, bx, 2.15, .46);
   B.box(M.wood('#b98a5c'), bw, .05, .8, bx, .6, .05);
@@ -209,7 +219,7 @@ function gable(S, B, g, p, w, d, r, pic) {
   sash(S, B, r, sx2, 1.0, .9, 1.5, { trim: paint, lit: 1, depth: .22 });
   // name painted on a band across the house, hanging sign
   const fg = luma(col) > .32 ? INK : CREAM;
-  B.box(paintD, w - .5, .84, .06, 0, gh - .02, .03); B.panel(M.sign(nameSign(p, w - .7, .74, { bg: shade(col, -.1), fg, kind: 'script', border: false }), .25), w - .7, .74, 0, gh + .03, .065);
+  B.box(paintD, w - .5, .84, .06, 0, gh - .02, .03); B.panel(M.sign(nameSign(p, w - .7, .74, { bg: shade(col, -.1), fg, kind: p.index===1?'caps':'script', border: false }), .25), w - .7, .74, 0, gh + .03, .065);
   for (const k of [-1, 1]) gooseneck(S, B, k * w * .22, gh + .8, 0);
   hangingSign(S, B, p, side * (w / 2 - .25), gh + 1.7, shade(col, -.06), side);
   // first floor: two shuttered windows and the picture in a frame between them
@@ -226,24 +236,31 @@ function gable(S, B, g, p, w, d, r, pic) {
   const P = [[-hw, 0, 0], [hw, 0, 0], [0, rh, 0], [hw, 0, -d], [-hw, 0, -d], [0, rh, -d]], pos = [], uv = [];
   for (const i of [0, 1, 2, 3, 4, 5]) { pos.push(...P[i]); uv.push(P[i][0] * uvk * (i > 2 ? -1 : 1), (y2 + P[i][1]) * uvk); }
   tri.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); tri.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); tri.computeVertexNormals(); B.push(wall, tri, 0, y2, 0);
-  const tile = M.tile(['#ffffff', '#c8b8ae', '#b89a8a'][(r() * 3) | 0]), over = .5, len = sl + .5, th = .14;
+  const tile = M.paint(['#3180aa','#25668b','#154868'][(r()*3)|0],.25), over = .5, len = sl + .5, th = .14;
   for (const k of [-1, 1]) {
     const cx = k * (hw / 2 + Math.cos(a) * .25), cy = y2 + rh / 2 - Math.sin(a) * .25 + .06;
     B.box(tile, len, th, d + over + .2, cx, cy - th / 2, -d / 2 + (over - .2) / 2, { rz: -k * a, tile: 2.4 });
+    B.box(M.snow, len+.065,.16,d+over+.28,cx,cy+.104,-d/2+(over-.2)/2,{rz:-k*a});
+    // The ice collects along the raked fascia without covering the dormer.
+    for (const u of [.32,.37,.81,.85,.9]){
+      const ic=.1+.145*(1+Math.sin(91*u+p.index)), ix=k*u*hw;
+      B.cyl(M.ice,.036,.002,ic,ix,y2+rh*(1-u)+.2-ic,over+.037,5);
+    }
     B.box(paint, len, .22, .07, cx, cy - .11 - .1, over + .0, { rz: -k * a });                                                                           // bargeboard
   }
+  B.box(M.snow,.17,.095,d+over+.21,0,y2+rh+.22,-d/2+(over-.2)/2);
   B.box(M.dark, .16, .1, d + over + .2, 0, y2 + rh + .1, -d / 2 + (over - .2) / 2);
   B.push(S.pane(r, r() < .7), new THREE.CircleGeometry(.42, 24), 0, y2 + rh * .36, .012); B.push(M.cream, new THREE.TorusGeometry(.45, .05, 6, 28), 0, y2 + rh * .36, .02);
   B.box(M.cream, .04, .84, .03, 0, y2 + rh * .36 - .42, .02); B.box(M.cream, .84, .04, .03, 0, y2 + rh * .36 - .02, .02);
-  const cxh = -side * w * .26; B.box(M.brick('#dcc7a2'), .7, 2.2, .6, cxh, y2 + rh * .2, -d * .5, { tile: 2.2 }); B.box(M.sill, .8, .08, .7, cxh, y2 + rh * .2 + 2.2, -d * .5); B.cyl(M.paint('#a8563a', .9), .1, .12, .34, cxh, y2 + rh * .2 + 2.28, -d * .5, 8);
+  const cxh = -side * w * .26; B.box(wall, .7, 2.2, .6, cxh, y2 + rh * .2, -d * .5, { tile: 2.2 }); B.box(M.sill, .8, .08, .7, cxh, y2 + rh * .2 + 2.2, -d * .5); B.cyl(M.paint('#a8563a', .9), .1, .12, .34, cxh, y2 + rh * .2 + 2.28, -d * .5, 8);
   pool(B, M, bx, 1.5, 2.2, 1.4, '#ffbe78', .36);
   tub(S, B, dx + side * .98, .45, r, shade(col, -.25)); tub(S, B, dx - side * .98, .45, r, shade(col, -.25));
   return { h: y2 + rh, doorX: dx };
 }
 
-/* 3. GALLERY: a glass front under a plain rendered wall, the picture hung inside like a canvas, tall letters above */
+/* 3. GALLERY: a glass front under a carved ice wall, the picture hung inside like a canvas, tall letters above */
 function gallery(S, B, g, p, w, d, r, pic) {
-  const M = S.M, col = p.color, darkWall = r() < .5, wallC = darkWall ? '#3a3d45' : '#ece6da', wall = M.render(wallC), frame = M.metal('#17191d', .5), accent = M.paint(col, .45), side = r() < .5 ? -1 : 1;
+  const M = S.M, col = p.color, darkWall = r() < .5, wallC = darkWall ? '#92cbff' : '#dffeff', wall = M.frozen(wallC), frame = M.metal('#17191d', .5), accent = M.paint(col, .45), side = r() < .5 ? -1 : 1;
   const gh = 3.5, uh = 3.6, gw = w - 1.0, dx = side * (gw / 2 - .7);
   storey(B, wall, w, 0, gh, [{ x: 0, w: gw, y: .12, h: gh - .42 }], { tile: 3 });
   // a white room behind the glass
@@ -261,20 +278,21 @@ function gallery(S, B, g, p, w, d, r, pic) {
   const bays = Math.max(3, Math.round(gw / 1.9)), bayW = gw / bays; for (let i = 0; i <= bays; i++) B.box(frame, .06, gh - .42, .1, -gw / 2 + i * bayW, .12, -.12);
   B.box(frame, gw, .06, .1, 0, .12, -.12); B.box(frame, gw, .06, .1, 0, gh - .36, -.12);
   const di = side > 0 ? bays - 1 : 0, ddx = -gw / 2 + (di + .5) * bayW;                                         // the door is the end bay
-  B.box(frame, bayW, .07, .1, ddx, 2.3, -.12); B.box(M.brass(), .04, .9, .06, ddx - side * (bayW / 2 - .22), .8, -.06); B.box(M.sill, bayW + .2, .07, .5, ddx, 0, .1);
+  B.box(frame, bayW, .07, .1, ddx, 2.3, -.12); ringHandle(B,M,ddx-side*(bayW/2-.22),-.05); B.box(M.sill, bayW + .2, .07, .5, ddx, 0, .1);
   pool(B, M, ddx, .9, 1.5, 1.2, '#ffe0b0', .46); pool(B, M, px, 1.6, gw * .5, 1.7, '#ffe6c0', .34);
   // a slim canopy and a fin in the project's colour
   B.box(accent, bayW + .7, .1, 1.3, ddx, 2.62, .6); B.box(accent, .22, gh + uh + .2, .5, side * (w / 2 - .11), 0, .25);
   // upper wall: tall letters, a ribbon window
   storey(B, wall, w, gh, uh, [{ x: -side * .4, w: w - 2.6, y: 2.0, h: .95 }], { tile: 3 }); mass(B, wall, w, gh, uh, d, { tile: 3 });
   const rx = -side * .4, rw = w - 2.6; B.panel(S.pane(r, true), rw, .95, rx, gh + 2.0, -.2); for (let i = 0; i <= 4; i++) B.box(frame, .05, .95, .08, rx - rw / 2 + i * rw / 4, gh + 2.0, -.16);
-  const fg = darkWall ? '#fff6e4' : '#1c1d21', lw = w - 2.2;
-  B.panel(M.cut(nameSign(p, lw, .8, { fg, kind: 'caps', caps: true, border: false, gap: .12, pad: .01 }), darkWall ? .85 : .0), lw, .8, -side * .35, gh + .6, .03);
+  const fg = '#fff6e4', lw = w - 2.2;
+  B.box(M.paint('#113953'),lw+.24,.98,.04,-side*.35,gh+.51,0);
+  B.panel(M.cut(nameSign(p, lw, .8, { fg, kind: 'caps', caps: true, border: false, gap: .12, pad: .01 }), .68), lw, .8, -side * .35, gh + .6, .03);
   B.box(M.paint(darkWall ? '#26282d' : '#d9d2c4', .8), w + .08, .14, d + .08, 0, gh + uh, -d / 2);
   B.box(M.roof, w - .3, .05, d - .3, 0, gh + uh + .1, -d / 2);
   for (const k of [-1, 1]) { B.box(frame, 1.6, .35, 1.6, k * w * .22, gh + uh + .1, -d * .5); B.box(M.glow('#ffe9c4', 1.2), 1.4, .04, 1.4, k * w * .22, gh + uh + .44, -d * .5); }      // roof lights
   // a banner on the fin
-  const bt = canvasTex(canvas(128, 384, c => { c.fillStyle = shade(col, -.04); c.fillRect(0, 0, 128, 384); c.fillStyle = luma(col) > .32 ? INK : CREAM; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = fontCSS('serif', 96); c.fillText(initials(p.name)[0], 64, 96); c.fillRect(30, 180, 68, 3); c.font = fontCSS('caps', 34); c.save(); c.translate(64, 280); c.fillText('OPEN', 0, 0); c.restore(); }));
+  const bt = canvasTex(canvas(128, 384, c => { c.fillStyle = shade(col, -.04); c.fillRect(0, 0, 128, 384); c.fillStyle = luma(col) > .32 ? INK : CREAM; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = fontCSS('serif', 96); c.fillText(houseNo(p), 64, 96, 106); c.fillRect(30, 180, 68, 3); c.font = fontCSS('caps', 34); c.save(); c.translate(64, 280); c.fillText('OPEN', 0, 0); c.restore(); }));
   const bm = M.cut(bt, .12), bxn = side * (w / 2 - .11); for (const k of [-1, 1]) B.push(bm, new THREE.PlaneGeometry(.55, 1.65), bxn + k * .012, gh + 1.6, .95, 0, k * Math.PI / 2, 0); B.box(frame, .04, .04, .8, bxn, gh + 2.45, .85); B.box(frame, .04, .04, .8, bxn, gh + .74, .85);
   tub(S, B, ddx + side * .0 - side * (bayW / 2 + .5), .5, r, '#2b2d32');
   return { h: gh + uh + .25, doorX: ddx };
@@ -282,10 +300,10 @@ function gallery(S, B, g, p, w, d, r, pic) {
 
 /* 4. MARQUEE: a deco front with a lit canopy carrying the name, the picture as a framed screen above it */
 function marquee(S, B, g, p, w, d, r, pic) {
-  const M = S.M, col = p.color, wallC = ['#efe4cc', '#e8dcc8', '#f1e7d6'][(r() * 3) | 0], wall = M.render(wallC), accent = M.paint(col, .45), accentD = M.paint(shade(col, -.12), .45), black = M.paint('#17181b', .25), gold = M.brass();
+  const M = S.M, col = p.color, wallC = ['#d0faff','#b4d6ff','#abf1ff'][(r() * 3) | 0], wall = M.frozen(wallC), accent = M.paint(col, .45), accentD = M.paint(shade(col, -.12), .45), black = M.paint('#17181b', .25), gold = M.brass();
   const gh = 3.3, ch = .8, uh = 4.4, y1 = gh + ch;
-  // ground floor: glossy dark base, double doors in the middle, a poster case either side
-  storey(B, black, w, 0, gh, [{ x: 0, w: 2.5, y: 0, h: 2.75 }], {});
+  // ground floor: glacier base, double doors in the middle, a poster case either side
+  storey(B, wall, w, 0, gh, [{ x: 0, w: 2.5, y: 0, h: 2.75 }], {tile:3});
   shopRoom(S, B, r, w, gh, d, wall, { tile: 3, tone: '#ffc98a', glow: .7, depth: 2.2 });
   door(S, B, r, 0, { w: 2.5, h: 2.75, leaf: accentD, trim: gold, double: true });
   for (const k of [-.9, .9]) B.box(gold, .05, .05, .05, k, 2.5, .0);
@@ -313,12 +331,51 @@ function marquee(S, B, g, p, w, d, r, pic) {
   const top = y1 + uh; B.box(wall, w, .5, .5, 0, top, -.25, { tile: 3 }); B.box(wall, w * .62, .6, .5, 0, top + .5, -.25, { tile: 3 }); B.box(wall, w * .3, .55, .5, 0, top + 1.1, -.25, { tile: 3 });
   B.box(accent, w + .06, .08, .56, 0, top + .5, -.25); B.box(accent, w * .62 + .06, .08, .56, 0, top + 1.1, -.25); B.box(accent, w * .3 + .06, .08, .56, 0, top + 1.65, -.25);
   B.box(M.roof, w - .3, .05, d - .8, 0, top, -d / 2 - .25);
-  const bl = canvasTex(canvas(128, 256, c => { c.fillStyle = shade(col, -.06); c.fillRect(0, 0, 128, 256); c.strokeStyle = '#fff3da'; c.lineWidth = 5; c.strokeRect(10, 10, 108, 236); c.fillStyle = '#fff3da'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = fontCSS('serif', 124); c.fillText(initials(p.name)[0], 64, 134); }));
+  const bl = canvasTex(canvas(128, 256, c => { c.fillStyle = shade(col, -.06); c.fillRect(0, 0, 128, 256); c.strokeStyle = '#fff3da'; c.lineWidth = 5; c.strokeRect(10, 10, 108, 236); c.fillStyle = '#fff3da'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = fontCSS('serif', 124); c.fillText(houseNo(p), 64, 134, 93); }));
   B.box(accentD, .3, 1.9, .95, 0, top + 1.2, .3); const blm = M.sign(bl, .7); for (const k of [-1, 1]) B.panel(blm, .85, 1.7, k * .156, top + 1.3, .3, { ry: k * Math.PI / 2 });
   for (const k of [-1, 1]) tub(S, B, k * (mw / 2 - .1), 1.2, r, '#17181b');
   return { h: top + 3.1, doorX: 0 };
 }
 
+// Shallow snow shelf with irregular wind lip and a few clear blue drips.
+// Use the building's seed, never the stream used by the architect.
+function eave(B, M, seed, x, y, z, width) {
+  const ice = rng(seed ^ 0x1525);
+  B.box(M.snow,width,.09,.28,x,y,z-.09);
+  for(let j=0;j<4;j++){
+    const dx = width*((j+.5)/4-.5);
+    B.sph(M.snow,1,x+dx,y+.065,z-.1,{sx:width*.18,sy:.065+ice()*.046,sz:.19,seg:7,rings:4});
+  }
+  for(const k of [-1,1]) {
+    const start=x+k*width*(.27+ice()*.105);
+    for(let i=0;i<3;i++){
+      const len=.075+ice()*.26;
+      B.cyl(M.ice,.023+len*.061,.002,len,start+k*i*.086,y+.045-len,z+.02,5);
+    }
+  }
+}
+
+// A curved line of giwa tiles. Lift each end of the eave, then lay a
+// snowy ridge, a round gilt tile end, and painted brackets on each run.
+function hanokRoof(B,M,w,y,depth,rise){
+  const half=w/2-.08, count=24, step=2*half/count;
+  const lift=x=>rise*Math.pow(Math.abs(x/half),3.35);
+  const jade=M.paint('#136862'), blue=M.paint('#104472',.28), red=M.paint('#8c352a');
+  const tilt=.18, z=depth*.5;
+  for(let i=0;i<count;i++){
+    const x=-half+step*(i+.5), base=y+lift(x), dy=lift(x+step/2)-lift(x-step/2);
+    const rz=Math.atan2(dy,step), length=Math.hypot(step,dy)+.024;
+    B.box(blue,length,.15,depth+.06,x,base,z,{rx:tilt,rz});
+    B.box(M.snow,length,.065,depth+.05,x,base+.15,z,{rx:tilt,rz});
+    B.box(jade,length,.14,.22,x,base-.126,z+.06,{rz});
+    B.box(red,length,.074,.25,x,base-.18,z+.06,{rz});
+    const ridge=base+.19, end=ridge-Math.sin(tilt)*depth*.5;
+    B.cyl(M.ice,.088,.088,depth+.11,x,ridge-z-.055,z,8,{rx:Math.PI/2+tilt});
+    B.cyl(M.brass(),.068,.068,.034,x,end-.026,depth+.045,10,{rx:Math.PI/2});
+    B.sph(M.snow,.033,x,end-.01,depth+.059,{seg:6,rings:4});
+    if(i%3===1)B.box(red,.1,.11,depth*.88,x,base-.14,z,{rx:tilt});
+  }
+}
 const DRAW = { terrace, gable, gallery, marquee };
 
 /* Build one project's building. Returns the site record the town keeps: the group, its size, where the door is. */
@@ -326,6 +383,35 @@ export function buildProject(S, p, i, w, d = 8) {
   const style = styleOf(p, i), seed = seedOf(p), r = rng(seed), g = new THREE.Group(), B = new Batch(); g.name = p.slug;
   const pic = projectPicture(p, 4 / 3, S.picW, S.v || '');
   const h0 = S.halos.length, b0 = S.blocks.length, out = DRAW[style](S, B, g, p, w, d, r, pic);
+  const M=S.M;
+  // Carved corner blocks, with a thin shell for the reflective ice skin.
+  for(const k of [-1,1]){
+    const x=k*(w/2-.14);
+    for(let n=0;n<5;n++) B.box(M.ice,.275,.565,.31,x,.59*n,.074);
+    B.box(M.glass('#bcfaff',.24),.313,2.94,.34,x,0,.068);
+    B.box(M.snow,.33,.075,.37,x,2.93,.075);
+  }
+  if(i===1||i===15){
+    hanokRoof(B,M,w,4.39,.87,.38);
+    hanokRoof(B,M,w,style==='gable'?7.15:out.h-.18,1.29,.73);
+    for(const k of [-1,1]){
+      B.cyl(M.wood('#9e4830'),.096,.12,3.24,k*(w/2-.157),0,.279,10);
+      lantern(S,B,k*(w/2-.23),2.77,.39);
+    }
+  }
+  if(style==='terrace'){
+    B.box(M.snow,w-.24,.14,d-.48,0,out.h-.35,-d/2-.15);
+    eave(B,M,seed,0,out.h-.025,.18,w+.12);
+    eave(B,M,seed+2,0,4.235,.28,w-.05);
+  }else if(style==='gallery'){
+    B.box(M.snow,w+.1,.125,d+.14,0,out.h-.11,-d/2);
+    eave(B,M,seed,0,out.h-.07,.115,w+.09);
+    eave(B,M,seed+2,out.doorX,2.71,1.24,(w-1)/Math.max(3,Math.round((w-1)/1.9))+.7);
+  }else if(style==='marquee'){
+    B.box(M.snow,w-.27,.135,d-.75,0,out.h-3.06,-d/2-.25);
+    for(const [lift,ratio] of [[.5,1],[1.1,.62],[1.65,.3]])B.box(M.snow,w*ratio+.08,.105,.62,0,out.h-3.03+lift,-.25);
+    eave(B,M,seed,0,4.18,1.8,w-.85);
+  }
   B.build(g);
   const hit = new THREE.Mesh(new THREE.BoxGeometry(w, out.h, d + 2), new THREE.MeshBasicMaterial()); hit.position.set(0, out.h / 2, -d / 2 + 1); hit.visible = false; g.add(hit);
   return { project: p, slug: p.slug, style, group: g, w, d, h: out.h, door: [out.doorX, 3.0], hit, picture: pic, signName: p.name, halos: S.halos.splice(h0), blocks: S.blocks.splice(b0) };

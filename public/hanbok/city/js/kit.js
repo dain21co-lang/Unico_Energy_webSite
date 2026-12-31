@@ -99,7 +99,13 @@ export function paneTex(seed, lit, tone = '#ffc878') {
   return canvasTex(canvas(96, 160, (x, W, H) => {
     if (lit) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, shade(tone, -.12)); g.addColorStop(1, shade(tone, -.3)); x.fillStyle = g; x.fillRect(0, 0, W, H);
       const cx = 24 + r() * 48, cy = 70 + r() * 40, rg = x.createRadialGradient(cx, cy, 2, cx, cy, 52); rg.addColorStop(0, 'rgba(255,250,225,.95)'); rg.addColorStop(1, 'rgba(255,220,150,0)'); x.fillStyle = rg; x.fillRect(0, 0, W, H);
-      x.fillStyle = 'rgba(96,52,26,.55)'; const k = r(); if (k < .6) { x.beginPath(); x.moveTo(0, 0); x.lineTo(26, 0); x.quadraticCurveTo(22, H * .6, 6, H); x.lineTo(0, H); x.fill(); x.beginPath(); x.moveTo(W, 0); x.lineTo(W - 26, 0); x.quadraticCurveTo(W - 22, H * .6, W - 6, H); x.lineTo(W, H); x.fill(); } else x.fillRect(0, 0, W, 34 + r() * 30);
+      // Fine wooden muntins and interlocking corners across the paper.
+      x.strokeStyle='#523125de'; x.lineWidth=2.25;
+      x.strokeRect(10,11,W-20,H-22); x.strokeRect(16,17,W-32,H-34);
+      for(const a of [9,W-32])for(const b of [10,H-33])x.strokeRect(a,b,23,23);
+      x.fillStyle='#643926e6';
+      for(const t of [40,80,120])x.fillRect(10,t-1,76,2);
+      for(const t of [32,64])x.fillRect(t-1,11,2,138);
     } else { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#59667a'); g.addColorStop(.5, '#2c3442'); g.addColorStop(1, '#3d4656'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(255,214,170,.16)'; x.beginPath(); x.moveTo(0, H * .15); x.lineTo(W, 0); x.lineTo(W, H * .2); x.lineTo(0, H * .5); x.fill(); }
   }));
 }
@@ -118,7 +124,7 @@ export function posterCanvas(p, W = 800, H = 600) {
     x.globalAlpha = .10; x.strokeStyle = '#fff'; x.lineWidth = 2; for (let i = 0; i < 9; i++) { x.beginPath(); x.arc(W * .82, H * .16, 60 + i * 58, 0, 7); x.stroke(); } x.globalAlpha = 1;   // quiet rings from the top corner
     const ink = '#fff8ea', sub = 'rgba(255,248,234,.84)';
     x.strokeStyle = 'rgba(255,248,234,.7)'; x.lineWidth = 3; x.strokeRect(34, 34, W - 68, H - 68);
-    const ini = (p.name.match(/\p{L}|\p{N}/u) || ['P'])[0].toUpperCase();
+    const ini = String(p.index + 1).padStart(2,'0');
     x.fillStyle = 'rgba(255,248,234,.16)'; x.beginPath(); x.arc(W / 2, H * .30, 92, 0, 7); x.fill(); x.strokeStyle = ink; x.lineWidth = 3; x.beginPath(); x.arc(W / 2, H * .30, 92, 0, 7); x.stroke();
     x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = fontCSS('serif', 120); x.fillText(ini, W / 2, H * .31);
     const lines = p.name.length > 16 ? twoLines(p.name) : [p.name]; let size = 84; for (const l of lines) size = Math.min(size, fit(x, l, W - 150, 84, 'serif', 30));
@@ -134,13 +140,53 @@ export function projectPicture(p, aspect, W = 1024, v = '') {
   tex.userData.ready = new Promise(done => {
     if (!p.image) return done(tex);
     const img = new Image(); let abs = ''; try { abs = new URL(p.image, location.href).origin; } catch (e) {} if (abs && abs !== location.origin) img.crossOrigin = 'anonymous';
-    img.onload = () => { try { const c = canvas(W, H, x => cover(x, img, W, H)); c.getContext('2d').getImageData(0, 0, 1, 1); tex.image = c; tex.needsUpdate = true; tex.userData.ok = true; } catch (e) { tex.userData.error = 'blocked'; } done(tex); };
+    img.onload = () => { try { const c = canvas(W, H, x => cover(x, img, W, H, p.index===1?.014:p.index===16?.43:.5)); c.getContext('2d').getImageData(0, 0, 1, 1); tex.image = c; tex.needsUpdate = true; tex.userData.ok = true; } catch (e) { tex.userData.error = 'blocked'; } done(tex); };
     img.onerror = () => { tex.userData.error = 'missing'; done(tex); };
     img.src = v && !/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(p.image) ? p.image + (p.image.includes('?') ? '&' : '?') + v.slice(1) : p.image;
   });
   return tex;
 }
-function cover(x, img, W, H) { const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, k = Math.max(W / iw, H / ih), w = iw * k, h = ih * k; x.imageSmoothingQuality = 'high'; x.drawImage(img, (W - w) / 2, (H - h) / 2, w, h); }
+function cover(x, img, W, H,focus=.5) { const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, k = Math.max(W / iw, H / ih), w = iw * k, h = ih * k; x.imageSmoothingQuality = 'high'; x.drawImage(img, (W - w) / 2, (H - h) * focus, w, h); }
+
+// A repeating bond carved from glacier ice. Bake the internal reflections
+// into the diffuse image so even the software renderer sees the facets.
+function glacierBlocks(){
+  return canvasTex(canvas(768,768,c=>{
+    c.fillStyle='#317ba4'; c.fillRect(0,0,768,768);
+    function face(col,...v){
+      c.fillStyle=col; c.beginPath(); c.moveTo(v[0],v[1]);
+      for(let i=2;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);
+      c.closePath(); c.fill();
+    }
+    for(let row=0;row<4;row++)for(let i=0;i<(row%2?3:2);i++){
+      const r=rng(572+row*71+i%2);
+      c.save(); c.translate(384*i-192*(row%2),192*row);
+      const g=c.createLinearGradient(110*r(),0,230*r(),205);
+      g.addColorStop(0,'#ecffff'); g.addColorStop(.24,'#80d9ff');
+      g.addColorStop(.65,r()>.5?'#3598d5':'#499fcf'); g.addColorStop(1,'#acebff');
+      face(g,1,8,7,1,375,1,383,8,383,183,375,191,8,191,1,182); c.clip();
+      for(let j=0;j<8;j++){
+        const a=r()*480-35,b=r()*192;
+        face(j%2?'#ffffff25':'#025ca125',a,b,a-160,200,a+30,206);
+      }
+      const a=220+r()*110;
+      face('#ffffff40',a,0,a+56,0,a-140,192,a-157,192);
+      face('#ffffff50',a+65,0,a+70,0,a-115,192,a-122,192);
+      face('#246598b0',0,0,14,14,22,173,360,173,384,192,0,192);
+      face('#ecffffad',0,0,384,0,370,9,17,14);
+      face('#d1ffffbd',384,0,384,192,368,176,372,9);
+      face('#f5ffffae',0,192,21,178,359,188,384,192);
+      c.fillStyle='#eeffff9c';
+      for(let n=0;n<64;n++){
+        c.beginPath(); c.arc(r()*384,r()*192,.35+r()*1.45,0,7); c.fill();
+      }
+      c.strokeStyle='#f0ffff8c'; c.lineWidth=1.4;
+      const x=r()*380; c.beginPath(); c.moveTo(x,0); c.lineTo(x-26,32);
+      c.lineTo(x-20,42); c.lineTo(x-50,61); c.moveTo(x-26,32); c.lineTo(x-53,38); c.stroke();
+      c.restore();
+    }
+  }),{repeat:true});
+}
 
 /* ---------- materials ---------- */
 export function makeMats(T, lite) {
@@ -169,9 +215,16 @@ export function makeMats(T, lite) {
     pool: (color = '#ffb866', o = .5) => get('pool' + color + o, () => { const m = new THREE.MeshBasicMaterial({ map: glowTex(), color, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); m.userData.noShadow = true; m.userData.order = 2; return m; }),
   };
   const off = m => { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -1; return m; };
-  M.cobble = std({ map: T.cobble, normalMap: T.cobbleN || null, normalScale: new THREE.Vector2(.9, .9), color: '#c4b8ae', roughness: .82 });
-  M.cobblePlaza = off(M.cobble.clone()); M.flag = std({ map: T.flag, color: '#d8cfc2', roughness: .9 }); M.flagPlaza = off(M.flag.clone()); M.flagPlaza.polygonOffsetFactor = -2;
-  M.grass = std({ map: T.grass, color: '#b4cc7c', roughness: 1 });
+  // The same blue shadows and white crests on trees, cornices and drifts.
+  const frost = glacierBlocks();
+  M.frozen = tint => get('ice'+tint,()=>std({map:frost, color:tint, emissiveMap:frost,
+    emissive:'#aceaff', emissiveIntensity:.39, roughness:.24, metalness:.06,
+    bumpMap:lite?null:frost, bumpScale:.046, envMapIntensity:1.15}));
+  M.snow = std({color:'#e5f5ff', roughness:.89, emissive:'#c9edff', emissiveIntensity:.19});
+  M.ice = std({color:'#7cd4f8', roughness:.18, metalness:.23, flatShading:true, emissive:'#72deff', emissiveIntensity:.24, envMapIntensity:1.6});
+  M.cobble = std({ map: T.cobble, normalMap: T.cobbleN || null, normalScale: new THREE.Vector2(.9, .9), color:'#70bade', roughness:.24, emissive:'#629fdb', emissiveIntensity:.21,envMapIntensity:1.48 });
+  M.cobblePlaza = off(M.cobble.clone()); M.flag = std({ map: T.flag, color:'#d9f0ff', roughness:.68, emissive:'#bfdbf8', emissiveIntensity:.24 }); M.flagPlaza = off(M.flag.clone()); M.flagPlaza.polygonOffsetFactor = -2;
+  M.grass = std({ map:T.grain, color:'#b9d6eb', roughness:1 });
   M.water = std({ color: '#2c4f5c', roughness: .05, metalness: .35, envMapIntensity: 2.2 }); M.water.userData.noShadow = true;
   M.jet = std({ color: '#dff1f6', roughness: .1, transparent: true, opacity: .32, depthWrite: false, emissive: '#bfe6f0', emissiveIntensity: .25 }); M.jet.userData.noShadow = true;
   M.dark = M.metal('#1d2126', .5); M.iron = M.metal('#2a2d31', .6); M.cream = M.paint('#efe6d2', .7); M.sill = M.stone('#e4dccd'); M.roof = M.paint('#2b2a2e', .95); M.soil = M.paint('#3a2a1e', 1);
@@ -179,13 +232,19 @@ export function makeMats(T, lite) {
 }
 
 /* ---------- shared props ---------- */
+// Use the existing seeded variation so winter does not move a branch or a building.
+const snowTint = new THREE.Color('#e6f5ff');
+function frost(c, height) {
+  const coverage = Math.max(0, Math.min(1, (height - .06) * 2.65));
+  return c.lerp(snowTint, coverage * coverage * (3 - 2 * coverage));
+}
 /* one clump of leaves: a ball pushed about by a little noise, lighter on top, darker underneath, smooth-shaded */
 export function leafBall(rr, r, { hue = .27, detail = 2, squash = .86, sat = .42, light = .2 } = {}) {
   const g = new THREE.IcosahedronGeometry(rr, detail), pos = g.attributes.position, nor = g.attributes.normal, col = new Float32Array(pos.count * 3), c = new THREE.Color(), ph = r() * 20, hj = hue + (r() - .5) * .035, f = 2.6 / rr;
   for (let k = 0; k < pos.count; k++) {
     const x = pos.getX(k), y = pos.getY(k), z = pos.getZ(k), n1 = Math.sin(x * f + ph) * Math.cos(z * f * 1.3 + ph * .7) + Math.sin(y * f * 1.7 + ph * 1.3) * .6, n2 = Math.sin(x * f * 3.1 + ph * 2) * Math.sin(y * f * 2.7 + ph) * Math.sin(z * f * 3.3 + ph * 3), s = 1 + n1 * .1 + n2 * .06;
     nor.setXYZ(k, x / rr, y / rr * 1.1, z / rr); pos.setXYZ(k, x * s, y * s * squash, z * s);
-    c.setHSL(hj + n2 * .012, sat + n1 * .05, Math.max(.05, light + (y / rr) * .075 + n2 * .035 + n1 * .02)); col[k * 3] = c.r; col[k * 3 + 1] = c.g; col[k * 3 + 2] = c.b;
+    c.setHSL(hj + n2 * .012, sat + n1 * .05, Math.max(.05, light + (y / rr) * .075 + n2 * .035 + n1 * .02)); frost(c, y / rr + n2 * .23 + n1 * .13); col[k * 3] = c.r; col[k * 3 + 1] = c.g; col[k * 3 + 2] = c.b;
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g;
 }
@@ -202,13 +261,14 @@ export function leafCards(clumps, r, { hue = .27, sat = .5, light = .2, per = 70
     let tx = r() - .5, ty = r() - .5, tz = r() - .5; const d = tx * nx + ty * ny + tz * nz; tx -= d * nx * .6; ty -= d * ny * .6; tz -= d * nz * .6; let L = Math.hypot(tx, ty, tz) || 1; tx /= L; ty /= L; tz /= L;
     let bx = ny * tz - nz * ty + (r() - .5) * .8, by = nz * tx - nx * tz + (r() - .5) * .8, bz = nx * ty - ny * tx + (r() - .5) * .8; L = Math.hypot(bx, by, bz) || 1; bx /= L; by /= L; bz /= L;
     c.setHSL(hue + (r() - .5) * .05, sat + (r() - .5) * .14, Math.max(.06, light + ny * .09 + (r() - .5) * .1));
+    frost(c, ny + .15 * Math.sin(a * 17 + R * 14));
     for (const [qx, qy, qu, qv] of Q) { pos[o] = px + (tx * qx * .62 + bx * qy) * s; pos[o + 1] = py + (ty * qx * .62 + by * qy) * s; pos[o + 2] = pz + (tz * qx * .62 + bz * qy) * s; nor[o] = nx; nor[o + 1] = ny * .8 + .2; nor[o + 2] = nz; col[o] = c.r; col[o + 1] = c.g; col[o + 2] = c.b; o += 3; uv[u++] = qu; uv[u++] = qv; }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g;
 }
 /* a tree: a tapering trunk, two boughs, a crown of leafy clumps */
 export function tree(B, M, x, z, r, { h = 5.4, crown = 2.1, hue = .27, y = 0, detail = 1, leaves = false } = {}) {
-  const th = h * .62, bark = M.paint('#3f3128', 1), warm = hue < .2, o = { hue: warm ? hue * .72 : hue, detail, sat: warm ? .82 : .5, light: warm ? .29 : .16 };
+  const th = h * .62, bark = M.paint('#3f3128', 1), o = { hue: hue < .2 ? .49 : .455, detail, sat:.33, light:hue < .2 ? .205 : .145 };
   B.cyl(bark, .1, .2, th, x, y, z, 8); for (const k of [-1, 1]) B.cyl(bark, .05, .09, h * .3, x + k * .32, y + th - .25, z + k * .12, 6, { rz: -k * .7 });
   const n = 6 + (r() * 3 | 0), top = y + th + crown * .42;
   const cl = [[x, top, z, crown * .78, .86]], k = leaves ? .9 : 1, oo = leaves ? { ...o, light: o.light * .72 } : o;

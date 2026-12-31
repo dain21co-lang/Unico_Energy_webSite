@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" as="image" fetchpriority="high" href="./hws/art/ice-awakens-v1.webp">
-<script src="./ko.js?v=hws-qa2"></script>
+<script src="./ko.js?v=frost1"></script>
 <meta name="theme-color" content="#c2cbd1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A girl in jade silk, two sharks and a family of polar bears. Step into the ice and play.">
@@ -1378,7 +1378,7 @@ html[lang=ko] #irVersion{display:none}
  83%,100%{transform:translateY(-104%) scale(.94,2.13);opacity:1}
 }
 </style>
-<link rel="stylesheet" href="./city/city.css">
+<link rel="stylesheet" href="./city/city.css?v=frost1">
 <link rel="stylesheet" href="./garden/garden.css">
 <link rel="stylesheet" href="./infinite/finale.css">
 <style>
@@ -1775,13 +1775,13 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
  <div class="feature">
   <div class="heading38">
    <div class="skyline40"><img class="still61" src="./hws/turn/7.webp" alt="" style="position:absolute;right:-4%;bottom:14%;width:100%;height:auto;object-fit:contain"></div><div class="eyebrow">03<i class="dash"></i>FROZEN CITY<a class="hub38" hidden style="display:none" href="https://giibhub.co.kr/#work" target="_blank" rel="noopener noreferrer" aria-label="Open">GIIB <svg aria-hidden="true"><use href="#external38"/></svg></a></div>
-   <h2>Behind<br>every door<span class="period">.</span></h2>
-   <p>A little town with a story in each house.</p>
+   <h2>Her Arctic<br>village<span class="period">.</span></h2>
+   <p>Her door is No. 02. Follow the lanterns.</p>
 
   </div>
   <button type="button" id="entry43" aria-label="Walk into Frozen City" aria-haspopup="dialog">
     <canvas id="view43" aria-hidden="true"></canvas>
-    <img src="./city/lane46.webp" id="lane46" alt="" loading="lazy" decoding="async">
+    <img src="./city/arctic-home.webp" id="lane46" alt="" loading="lazy" decoding="async">
     <canvas id="fin64" aria-hidden="true"></canvas>
     <span id="label43">Walk into town<svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 12 2-4 5-1 3 5 4 1M13 8l-2 6 5 3v5M11 14l-2 4-5 3"/></svg></span>
   </button>
@@ -1997,6 +1997,11 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
    <div id="hover43" hidden></div>
    <div id="stick43" role="group" aria-label="Walking stick"><i></i></div>
    <button id="go43"><svg viewBox="0 0 24 24"><path d="M11.8 2 4 21l8-4 8 4L11.8 2Z"/></svg><span>To the square</span></button>
+   <div id="fork43" hidden>
+     <button type="button" data-lane="west"><span aria-hidden="true">←</span><b>West Lane</b> <small>07–12</small></button>
+     <button type="button" data-lane="east"><small>13–17</small> <b>East Lane</b><span aria-hidden="true">→</span></button>
+   </div>
+   <button id="home43" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11Q7 10 12 4q5 6 10 7H2m3 1v8h14v-8M10 20v-5h4v5M2 20h20"/></svg><span>Her house</span><small>02</small></button>
    <div id="hint43" role="status">Tap a house to walk to its door</div>
    <aside id="site43" hidden aria-live="polite"><img alt=""><div><b></b><span></span></div><a target="_blank" rel="noopener noreferrer">Open</a></aside>
   </div>
@@ -2004,7 +2009,10 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
 </dialog>
 <dialog id="map43" aria-label="Map and list">
  <section>
-  <div class="mapHeading43"><h2>Town map</h2><button data-close aria-label="Close the map" class="round43"><svg><use href="#close"/></svg></button></div>
+  <div class="mapHeading43"><h2>Town map</h2><span id="tally43" aria-live="polite"></span>
+  <button id="share43" aria-label="Share Frozen City" class="round43"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></svg></button><button data-close aria-label="Close the map" class="round43"><svg><use href="#close"/></svg></button></div>
+  <div id="message43" role="status" hidden></div>
+  <input id="link43" type="url" aria-label="Frozen City link" readonly hidden>
   <div id="plan43"><div class="road43"></div><div class="road43 main43"></div><div class="well43"></div><i id="you43"></i><span>West Lane</span><span>East Lane</span><span>Stone bridge</span></div>
   <div class="shortcuts43"><button data-go="gate">Stone bridge</button><button data-go="center">Fountain square</button><button data-go="sunset">Sunset point</button></div>
   <div id="addresses43"></div>
@@ -2597,36 +2605,105 @@ function getSiteLink(s,i,small){
  one('img',a).src=s.poster;
  return a
 }
-let city43,loading43;
+let city43,loading43,failed43=false;
+const visited43=new Set();
 function cityFilms47(){
  const rows=cityRooms.map(s=>({name:s.name,detail:s.detail,poster:s.poster,url:'#',sign:s.name,play:()=>openRoom60(s.url.slice(6))}));
  for(const i of [13,14,15,6,5,8])rows.push({name:works[i].name,detail:works[i].dur+' · '+works[i].desc,poster:works[i].poster,url:'#',sign:works[i].name,play:()=>watch(i)});
  rows.push({name:'Meet the Family',detail:'Seven friends, one portrait.',poster:'./hws/art/family-sm.webp',url:'#',sign:'Meet the Family',play:()=>openFamily61(0)},{name:'Maru 037',detail:'He insisted on keeping his number.',poster:'./hws/art/maru.webp',url:'#',sign:'Maru 037',play:()=>openFamily61(2)});
- return rows
+ const homes={0:'Igloo Gate',1:'The Hanbok House',3:'Cub’s Bedroom',4:'Shark Run',5:'The Memory Igloo',15:'Family Album',16:'Maru 037’s House'};
+ return rows.map((r,i)=>({...r,name:homes[i]||r.name,sign:homes[i]||r.name,play(){
+  r.play();
+  visited43.add(i);
+  $('addresses43').children[i].classList.add('visited43');
+  $('plan43').querySelector('[data-door="'+i+'"]')?.classList.add('visited43');
+  updateCount43(rows.length)
+ }}))
+}
+function updateCount43(total){
+ const el=$('tally43');
+ el.textContent=visited43.size+' / '+total;
+ el.setAttribute('aria-label',(window.HWS_LANG==='ko'?'방문한 곳 ':'Doors opened ')+visited43.size+' / '+total)
+}
+// The entire directory is usable before textures, Three.js or a GPU are available.
+function guide43(rows){
+ const map=$('map43'),list=$('addresses43'),opening=()=>!city43||failed43;
+ const direct=()=>map.classList.contains('direct43');
+ const go=q=>city43?.go(q);
+ function show(){
+  if(map.open||!$('town43').open)return;
+  city43?.hold();
+  map.classList.toggle('direct43',opening());
+  updateCount43(rows.length);modal(map);
+  list.scrollTop=0
+ }
+ $('openMap43').onclick=show;
+ map.addEventListener('click',e=>{if(e.target===map)map.close()});
+ for(const b of map.querySelectorAll('[data-go]'))b.onclick=()=>go(b.dataset.go);
+ rows.forEach((p,i)=>{
+  const item=document.createElement('div');item.className='row43';
+  item.innerHTML='<button><span></span><img alt=""><div><b></b><small></small></div></button><a href="#">Open</a>';
+  const walk=item.querySelector('button'),open=item.querySelector('a');
+  item.querySelector('span').textContent=String(i+1).padStart(2,'0');
+  item.querySelector('b').textContent=p.name;
+  item.querySelector('small').textContent=(i<6?'Main Street':i<12?'West Lane':'East Lane')+' · walk';
+  item.querySelector('img').src=p.poster;
+  const enter=()=>{map.close();p.play()};
+  walk.onclick=()=>direct()?enter():go(i);
+  open.setAttribute('aria-label','Open '+p.name);
+  open.onclick=e=>{e.preventDefault();enter()};
+  list.append(item)
+ });
+ const credit=document.createElement('a');
+ credit.id='credit43';credit.href='https://gblabs.co.kr/';credit.target='_blank';credit.rel='noopener noreferrer';
+ credit.innerHTML='<span>Supported by</span><img src="./hws/arctic/gb-labs.png" width="1094" height="331" loading="lazy" alt="GB LABS">';
+ list.append(credit);
+ const link=$('link43'),msg=$('message43');
+ let toast;
+ $('share43').onclick=async()=>{
+  const url=new URL(location.href);url.search='?lang='+(window.HWS_LANG==='ko'?'ko':'en');url.hash='#city';
+  if(navigator.share){
+    try{await navigator.share({title:'Frozen City · Hanbok With Sharks',url:url.href});return}
+    catch(e){if(e.name==='AbortError')return}
+  }
+  try{
+   await navigator.clipboard.writeText(url.href);
+   clearTimeout(toast);msg.textContent='Link copied';msg.hidden=false;
+   toast=setTimeout(()=>msg.hidden=true,2400)
+  }catch{link.value=url.href;link.hidden=false;link.focus();link.select()}
+ };
+ map.addEventListener('close',()=>{link.hidden=msg.hidden=true;clearTimeout(toast)})
+}
+function unavailable43(){
+ failed43=true;city43?.dispose();city43=null;
+ const d=$('town43'),map=$('map43'),wait=$('wait43');
+ d.classList.add('offline43');map.classList.add('direct43');
+ wait.hidden=false;
+ wait.innerHTML='<button type="button">Explore all 17 doors</button>';
+ wait.firstChild.onclick=()=>$('openMap43').click();
+ if(d.open&&!document.querySelector('dialog[open]:not(#town43)'))wait.firstChild.click()
 }
 function prepare43(){
  if(loading43)return loading43;
- loading43=import('./city/js/ui.en.js?v=hws-qa2').then(m=>m.start(cityFilms47(),openOrbit,modal)).then(t=>{
+ loading43=import('./city/js/ui.en.js?v=frost1').then(m=>m.start(cityFilms47(),openOrbit,unavailable43)).then(t=>{
+   if(failed43){t.dispose();unavailable43();return}
    city43=t;if($('town43').open)t.enter();else t.preview()
- }).catch(error=>{
-   console.error('Frozen City',error);
-   $('wait43').innerHTML='<button type="button" style="padding:16px;color:white">Open the list</button>';
-   $('wait43').firstChild.onclick=()=>{$('town43').close();$('studioAll').click()};
-   $('entry43').hidden=true;$('studio').classList.add('cards43');$('mode43').hidden=true;
- });
+ }).catch(error=>{console.error('Frozen City',error);unavailable43()});
  return loading43
 }
 function open43(){
  const d=$('town43');if(d.open)return;
- $('land43').append($('view43'));modal(d);
- if(city43)city43.enter();else prepare43()
+ const view=$('view43');view.removeAttribute('aria-hidden');view.setAttribute('aria-label','Look around town');
+ $('land43').append(view);modal(d);
+ if(failed43)$('openMap43').click();else if(city43)city43.enter();else prepare43()
 }
 function initCity43(){
  const d=$('town43'),b=$('mode43'),studio=$('studio');
+ guide43(cityFilms47());
  $('entry43').onclick=()=>{if(location.hash!=='#city'){history.replaceState(history.state,'','#studio');history.pushState({junk43:true},'','#city')};open43()};
  $('leave43').onclick=()=>d.close();
  d.addEventListener('close',()=>{
-  $('entry43').prepend($('view43'));city43?.preview();
+  $('view43').setAttribute('aria-hidden','true');$('entry43').prepend($('view43'));city43?.preview();
   if(location.hash==='#city')history.replaceState(null,'','#studio');
   if(active===4)$('entry43').focus({preventScroll:true})
  });
@@ -2958,7 +3035,7 @@ function init(){
  };
  const firstScene=locationScene();
  if(firstScene)go(firstScene,true);else activate(0);
- addEventListener('hashchange',()=>{if(location.hash!=='#infinity'&&$('infinite45').open)$('infinite45').close();if(location.hash!=='#garden'&&$('garden44').open){if($('theater').open)$('theater').close();$('garden44').close()}if(location.hash!=='#city'&&$('town43').open)$('town43').close();go(locationScene(),true)});
+ addEventListener('hashchange',()=>{if(location.hash!=='#infinity'&&$('infinite45').open)$('infinite45').close();if(location.hash!=='#garden'&&$('garden44').open){if($('theater').open)$('theater').close();$('garden44').close()}if(location.hash!=='#city'&&$('town43').open){for(const id of ['theater','cosmos','room60','family61','map43','town43'])if($(id)?.open)$(id).close()}go(locationScene(),true)});
  requestAnimationFrame(animation);
 }
 
@@ -3247,6 +3324,7 @@ window.addEventListener("DOMContentLoaded",init,{once:true})</script>
  const book=document.getElementById('book'),theme=document.querySelector('meta[name="theme-color"]');
  const normalColor=theme?.content,wasInert=book?.inert;
  if(!gate||!entry)return;
+ if(['#city','#studio'].includes(location.hash)){gate.remove();return}
  if(book)book.inert=true;
  if(theme)theme.content='#021620';
  let leaving=false,backstop;
@@ -3340,9 +3418,9 @@ function finishReel(){
 <script>/* V47 · 마을 미리 데우기: 공작소 앞 장면에 오면 3D 마을 파일을 미리 받아 둠 */
 (()=>{let done=false;const lite=matchMedia('(pointer:coarse)').matches||innerWidth<1024;
 function warm(){if(done)return;done=true;const H=document.head,add=(rel,href,as)=>{const l=document.createElement('link');l.rel=rel;l.href=href;if(as)l.as=as;H.append(l)};
-['ui.en','town.en','routes','kit','street.en','buildings','canvas','post','list'].concat(window.JUNK_XMAS?['xmas']:[]).forEach(n=>add('modulepreload','./city/js/'+n+'.js'+(n==='ui.en'?'?v=hws-qa2':'')));add('modulepreload','./city/vendor/three.module.min.js');
-['brick','stonewall','rooftile','planks','grass','cobble','cobble_nor'].concat(lite?[]:['brick_nor']).forEach(n=>add('preload','./city/tex/'+n+'.webp','image'));
-['px','nx','py','ny','pz','nz'].forEach(f=>add('preload','./city/sky/'+f+(lite?'_s':'')+'.jpg','image'))}
+['ui.en','town.en','routes','kit','street.en','buildings','canvas','post','polar-sky'].concat(window.JUNK_XMAS?['xmas']:[]).forEach(n=>add('modulepreload','./city/js/'+n+'.js'+(['ui.en','town.en','kit','buildings','street.en','canvas','polar-sky'].includes(n)?'?v=frost1':'')));add('modulepreload','./city/vendor/three.module.min.js');
+['brick','stonewall','rooftile','planks','cobble','cobble_nor'].concat(lite?[]:['brick_nor']).forEach(n=>add('preload','./city/tex/'+n+'.webp','image'));
+}
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();(window.requestIdleCallback||setTimeout)(warm,{timeout:1500})}},{threshold:.25});
 ['music','studio'].forEach(id=>{const s=document.getElementById(id);if(s)io.observe(s)})})();
 </script>
@@ -3374,7 +3452,7 @@ team.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.
 window.openFamily61=i=>{pick(i);if(!d.open)d.showModal();try{syncMedia()}catch{}};document.getElementById('open61').onclick=()=>openFamily61(0);q('.x61').onclick=()=>d.close();d.addEventListener('close',()=>{try{syncMedia()}catch{}})})();</script>
 <style>
 /* V64 · the button sits mid-street and something swims under the cobbles */
-#entry43 #label43{bottom:auto;top:61%;transform:translate(-50%,-50%)}
+#entry43 #label43{bottom:auto;top:18%;transform:translate(-50%,-50%)}
 #fin64{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1;transform-origin:50% 47%}
 #studio.live:not(.cards43) #fin64{animation:walk46 18s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){#studio.live:not(.cards43) #fin64{animation:none}}
@@ -3405,7 +3483,7 @@ function fin(s,f,dim){
 /* the cobbles themselves bend where the back passes */
 function swell(cx,cy,rx,ry,t){
  const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;if(iw<2)return;
- const k=Math.max(W/iw,H/ih),ox=(W-iw*k)*.5,oy=(H-ih*k)*o2.oy;
+ const k=Math.max(W/iw,H/ih),ox=(W-iw*k)*(o2.ox??.5),oy=(H-ih*k)*o2.oy;
  const w=Math.ceil(rx*2),h=Math.ceil(ry*2);o.width=w*D;o.height=h*D;q.setTransform(D,0,0,D,0,0);
  const X=cx-rx,Y=cy-ry;
  for(let y=0;y<h;y+=1.5){const v=(y/h-.5)*2,a=Math.max(0,1-v*v);
@@ -3438,7 +3516,7 @@ const go=()=>{if(on&&!raf)raf=requestAnimationFrame(loop)};
 new ResizeObserver(()=>{size();go()}).observe(box);
 new IntersectionObserver(e=>{on=e[e.length-1].isIntersecting;go()}).observe(box);
 im.addEventListener('load',go);size()};
-swim('fin64','lane46','entry43',{rim:'rgba(255,190,112,.62)',wake:'255,206,148',oy:.43,y:.885,s:.2,T:15});
+swim('fin64','lane46','entry43',{rim:'rgba(255,190,112,.62)',wake:'255,206,148',ox:.42,oy:.43,y:.916,s:.138,T:15});
 /* ice blooms in front of the fin; they lean away as it goes by */
 const pic=new Image();pic.src='./garden/blooms.webp';
 const B=[[.09,.97,.155,3],[.30,.93,.12,1],[.52,1.0,.15,2],[.71,.92,.115,0],[.91,.985,.165,1]];

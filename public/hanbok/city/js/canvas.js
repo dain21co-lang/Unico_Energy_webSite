@@ -65,8 +65,8 @@ export function createCanvasRenderer(canvas, sky, st, scene, turn) {
        }
        // Baked sunset key, cool sky fill and the material's own light.
        for(let k=0;k<3;k++){
-         const l=base[k]*(c?c.array[i*3+k]:1)*(ambient*(k===0?.92:k===1?.89:1)+direct*(k===0?1.02:k===1?.54:.25))+light[k];
-         pack[e+15+k]=Math.min(1.38,gamma(l))*(k===0?1.03:k===1?.97:.962)
+         const l=base[k]*(c?c.array[i*3+k]:1)*(ambient*(k===0?.49:k===1?.76:1.03)+direct*(k===0?.58:k===1?.74:.99))+light[k];
+         pack[e+15+k]=Math.min(1.38,gamma(l))*(k===0?.98:k===1?1:1.04)
        }
      }
      const x=(maxX+minX)*.5,y=(maxY+minY)*.5,z=(maxZ+minZ)*.5;
@@ -124,10 +124,12 @@ export function createCanvasRenderer(canvas, sky, st, scene, turn) {
          const ay=cam.position.y+(m[1]*((x-CX)/F)+y0)/d;
          if(ay>=-.012&&ay<=.045){
            const u=(x-CX)/F,xx=((cam.position.x+(m[0]*u+x0)/d+52)*6)|0,zz=((cam.position.z+(m[2]*u+z0)/d+70)*6)|0;
-           const l=bright[zz*SH+xx]||.94,q=buf[i],hi=Math.max(0,l-1);
-           buf[i]=0xff000000|Math.min(255,(q&255)*l+45*hi)|(Math.min(255,(q>>8&255)*l+22*hi)<<8)|(Math.min(255,(q>>16&255)*l+6*hi)<<16)
+           const l=bright[zz*SH+xx]||.94,q=buf[i],hi=Math.max(0,l-.91);
+           // Broken amber pools inside the frozen blue paving.
+           const wobble=.65+.35*((q&255)/255),warmth=hi*wobble;
+           buf[i]=0xff000000|Math.min(255,(q&255)*l+130*warmth)|(Math.min(255,(q>>8&255)*l+55*warmth)<<8)|(Math.min(255,(q>>16&255)*l+8*warmth)<<16)
          }
-         if(d<.057){const a=Math.min(.55,(1/d-17)*.0048),b=1-a,q=buf[i];buf[i]=0xff000000|((q&255)*b+222*a)|(((q>>8&255)*b+165*a)<<8)|(((q>>16&255)*b+133*a)<<16)}
+         if(d<.057){const a=Math.min(.55,(1/d-17)*.0048),b=1-a,q=buf[i];buf[i]=0xff000000|((q&255)*b+82*a)|(((q>>8&255)*b+146*a)<<8)|(((q>>16&255)*b+196*a)<<16)}
          continue
        }
        const u=(x-CX)/F,X=m[0]*u+x0,Y=m[1]*u+y0,Z=m[2]*u+z0;
@@ -174,10 +176,10 @@ export function createCanvasRenderer(canvas, sky, st, scene, turn) {
    for(const [x,y,z,r] of st.halos){const v=project(x,y,z);if(!v)continue;const a=Math.min(H*1.3,F*r*1.5/v[2]);ctx.drawImage(gradient,v[0]-a*.5,v[1]-a*.5,a,a)}
    ctx.globalAlpha=1;
    const v=project(camera.position.x-13.3,camera.position.y+6.1,camera.position.z-99);
-   if(v){const a=F*.78;ctx.drawImage(gradient,v[0]-a*.5,v[1]-a*.5,a,a)}
+   if(v){const a=F*.39;ctx.drawImage(gradient,v[0]-a*.5,v[1]-a*.5,a,a)}
    ctx.globalCompositeOperation='source-over';
    const edge=ctx.createRadialGradient(CX,CY,0,CX,CY,Math.hypot(CX,CY));
-   edge.addColorStop(.26,'#21142300');edge.addColorStop(1,'#23152659');
+   edge.addColorStop(.26,'#21142300');edge.addColorStop(1,'#04152c47');
    ctx.fillStyle=edge;ctx.fillRect(0,0,W,H);
  }
  return {render};
