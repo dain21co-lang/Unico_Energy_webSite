@@ -1783,6 +1783,7 @@ a.yt50,.showcase a.yt50,#chapters a.yt50{color:#f2f8fa!important;text-shadow:non
     <canvas id="view43" aria-hidden="true"></canvas>
     <img src="./city/arctic-home.webp" id="lane46" alt="" loading="lazy" decoding="async">
     <canvas id="fin64" aria-hidden="true"></canvas>
+    <video id="iceSign" aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" disablepictureinpicture data-src="./city/ice-clock.mp4"></video>
     <span id="label43">Walk into town<svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 12 2-4 5-1 3 5 4 1M13 8l-2 6 5 3v5M11 14l-2 4-5 3"/></svg></span>
   </button>
   <div class="decks38" aria-label="Story cards, swipe sideways" role="region" tabindex="0" id="decks38"></div>
@@ -2699,6 +2700,9 @@ function open43(){
 }
 function initCity43(){
  const d=$('town43'),b=$('mode43'),studio=$('studio');
+ const sign=$('iceSign');
+ sign.addEventListener('playing',()=>sign.classList.add('lit'));
+ sign.addEventListener('error',()=>sign.classList.remove('lit'));
  guide43(cityFilms47());
  $('entry43').onclick=()=>{if(location.hash!=='#city'){history.replaceState(history.state,'','#studio');history.pushState({junk43:true},'','#city')};open43()};
  $('leave43').onclick=()=>d.close();
@@ -2709,6 +2713,7 @@ function initCity43(){
  });
  function mode(card){
    studio.classList.toggle('cards43',card);b.setAttribute('aria-pressed',String(card));
+   syncIceSign();
    b.innerHTML=(card?'<svg viewBox="0 0 24 24"><path d="M3 21V9l6-6 6 6v12H3Zm12 0h6V11l-6-6-2 2M7 21v-8h4v8"/></svg>Town view':'<svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Card view');
    if(card)requestAnimationFrame(()=>scrollDeck(sheet38,true));else city43?.preview()
  }
@@ -2821,8 +2826,18 @@ function initGarden44(){
   gardenSync44();if(active===5)$('openGarden').focus({preventScroll:true})
  });
 }
+function syncIceSign(){
+ const sign=$('iceSign');
+ if(active!==4||!showMotion||blocked()||$('studio').classList.contains('cards43')){
+  if(!sign.paused)sign.pause();
+  return
+ }
+ if(!sign.hasAttribute('src')){sign.muted=true;sign.src=sign.dataset.src}
+ if(sign.paused)tryPlay(sign)
+}
 function syncMedia(){
  const stop=blocked();
+ syncIceSign();
  syncLoop();syncArt40();
  if(playing){
   if(stop&&!birth.paused){birthResume=true;birth.pause()}
@@ -3451,8 +3466,11 @@ function pick(i){const p=team[i];[...nav.children].forEach((b,j)=>b.setAttribute
 team.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p[0];b.onclick=()=>pick(i);nav.append(b)});
 window.openFamily61=i=>{pick(i);if(!d.open)d.showModal();try{syncMedia()}catch{}};document.getElementById('open61').onclick=()=>openFamily61(0);q('.x61').onclick=()=>d.close();d.addEventListener('close',()=>{try{syncMedia()}catch{}})})();</script>
 <style>
-/* V64 · the button sits mid-street and something swims under the cobbles */
-#entry43 #label43{bottom:auto;top:18%;transform:translate(-50%,-50%)}
+/* The 9:16 ice clock keeps its original framing. The village remains visible on both sides. */
+#entry43 #iceSign{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:100%;aspect-ratio:9/16;object-fit:contain;pointer-events:none;z-index:2;opacity:0;transition:opacity .36s ease;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+#entry43 #iceSign.lit{opacity:1}
+#entry43 #label43{bottom:4%;top:auto;transform:translateX(-50%);z-index:3}
+@media(prefers-reduced-motion:reduce){#entry43 #iceSign{transition:none}}
 #fin64{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1;transform-origin:50% 47%}
 #studio.live:not(.cards43) #fin64{animation:walk46 18s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){#studio.live:not(.cards43) #fin64{animation:none}}
