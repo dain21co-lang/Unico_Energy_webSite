@@ -2687,7 +2687,7 @@ function unavailable43(){
 }
 function prepare43(){
  if(loading43)return loading43;
- loading43=import('./city/js/ui.en.js?v=winter27a').then(m=>m.start(cityFilms47(),openOrbit,unavailable43)).then(t=>{
+ loading43=import(new URLSearchParams(location.search).get('art')==='glacier'?'./city/js/bluehour.en.js?v=ice27':'./city/js/ui.en.js?v=winter27a').then(m=>m.start(cityFilms47(),openOrbit,unavailable43)).then(t=>{
    if(failed43){t.dispose();unavailable43();return}
    city43=t;if($('town43').open)t.enter();else t.preview()
  }).catch(error=>{console.error('Frozen City',error);unavailable43()});
@@ -3434,7 +3434,10 @@ function finishReel(){
 <script>/* V47 · 마을 미리 데우기: 공작소 앞 장면에 오면 3D 마을 파일을 미리 받아 둠 */
 (()=>{let done=false;const lite=matchMedia('(pointer:coarse)').matches||innerWidth<1024;
 function warm(){if(done)return;done=true;const H=document.head,add=(rel,href,as)=>{const l=document.createElement('link');l.rel=rel;l.href=href;if(as)l.as=as;H.append(l)};
-['ui.en','town.en','routes','kit','street.en','buildings','canvas','post','polar-sky','citizens'].concat(window.JUNK_XMAS?['xmas']:[]).forEach(n=>add('modulepreload','./city/js/'+n+'.js'+(['ui.en','town.en','canvas','post','citizens'].includes(n)?'?v=winter27a':['kit','buildings','street.en','polar-sky'].includes(n)?'?v=frost1':'')));add('modulepreload','./city/vendor/three.module.min.js');
+if(new URLSearchParams(location.search).get('art')==='glacier'){
+  add('modulepreload','./city/js/bluehour.en.js?v=ice27');
+  add('preload','./city/tex/glacier27.webp','image')
+}else ['ui.en','town.en','routes','kit','street.en','buildings','canvas','post','polar-sky','citizens'].concat(window.JUNK_XMAS?['xmas']:[]).forEach(n=>add('modulepreload','./city/js/'+n+'.js'+(['ui.en','town.en','canvas','post','citizens'].includes(n)?'?v=winter27a':['kit','buildings','street.en','polar-sky'].includes(n)?'?v=frost1':'')));add('modulepreload','./city/vendor/three.module.min.js');
 ['brick','stonewall','rooftile','planks','cobble','cobble_nor'].concat(lite?[]:['brick_nor']).forEach(n=>add('preload','./city/tex/'+n+'.webp','image'));
 }
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();(window.requestIdleCallback||setTimeout)(warm,{timeout:1500})}},{threshold:.25});
