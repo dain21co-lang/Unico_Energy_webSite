@@ -1033,7 +1033,7 @@ function buildStreet({ scene, M, S, T: T5, projects, street, lite }) {
       if (z > pz && Math.abs(x) < HW + DEPTH + 1) continue;
     }
     if (Math.abs(z - pz) < 14.5 || z < pz && Math.abs(x) < 11 || z > 2 && z < 26) continue;
-    (z < plaza.z + 3 && Math.abs(x) < 26 ? gatePine.bind(null, THREE) : tree)(B, M, x, z, r, { h: 6 + r() * 4.5, crown: 2.4 + r() * 1.4, hue: [0.27, 0.3, 0.25, 0.11, 0.09, 0.31][r() * 6 | 0], y: -0.1 });
+    (z > zS || z < plaza.z + 3 && Math.abs(x) < 26 ? gatePine.bind(null, THREE) : tree)(B, M, x, z, r, { h: 6 + r() * 4.5, crown: 2.4 + r() * 1.4, hue: [0.27, 0.3, 0.25, 0.11, 0.09, 0.31][r() * 6 | 0], y: -0.1 });
   }
   for (const k of [-1, 1]) {
     const x = 5.6 * k, z = pz + 5.4;

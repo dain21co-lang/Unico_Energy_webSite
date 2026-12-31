@@ -2687,7 +2687,7 @@ function unavailable43(){
 }
 function prepare43(){
  if(loading43)return loading43;
- loading43=import(new URLSearchParams(location.search).get('art')==='glacier'?'./city/js/bluehour.en.js?v=ice27':'./city/js/ui.en.js?v=winter27a').then(m=>m.start(cityFilms47(),openOrbit,unavailable43)).then(t=>{
+ loading43=import(new URLSearchParams(location.search).get('art')==='glacier'?'./city/js/bluehour.en.js?v=ice27b':'./city/js/ui.en.js?v=winter27a').then(m=>m.start(cityFilms47(),openOrbit,unavailable43)).then(t=>{
    if(failed43){t.dispose();unavailable43();return}
    city43=t;if($('town43').open)t.enter();else t.preview()
  }).catch(error=>{console.error('Frozen City',error);unavailable43()});
@@ -3435,7 +3435,7 @@ function finishReel(){
 (()=>{let done=false;const lite=matchMedia('(pointer:coarse)').matches||innerWidth<1024;
 function warm(){if(done)return;done=true;const H=document.head,add=(rel,href,as)=>{const l=document.createElement('link');l.rel=rel;l.href=href;if(as)l.as=as;H.append(l)};
 if(new URLSearchParams(location.search).get('art')==='glacier'){
-  add('modulepreload','./city/js/bluehour.en.js?v=ice27');
+  add('modulepreload','./city/js/bluehour.en.js?v=ice27b');
   add('preload','./city/tex/glacier27.webp','image')
 }else ['ui.en','town.en','routes','kit','street.en','buildings','canvas','post','polar-sky','citizens'].concat(window.JUNK_XMAS?['xmas']:[]).forEach(n=>add('modulepreload','./city/js/'+n+'.js'+(['ui.en','town.en','canvas','post','citizens'].includes(n)?'?v=winter27a':['kit','buildings','street.en','polar-sky'].includes(n)?'?v=frost1':'')));add('modulepreload','./city/vendor/three.module.min.js');
 ['brick','stonewall','rooftile','planks','cobble','cobble_nor'].concat(lite?[]:['brick_nor']).forEach(n=>add('preload','./city/tex/'+n+'.webp','image'));
