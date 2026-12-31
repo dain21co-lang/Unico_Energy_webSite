@@ -137,7 +137,7 @@ const acts=[
   ['dive.mp4',line('He slept through both calls.','두 번 다 꿈쩍도 안 하네.'),line('Send in the sharks','상어 출동!'),[[0,'Time for backup.','이제 상어들 차례!'],[1.12,'Tug that scarf!','목도리를 당겨 봐!'],[2.23,'Seriously?','이래도 안 일어나?'],[3.1,'Full volume!','볼륨을 최대로!'],[4.8,'Was that a snore?','방금 코 곤 거야?'],[6.41,'Even the alarm…','알람시계마저…'],[7.57,'…fell asleep.','잠들어 버렸다.'],[9.55,'Sweet dreams.','잘 자, 꾸벅아.']]],
   [null,line('Sweet dreams, everyone.','다들 좋은 꿈 꿔.'),line('Play again','다시 하기')]
 ];
-let step=0,mode='ready',ticket=0,raf=0,capIndex=-1,enabled=true,hasFrame=false,errored=false;
+let step=0,mode='ready',ticket=0,raf=0,capIndex=-1,enabled=new URLSearchParams(location.search).get('muted')!=='1',hasFrame=false,errored=false;
 const family=id('family'),album=id('album'),gallery=id('gallery'),body=document.body;
 id('familyNames').textContent=line('Song-i  ·  Pogeuni  ·  Kkubeok','송이  ·  포근이  ·  꾸벅이');
 if(ko)family.alt='한복을 입은 송이, 포근이, 꾸벅이';

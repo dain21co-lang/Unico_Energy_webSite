@@ -3356,7 +3356,7 @@ window.openRoom60=(k=>{const m=films[k];slot.replaceChildren();
  const back=document.getElementById('town43').open?'Back to Frozen City':document.getElementById('basement').open?'Back to the storeroom':'Back to the playroom';
  room.querySelector('[data-back60]').setAttribute('aria-label',back);
  if(m){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.autoplay=true;v.muted=!windOn;v.poster='./hws/'+m[1]+'.webp';v.src='./hws/'+m[0]+'.mp4';slot.append(v);tryPlay(v)}
- else{const f=document.createElement('iframe');f.allow='autoplay; fullscreen';f.title=cityRooms.find(s=>s.url==='#room-'+k)?.name||k;f.src='./hws/'+k+'/index.html?lang='+(window.HWS_LANG||'en');slot.append(f)}
+ else{const f=document.createElement('iframe');f.allow='autoplay; fullscreen';f.title=cityRooms.find(s=>s.url==='#room-'+k)?.name||k;f.src='./hws/'+k+'/index.html?lang='+(window.HWS_LANG||'en')+(!windOn&&(k==='cub'||k==='shark')?'&muted=1':'');slot.append(f)}
  if(!room.open)room.showModal();sync()});
 document.querySelector('[data-back60]').onclick=()=>room.close();
 let resume=null;

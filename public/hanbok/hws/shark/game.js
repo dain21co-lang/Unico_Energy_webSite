@@ -7,7 +7,7 @@ sound.setAttribute('aria-label',L('Sound effects','효과음'));pause.setAttribu
 const {sin,cos,abs,PI,exp,min,max,floor,round,random}=Math,clamp=(v,l,h)=>min(h,max(l,v)),tau=PI*2;
 const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)),mod=(n,m)=>(n%m+m)%m;
 let w,h,s,dpr,short,base,mode='start',t=0,elapsed=0,progress=0,score=0,lives=3,best=0,invuln=0,player=.5,target=.5,tilt=0,stream=[],dust=[],gates=[],last=0,spawn=0,previous=.51,pointer=null,isTouch=false;
-let soundOn=false,loaded=false,manualMute=false;
+let soundOn=false,loaded=false,manualMute=new URLSearchParams(location.search).get('muted')==='1';
 let state=42;const rnd=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
 const particles=seq(148,()=>seq(5,rnd)),peaks=seq(64,()=>seq(5,rnd)),rocks=seq(11,()=>seq(12,rnd));
 const keys=new Set(),goal=30;
