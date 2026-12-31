@@ -42,17 +42,23 @@ export function makePost(renderer) {
   const fxaa = mat(FXAA, { tMap: { value: out.texture }, px: { value: new THREE.Vector2() } });
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bright), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad.frustumCulled = false;
   const pass = (m, target) => { quad.material = m; renderer.setRenderTarget(target); renderer.render(quad, cam); };
+  // Preserve both colour and depth so moving figures disappear behind real architecture.
+  const still=hdr(true);still.depthTexture=new THREE.DepthTexture(1,1,THREE.UnsignedIntType);
+  const restore=mat('uniform sampler2D colorTex;uniform sampler2D depthTex;varying vec2 vUv; void main(){gl_FragColor=texture2D(colorTex,vUv);gl_FragDepth=texture2D(depthTex,vUv).r;}',{colorTex:{value:still.texture},depthTex:{value:still.depthTexture}});
+  restore.depthWrite=restore.depthTest=true;restore.depthFunc=THREE.AlwaysDepth;
   const size = new THREE.Vector2();
   return {
-    setSize() { renderer.getDrawingBufferSize(size); const w = size.x, h = size.y; scene.setSize(w, h); out.setSize(w, h); half.setSize(w >> 1, h >> 1); a1.setSize(w >> 2, h >> 2); a2.setSize(w >> 2, h >> 2); b1.setSize(w >> 3, h >> 3); b2.setSize(w >> 3, h >> 3); fxaa.uniforms.px.value.set(1 / w, 1 / h); },
-    render(sc, camera) {
+    setSize() { renderer.getDrawingBufferSize(size); const w = size.x, h = size.y; still.setSize(w,h); scene.setSize(w, h); out.setSize(w, h); half.setSize(w >> 1, h >> 1); a1.setSize(w >> 2, h >> 2); a2.setSize(w >> 2, h >> 2); b1.setSize(w >> 3, h >> 3); b2.setSize(w >> 3, h >> 3); fxaa.uniforms.px.value.set(1 / w, 1 / h); },
+    render(sc, camera, residents,changed) {
       mixM.uniforms.toneMappingExposure.value = renderer.toneMappingExposure;
-      renderer.setRenderTarget(scene); renderer.render(sc, camera);
+      if(changed){renderer.setRenderTarget(still);renderer.render(sc,camera)}
+      pass(restore,scene);
+      renderer.autoClear=false;renderer.render(residents,camera);renderer.autoClear=true;
       pass(bright, half);
       blur.uniforms.tMap.value = half.texture; blur.uniforms.dir.value.set(1 / a1.width, 0); pass(blur, a1); blur.uniforms.tMap.value = a1.texture; blur.uniforms.dir.value.set(0, 1 / a1.height); pass(blur, a2);
       blur.uniforms.tMap.value = a2.texture; blur.uniforms.dir.value.set(1.5 / b1.width, 0); pass(blur, b1); blur.uniforms.tMap.value = b1.texture; blur.uniforms.dir.value.set(0, 1.5 / b1.height); pass(blur, b2);
       pass(mixM, out); pass(fxaa, null);
     },
-    dispose() { [scene, half, a1, a2, b1, b2, out].forEach(t => t.dispose()); [bright, blur, mixM, fxaa].forEach(m => m.dispose()); quad.geometry.dispose(); },
+    dispose() { still.dispose();restore.dispose();[scene, half, a1, a2, b1, b2, out].forEach(t => t.dispose()); [bright, blur, mixM, fxaa].forEach(m => m.dispose()); quad.geometry.dispose(); },
   };
 }

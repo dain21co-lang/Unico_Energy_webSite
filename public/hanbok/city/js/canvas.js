@@ -2,7 +2,7 @@
 // camera, materials, shop signs, collision meshes and paths as the GPU view.
 import * as THREE from '../vendor/three.module.min.js';
 export function createCanvasRenderer(canvas, sky, st, scene, turn) {
- const ctx=canvas.getContext('2d',{alpha:false}), cache=new Map(), packets=[], wires=[];
+ const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true}), cache=new Map(), packets=[], wires=[];
  const vector=new THREE.Vector3(), normal=new THREE.Vector3(), gradient=document.createElement('canvas');
  gradient.width=gradient.height=128;
  const gc=gradient.getContext('2d'), g=gc.createRadialGradient(64,64,0,64,64,64);
@@ -148,12 +148,76 @@ export function createCanvasRenderer(canvas, sky, st, scene, turn) {
    if(d<.1||sx<0||sy<0||sx>=W||sy>=H||depth[(sy|0)*W+(sx|0)]*(d-.56)>1)return null;
    return [sx,sy,d]
  }
- function render(camera,still){
+ // Reuse the rasterizer and the depth buffer from the last street view.
+ // Mobile browsers without WebGL can animate the very same 3D residents.
+ let cached=null;
+ const rel=new THREE.Matrix4(), nm=new THREE.Matrix3(),dir=new THREE.Vector3(.42,.69,.59),rim=new THREE.Vector3(-.54,.52,-.66);
+ const vertTmp=new Float64Array(5);
+ let xyz=new Float32Array(0);
+ function unpack(v,i){
+   let p=i*5;v[0]=xyz[p++];v[1]=xyz[p++];v[2]=xyz[p++];v[3]=xyz[p++];v[4]=xyz[p]
+ }
+ function drawResidents(life){
+   life.updateMatrixWorld();
+   life.traverseVisible(obj=>{
+     if(!obj.isMesh)return;
+     const m=obj.material,geom=obj.geometry;
+     if(m.opacity<.12)return;
+     if(m.transparent&&m.map&&!m.alphaTest){
+       if(!obj.isMesh||!obj.geometry.parameters?.width)return;
+       vector.setFromMatrixPosition(obj.matrixWorld);const v=project(vector.x,vector.y,vector.z);
+       if(!v)return;
+       const k=F*obj.geometry.parameters.width*new THREE.Vector3().setFromMatrixScale(obj.matrixWorld).x/v[2];
+       const rx=Math.min(W,k*.53),ry=rx*Math.min(.92,1.85/v[2]);if(rx<.6||ry<.5)return;
+       for(let y=Math.max(0,Math.floor(v[1]-ry));y<=Math.min(H-1,v[1]+ry);y++)for(let x=Math.max(0,Math.floor(v[0]-rx));x<=Math.min(W-1,v[0]+rx);x++){
+         const r=((x-v[0])/rx)**2+((y-v[1])/ry)**2;
+         if(r>1)continue;
+         const idx=y*W+x,b=buf[idx],factor=1-.55*m.opacity*(1-r)**2;
+         if(depth[idx]*(v[2]-.6)>1)continue;
+         buf[idx]=0xff000000|((b&255)*factor)|(((b>>8&255)*factor)<<8)|(((b>>16&255)*factor)<<16)
+       }
+       return
+     }
+     const attr=geom.attributes,p=attr.position,n=attr.normal,c=attr.color,uv=attr.uv,idx=geom.index?.array;
+     if(!p||!n||!m.color)return;
+     const count=idx?idx.length:p.count,nv=p.count;
+     const im=m.map?.image;
+     if(m.map?.isDataTexture&&im?.data){
+       if(!cache.has(im))cache.set(im,{w:im.width,h:im.height,data:new Uint32Array(im.data.buffer,im.data.byteOffset,im.width*im.height)});
+       T=cache.get(im)
+     }else T=uv?tex(im,512):null;
+     both=m.side;
+     rel.copy(obj.matrixWorld);nm.getNormalMatrix(rel);
+     if(xyz.length<5*nv)xyz=new Float32Array(5*nv+320);
+     for(let i=0,j=0;i<nv;i++){
+       vector.fromBufferAttribute(p,i).applyMatrix4(rel);
+       xf(vertTmp,vector.x,vector.y,vector.z);
+       xyz[j++]=vertTmp[0];xyz[j++]=vertTmp[1];xyz[j++]=vertTmp[2];
+       xyz[j++]=T?uv.getX(i):0;xyz[j++]=T?(m.map.flipY?1-uv.getY(i):uv.getY(i)):0
+     }
+     for(let i=0;i<count;i+=3){
+       const j=idx?idx[i]:i,k=idx?idx[i+1]:i+1,l=idx?idx[i+2]:i+2;
+       unpack(v0,j);unpack(v1,k);unpack(v2,l);
+       if(v0[2]<fr&&v1[2]<fr&&v2[2]<fr)continue;
+       normal.fromBufferAttribute(n,j).applyNormalMatrix(nm);
+       const sun=Math.max(0,normal.dot(dir)),back=Math.max(0,normal.dot(rim)),ambient=.63+.115*normal.y;
+       const cr=c?c.getX(j):1,cg=c?c.getY(j):1,cb=c?c.getZ(j):1;
+       const light=m.isMeshBasicMaterial?1:ambient+sun*.57+back*.37;
+       R=Math.sqrt(Math.max(0,light*cr*m.color.r+(m.emissive?.r||0)));
+       G=Math.sqrt(Math.max(0,light*cg*m.color.g+(m.emissive?.g||0)));
+       B=Math.sqrt(Math.max(0,light*cb*m.color.b+(m.emissive?.b||0)));
+       clipped(v0,v1,v2)
+     }
+   });
+   ctx.putImageData(pix,0,0)
+ }
+ function render(camera,still,residents,changed){
    const w=canvas.clientWidth,h=canvas.clientHeight;
    const s=Math.min(still?1.95:1,Math.sqrt((still?1200000:150000)/Math.max(1,w*h)));
    const nx=Math.max(1,Math.round(w*s)),ny=Math.max(1,Math.round(h*s));
-   if(W!==nx||H!==ny){W=canvas.width=nx;H=canvas.height=ny;CX=W/2;CY=H/2;pix=ctx.createImageData(W,H);buf=new Uint32Array(pix.data.buffer);depth=new Float32Array(W*H)}
+   if(W!==nx||H!==ny){changed=true;W=canvas.width=nx;H=canvas.height=ny;CX=W/2;CY=H/2;pix=ctx.createImageData(W,H);buf=new Uint32Array(pix.data.buffer);depth=new Float32Array(W*H)}
    F=CY/Math.tan(camera.fov*Math.PI/360);A=camera.matrixWorldInverse.elements;
+   if(!changed&&cached){depth.set(cached.depth);buf.set(cached.buf);drawResidents(residents);return}
    depth.fill(0);
    const frustum=new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
    const ball=new THREE.Sphere();
@@ -181,6 +245,7 @@ export function createCanvasRenderer(canvas, sky, st, scene, turn) {
    const edge=ctx.createRadialGradient(CX,CY,0,CX,CY,Math.hypot(CX,CY));
    edge.addColorStop(.26,'#21142300');edge.addColorStop(1,'#04152c47');
    ctx.fillStyle=edge;ctx.fillRect(0,0,W,H);
+   cached={buf:new Uint32Array(ctx.getImageData(0,0,W,H).data.buffer),depth:depth.slice()};buf.set(cached.buf);drawResidents(residents);
  }
  return {render};
 }

@@ -9,7 +9,8 @@ import { makeShared } from './buildings.js?v=frost1';
 import { buildStreet, constrain, HW, DEPTH, APRON } from './street.en.js?v=frost1';
 import {route} from './routes.js';
 import { polarSky } from './polar-sky.js?v=frost1';
-import { makePost } from './post.js';
+import { makePost } from './post.js?v=winter27a';
+import {createResidents} from './citizens.js?v=winter27a';
 
 const SUN_IN_SKY = new THREE.Vector3(-30, 23.3, -380).normalize();   // where the sun sits in the six sky pictures
 const SKY_TURN = .055;                                                // the sky is turned so the low sun stands ahead and to the left of the lane
@@ -105,7 +106,7 @@ export async function createTown(o) {
     } look = null; };
   on(canvas,'pointerleave',()=>{hover=null;onHover(null)});on(canvas, 'pointerup', endLook); on(canvas, 'pointercancel', endLook);
 
-  st.gate={doorW:new THREE.Vector3(0,0,st.spawn.z),yaw:0,pitch:.158,ground:true};
+  st.gate={doorW:new THREE.Vector3(0,0,st.spawn.z),yaw:0,pitch:.085,ground:true};
   st.center={doorW:new THREE.Vector3(0,0,st.plaza.z+6.6),yaw:0,pitch:.12,ground:true};
   // Face into either lane, leaving the visitor free to pick a door.
   for(const [name,side] of [['west',-1],['east',1]]){
@@ -159,12 +160,14 @@ export async function createTown(o) {
 
   /* ---------- size, loop, quality ---------- */
   let force=3,raf=0,last=0,seen='',sharpen=false,slow=0;
-  let cpu=null;
+  let cpu=null,sim=0,lastLife=-1;
+  const residents=createResidents(st,soft);
+  let refreshView=true;
   function resize(){
     const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
     camera.aspect=w/h;camera.fov=w<h?Math.min(91,75+(1-w/h)*27):Math.max(49,74-9*(w/h-1));camera.updateProjectionMatrix();
     if(renderer){renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);if(post)post.setSize();haloM.uniforms.scale.value=h*dpr*.5/Math.tan(camera.fov*Math.PI/360)}
-    force=3;
+    refreshView=true;force=3;
   }
   const ro=new ResizeObserver(()=>{resize();resume()});resize();
   function frame(now){
@@ -172,14 +175,24 @@ export async function createTown(o) {
     const dt=last?Math.min(soft ? .21 : .115,Math.max(.001,(now-last)/1000)):.016;last=now;const count=Math.ceil(dt/.033);for(let j=0;j<count;j++)step(dt/count);
     const view=[...camera.position,camera.rotation.x,camera.rotation.y].map(x=>x.toFixed(4)).join('/');
     const moved=view!==seen;
-    if(moved||force>0||sharpen){
+    // Repaint activity on a still street without redrawing the entire town.
+    const changed=moved||force>0||sharpen||refreshView;
+    if(started&&!reduced)sim+=dt;
+    const interval=soft?.089:o.phone?.039:.032;
+    const due=started&&(lastLife<0||sim-lastLife>=interval);
+    let animated=false;
+    if(changed||due){
+      animated=residents.advance(sim,camera,lastLife<0?.05:Math.max(.001,sim-lastLife));lastLife=sim
+    }
+    if(changed||animated){
       const still=!started||(!moved&&force<=1);
-      if(cpu){cpu.render(camera,still);sharpen=!still}
-      else if(post)post.render(scene,camera);
-      else renderer.render(scene,camera);
+      if(cpu){cpu.render(camera,still,residents.scene,changed);sharpen=!still}
+      else if(post)post.render(scene,camera,residents.scene,changed);
+      else {renderer.render(scene,camera);renderer.autoClear=false;renderer.render(residents.scene,camera);renderer.autoClear=true}
+      refreshView=false;
       if(started&&moved&&dt>.046&&++slow>35&&dpr>1){slow=0;dpr=Math.max(1,dpr-.3);resize()}
       seen=view;if(force>0)force--;
-      o.onView?.(player,st,camera,auto?.site,near);
+      if(changed)o.onView?.(player,st,camera,auto?.site,near);
     }
     if(started||force>0||sharpen)raf=requestAnimationFrame(frame);
   }
@@ -188,20 +201,25 @@ export async function createTown(o) {
   on(document,'visibilitychange',()=>{if(document.hidden)rest();else resume()});
   on(window,'blur',rest);
   await Promise.all(sites.map(s=>s.picture.userData.ready));
-  if(soft){const {createCanvasRenderer}=await import('./canvas.js?v=frost1');cpu=createCanvasRenderer(canvas,sky,st,scene,SKY_TURN)}
+  if(soft){const {createCanvasRenderer}=await import('./canvas.js?v=winter27a');cpu=createCanvasRenderer(canvas,sky,st,scene,SKY_TURN)}
   else renderer.compile(scene,camera);
   ro.observe(canvas);progress(1);resume();
   return {
     sites,street:st,player,camera,lite,
     get near(){return near}, get walking(){return !!auto},
-    enter(q){started=true;rest();placeAt(siteOf(q)||st.gate);resize();resume()},
+    enter(q){sim=0;lastLife=-1;started=true;rest();placeAt(siteOf(q)||st.gate);resize();resume()},
     preview(){started=false;auto=null;face=null;rest();resize();resume()},
     pause(b){sleeping=b;rest();if(!b){resize();resume()}},
     relocate(q){placeAt(siteOf(q));onArrive(siteOf(q));resume()},
     refresh(){resize();resume()},
     stop(){auto=null;face=null;vel.set(0,0);resume()},
+    meet(id){
+      const spot=residents.meet(id,camera,constrain);
+      if(!spot)return;
+      rest();placeAt(spot);resume()
+    },
     walkTo,
     setStick(x,y){stick.x=x;stick.y=y;if(x||y){if(auto)force=2;auto=null;face=null}},
-    dispose(){disposed=true;ro.disconnect();cancelAnimationFrame(raf);listeners.forEach(f=>f());post?.dispose();renderer?.dispose()}
+    dispose(){disposed=true;ro.disconnect();cancelAnimationFrame(raf);listeners.forEach(f=>f());residents.dispose();post?.dispose();renderer?.dispose()}
   };
 }

@@ -205,3 +205,17 @@
  #town43 #home43:not([hidden]){bottom:calc(var(--bt) + 52px)}
  #town43 #home43:not([hidden]) ~ #hint43{display:none}
 }
+
+/* Nearest unobstructed views of the nine moving residents */
+#town43 #people43{position:absolute;top:calc(max(19px,env(safe-area-inset-top)) + 55px);right:var(--edge);display:flex;align-items:flex-end;flex-direction:column;gap:7px}
+#town43:not(.ready43) #people43,#town43.offline43 #people43,#town43 #locals43[hidden]{display:none}
+#town43 #people43 button{color:#f4fafc;font:600 13px/1.3 Manrope,system-ui,sans-serif;letter-spacing:-.02em;display:flex;justify-content:center;align-items:center}
+#town43 #find43,#town43 #locals43{pointer-events:auto;background:rgba(6,32,53,.9);border:1px solid #e3f7ff73;box-shadow:0 4px 17px #06203d38;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+#town43 #find43{border-radius:28px;padding:0 13px;min-height:39px;gap:6px}
+#town43 #find43 svg{color:#ffda94}
+#town43 #locals43{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;width:min(246px,calc(100vw - 34px));padding:6px;border-radius:18px;max-height:calc(100dvh - 145px);overflow:auto}
+#town43 #locals43 button{min-height:42px;padding:5px;border-radius:13px;background:#e1f2ff0e}
+#town43 #locals43 button:nth-child(-n+4){background:#96defc23;color:#fff1c8}
+#town43 #locals43 button:last-child{grid-column:span 2}
+#town43 #locals43 button:is(:hover,:focus-visible),#town43 #find43[aria-expanded=true]{background:#ffe9b8;color:#102d46}
+#town43 #find43[aria-expanded=true] svg{color:#102d46}

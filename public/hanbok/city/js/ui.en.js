@@ -1,4 +1,4 @@
-import {createTown} from './town.en.js?v=frost1';
+import {createTown} from './town.en.js?v=winter27a';
 import {projectsFor} from './routes.js';
 const el=id=>document.getElementById(id+'43');
 const num=i=>String(i+1).padStart(2,'0');
@@ -71,6 +71,27 @@ export async function start(rows,orbit,onLost){
   onLost
  });
  const st=town.street;
+ // The guest list places the visitor beside a moving resident. It never changes a door's target.
+ const people=document.createElement('div');
+ people.id='people43';
+ people.innerHTML='<button type="button" id="find43" aria-expanded="false" aria-controls="locals43"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="10" cy="10" r="7.3"/><path d="m15.5 15.5 5.6 5.6M6 13.6q4-5 8 0"/><circle cx="10" cy="8" r="2"/></svg><span></span></button><div id="locals43" hidden></div>';
+ const find=people.firstChild,list=people.lastChild;
+ const items=[['maru','마루037','Maru 037'],['bear','꾸벅이','Kkubeogi'],['ink','먹빛','Ink'],['silver','은빛','Silver'],['drummer','장구춤','Drummer'],['scholar','선비','Scholar'],['lady','비취 한복','Jade hanbok'],['guard','양산 든 호위','Guard'],['attendant','청사초롱','Lantern']];
+ const loc=()=>window.HWS_LANG==='ko'?1:2;
+ const label=()=>{find.lastChild.textContent=loc()===1?'친구 찾기':'Find friends';for(let i=0;i<items.length;i++)list.children[i].textContent=items[i][loc()]};
+ const toggle=open=>{find.setAttribute('aria-expanded',String(open));list.hidden=!open;if(open)label()};
+ for(const item of items){
+   const b=document.createElement('button');b.type='button';b.dataset.resident=item[0];
+   b.onclick=()=>{toggle(false);town.meet(item[0]);hover.hidden=hint.hidden=true;canvas.focus({preventScroll:true})};
+   list.appendChild(b)
+ }
+ label();find.onclick=()=>toggle(list.hidden);
+ const dismiss=e=>{if(!people.contains(e.target))toggle(false)};
+ const escape=e=>{if(e.key==='Escape'&&!list.hidden){toggle(false);e.preventDefault();e.stopPropagation();find.focus()}};
+ d.addEventListener('pointerdown',dismiss);d.addEventListener('keydown',escape,true);
+ d.addEventListener('close',()=>toggle(false));
+ hud.append(people);
+
  cottage.onclick=()=>walk(town.sites.find(s=>s.project.index===1));
  for(const b of fork.querySelectorAll('button')){
    b.onclick=()=>walk(st[b.dataset.lane]);
@@ -120,9 +141,9 @@ export async function start(rows,orbit,onLost){
  return {
   go(id){walk(typeof id==='number'?town.sites.find(s=>s.project.index===id):st[id])},
   hold(){reset();town.pause(true)},
-  dispose(){town.dispose()},
+  dispose(){d.removeEventListener('pointerdown',dismiss);d.removeEventListener('keydown',escape,true);people.remove();town.dispose()},
   enter(){
-   reset();near(null);cottage.hidden=fork.hidden=true;hud.hidden=false;hover.hidden=true;town.pause(false);town.enter();if(!canMove()){town.pause(true);return}
+   label();toggle(false);reset();near(null);cottage.hidden=fork.hidden=true;hud.hidden=false;hover.hidden=true;town.pause(false);town.enter();if(!canMove()){town.pause(true);return}
    showHint((innerWidth<720||matchMedia('(pointer:coarse)').matches)?'Walk with the left circle, tap a house':'Drag to look  ·  WASD to walk  ·  Pick a house',5000);canvas.focus({preventScroll:true})
   },
   preview(){reset();near(null);clearTimeout(timer);town.pause(true);town.preview()}
