@@ -13,6 +13,19 @@ window.HWS_LANG=lang;
 let ko=lang==='ko';
 
 const T={
+ "The Igloo Café": "이글루 카페",
+ "IGLOO CAFÉ": "이글루 카페",
+ "HER FAVORITE SPOT": "한복소녀의 단골 카페",
+ "We saved you a seat.": "당신을 위해 한 자리를 비워두었어요.",
+ "Tap the cup for music": "커피잔을 눌러 음악 듣기",
+ "Take a seat": "내 자리로",
+ "Play café film": "카페 영상 재생",
+ "Pause café film": "카페 영상 일시정지",
+ "Replay café film": "카페 영상 다시 보기",
+ "Visit Noah's Roasting in a new tab": "노아스로스팅 홈페이지 열기 (새 창)",
+ "A snowy path leads into a glowing igloo café, then the igloo appears in a cup of coffee.": "눈길을 따라 불 켜진 이글루 카페에 들어서면 커피잔 속에 작은 이글루가 나타나요.",
+ "A polar bear in a red scarf sleeps beside a cup of coffee and Maru's yellow ribbon.": "꾸벅이가 빨간 목도리를 두르고 소파에서 졸고 있어요. 커피잔 옆에는 마루의 노란 리본이 놓여 있어요.",
+
 
  "Maru's Wild West": "마루의 서부 마을",
  "THE WILD WEST": "서부 마을",

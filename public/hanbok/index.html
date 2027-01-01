@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" as="image" fetchpriority="high" href="./hws/art/ice-awakens-v1.webp">
-<script src="./ko.js?v=west037a"></script>
+<script src="./ko.js?v=cafe037a"></script>
 <meta name="theme-color" content="#c2cbd1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A girl in jade silk, two sharks and a family of polar bears. Step into the ice and play.">
@@ -1590,6 +1590,136 @@ html[lang=ko] #gate .edition span{letter-spacing:.1em;font-size:1.15em}
  #gate .iceStill{visibility:visible}
 }
 </style><style>/* V47 보관함 사이트 카드 */#shelf a.tile{display:flex;text-decoration:none;color:#fff}#shelf a.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}#shelf a.tile span svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}</style><style>/* V48: 마을(영상) 섹션에서는 사이트 목록 단추 숨김 */#studio:not(.cards43) .studioBar{display:none!important}</style><style>/* V48 얼음 통로(ChatGPT 시연본) */#passage47{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071726}#passage47 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#passage47 #leave47{position:absolute;right:14px;top:max(58px,calc(env(safe-area-inset-top) + 50px));z-index:2;background:#0b2035c8;color:#f6fbff;border:1px solid #c2edff55}#house .copy #enter47{pointer-events:auto;margin-top:14px;padding:9px 14px 9px 10px;border:1px solid var(--hair,#23495848);border-radius:999px;background:#ffffff66;font-weight:700;font-size:13px}#house .copy #enter47 svg{width:15px;height:15px;transform:rotate(-90deg)}</style><style>/* B1 문: 얼음+호박빛 */#elevator i{background:linear-gradient(115deg,#a9c3e0,#e9f2fb 30%,#b9d0ea 60%,#93b1d3);border-color:#fff}#elevator span{background:#fff8ec;color:#9a5a12;border-color:#ffc57a;box-shadow:0 0 34px #ffb45e99}#basement{background:#c3d6ec}</style><link rel="stylesheet" href="./music/listening-room.css?v=1">
+<style>
+/* A café interlude. Keep the complete vertical frame and the cup in reach. */
+#pages>#igloo-cafe{
+ --latte:#ffd491;--porcelain:#fff5e3;--bar:calc(var(--safe) + 74px);--cap:calc(var(--top) + 65px);
+ color:var(--porcelain);background:radial-gradient(ellipse at 68% 55%,#493525 0%,transparent 62%),linear-gradient(145deg,#13212c,#11151a 45%,#130f0d 90%);
+}
+#igloo-cafe:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.25s;
+ background:radial-gradient(ellipse at 65% 49%,#78461e 0%,transparent 73%),linear-gradient(155deg,#221814,#120c09)}
+#igloo-cafe.warm:before{opacity:1}
+#book.at-cafe>header{background:linear-gradient(#0b1016b8,transparent)}
+#book.at-cafe>footer{background:linear-gradient(transparent,#100e0cb8)}
+#book.at-cafe :is(#brand,#brand .ko50,#sound,#index,footer .circle){color:#fff7e9}
+#book.at-cafe :is(#brand svg,#brand .period,#chapterNo){color:#ffd89c}
+#book.at-cafe #menu span,#book.at-cafe #sound #bars i{background:#ffe4b9}
+#book.at-cafe footer .circle{border-color:#ffe4c342;background:#ffecd008;box-shadow:none}
+#book.at-cafe #track button:before{background:#ffe3b73d}
+#book.at-cafe #track [aria-current=true]:before{background:#ffcf8a;box-shadow:none}
+#chapterNo svg,#chapters nav small svg{width:19px;height:19px;margin:0;stroke-width:1.6}
+.ic-layout{position:absolute;inset:var(--cap) var(--pad) var(--bar);display:grid;margin:auto;
+ width:min(90%,1050px,123dvh);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr 1fr;
+ align-items:center;column-gap:min(8vw,11dvh);row-gap:clamp(22px,5dvh,58px)}
+.ic-view{height:100%;aspect-ratio:9/16;position:relative;grid-column:2;grid-row:1/3;min-height:0;
+ border-radius:50% 50% 9px 9px / 28.125% 28.125% 9px 9px;overflow:hidden;isolation:isolate;
+ background:#110f0e;box-shadow:0 0 0 1px #ffdfaa6b,0 0 0 7px #21170f60,0 0 0 8px #f1d3ad35,0 18px 66px #09050080}
+.ic-view video,.ic-still,.ic-still img,.ic-shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.ic-still{opacity:0;transition:opacity .9s ease-in-out}
+#igloo-cafe.seated .ic-still{opacity:1}
+.ic-glow{position:absolute;left:54%;top:69%;width:19%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+ background:radial-gradient(#fff6b8a8,#ffad4d59 28%,transparent 71%);mix-blend-mode:screen}
+#igloo-cafe.seated.live .ic-glow{animation:icWarmth 3.4s ease-in-out infinite alternate}
+@keyframes icWarmth{from{opacity:.3;scale:.82}to{opacity:.94;scale:1.17}}
+#icCup{position:absolute;left:5%;top:34%;width:90%;height:48%;border-radius:45%;border:none;touch-action:manipulation;color:#402412}
+.seated #icCup{top:59%;height:30%;left:17%;width:70%}
+#icCup span{width:40px;height:40px;display:grid;place-items:center;position:absolute;top:20%;right:5%;border-radius:50%;
+ background:#ffe6b7;box-shadow:0 0 0 5px #ffe7b734,0 4px 15px #26120066;opacity:0}
+.seated #icCup span{opacity:1;transition:opacity .55s .65s;right:-1%;top:10%}
+#icCup span svg{width:19px;height:19px;stroke-width:1.9}
+#igloo-cafe .ic-heading{align-self:end;position:relative;pointer-events:none}
+.ic-tag{display:flex;align-items:center;gap:13px;color:var(--latte);font:11px/1.35 var(--mono);letter-spacing:.18em}
+.ic-tag svg{width:29px;height:29px;stroke-width:1.35}
+#igloo-cafe h2{font:400 clamp(56px,min(8vw,11dvh),118px)/.91 IceTitle,Georgia,serif;letter-spacing:-.045em;text-wrap:balance;
+ margin:clamp(12px,3.4dvh,34px) 0 0 -.038em;color:var(--porcelain)}
+html[lang=ko] #igloo-cafe h2{font-family:"Noto Serif KR","Noto Serif CJK KR",Batang,serif;font-size:min(5.1vw,7.3dvh);line-height:1.22;letter-spacing:-.065em}
+html[lang=ko] .ic-tag{font-size:14px;letter-spacing:.08em}
+#icLine{font:italic clamp(17px,2.6dvh,27px)/1.45 Georgia,serif;letter-spacing:-.02em;color:var(--latte);margin-top:clamp(12px,2.7dvh,26px);min-height:1.45em}
+html[lang=ko] #icLine{font:400 clamp(15px,2.1dvh,21px)/1.5 "Noto Serif CJK KR",serif;letter-spacing:-.03em}
+.ic-controls{align-self:start;width:min(100%,420px);display:flex;flex-direction:column;gap:12px}
+.ic-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ic-progress{height:2px;background:#ffefd533;border-radius:1px;overflow:hidden;width:100%}
+.ic-progress i{display:block;height:100%;transform:scaleX(var(--ic-progress,0));transform-origin:left;background:var(--latte)}
+#icToggle{height:44px;gap:11px;padding-inline:6px;font:13px var(--mono);color:var(--porcelain)}
+#icToggle svg{width:18px;height:18px}
+#icNext{height:46px;padding-inline:20px;gap:14px;font-size:15px;font-weight:700;letter-spacing:-.02em;
+ color:#311c0f;background:var(--latte);border-radius:24px}
+#icNext svg{width:18px;height:18px}
+#igloo-cafe .ic-brand{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;width:max-content;
+ color:#fff4df;text-decoration:none;letter-spacing:.15em;font:normal 12px/1.3 Georgia,serif;letter-spacing:.15em;margin-top:1.3dvh}
+.ic-brand em{font-style:normal;color:var(--latte)}
+.ic-brand svg:first-child{width:31px;height:19px;color:var(--latte)}
+.ic-brand svg:last-child{width:14px;height:14px}
+#igloo-cafe :is(button,a):focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(hover:hover){#icNext:hover,#icCup:hover span{background:#fff5de}#igloo-cafe .ic-brand:hover span{text-decoration:underline;text-underline-offset:5px}}
+@media(max-aspect-ratio: 9/10){
+ #pages>#igloo-cafe{--bar:calc(var(--safe) + 57px);--cap:calc(var(--top) + 49px)}
+ .ic-layout{inset:var(--cap) 0 var(--bar);display:block;width:100%;max-width:100%;--row:100px}
+ .ic-view{position:absolute;inset:0 0 var(--row);margin:auto;height:calc(100% - var(--row));max-width:100%;border-radius:12px;
+  box-shadow:0 0 0 1px #ffdfaa29,0 10px 45px #0905004d}
+ .ic-shade{background:linear-gradient(180deg,#0c0b0ae0,rgba(12,10,9,.50) 15%,transparent 36%)}
+ #igloo-cafe .ic-heading{position:absolute;inset:3.2% 0 auto;text-align:center;text-shadow:0 2px 18px #1e0c02b3}
+ .ic-tag{justify-content:center;gap:8px;font-size:10px}
+ .ic-tag svg{width:20px;height:20px}
+ #igloo-cafe h2{font-size:min(12.4vw,6.7dvh);line-height:1;margin:8px 0 0}
+ html[lang=ko] #igloo-cafe h2{font-size:min(9.3vw,4.8dvh)}
+ html[lang=ko] .ic-tag{font-size:12px}
+ #icLine,html[lang=ko] #icLine{font-size:min(4.35vw,2.1dvh);margin-top:7px}
+ #igloo-cafe.rolling:not(.seated) .ic-heading{opacity:0}
+ .ic-heading{transition:opacity .7s}
+ .ic-controls{position:absolute;left:50%;transform:translateX(-50%);bottom:0;max-width:min(100% - 2 * var(--pad),51dvh);gap:0;height:var(--row);padding-top:7px}
+ .ic-bar{height:50px;flex:none;margin-top:5px}
+ #icNext{font-size:14px;padding-inline:17px;gap:10px;height:44px}
+ #igloo-cafe .ic-brand{margin:-2px auto 0;font-size:11px;min-height:38px}
+}
+@media(max-aspect-ratio:9/10) and (max-height:745px){
+ #pages>#igloo-cafe{--bar:calc(var(--safe) + 51px);--cap:calc(var(--top) + 45px)}
+ .ic-layout{--row:92px}
+ .ic-controls{padding-top:5px;max-width:min(100% - 2 * var(--pad),58dvh)}
+ .ic-bar{height:44px;margin-top:4px}
+ #icNext{height:40px;font-size:13px}
+ .ic-tag{display:none}
+ #igloo-cafe h2{margin-top:0}
+ #igloo-cafe .ic-brand{font-size:10px}
+}
+@media(min-aspect-ratio:9/10) and (max-height:620px){
+ #pages>#igloo-cafe{--bar:calc(var(--safe) + 55px);--cap:calc(var(--top) + 55px)}
+ .ic-layout{row-gap:12px;grid-template-rows:auto auto;align-content:center;column-gap:7vw;width:min(87%,145dvh)}
+ .ic-view{height:calc(100dvh - var(--bar) - var(--cap));align-self:center}
+ #igloo-cafe h2{font-size:min(7vw,10.4dvh);margin-top:8px}
+ .ic-controls{gap:3px}
+ .ic-tag{font-size:10px}.ic-tag svg{width:20px;height:20px}
+ #icLine,html[lang=ko] #icLine{font-size:15px;margin-top:6px}
+ #igloo-cafe .ic-brand{font-size:10px;margin-top:0;min-height:34px}
+ #icNext{height:38px;padding-inline:14px;font-size:13px}
+}
+@media(min-aspect-ratio:9/10) and (max-height:400px){
+ .ic-tag{display:none}#igloo-cafe h2{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){#igloo-cafe *,#igloo-cafe:before{transition:none!important;animation:none!important}}
+.ic-controls{container-type:inline-size}
+.ic-bar button{white-space:nowrap}
+@container(max-width:323px){
+ #icNext{gap:7px;padding-inline:13px;font-size:13px}
+ #icToggle{gap:6px;padding-inline:3px}
+ .ic-bar{gap:4px}
+}
+@container(max-width:286px){
+ #icNext{padding-inline:12px}
+ #icNext svg{display:none}
+}
+@container(max-width:252px){
+ #icToggle span{display:none}
+ #icToggle{width:40px;justify-content:center}
+}
+#igloo-cafe.no-seat .ic-still,#igloo-cafe.no-seat #icCup{display:none}
+@media(max-aspect-ratio:9/10) and (max-height:665px){
+ html[lang=en] #igloo-cafe h2{font-size:min(10vw,5.75dvh)}
+}
+/* Leave room for the added café entry and the existing channel link. */
+#chapters nav{margin:1.5dvh auto}
+#chapters nav button{height:clamp(44px,calc((97dvh - var(--top) - var(--safe) - 155px)/11),82px)}
+</style>
 </head>
 <style>/* V60 · 최초판 얼음빛 회색으로 되돌림 */
 .gold50{color:#fff}
@@ -1728,6 +1858,7 @@ html[lang=ko] .giib-sponsor .sponsor-ko{display:block}
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M12 4l8 8-8 8"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.8a1.3 1.3 0 0 1 1.9-1l13 8.1a1.3 1.3 0 0 1 0 2.2l-13 8.1a1.3 1.3 0 0 1-1.9-1Z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16" stroke-width="4"/></symbol>
+<symbol id="cupMark" viewBox="0 0 24 24"><path d="M3 10h14v3a7 7 0 0 1-14 0zm14 1h2a3 3 0 0 1 0 6h-3M3 22h16M7 7c2-2-2-3 0-5m5 5c2-2-2-3 0-5"/></symbol>
 <symbol id="again" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 3v7h7"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
 <symbol id="grid" viewBox="0 0 24 24"><path d="M2 3h20M2 12h20M2 21h20"/></symbol>
@@ -1847,6 +1978,38 @@ html[lang=ko] .giib-sponsor .sponsor-ko{display:block}
    </button>
   </div>
   <button type="button" class="fam61" id="open61" aria-haspopup="dialog"><img src="./hws/art/family-sm.webp" alt="" loading="lazy"><span><b>Meet the family</b><small>Seven friends, one portrait</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+ </div>
+</section>
+
+<section id="igloo-cafe" class="scene" aria-label="The Igloo Café">
+ <div class="ic-layout">
+  <div class="ic-view">
+   <video id="icFilm" preload="none" muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback tabindex="-1" aria-label="A snowy path leads into a glowing igloo café, then the igloo appears in a cup of coffee."></video>
+   <div class="ic-still">
+    <img id="icSeat" width="941" height="1672" loading="lazy" decoding="async" alt="A polar bear in a red scarf sleeps beside a cup of coffee and Maru’s yellow ribbon.">
+    <i class="ic-glow" aria-hidden="true"></i>
+   </div>
+   <div class="ic-shade"></div>
+   <button type="button" id="icCup" aria-label="Tap the cup for music" aria-controls="music" hidden>
+    <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg></span>
+   </button>
+  </div>
+  <div class="ic-heading">
+   <div class="ic-tag"><svg aria-hidden="true"><use href="#cupMark"/></svg><span>HER FAVORITE SPOT</span></div>
+   <h2>The Igloo Café</h2>
+   <p id="icLine" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <div class="ic-controls">
+   <div class="ic-progress" aria-hidden="true"><i></i></div>
+   <div class="ic-bar">
+    <button id="icToggle" type="button" aria-label="Play café film"><svg aria-hidden="true"><use href="#play"/></svg><span aria-hidden="true">0:36</span></button>
+    <button id="icNext" type="button"><span>Take a seat</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   </div>
+   <a class="ic-brand" href="https://giibhub.co.kr/noahs" target="_blank" rel="noopener noreferrer" aria-label="Visit Noah’s Roasting in a new tab">
+    <svg viewBox="0 0 88 46" aria-hidden="true"><path stroke-width="5" d="M4 10h22l10 16h16l10-16h22"/><path stroke-width="3.6" d="M9 38q9-6 18 0t18 0t18 0t18 0"/></svg>
+    <span>NOAH’S <em>ROASTING</em></span><svg aria-hidden="true"><use href="#external38"/></svg>
+   </a>
+  </div>
  </div>
 </section>
 
@@ -2120,7 +2283,7 @@ const iceQ=[['I sewed the sea','into my skirt.'],['When I turn,','the sharks swi
 
 const basementHTML='';
 const $=id=>document.getElementById(id),one=(s,e=document)=>e.querySelector(s),all=(s,e=document)=>Array.from(e.querySelectorAll(s)),pad=n=>String(n).padStart(2,'0'),icon=n=>'<svg aria-hidden="true"><use href="#'+n+'"/></svg>',reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const mainLoop=$('mainLoop'),pages=$('pages'),scenes=all('.scene',pages),foot=one('footer'),birth=$('birth'),film=$('movie'),door=$('door'),shelf=$('shelf'),labels=['COVER','FROZEN ARCHIVE','HANBOK 360','PLAYROOM','THE WILD WEST','GARDEN','ICE RECORDS','UNDER THE ICE','BEYOND','HOME'];
+const mainLoop=$('mainLoop'),pages=$('pages'),scenes=all('.scene',pages),foot=one('footer'),birth=$('birth'),film=$('movie'),door=$('door'),shelf=$('shelf'),labels=['COVER','FROZEN ARCHIVE','HANBOK 360','PLAYROOM','THE WILD WEST','GARDEN','IGLOO CAFÉ','ICE RECORDS','UNDER THE ICE','BEYOND','HOME'];
 const works=[{name:'Ice Carver',desc:'One last tap, and she stepped out of the ice.',poster:mainLoop.poster,id:34,dur:'00:20'},...data.map((d,i)=>({name:d.name,desc:d.desc,poster:covers[d.k],id:[38,3,2][i],dur:['02:48','00:40','00:15'][i]})),...XC.map(d=>({...d,dur:d.dur}))];
 let active=-1,from=0,entered=0,navigating=-1,navTimer,playing=false,closing=false,birthResume=false,movieResume=false,liftTimer=[],localURL='',queue=[],introRelease,cinemaGeneration=0,which=0;
 let previews={},endTextures={},tickAt=0,needsPaint=true,showMotion=!reduced;
@@ -2130,6 +2293,74 @@ const resolve=id=>CLIPS[Number(id)]?'./hws/'+CLIPS[Number(id)]:'./media/clip-'+N
 function useVideo(v,id){if(!v.getAttribute('src'))v.src=resolve(id)}
 function tryPlay(v){return v.play().catch(e=>{if(e.name==='NotAllowedError'&&!v.muted){v.muted=true;return v.play().catch(()=>{})}})}
 let coverHeld=false,coverToken=0;
+/* The café is an interlude, not one of the numbered films or albums. */
+const cafePage=scenes.indexOf($('igloo-cafe')),recordPage=scenes.indexOf($('music')),
+ portalPage=scenes.indexOf($('portal')),lastPage=scenes.length-1;
+const chapterMark=i=>!i?'✳':i===cafePage?icon('cupMark'):pad(i-(i>cafePage?2:1));
+const syncCafe=(()=>{
+ const room=$('igloo-cafe'),movie=$('icFilm'),seat=$('icSeat'),cup=$('icCup'),toggle=$('icToggle'),next=$('icNext'),line=$('icLine');
+ const playIcon=one('use',toggle),label=one('span',toggle),nextLabel=one('span',next);
+ const src='/noahs/media/winter-film.mp4';
+ let seated=false,hold=reduced||!!navigator.connection?.saveData,seen=false,failed=false;
+ function controls(){
+  const play=!seated&&movie.paused;
+  const symbol=seated?'again':play?'play':'pause';
+  playIcon.setAttribute('href','#'+symbol);
+  toggle.setAttribute('aria-label',seated?'Replay café film':play?'Play café film':'Pause café film');
+  progress()
+ }
+ function progress(){
+  const t=movie.currentTime||0,d=movie.duration||36;
+  room.style.setProperty('--ic-progress',seated?1:cl(t/d));
+  const value=seated?(failed?'Try again':'Replay'):'0:'+pad(Math.ceil(Math.max(0,d-t)));
+  if(label.textContent!==value)label.textContent=value;
+  room.classList.toggle('rolling',t>5.5&&!seated);
+  room.classList.toggle('warm',seated||t>10);
+  cup.hidden=!seated&&t<23;
+ }
+ function showSeat(){
+  seated=true;movie.pause();room.classList.add('seated');
+  line.textContent='We saved you a seat.';
+  nextLabel.textContent=room.classList.contains('no-seat')?'Ice Records':'Tap the cup for music';
+  controls()
+ }
+ function sync(){
+  const here=active===cafePage;
+  $('book').classList.toggle('at-cafe',here);
+  if(!here||blocked()||playing){movie.pause();return}
+  if(!seen){
+   seen=true;seat.src='./cafe/seat.webp';
+   movie.poster='/noahs/media/winter-igloo.webp';
+   if(hold){showSeat();return}
+  }
+  if(hold||seated||!movie.paused)return;
+  if(!movie.hasAttribute('src')||failed){failed=false;movie.src=src}
+  movie.play().catch(err=>{
+   if(err.name==='AbortError'||seated||active!==cafePage||blocked())return;
+   hold=true;
+   if(err.name==='NotAllowedError'){controls();return}
+   failed=true;showSeat()
+  })
+ }
+ seat.onerror=()=>{room.classList.add('no-seat');if(seated)nextLabel.textContent='Ice Records'};
+ const records=()=>{go(recordPage);};
+ toggle.onclick=()=>{
+  if(seated){
+   if(!failed&&movie.readyState)movie.currentTime=0;
+   seated=false;room.classList.remove('seated');line.textContent='';nextLabel.textContent='Take a seat'
+  }else if(!movie.paused){hold=true;movie.pause();return}
+  hold=false;controls();sync()
+ };
+ next.onclick=()=>seated?records():showSeat();
+ cup.onclick=records;
+ movie.onplay=movie.onpause=controls;
+ movie.ontimeupdate=progress;
+ movie.onended=showSeat;
+ movie.onerror=()=>{failed=true;showSeat()};
+ addEventListener('pagehide',()=>movie.pause());
+ return sync
+})();
+
 function coverVisible(){const gate=$('gate');return active===0&&!coverHeld&&!blocked()&&(!gate||gate.classList.contains('leaving'))}
 function syncLoop(){
  const token=++coverToken;
@@ -2359,7 +2590,7 @@ function irDisplay(shelf,key){
 // Play every record once, wrapping at the end of the shelf.
 function irFollowing(i){return irFilms.slice(i+1).concat(irFilms.slice(0,i))}
 function irWatchAll(allSongs){
- if(active!==6||blocked())return;
+ if(active!==recordPage||blocked())return;
  if(!irShelf.hidden)irDisplay(false);
  watch(irFilms[irPos],allSongs?irFollowing(irPos):[]);
 }
@@ -2417,7 +2648,7 @@ function irStream(w){
 function irCancelFX(){if(irCutFX){irCutFX.remove();irCutFX=null}}
 function irReveal(i){
  irCancelFX();
- if(reduced||!film.animate||!irDialog.open||active!==6||document.hidden)return;
+ if(reduced||!film.animate||!irDialog.open||active!==recordPage||document.hidden)return;
  const r=(film.hidden?irListen:film).getBoundingClientRect(),box=irDialog.getBoundingClientRect(),wide=r.width/r.height>9/16;
  const w=wide?r.height*9/16:r.width,h=w*16/9;
  if(w<40)return;
@@ -2555,8 +2786,8 @@ function replayIntro40(s){
 }
 function beginScene40(i){
  const s=scenes[i];
- if(i===1||i===9){
-  s.classList.toggle('artwork',i===9||reduced);/* V47: 저장소는 얼음시계 영상 뒤 이글루, 엔딩은 이글루 바로 */
+ if(i===1||i===lastPage){
+  s.classList.toggle('artwork',i===lastPage||reduced);/* V47: 저장소는 얼음시계 영상 뒤 이글루, 엔딩은 이글루 바로 */
   const v=one('.moving',s);
   delete v.dataset.manual;
   if(v.readyState>0)v.currentTime=0;
@@ -2812,7 +3043,7 @@ function init45(){
   stream45?.close();
   if(location.hash==='#infinity')history.replaceState(null,'','#epilogue');
   if(home45){$('brand').focus({preventScroll:true});home45=false}
-  else if(active===9)$('launch45').focus({preventScroll:true})
+  else if(active===lastPage)$('launch45').focus({preventScroll:true})
  })
 }
 function initGarden44(){
@@ -2831,7 +3062,7 @@ function initGarden44(){
 function syncMedia(){
  const stop=blocked();
 
- syncLoop();syncArt40();
+ syncLoop();syncArt40();syncCafe();
  if(playing){
   if(stop&&!birth.paused){birthResume=true;birth.pause()}
   if(!stop&&birthResume&&!closing){birthResume=false;tryPlay(birth)}
@@ -2841,7 +3072,7 @@ function syncMedia(){
 
  for(let k=0;k<3;k++){
  const key=data[k].k;
- const on=showMotion&&!stop&&(active===1||active===9)&&scenes[active].classList.contains('artwork');
+ const on=showMotion&&!stop&&(active===1||active===lastPage)&&scenes[active].classList.contains('artwork');
  if(on&&!previews[key]){
  const v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.src=resolve(17+k);previews[key]=v;
  const tex=document.createElement('canvas');tex.width=320;tex.height=200;tex.complete=true;tex.naturalWidth=320;endTextures[key]=tex;if(images[key].naturalWidth){const q=images[key],w=q.naturalWidth,h=Math.min(q.naturalHeight,w*.625);tex.getContext('2d').drawImage(q,0,(q.naturalHeight-h)*.25,w,h,0,0,320,200)}
@@ -2857,14 +3088,14 @@ function setSound(v){
 }
 function go(i,instant=false){
  if(!Number.isInteger(i))return;
- i=cl(i,0,9);const jump=instant||reduced||Math.abs(active-i)>1;
+ i=cl(i,0,lastPage);const jump=instant||reduced||Math.abs(active-i)>1;
  if(active===i&&Math.abs(pages.scrollTop-scenes[i].offsetTop)<2)return;
  navigating=i;clearTimeout(navTimer);pages.scrollTo({top:scenes[i].offsetTop,behavior:jump?'instant':'smooth'});
  if(jump){activate(i);navigating=-1}
  else navTimer=setTimeout(()=>{navigating=-1;scrollCheck()},900)
 }
 function scrollCheck(){
- let a=cl(Math.round(pages.scrollTop/Math.max(pages.clientHeight,1)),0,9);
+ let a=cl(Math.round(pages.scrollTop/Math.max(pages.clientHeight,1)),0,lastPage);
  if(navigating===a)navigating=-1;if(navigating<0&&a!==active)activate(a)
 }
 function activate(i){
@@ -2875,13 +3106,13 @@ function activate(i){
  // Keep the cover video surface out of the compositor once it is a full page away.
  $('cover').toggleAttribute('data-away',i>1);
  scenes.forEach((el,n)=>el.inert=n!==i);entered=performance.now();scenes[i].classList.add('live');foot.hidden=i===0;
- $('chapterNo').textContent=pad(i-1);$('chapter').textContent=labels[i];$('next').setAttribute('aria-label',i===9?'Back to the cover':'Next scene');$('next').className=i===9?'circle home46':'circle down';
- $('next').querySelector('use').setAttribute('href',i===9?'#home46':'#arrow');
+ $('chapterNo').innerHTML=chapterMark(i);$('chapter').textContent=labels[i];$('next').setAttribute('aria-label',i===lastPage?'Back to the cover':'Next scene');$('next').className=i===lastPage?'circle home46':'circle down';
+ $('next').querySelector('use').setAttribute('href',i===lastPage?'#home46':'#arrow');
  all('#chapters nav button').forEach((b,n)=>b.setAttribute('aria-current',n===i));all('#track button').forEach((b,n)=>b.setAttribute('aria-current',n===i-1));
  beginScene40(i);
  if(i===4)$('lane46').loading='eager';
  if(i===5)loadGarden44();
- if(i===9){$('ending').classList.add('old45','artwork');$('poster45').hidden=true;prepare45()}
+ if(i===lastPage){$('ending').classList.add('old45','artwork');$('poster45').hidden=true;prepare45()}
  for(const [n,scene] of scenes.entries()){
   if(Math.abs(i-n)>2)for(const c of all('canvas.full, .frame canvas',scene)){if(c.width>2)c.width=c.height=2}
  }
@@ -2947,7 +3178,7 @@ function openB1(){
 }
 function init(){
  for(let [i,d] of scenes.entries()){
- let b=document.createElement('button');b.innerHTML='<small>'+(i?pad(i-1):'✳')+'</small>'+d.getAttribute('aria-label')+icon('arrow');
+ let b=document.createElement('button');b.innerHTML='<small>'+chapterMark(i)+'</small>'+d.getAttribute('aria-label')+icon('arrow');
  b.onclick=()=>{$('chapters').close();go(i,true)};one('nav').append(b);
  if(i){let p=document.createElement('button');p.setAttribute('aria-label',d.getAttribute('aria-label'));p.onclick=()=>go(i);$('track').append(p)}
  }
@@ -2957,7 +3188,7 @@ function init(){
  init38();initGarden44();init45();
  $('birth').poster=mainLoop.poster;one('.screenback').style.backgroundImage='url("'+mainLoop.poster+'")';
  $('menu').onclick=$('index').onclick=()=>modal($('chapters'));$('sound').onclick=()=>setSound(!windOn);
- $('prev').onclick=()=>go(active-1);$('next').onclick=()=>go((active+1)%10);
+ $('prev').onclick=()=>go(active-1);$('next').onclick=()=>go((active+1)%scenes.length);
  all('#book [data-go]').forEach(b=>b.onclick=()=>{let n=+b.dataset.go;if(n===1&&windOn)startWind();go(n)});
  $('firstBreath').onclick=()=>watch(firstBreathIndex);
  $('seaOfRooftops').onclick=()=>watch(seaOfRooftopsIndex);
@@ -2998,14 +3229,14 @@ function init(){
   if($('theater').open&&current40>=0&&!e.target.matches('video,input')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();nextCover40(e.key==='ArrowLeft'?-1:1);return}
   if(blocked()||e.target.matches('input,video,textarea'))return;
   if(active===0&&e.code==='Space'&&!e.target.closest('button')){e.preventDefault();tapCover();return}
-  if(active===6&&!irShelf.hidden&&['ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key)){
+  if(active===recordPage&&!irShelf.hidden&&['ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key)){
    const rows=all('.ir-row:not([hidden])',irRows);
    const k=rows.indexOf(document.activeElement);
    const step=Math.max(1,Math.floor(irRows.clientHeight/Math.max(1,rows[0].offsetHeight)));
    const at={Home:0,End:rows.length-1,ArrowUp:k-1,ArrowDown:k+1,PageUp:k-step,PageDown:k+step}[e.key];
    e.preventDefault();rows[cl(at,0,rows.length-1)].focus();return
   }
-  if(active===6){
+  if(active===recordPage){
    if(e.key==='Escape'){if(!irShelf.hidden)irDisplay(false);else if(irOpen)irToggle();return}
    if(['ArrowLeft','ArrowRight'].includes(e.key)){
     e.preventDefault();irPick(irPos+(e.key==='ArrowLeft'?-1:1));return
@@ -3015,7 +3246,7 @@ function init(){
   if(active===3&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();moveShelf(e.key==='ArrowRight'?1:-1);return}
   if(active===2&&!playing&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){spinStep(e.key==='ArrowRight'?1:-1);return}
   if(playing&&e.code==='Space'&&!e.target.closest('button')){e.preventDefault();toggleBirth();return}
-  let n={ArrowDown:active+1,PageDown:active+1,ArrowUp:active-1,PageUp:active-1,Home:0,End:9}[e.key];if(n!==undefined){e.preventDefault();go(n)}
+  let n={ArrowDown:active+1,PageDown:active+1,ArrowUp:active-1,PageUp:active-1,Home:0,End:lastPage}[e.key];if(n!==undefined){e.preventDefault();go(n)}
  });
  document.addEventListener('visibilitychange',syncMedia);
  window.addEventListener('pageshow',syncMedia);
@@ -3028,18 +3259,19 @@ function init(){
  });
  initLoop();initMotion();initOrbit();spinSync();
  const locationScene=()=>{
-  if(location.hash==='#infinity'){requestAnimationFrame(enter45);return 9}
-  if(location.hash==='#epilogue')return 9;
+  if(location.hash==='#infinity'){requestAnimationFrame(enter45);return lastPage}
+  if(location.hash==='#epilogue')return lastPage;
+  if(location.hash==='#igloo-cafe')return cafePage;
   if(location.hash==='#garden'){requestAnimationFrame(showGarden44);return 5}
   if(location.hash==='#seasons')return 5;
   if(location.hash==='#city'){requestAnimationFrame(open43);return 4}
   const disc=location.hash.match(/^#cd-(\d{1,3})$/);
-  if(disc&&+disc[1]>=1&&+disc[1]<=irTotal){irPick(+disc[1]-1,false);return 6}
+  if(disc&&+disc[1]>=1&&+disc[1]<=irTotal){irPick(+disc[1]-1,false);return recordPage}
   if(location.hash==='#records'||location.hash==='#money'){
-   irPick(irStart,false);irDisplay(true,'all');return 6
+   irPick(irStart,false);irDisplay(true,'all');return recordPage
   }
-  if(location.hash==='#monologue'){irPick(1,false);return 6}
-  return location.hash==='#collection'?3:location.hash==='#studio'?4:location.hash==='#music'?6:0
+  if(location.hash==='#monologue'){irPick(1,false);return recordPage}
+  return location.hash==='#collection'?3:location.hash==='#studio'?4:location.hash==='#music'?recordPage:0
  };
  const firstScene=locationScene();
  if(firstScene)go(firstScene,true);else activate(0);
@@ -3202,16 +3434,16 @@ function drawActive(t){
  let clock=reduced?0:t;
  switch(active){
  case 0:cover(clock);break;
- case 1:case 9:if(scenes[active].classList.contains('artwork'))landscape(clock,active===9);break;
+ case 1:case lastPage:if(scenes[active].classList.contains('artwork'))landscape(clock,active===lastPage);break;
  case 2:if(!playing||closing)portrait(t);break;
  case 5:break;
- case 8:portal(clock);break
+ case portalPage:portal(clock);break
  }
 }
 function animation(t){
  requestAnimationFrame(animation);
  if(t-tickAt<30&&!needsPaint||blocked())return;
- if((reduced&&!needsPaint&&!(active===2&&!spinPaused))||((active===3||active===4||active===5||active===6||active===7||((active===1||active===9)&&!scenes[active].classList.contains('artwork'))||active===2&&playing&&!closing)&&!needsPaint))return;
+ if((reduced&&!needsPaint&&!(active===2&&!spinPaused))||((active>=3&&active<portalPage||((active===1||active===lastPage)&&!scenes[active].classList.contains('artwork'))||active===2&&playing&&!closing)&&!needsPaint))return;
  tickAt=t;needsPaint=false;drawActive(t)
 }
 
@@ -3332,7 +3564,7 @@ window.addEventListener("DOMContentLoaded",init,{once:true})</script>
  const book=document.getElementById('book'),theme=document.querySelector('meta[name="theme-color"]');
  const normalColor=theme?.content,wasInert=book?.inert;
  if(!gate||!entry)return;
- if(['#city','#studio'].includes(location.hash)){gate.remove();return}
+ if(['#city','#studio','#igloo-cafe'].includes(location.hash)){gate.remove();return}
  if(book)book.inert=true;
  if(theme)theme.content='#021620';
  let leaving=false,backstop;
