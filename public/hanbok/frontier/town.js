@@ -1,5 +1,6 @@
 const art = file=>new URL('./'+file+'.webp',import.meta.url).href;
 const symbols={
+ pause:'M8 5v14M16 5v14',full:'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6',
  close:'M6 6l12 12M6 18 18 6',menu:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
  sound:'M4 9h4l5-5v16l-5-5H4zM16 8q4 4 0 8m3-11q7 7 0 14',mute:'M4 9h4l5-5v16l-5-5H4zM16 10l5 5m0-5-5 5',
  walk:'M15 3a1.3 1.3 0 1 1-2.6 0 1.3 1.3 0 1 1 2.6 0M5 12l3-4 5-1 3 4 4 1M13 7l-2 7 4 3v5M10 16l-4 6',
@@ -55,16 +56,16 @@ function soundscape(){
 export async function mount(host,dialog,rows,api){
  const root=host.attachShadow({mode:'open'}),$=s=>root.querySelector(s);
  const t=(ko,en)=>api.lang()?ko:en, name=k=>t(...labels[k]);
- const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./town.css?v=037a',import.meta.url).href;
+ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./town.css?v=037b',import.meta.url).href;
  const ready=new Promise((ok,no)=>{css.onload=ok;css.onerror=no});
  root.append(css);
  const section=document.createElement('div');section.className='screen';
  section.innerHTML=`
- <div class="haze"></div><div class="view"><div class="frame"><img alt=""><div id="pins"></div></div></div>
+ <div class="haze"></div><div class="view"><div class="frame"><img alt=""><video class="reel" playsinline muted loop preload="none" disablepictureinpicture aria-hidden="true"></video><div class="weather" aria-hidden="true"></div><div id="pins"></div></div></div>
  <div id="three" hidden></div><div class="mask"></div><div class="glow" aria-hidden="true"></div><div class="wash"></div>
- <div class="top"><div class="ctl"><button class="control" data-do="exit">${icon('close')}</button></div>
+ <div class="top"><div class="ctl"><button class="control" data-do="exit">${icon('close')}</button><button class="control" data-do="dismiss" hidden>${icon('close')}</button><button class="control film" data-do="cinema" hidden></button></div>
  <div class="brand"><span>MARU 037</span><h1></h1></div>
- <div class="ctl"><button class="control key" data-do="hint">${icon('key')}</button><button class="control" data-do="sound"></button></div></div>
+ <div class="ctl"><button class="control" data-do="pause" hidden></button><button class="control key" data-do="hint">${icon('key')}</button><button class="control" data-do="sound"></button></div></div>
  <div id="message" role="status" hidden></div>
  <div class="base"><div id="tip" aria-live="polite"></div><div id="actions"></div><nav></nav></div>
  <div class="sheet" hidden><aside role="dialog" aria-modal="true" tabindex="-1"></aside></div>`;
@@ -82,6 +83,78 @@ export async function mount(host,dialog,rows,api){
  const posMap={saloon:10,station:0,sheriff:3,bank:13,rescue:13,ranch:4,jade:1,stage:8};
  const matches={0:'station',1:'jade',3:'sheriff',4:'ranch',8:'stage',10:'saloon',13:'bank',16:'jade'};
  function toast(s,ms=2300){clearTimeout(timeout);let e=$('#message');e.textContent=s;e.hidden=!s;if(s)timeout=setTimeout(()=>e.hidden=true,ms)}
+ // Specks in the saloon, escaping steam at the depot and sunlit sand at road height.
+ const weather=$('.weather'),motions=matchMedia('(prefers-reduced-motion: reduce)');
+ let lastWeather='',project=false,stopped=false,playingNow=false,failedMedia=false,askedPlay=false;
+ const picture=$('.reel'),cinema=ctl('cinema'),pauseButton=ctl('pause'),dismiss=ctl('dismiss');
+ const compact=()=>host.clientWidth/Math.max(1,host.clientHeight)<.8;
+ const automatic=()=>!motions.matches&&!navigator.connection?.saveData&&compact();
+ const moving=()=>scene==='trail'&&!failedMedia&&(project||automatic());
+ const ambient=(key,wide)=>{
+   const id=key+wide;if(id===lastWeather)return;lastWeather=id;
+   weather.replaceChildren();weather.dataset.view=key;
+   const spot=(kind,x,y,size,tempo,start=0)=>{
+     const a=document.createElement('i');a.className=kind;
+     a.style.cssText='left:'+x+'%;top:'+y+'%;width:'+size+'%;animation-duration:'+tempo+'s;animation-delay:-'+start+'s';
+     weather.append(a)
+   };
+   const air=(kind,number,x,y,w,d)=>{for(let n=0;n<number;n++)spot(kind,x+Math.random()*4,y+Math.random()*4,w*(.65+Math.random()*.8),d+Math.random()*1.2,n*d/number)};
+   if(key==='trail'&&wide){
+     spot('lamp',14.7,20.7,13,2.5);spot('lamp',13.98,61.7,7,3.45);
+     spot('lamp',94.8,42,8,2.3);spot('sun',35.6,10.9,28,11);
+     air('smoke',8,54.9,43,5.4,4.1);air('sand',6,22,79,27,7)
+   }
+   if(key==='saloon'){
+     spot('lamp',9.5,46,19,2.46);spot('lamp',44,7,27,3.4);
+     spot('beam',36,18,74,9);spot('shine',50,50,24,4.4)
+   }
+   if(key==='sheriff'){spot('lamp',5.8,40,23,3.2);spot('beam',17,20,57,10)}
+   if(key==='station'){
+     air('steam',11,50,66,23,3.35);air('soot',9,68,19,20,2.8);
+     spot('lamp',73.2,34.4,20,2.4)
+   }
+   if(key==='stage'){air('sand',8,3,72,24,3.8);air('sand',5,43,79,28,4.8)}
+   if(key==='ranch'){spot('sun',8,9,57,9);air('sand',5,15,78,23,7.4)}
+   if(key==='jade'){spot('lamp',28.7,16,23,2.34);spot('sun',34,5,41,9)}
+   if(key==='bank'){spot('lamp',92,10,16,3.2);spot('shine',37,43,11,4.7)}
+   if(key==='rescue'){spot('sun',79,85,40,4.1);spot('shine',55,92,10,3.9);spot('shine',73,83,8,5.9,1.4)}
+ };
+ function controls(){
+   const view=scene==='trail',visible=moving(),only=project&&view;
+   section.classList.toggle('cinema',only);section.classList.toggle('live-shot',visible&&playingNow);
+   cinema.hidden=!view||only||failedMedia;
+   pauseButton.hidden=!(view&&visible);dismiss.hidden=!only;
+   cinema.innerHTML=icon(visible?'full':'play')+'<span>'+t('마루의 인사','Maru’s hello')+'</span>';
+   accessible(cinema,visible?t('영상만 보기','View film'):t('마루의 인사 재생','Play Maru’s hello'));
+   accessible(dismiss,t('마을로 돌아가기','Back to town'));
+   accessible(pauseButton,stopped?t('재생','Play'):t('잠시 멈춤','Pause'));
+   pauseButton.innerHTML=icon(stopped?'play':'pause');
+   for(const a of [pins,$('.base'),ctl('exit'),ctl('hint')])a.inert=only
+ }
+ function playScene(){
+   const blocked=busy(),showMotion=moving();
+   section.classList.toggle('sleep',blocked||stopped&&showMotion);
+   if(blocked||!showMotion||stopped){picture.pause();return}
+   if(!picture.hasAttribute('src'))picture.src=new URL('./hello.mp4?v=037b',import.meta.url).href;
+   picture.volume=.78;picture.muted=!on;
+   if(picture.paused&&!askedPlay){
+     askedPlay=true;
+     picture.play().catch(async e=>{
+       if(e.name==='AbortError'||busy()||!moving())return;
+       if(!picture.muted){picture.muted=true;try{await picture.play();return}catch{}}
+       stopped=true;controls()
+     }).finally(()=>{askedPlay=false})
+   }
+ }
+ function filmOnly(value){
+   project=value;
+   if(value)stopped=false;
+   layout();sync();
+   (value?dismiss:cinema).focus({preventScroll:true})
+ }
+ picture.addEventListener('playing',()=>{if(!playingNow){playingNow=true;layout()}controls()});
+ picture.addEventListener('error',()=>{failedMedia=true;project=false;playingNow=false;stopped=false;layout();controls();playScene()});
+ const motionChanged=()=>{layout();playScene()};motions.addEventListener('change',motionChanged);
  function soundUI(){
   const b=ctl('sound');b.innerHTML=icon(on?'sound':'mute');b.setAttribute('aria-pressed',String(on));accessible(b,on?t('소리 끄기','Mute'):t('소리 켜기','Sound on'));
   ctl('hint').style.color=step?'#ffd288':'inherit';ctl('hint').innerHTML=icon(unlocked()?'tick':'key');accessible(ctl('hint'),help());
@@ -90,6 +163,7 @@ export async function mount(host,dialog,rows,api){
  function help(){return [t('마루가 입에 문 열쇠를 찾아보세요.','Find the key in Maru’s mouth.'),t('황동 열쇠를 얻었어요. 은행으로 가세요.','Take the brass key to the bank.'),t('안에서 대답이 왔어요. 열쇠를 돌려보세요.','Someone answered. Turn the key.'),t('마루와 함께 아기곰을 구했어요!','You and Maru rescued the cub!')][step]}
  const busy=()=>!live||!dialog.open||!sheet.hidden||document.hidden||!!document.querySelector('dialog[open]:not(#town43)');
  function sync(){
+  playScene();
   if(busy()){audio.mute();walk?.pause();return}
   if(on)audio.enable();else audio.mute();
   if(scene==='walk')walk?.resume()
@@ -97,16 +171,19 @@ export async function mount(host,dialog,rows,api){
  function advance(n){step=n;set('step',step);soundUI()}
  function layout(){
   if(!live||scene==='walk')return;
-  const w=host.clientWidth,h=host.clientHeight,home=scene==='trail',wide=w/h>=1.2,ratio=home?(wide?2:.8):1;
+  const w=host.clientWidth,h=host.clientHeight,home=scene==='trail',wide=w/h>=1.2,movie=moving()&&playingNow,ratio=movie?9/16:home?(wide?2:.8):1;
+  controls();ambient(scene,wide);
   const file=path(scene);
   if(photo.src!==file){photo.src=file;section.style.setProperty('--view','url("'+file+'")')}
   let width;
-  if(home)width=wide?Math.max(w,Math.min(h*2,w*1.109)):Math.max(w,Math.min(h*.8,w*1.065));
+  if(movie)width=project?Math.min(w,h*9/16):Math.min(w*1.004,h*.512);
+  else if(home)width=wide?Math.max(w,Math.min(h*2,w*1.109)):Math.max(w,Math.min(h*.8,w*1.065));
   else width=Math.max(Math.min(w,h),Math.min(Math.max(w,h),Math.min(w,h)*1.34));
   const height=width/ratio;
   frame.style.width=width+'px';frame.style.height=height+'px';
-  frame.style.top=(home?h*.485:h*.452)+'px';
+  frame.style.top=(project?h*.5:home?h*.485:h*.452)+'px';
   const mask=height<h*.97?'linear-gradient(transparent,#000 8%,#000 92%,transparent)':width<w*.995?'linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)':'none';
+  picture.style.maskImage=project?'none':height<h*.97?'linear-gradient(transparent,#000 4%,#000 95%,transparent)':'none';picture.style.webkitMaskImage=picture.style.maskImage;
   photo.style.maskImage=mask;photo.style.webkitMaskImage=mask;
   const spot=(id,label,ax,ay,gold=false,sym='key',flip=false)=>{
    let x=(w-width)*.5+ax*width,y=(home?h*.485:h*.452)+(ay-.5)*height;
@@ -117,12 +194,12 @@ export async function mount(host,dialog,rows,api){
   pins.innerHTML='';
   if(home){
    let items=wide?[['saloon',.295,.279],['station',.534,.411],['sheriff',.851,.488],['bank',.93,.26]]:[['saloon',.267,.275],['station',.518,.342],['sheriff',.846,.54],['bank',.859,.283]];
-   if(h<500)items=[['saloon',.278,.301],['station',.49,.415],['sheriff',.832,.517],['bank',.925,.27]];
-   pins.innerHTML='<button class="dog-hit" tabindex="-1" aria-hidden="true" data-do="dog" style="left:'+(wide?25:40)+'%;top:78%"></button>'+items.map(([id,x,y])=>spot(id,id==='sheriff'?t('보안관','Sheriff'):id==='bank'?t('은행','Bank'):name(id),x,y,id==='bank'&&step>0&&step<3)).join('')+
-   spot(!step?'getkey':'jade',!step?t('열쇠 받기','Take key'):t('마루','Maru'),wide?.387:.615,wide?.752:.765,!step,'key',true);
+   if(movie)items=[['saloon',.171,.267],['station',.496,.331],['sheriff',.809,.539],['bank',.858,.235]];else if(h<500)items=[['saloon',.278,.301],['station',.49,.415],['sheriff',.832,.517],['bank',.925,.27]];
+   pins.innerHTML='<button class="dog-hit" tabindex="-1" aria-hidden="true" data-do="dog" style="left:'+(movie?29:wide?25:40)+'%;top:78%"></button>'+items.map(([id,x,y])=>spot(id,id==='sheriff'?t('보안관','Sheriff'):id==='bank'?t('은행','Bank'):name(id),x,y,id==='bank'&&step>0&&step<3)).join('')+
+   spot(!step?'getkey':'jade',!step?t('열쇠 받기','Take key'):t('마루','Maru'),movie?.591:wide?.387:.615,movie?.777:wide?.752:.765,!step,'key',true);
   }
  }
- const resize=new ResizeObserver(layout);resize.observe(host);
+ const resize=new ResizeObserver(()=>{layout();playScene()});resize.observe(host);
  function bar(){
   const home=scene==='trail',walking=scene==='walk';
   nav.innerHTML=(home?act('walk','마을 걷기','Walk','walk'):act(walking||!streetView?'trail':'walk',walking||!streetView?'큰길로':'거리로',walking||!streetView?'Main St.':'Walk',walking||!streetView?'town':'walk'))+
@@ -131,7 +208,7 @@ export async function mount(host,dialog,rows,api){
   if(ctl('doors'))accessible(ctl('doors'),t('17개 이야기','17 stories'));
  }
  function show(k,fromStreet=false){
-  k=scenes(k);task++;clearTimeout(actTimer);toast('');
+  project=false;k=scenes(k);task++;clearTimeout(actTimer);toast('');
   if(k==='walk')return goWalk();
   if(scene==='walk')walk?.pause();
   streetView=fromStreet;prev=scene;scene=k;
@@ -171,11 +248,11 @@ export async function mount(host,dialog,rows,api){
  }
  function closeSheet(){if(sheet.hidden)return;sheet.hidden=true;for(let a of section.children)a.inert=false;focus?.focus({preventScroll:true});sync()}
  async function goWalk(to=-1){
-  let serial=++task;scene='walk';three.hidden=false;$('.view').hidden=$('.haze').hidden=true;
+  let serial=++task;project=false;scene='walk';controls();playScene();three.hidden=false;$('.view').hidden=$('.haze').hidden=true;
   section.classList.add('walking');$('h1').textContent=name('walk');bar();actions.innerHTML='';tip.textContent=t('거리로 나가는 중…','Setting out…');near=-1;
   try{
    if(!walk){
-    if(!pending)pending=import('./street.js?v=037a').then(m=>m.makeStreet(three,street,proximity,atDoor,api.lang,()=>{if(live&&scene==='walk')show('trail');walk?.dispose();walk=null})).finally(()=>pending=null);
+    if(!pending)pending=import('./street.js?v=037b').then(m=>m.makeStreet(three,street,proximity,atDoor,api.lang,()=>{if(live&&scene==='walk')show('trail');walk?.dispose();walk=null})).finally(()=>pending=null);
     const next=await pending;
     if(!live){next.dispose();return}
     walk=next
@@ -194,6 +271,9 @@ export async function mount(host,dialog,rows,api){
  function openStory(i){if(!rows[i])return;rows[i].play();doors.add(i);set('doors',[...doors]);sync()}
  function handle(k){
   if(!k||!live)return;
+  if(k==='cinema')return filmOnly(true);
+  if(k==='dismiss')return filmOnly(false);
+  if(k==='pause'){stopped=!stopped;controls();playScene();return}
   if(on&&!busy())audio.enable();
   if(k.startsWith('tab-')){openSheet(Number(k.slice(4)));return}
   if(k==='share'){
@@ -225,11 +305,11 @@ export async function mount(host,dialog,rows,api){
   }
  }
  section.addEventListener('keydown',e=>{if(e.key==='Tab')section.classList.add('keyboard')});section.addEventListener('pointerdown',()=>section.classList.remove('keyboard'));section.addEventListener('click',e=>{if(e.target===sheet)return closeSheet();const b=e.target.closest('button');if(b&&!b.disabled)handle(b.dataset.do)});
- dialog.addEventListener('cancel',e=>{if(!sheet.hidden){e.preventDefault();closeSheet()}else if(scene!=='trail'){e.preventDefault();show('trail')}});
- dialog.addEventListener('keydown',e=>{if(busy()||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key.toLowerCase()==='m'){e.preventDefault();openSheet()}if(e.key==='Enter'&&scene==='walk'&&near>=0&&!root.activeElement?.matches('button'))openStory(near)});
+ dialog.addEventListener('cancel',e=>{if(project){e.preventDefault();filmOnly(false)}else if(!sheet.hidden){e.preventDefault();closeSheet()}else if(scene!=='trail'){e.preventDefault();show('trail')}});
+ dialog.addEventListener('keydown',e=>{if(busy()||e.metaKey||e.ctrlKey||e.altKey)return;if(!project&&e.key.toLowerCase()==='m'){e.preventDefault();openSheet()}if(e.key==='Enter'&&scene==='walk'&&near>=0&&!root.activeElement?.matches('button'))openStory(near)});
  const changes=new MutationObserver(()=>sync());for(let d of document.querySelectorAll('dialog'))changes.observe(d,{attributes:true,attributeFilter:['open']});
  document.addEventListener('visibilitychange',sync);
  for(let i=0;i<25;i++){let p=document.createElement('i');p.style.cssText='left:'+Math.random()*100+'%;top:'+(Math.random()*43+37)+'%;animation-delay:-'+Math.random()*10+'s;animation-duration:'+(8+Math.random()*6)+'s';$('.glow').append(p)}
- function preview(){live=false;task++;clearTimeout(actTimer);closeSheet();audio.mute();walk?.pause();toast('');if(walk){walk.dispose();walk=null}}
- return {enter(){live=true;show('trail');ctl('exit').focus({preventScroll:true})},preview,hold(){walk?.pause()},go(n){if(typeof n==='number')goWalk(n)},dispose(){preview();changes.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',sync)}}
+ function preview(){live=false;project=false;picture.pause();task++;clearTimeout(actTimer);closeSheet();audio.mute();walk?.pause();toast('');if(walk){walk.dispose();walk=null}}
+ return {enter(){live=true;show('trail');ctl('exit').focus({preventScroll:true})},preview,hold(){walk?.pause()},go(n){if(typeof n==='number')goWalk(n)},dispose(){preview();motions.removeEventListener('change',motionChanged);changes.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',sync)}}
 }

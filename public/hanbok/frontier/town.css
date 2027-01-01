@@ -103,3 +103,44 @@ nav svg{width:19px;height:19px}
 
 #pins .dog-hit{position:absolute;transform:translate(-50%,-50%);height:19%;width:15%} .screen:not(.keyboard) button[data-do="exit"]:focus-visible{outline:none}
 @media(max-width:365px){.walking #joy{transform:scale(.86);transform-origin:left center}.walking #actions button{font-size:13px;padding-inline:9px}.base #actions{gap:6px}}
+
+/* The vertical portrait is requested only at the entrance, or on a deliberate play. */
+.reel,.weather{position:absolute;inset:0;overflow:hidden;pointer-events:none;width:100%;height:100%}
+.reel{object-fit:contain;opacity:0}
+.live-shot .reel{opacity:1}
+.live-shot .frame img,.live-shot .weather,.cinema .brand,.cinema .base,.cinema .key,.cinema [data-do=exit],.cinema #pins,.cinema .wash,.cinema .mask,.cinema .glow{visibility:hidden}
+.cinema .haze{filter:blur(30px) brightness(.25)}
+.cinema .top{opacity:.52;transition:opacity .3s ease}
+.cinema .top:hover,.cinema .top:focus-within{opacity:1}
+button[data-do=pause] svg{stroke-width:3}
+.film{padding-inline:15px;font-size:14px;white-space:nowrap;width:auto}
+.film svg{width:18px}
+.film span{color:#ffdf97}
+@media(max-width:740px){
+ .film{width:41px;padding:0}.film span{display:none}
+ .live-shot:not(.cinema) .key{display:none}
+ .live-shot .brand{left:50%}
+}
+@media(max-width:388px){.brand h1{font-size:14px}.brand span{font-size:9px}.brand{left:50%}.ctl{gap:4px}.top{--side:8px}.control,.control.film{width:36px;height:36px;min-height:36px}}
+@media(max-width:329px){.brand h1{letter-spacing:-.015em;font-size:13px}}
+@media(max-width:740px){.screen:not(.cinema):has([data-do=pause]:not([hidden])) .key{display:none}}
+.weather i{position:absolute;display:block;aspect-ratio:1;pointer-events:none;transform-origin:0 0}
+.weather .lamp,.weather .sun,.weather .shine{background:radial-gradient(closest-side,#fffce7aa,#ffd9795c 21%,#ff99492d 48%,transparent);mix-blend-mode:screen;animation:flicker 2.3s infinite ease both}
+.weather .sun{animation-name:flare}
+.weather .shine{animation-name:gleam}
+.weather .beam{aspect-ratio:.54;background:linear-gradient(90deg,transparent 3%,#ffffce2a 50%,transparent 93%);animation:beam 8s ease-in-out infinite}
+@keyframes beam{0%,100%{opacity:.4;transform:rotate(-20deg) translate(-45%,-32%)}50%{opacity:.92;transform:rotate(-23deg) translate(-42%,-32%)}}
+@keyframes flicker{0%,100%{opacity:.41;transform:scale(1) translate(-50%,-50%)}11%,65%{opacity:.72;transform:scale(1.12) translate(-50%,-50%)}36%,79%{opacity:.55;transform:scale(.97) translate(-50%,-50%)}56%,92%{opacity:.67;transform:scale(1.06) translate(-50%,-50%)}}
+@keyframes flare{0%,100%{opacity:.22;transform:scale(.88) translate(-50%,-50%)}55%{opacity:.6;transform:scale(1.35) translate(-50%,-50%)}}
+@keyframes gleam{0%,62%,100%{opacity:0;transform:scale(.8) translate(-50%,-50%)}75%{opacity:.69;transform:scale(1.08) translate(-50%,-50%)}}
+.weather .sand,.weather .steam,.weather .soot,.weather .smoke{--fog:#ffdfb6;--opacity:.3;--dx:200%;--dy:-55%;aspect-ratio:2.2;background:radial-gradient(closest-side,var(--fog),transparent),radial-gradient(closest-side at 35% 42%,var(--fog),transparent);transform-origin:center;animation:drift linear infinite;opacity:0}
+.weather .steam{--dx:100%;--dy:-120%;--fog:#fff9ee;--opacity:.48;aspect-ratio:1.54}
+.weather .smoke{--dx:186%;--dy:-154%;--fog:#fff9eb;--opacity:.56;aspect-ratio:1.56}
+.weather .soot{--dx:61%;--dy:-115%;--fog:#4a3a35;--opacity:.58;aspect-ratio:1.02}
+@keyframes drift{0%{opacity:0;transform:translate(-48%,-55%) scale(.23)}23%{opacity:var(--opacity)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(2.1) rotate(-21deg)}}
+.sleep .weather *,.sleep .glow *,.sleep .hot *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.weather{display:none}}
+.cinema .ctl [data-do=exit],.cinema .ctl [data-do=hint]{display:none}
+.screen.live-shot:not(.cinema) .haze{filter:blur(24px) brightness(.51)}
+.screen.walking .glow,.screen.live-shot .glow{display:none}
+@media(max-width:740px){.brand h1{max-width:calc(100vw - 182px);white-space:normal;text-wrap:balance}}

@@ -3,7 +3,7 @@ import * as T from '../city/vendor/three.module.min.js';
 // Static street. The four front elevations, horizon and ground are shared by all 17 stops.
 export async function makeStreet(root,names,notify,atDoor,lang,onLost){
  const load=new T.TextureLoader(),PI=Math.PI,clamp=T.MathUtils.clamp;
- const maps=await Promise.all(['facade0','facade1','facade2','facade3','mesa','dirt'].map(async n=>{
+ const maps=await Promise.all(['facade0','facade1','facade2','facade3','mesa','dirt','../city/tex/planks'].map(async n=>{
    const t=await load.loadAsync(new URL(n+'.webp',import.meta.url).href);t.colorSpace=T.SRGBColorSpace;return t
  }));
  const gl=new T.WebGLRenderer({alpha:false,antialias:devicePixelRatio<1.6,powerPreference:'low-power'});
@@ -29,10 +29,19 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost){
  const horizon=make(dome,horiz,0,2,0);
  earth.wrapS=earth.wrapT=T.RepeatWrapping;earth.repeat.set(19,19);
  for(const t of maps)t.anisotropy=Math.min(4,gl.capabilities.getMaxAnisotropy());
- const floor=make(new T.PlaneGeometry(210,210),basic(earth,0xfff4df),0,0,-30);floor.rotation.x=-PI/2;
- const sun=new T.DirectionalLight(0xffdfae,2.18);
- sun.position.set(-22,21,12);scene.add(sun,new T.HemisphereLight(0xffe9d3,0xc99f7a,1.76));
- const wood=new T.MeshLambertMaterial(),box=new T.BoxGeometry(),plank=new T.PlaneGeometry(),post=new T.CylinderGeometry(.5,.5,1,12),
+ const floor=make(new T.PlaneGeometry(210,210),new T.MeshLambertMaterial({map:earth,color:0xfff9ec}),0,0,-30);floor.rotation.x=-PI/2;
+ const sun=new T.DirectionalLight(0xffe3bb,2.19);
+ // Build the occlusion map once: evening sun grazes the balconies and telegraph poles.
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),grain=maps[6];
+ grain.wrapS=grain.wrapT=T.RepeatWrapping;
+ gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFShadowMap;
+ gl.shadowMap.autoUpdate=false;gl.shadowMap.needsUpdate=true;
+ sun.castShadow=true;sun.target.position.set(0,0,-29);scene.add(sun.target);
+ Object.assign(sun.shadow.camera,{left:-47,right:47,top:20,bottom:-20,near:5,far:140});
+ sun.shadow.mapSize.set(2048,1024);sun.shadow.bias=-.00022;sun.shadow.normalBias=.025;sun.shadow.radius=1.65;
+ floor.receiveShadow=true;
+ sun.position.set(-63,46,-48);scene.add(sun,new T.HemisphereLight(0xfff4ef,0xcda77c,1.94));
+ const wood=new T.MeshLambertMaterial({map:grain, color:0xfff4ef}),box=new T.BoxGeometry(),plank=new T.PlaneGeometry(),post=new T.CylinderGeometry(.5,.5,1,12),
  hoop=new T.TorusGeometry(1,.061,5,26),shade=new T.MeshBasicMaterial({color:0x310f03,transparent:true,opacity:.39,depthWrite:false}),
  soft=shade.clone(),tmp=new T.Object3D(),groups=new Map();soft.opacity=.21;
  function put(g,x,y,z,w,h,d,c,ax=0,ay=0,az=0,m=wood){
@@ -41,6 +50,16 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost){
    tmp.position.set(x,y,z);tmp.scale.set(w,h,d);tmp.rotation.set(ax,ay,az,'YXZ');tmp.updateMatrix();
    list.get(g).push([tmp.matrix.clone(),new T.Color(c)])
  }
+ // Continuous wood grain in local board coordinates, with slightly different offsets.
+ wood.onBeforeCompile=shader=>{
+  shader.vertexShader='varying vec3 boardUV;\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+    boardUV = (instanceMatrix * vec4(position,1.0)).xyz;`);
+  shader.fragmentShader='varying vec3 boardUV;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+    vec2 uvB = vec2(boardUV.z+boardUV.x, boardUV.y*.77+boardUV.x*.86)*.58;
+    vec3 oak = texture2D(map,uvB).rgb;
+    diffuseColor.rgb *= clamp(.5+oak*vec3(6.8,8.8,10.), .50,1.84);`)
+ };
+ const fixtures=[];
  const bar=(x,y,z,w,h,d,c,...a)=>put(box,x,y,z,w,h,d,c,...a);
  const shadow=(x,z,w,d,thin=false,y=.008)=>put(plank,x,y,z,w,d,1,0xffffff,-PI/2,0,0,thin?soft:shade);
  let seed=37;const rand=()=>((seed=1664525*seed+1013904223>>>0)/4294967296);
@@ -69,6 +88,14 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost){
    bar(x-side*2.24,.093,z,.46,.18,2.6,timber());shadow(x-side*1.43,z,2.71,8.46);
    shadow(x-side*2.04,z,1.7,8.47,true,.01);
    const aw=style===0?3.09:2.87;
+   if(j<=5){
+     const lx=x-side*(style===2?.37:1.61),lz=z+w*.256;
+     fixtures.push([lx,2.26,lz]);
+     bar(lx,2.65,lz,.038,.51,.038,0x301e14);
+     put(post,lx,2.26,lz,.18,.26,.18,0xffdb8a);
+     for(const y of [2.09,2.406])put(post,lx,y,lz,.274,.079,.274,0x482817);
+     for(let dx of [-.09,.09])for(let dz of [-.09,.09])bar(lx+dx,2.25,lz+dz,.022,.3,.022,0x2b1914)
+   }
    if(style!==2){
      bar(x-side*1.025,aw,z,2.17,.13,w+.23,trim,0,0,side*.079);
      bar(x-side*2.01,aw-.14,z,.16,.26,w+.31,timber());
@@ -121,24 +148,73 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost){
  put(new T.ConeGeometry(1,1,24),6,11.77,-67,2.99,1.78,2.99,0x593525);
  for(let p of [-1,1])bar(-9+p*.92,6,-13,.17,12,.17,0x614332,0,0,p*.145);
  for(let y=2;y<11;y+=1.8)bar(-9,y,-13,3.87-y*.29,.12,.12,0x6c4021);
- for(let n=0;n<18;n++){
-   let a=n*PI/9;bar(-9+Math.sin(a)*1.78,11.74+Math.cos(a)*1.78,-13,.408,1.34,.09,0xab8662,0,.26,-a);
-   bar(-9+Math.sin(a)*.81,11.74+Math.cos(a)*.81,-13,.055,1.8,.055,0x55321f,0,0,-a)
+ const rotor=new T.Group();rotor.position.set(-9,11.74,-12.78);rotor.rotation.y=.23;scene.add(rotor);
+ const metal=new T.MeshLambertMaterial({color:0xa98259,side:T.DoubleSide});
+ const vanes=new T.InstancedMesh(box,metal,36);
+ for(let n=0;n<36;n++){
+   const a=n*PI/9,len=n<18?1.78:.795;
+   tmp.position.set(Math.sin(a)*len,Math.cos(a)*len,0);
+   tmp.rotation.set(0,n<18?.46:0,-a,'ZXY');tmp.scale.set(n<18?.455:.055,n<18?1.29:1.62,n<18?.05:.055);
+   tmp.updateMatrix();vanes.setMatrixAt(n,tmp.matrix)
  }
- put(hoop,-9,11.74,-13,2.23,2.23,.43,0x553828);
- // Late-day shadows fall diagonally across the sand.
- const triangles=[];
- function cast(x,z,dx,dz,ax,az){
-   const y=.014;
-   triangles.push(x,y,z,x+dx,y,z+dz,x+ax,y,z+az,x+ax,y,z+az,x+dx,y,z+dz,x+ax+dx,y,z+az+dz)
+ rotor.add(vanes);
+ put(hoop,-9,11.74,-12.78,2.224,2.224,.43,0x553828,0,.23);
+ put(post,-9,11.74,-12.76,.48,.4,.48,0x4a301e,PI/2,.23);
+ // Pitched canvas over a wagon on the way to the depot.
+ function wagon(wx,wz){
+   bar(wx,.83,wz,1.95,.2,3.85,0x492419);
+   for(let i of [-1,1]){
+     for(let k=0;k<4;k++)bar(wx+i*.905,1.03+k*.134,wz,.08,.122,3.79,timber());
+     for(let z of [-1.37,1.37]){
+       bar(wx,.73,wz+z,2.5,.13,.13,0x271916);
+       put(hoop,wx+i*1.19,.73,wz+z,.707,.707,1.47,0x342214,0,PI/2);
+       for(let l=0;l<8;l++)bar(wx+i*1.19,.73,wz+z,.064,1.4,.053,0x6d371b,l*PI/8);
+       put(post,wx+i*1.22,.73,wz+z,.253,.32,.253,0x48291a,0,0,PI/2)
+     }
+     bar(wx+i*.42,.805,wz+3.5,.064,.068,3.8,0x512818)
+   }
+   const hood=new T.CylinderGeometry(.99,.99,3.81,18,1,true,-PI/2,PI);
+   const fabric=new T.MeshLambertMaterial({color:0xe0c9a4,side:T.DoubleSide});
+   let tarp=make(hood,fabric,wx,1.54,wz);tarp.rotation.x=-PI/2;tarp.castShadow=tarp.receiveShadow=true;
+   for(let i=-2;i<=2;i++)put(new T.TorusGeometry(.986,.024,5,21,PI),wx,1.54,wz+i*.93,1,1,1,0x77543c);
+   shadow(wx,wz,2.2,4.05)
  }
- for(let j=0;j<9;j++)cast(-4.86,1-j*8.48-4.15,0,8.29,2.2+rand()*2.36,-2.43);
- for(let j=0;j<5;j++){
-   const z=4-16.96*j;cast(-4.6,z,.148,0,8,-4.5);cast(2.09,z-4.2,2.09,0,.03,-.106);
+ wagon(5.8,8.55);wagon(-5.9,-68.3);
+ // Individual lamps have a bright core and a broad faint halo with no extra lights.
+ const bulb=document.createElement('canvas');bulb.width=bulb.height=96;
+ const ctx=bulb.getContext('2d'),glow=ctx.createRadialGradient(48,48,0,48,48,48);
+ for(let [t,v] of [[0,'#fff9d9'],[.077,'#ffedbb'],[.17,'#ffb94a99'],[.42,'#ff8c2732'],[1,'#ff732000']])glow.addColorStop(t,v);
+ ctx.fillStyle=glow;ctx.fillRect(0,0,96,96);
+ let halo=new T.CanvasTexture(bulb);maps.push(halo);
+ const sparks=new T.SpriteMaterial({map:halo,depthWrite:false,blending:T.AdditiveBlending});
+ const lanterns=fixtures.map(pos=>{const o=new T.Sprite(sparks);scene.add(o);o.position.set(...pos);o.scale.setScalar(1.5);return o});
+ // A real tangle of forked stems. Its angular speed follows travel over the road.
+ const stems=[],colors=[],weedR=.38;
+ function twig(origin,dir,level){
+   const p=origin.clone().addScaledVector(dir,.105+rand()*.064);
+   if(p.length()>weedR)p.setLength(weedR);
+   stems.push(...origin.toArray(),...p.toArray());
+   const c=new T.Color([0x583618,0x794421,0x976128,0xb48550][Math.floor(rand()*4)]);
+   colors.push(...c.toArray(),...c.toArray());
+   if(level)for(let i=0;i<2;i++)twig(p,dir.clone().add(new T.Vector3(rand()-.5,rand()-.5,rand()-.5).multiplyScalar(1.3)).normalize(),level-1)
  }
- const sheet=new T.BufferGeometry();sheet.setAttribute('position',new T.Float32BufferAttribute(triangles,3));
- const ink=shade.clone();ink.color.set(0x251722);ink.opacity=.32;ink.side=T.DoubleSide;ink.forceSinglePass=true;
- make(sheet,ink,0,0,0);
+ for(let l=0;l<39;l++)twig(new T.Vector3(),new T.Vector3(rand()-.5,rand()-.5,rand()-.5).normalize(),3);
+ const twigs=new T.BufferGeometry();twigs.setAttribute('position',new T.Float32BufferAttribute(stems,3));twigs.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+ const tumble=new T.LineSegments(twigs,new T.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.85}));scene.add(tumble);
+ const contact=make(new T.CircleGeometry(1,23),soft,0,.035,0);contact.rotation.x=-PI/2;contact.scale.set(.51,.23,1);
+ let lastDraw=performance.now(),lane=-4;
+ function animate(t){
+   rotor.rotation.z=-(t*.43+.29*Math.sin(t*.53));
+   lanterns.forEach((l,i)=>{l.scale.setScalar(1.42+.085*Math.sin(t*4.6+i*17)+.06*Math.cos(t*7.5+i))});
+   const v=((t+1.32)%17),f=v/6.5;
+   if(v>6.5)lane=Math.round((camera.position.z-13)/8)*8;
+   const dx=-5.1+10.2*f,hop=.069*Math.abs(Math.sin(f*PI*8))+.041*Math.sin(f*PI*3)**6;
+   tumble.visible=contact.visible=v<6.5&&lane>=-70;
+   tumble.position.set(dx,weedR+hop-.052,lane+f*1.16);
+   tumble.rotation.set(.38*Math.sin(f*7),f*1.14,-dx/weedR,'ZXY');
+   contact.position.set(dx+.12,.025,lane+f*1.16)
+ }
+ animate(0);
  const rock=new T.DodecahedronGeometry(.5);
  for(let i=0;i<420;i++){
    let a=.025+rand()*.1;put(rock,(i%2?1:-1)*(rand()*4+1),.01,10-80*rand(),a,.6*a,a*1.2,timber())
@@ -146,12 +222,12 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost){
  for(const [m,g] of groups)for(const [geometry,objects] of g){
    let mesh=new T.InstancedMesh(geometry,m,objects.length);
    objects.forEach(([matrix,color],i)=>{mesh.setMatrixAt(i,matrix);if(m===wood)mesh.setColorAt(i,color)});
-   mesh.computeBoundingSphere();scene.add(mesh)
+   mesh.castShadow=mesh.receiveShadow=m===wood;mesh.computeBoundingSphere();scene.add(mesh)
  }
  let x=0,z=11.9,yaw=root.clientWidth<root.clientHeight*.72?.345:.116,pitch=.072,raf=0,prev=0,running=false,disposed=false,destination=null,near=-2,phase=0,moveX=0,moveY=0,look=null,finger=null;
  const events=[],keys=new Set(),ray=new T.Raycaster();
  function bind(el,type,fn){el.addEventListener(type,fn);events.push(()=>el.removeEventListener(type,fn))}
- function queue(){if(running&&!disposed&&!raf)raf=requestAnimationFrame(tick)}
+ let stillTimer=0,elapsed=0;function queue(){if(running&&!disposed&&!raf)raf=requestAnimationFrame(tick)}
  function resize(){
    const w=root.clientWidth,h=root.clientHeight;
    if(!w||!h||disposed)return;
@@ -192,7 +268,13 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost){
    }
    camera.position.set(x,1.78+(active?.032*Math.sin(phase):0),z);
    camera.rotation.set(pitch,yaw,0,'YXZ');horizon.position.set(x,1.78,z);
-   if(!destination)where();gl.render(scene,camera);
+   if(!destination)where();
+   if(!reduced.matches){
+     elapsed+=Math.min(.16,Math.max(0,(now-lastDraw)/1000));animate(elapsed);
+   }lastDraw=now;
+   gl.render(scene,camera);
+   clearTimeout(stillTimer);
+   if(!reduced.matches&&!destination&&!active&&running)stillTimer=setTimeout(queue,72);
    if(destination||active)queue()
  }
  function tap(e){
@@ -234,13 +316,13 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost){
  bind(window,'blur',()=>{keys.clear();look=null;halt()});
  bind(canvas,'webglcontextlost',onLost);
  const observer=new ResizeObserver(resize);observer.observe(root);
- function pause(){running=false;keys.clear();look=null;halt();cancelAnimationFrame(raf);raf=0}
+ function pause(){running=false;clearTimeout(stillTimer);keys.clear();look=null;halt();cancelAnimationFrame(raf);raf=0}
  function resume(){if(disposed||running)return;running=true;prev=performance.now();resize();queue()}
  function dispose(){
    if(disposed)return;
    disposed=true;pause();observer.disconnect();events.forEach(f=>f());
    const garbage=new Set(maps);scene.traverse(o=>{if(o.geometry)garbage.add(o.geometry);if(o.material)garbage.add(o.material);if(o.isInstancedMesh)garbage.add(o)});
-   garbage.forEach(o=>o.dispose());gl.dispose();gl.forceContextLoss();canvas.remove();joy.remove()
+   garbage.forEach(o=>o.dispose());sun.shadow.dispose();gl.dispose();gl.forceContextLoss();canvas.remove();joy.remove()
  }
  return {start(i=-1){destination=null;near=-2;resume();if(i<0){where();queue()}else go(i)},resume,pause,dispose}
 }
