@@ -1594,19 +1594,19 @@ html[lang=ko] #gate .edition span{letter-spacing:.1em;font-size:1.15em}
 /* A café interlude. Keep the complete vertical frame and the cup in reach. */
 #pages>#igloo-cafe{
  --latte:#ffd491;--porcelain:#fff5e3;--bar:calc(var(--safe) + 74px);--cap:calc(var(--top) + 65px);
- color:var(--porcelain);background:radial-gradient(ellipse at 68% 55%,#493525 0%,transparent 62%),linear-gradient(145deg,#13212c,#11151a 45%,#130f0d 90%);
+ color:var(--print);background:var(--archive-ground);
 }
-#igloo-cafe:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.25s;
- background:radial-gradient(ellipse at 65% 49%,#78461e 0%,transparent 73%),linear-gradient(155deg,#221814,#120c09)}
-#igloo-cafe.warm:before{opacity:1}
-#book.at-cafe>header{background:linear-gradient(#0b1016b8,transparent)}
-#book.at-cafe>footer{background:linear-gradient(transparent,#100e0cb8)}
-#book.at-cafe :is(#brand,#brand .ko50,#sound,#index,footer .circle){color:#fff7e9}
-#book.at-cafe :is(#brand svg,#brand .period,#chapterNo){color:#ffd89c}
-#book.at-cafe #menu span,#book.at-cafe #sound #bars i{background:#ffe4b9}
-#book.at-cafe footer .circle{border-color:#ffe4c342;background:#ffecd008;box-shadow:none}
-#book.at-cafe #track button:before{background:#ffe3b73d}
-#book.at-cafe #track [aria-current=true]:before{background:#ffcf8a;box-shadow:none}
+/* Arctic archive outside the film; preserve the warm café only inside its frame. */
+#igloo-cafe:before,#igloo-cafe.warm:before{content:none}
+#book.at-cafe>header{background:linear-gradient(180deg,#d6dde2,#d8e0e6 calc(100% - 16px),transparent)}
+#book.at-cafe>footer{background:linear-gradient(transparent,var(--archive-paper) calc(100% - var(--safe) - 43px))}
+#book.at-cafe :is(#brand,#brand .ko50,#sound,#index,footer .circle){color:var(--print)}
+#book.at-cafe :is(#brand svg,#brand .period,#chapterNo){color:var(--accent)}
+#book.at-cafe #menu span{background:var(--print)}
+#book.at-cafe #sound #bars i{background:var(--accent)}
+#book.at-cafe footer .circle{border-color:var(--hair);background:var(--glass);box-shadow:var(--glass-sh)}
+#book.at-cafe #track button:before{background:#3756624a}
+#book.at-cafe #track [aria-current=true]:before{background:#0c6470;box-shadow:0 1px 0 #c6ff68}
 #chapterNo svg,#chapters nav small svg{width:19px;height:19px;margin:0;stroke-width:1.6}
 .ic-layout{position:absolute;inset:var(--cap) var(--pad) var(--bar);display:grid;margin:auto;
  width:min(90%,1050px,123dvh);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr 1fr;
@@ -1695,6 +1695,16 @@ html[lang=ko] #icLine{font:400 clamp(15px,2.1dvh,21px)/1.5 "Noto Serif CJK KR",s
 }
 @media(min-aspect-ratio:9/10) and (max-height:400px){
  .ic-tag{display:none}#igloo-cafe h2{margin-top:0}
+}
+/* Readable elements outside the picture on archive silver. Keep gold café CTA and picture overlays. */
+#igloo-cafe .ic-controls #icToggle{color:var(--print)}
+#igloo-cafe .ic-progress{background:#3756624a}
+#igloo-cafe .ic-progress i{background:var(--accent)}
+#igloo-cafe .ic-brand{color:var(--print)}
+#igloo-cafe .ic-brand em,#igloo-cafe .ic-brand svg:first-child{color:#725028}
+#igloo-cafe :is(button,a):focus-visible{outline-color:var(--accent)}
+@media(min-aspect-ratio:901/1000){
+ #igloo-cafe .ic-heading{--latte:var(--accent);--porcelain:var(--print)}
 }
 @media(prefers-reduced-motion:reduce){#igloo-cafe *,#igloo-cafe:before{transition:none!important;animation:none!important}}
 .ic-controls{container-type:inline-size}
