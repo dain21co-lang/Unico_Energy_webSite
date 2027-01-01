@@ -1,5 +1,7 @@
 const art = file=>new URL('./'+file+'.webp',import.meta.url).href;
 const symbols={
+ clock:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 6v6l4 2',
+ left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',
  pause:'M8 5v14M16 5v14',full:'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6',
  close:'M6 6l12 12M6 18 18 6',menu:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
  sound:'M4 9h4l5-5v16l-5-5H4zM16 8q4 4 0 8m3-11q7 7 0 14',mute:'M4 9h4l5-5v16l-5-5H4zM16 10l5 5m0-5-5 5',
@@ -20,7 +22,7 @@ const trail=['trail','saloon','sheriff','bank','station','ranch','jade','stage']
 const street=['Depot','Silk & Co.','Bath House','Sheriff','Stables','Post Office','Telegraph','Clock Shop','Hotel','General Store','Saloon','Photographer','Bakery','Bank','Doctor','Gallery','Maru 037'];
 const names=['이글루 입구','한복 체험관','눈 내리는 날','아기곰 깨우기','상어 달리기','추억의 이글루','헤엄치는 글자','거꾸로 된 도시','썰물 산책','수확','상어에게 큰절','눈도 깜빡 안 해요','다시 알람','가족의 부름','출동한 상어들','가족사진','마루037의 집'];
 const friends=[['비취 한복소녀','Girl in jade','jade'],['마루037','Maru 037','maru'],['꾸벅이','Kkubeok','bears'],['송이','Song-i','bears'],['포근이','Pogeun','bears'],['먹빛','Meokbit','sharks'],['은빛','Eunbit','sharks']];
-function soundscape(){
+function soundscape(onFailure){
  let ac,output,noise,wind,ticker,enabled=false;
  function init(){
   if(!ac)try{
@@ -49,32 +51,72 @@ function soundscape(){
   if(k==='open'){hit(0,450,.21,.44,true);hit(.27,69,.22,.64);for(let i=0;i<16;i++)hit(.36+i*.056,2000+Math.random()*2600,.128,.105,true)}
   if(k==='steam')hit(0,1320,.09,2.6,true)
  }
- function mute(){enabled=false;clearInterval(ticker);if(ac)output.gain.setTargetAtTime(0,ac.currentTime,.028)}
+ // Only the separately mastered 30s excerpt is delivered to the browser.
+ const disc=document.createElement('audio');disc.preload='none';disc.hidden=true;
+ disc.src=new URL('./knocking-30.m4a',import.meta.url).href;
+ let volume,filter,pan,starting=false,lastLevel=-1,allowed=true,denied=false;
+ function stopSong(){
+   if(!disc.paused||starting)disc.pause();
+   lastLevel=-1;
+   if(volume){volume.gain.cancelScheduledValues(ac.currentTime);volume.gain.setTargetAtTime(0,ac.currentTime,.021)}
+ }
+ function music(level=0,angle=0,inside=false){
+   if(!enabled||!allowed||level<=.0001||denied||disc.ended){if(lastLevel>=0)stopSong();return}
+   if(!volume){
+     const source=ac.createMediaElementSource(disc);
+     filter=ac.createBiquadFilter();filter.type='lowpass';filter.Q.value=-2.4;
+     volume=ac.createGain();volume.gain.value=0;
+     source.connect(filter).connect(volume);
+     if(ac.createStereoPanner){pan=ac.createStereoPanner();volume.connect(pan).connect(output)}
+     else volume.connect(output)
+   }
+   if(!starting&&disc.paused){
+     starting=true;disc.play().catch(e=>{if(e.name!=='AbortError'){denied=true;onFailure()}}).finally(()=>starting=false)
+   }
+   const gain=inside?.68:.495*level;
+   if(Math.abs(lastLevel-gain)>.003){
+     volume.gain.setTargetAtTime(gain,ac.currentTime,.192);
+     filter.frequency.setTargetAtTime(inside?19200:560+4500*level*level,ac.currentTime,.17);lastLevel=gain
+   }
+   if(pan&&Math.abs(pan.pan.value-angle)>.016)pan.pan.setTargetAtTime(angle,ac.currentTime,.19)
+ }
+ function allow(play){
+   allowed=play;
+   if(!play)stopSong();
+   else {denied=false;if(disc.ended)disc.currentTime=0}
+ }
+ function hoof(distance){
+   if(!enabled||distance>16)return;
+   const v=.108*(1-distance/16)**2;
+   for(let d of [0,.096]){hit(d,108,v,.21);hit(d,813,v*1.14,.088,true)}
+ }
+ function mute(){stopSong();enabled=false;clearInterval(ticker);if(ac)output.gain.setTargetAtTime(0,ac.currentTime,.028)}
  function enable(){if(enabled)return true;if(!init())return false;enabled=true;output.gain.setTargetAtTime(.82,ac.currentTime,.04);ticker=setInterval(()=>{wind.frequency.setTargetAtTime(215+Math.random()*420,ac.currentTime,1.25)},2300);return true}
- return {enable,mute,fx}
+ return {enable,mute,fx,disc,allow,active:()=>allowed&&!disc.ended&&!denied,hoof,music}
 }
 export async function mount(host,dialog,rows,api){
  const root=host.attachShadow({mode:'open'}),$=s=>root.querySelector(s);
  const t=(ko,en)=>api.lang()?ko:en, name=k=>t(...labels[k]);
- const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./town.css?v=037b',import.meta.url).href;
+ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./town.css?v=037c',import.meta.url).href;
  const ready=new Promise((ok,no)=>{css.onload=ok;css.onerror=no});
  root.append(css);
  const section=document.createElement('div');section.className='screen';
  section.innerHTML=`
  <div class="haze"></div><div class="view"><div class="frame"><img alt=""><video class="reel" playsinline muted loop preload="none" disablepictureinpicture aria-hidden="true"></video><div class="weather" aria-hidden="true"></div><div id="pins"></div></div></div>
+ <div class="roomNav" hidden><button class="control" data-do="left">${icon('left')}</button><button class="control" data-do="right">${icon('right')}</button></div>
  <div id="three" hidden></div><div class="mask"></div><div class="glow" aria-hidden="true"></div><div class="wash"></div>
- <div class="top"><div class="ctl"><button class="control" data-do="exit">${icon('close')}</button><button class="control" data-do="dismiss" hidden>${icon('close')}</button><button class="control film" data-do="cinema" hidden></button></div>
+ <div class="top"><div class="ctl"><button class="control" data-do="exit">${icon('close')}</button><button class="control" data-do="dismiss" hidden>${icon('close')}</button><button class="control" data-do="twilight" hidden>${icon('clock')}</button><button class="control film" data-do="cinema" hidden></button></div>
  <div class="brand"><span>MARU 037</span><h1></h1></div>
  <div class="ctl"><button class="control" data-do="pause" hidden></button><button class="control key" data-do="hint">${icon('key')}</button><button class="control" data-do="sound"></button></div></div>
  <div id="message" role="status" hidden></div>
  <div class="base"><div id="tip" aria-live="polite"></div><div id="actions"></div><nav></nav></div>
  <div class="sheet" hidden><aside role="dialog" aria-modal="true" tabindex="-1"></aside></div>`;
  root.append(section);await ready;
- let audio=soundscape(),on=!!read('sound',api.sound()),scene='trail',prev='trail',step=Math.max(0,Math.min(3,Number(read('step',0))||0)),live=false,tab=0,timeout,actTimer,walk,pending,task=0,focus,near=-1,streetView=false,autoTarget=-1,visit=0;
+ let audio=soundscape(()=>{labelSong();toast(t('축음기를 눌러 재생해 주세요.','Tap the gramophone to play.'))}),on=!!read('sound',api.sound()),scene='trail',prev='trail',step=Math.max(0,Math.min(3,Number(read('step',0))||0)),live=false,tab=0,timeout,actTimer,walk,pending,task=0,focus,near=-1,streetView=false,autoTarget=-1,visit=0;
  const saved=k=>{let a=read(k,[]);return new Set(Array.isArray(a)?a:[])},seen=saved('seen'),doors=saved('doors');
  const photo=$('img'),pins=$('#pins'),actions=$('#actions'),sheet=$('.sheet'),aside=$('aside'),nav=$('nav'),tip=$('#tip'),three=$('#three'),frame=$('.frame'),ctl=k=>$('[data-do="'+k+'"]');
  const btn=(id,label,sym,cl='')=>'<button class="'+cl+'" data-do="'+id+'">'+(sym?icon(sym):'')+label+'</button>';
- const path=k=>art(k==='trail'&&host.clientWidth/host.clientHeight>=1.2?'sunset':k);
+ const path=k=>art(k==='saloon'||k==='sheriff'?'inside-'+k:k==='trail'&&host.clientWidth/host.clientHeight>=1.2?'sunset':k);
  const caption=n=>api.lang()?names[n]:rows[n].name;
  const unlocked=()=>step===3;
  const act=(id,ko,en,sym,main=true)=>btn(id,t(ko,en),sym,main?'primary':'glass');
@@ -90,6 +132,42 @@ export async function mount(host,dialog,rows,api){
  const compact=()=>host.clientWidth/Math.max(1,host.clientHeight)<.8;
  const automatic=()=>!motions.matches&&!navigator.connection?.saveData&&compact();
  const moving=()=>scene==='trail'&&!failedMedia&&(project||automatic());
+ const room=()=>scene==='saloon'||scene==='sheriff',view=$('.view');
+ let offset=0,range=0,drag=null,far=13.2,angle=-.26;
+ section.append(audio.disc);
+ const allowSong=()=>on&&audio.active();
+ function labelSong(){
+   const playing=allowSong(),b=ctl('song');
+   if(b){b.innerHTML=icon(playing?'pause':'play')+t(playing?'주제곡 2 멈춤':'주제곡 2 재생',playing?'Pause theme':'Play theme');b.setAttribute('aria-pressed',String(playing))}
+   const gram=ctl('gram');
+   if(gram){accessible(gram,t(playing?'축음기 일시정지':'축음기 켜기',playing?'Pause gramophone':'Play gramophone'));gram.innerHTML=icon(playing?'pause':'play')}
+   section.classList.toggle('spinning',scene==='saloon'&&playing&&!audio.disc.paused)
+ }
+ for(const event of ['ended','playing','pause'])audio.disc.addEventListener(event,labelSong);
+ function streetMix(distance,side,hooves){
+   far=distance;angle=Math.max(-.83,Math.min(.83,side/distance*.72));
+   if(scene==='walk'&&on){
+     audio.music(Math.max(0,Math.min(1,(19-distance)/15))**1.5,angle);
+     if(hooves<16)audio.hoof(hooves)
+   }
+ }
+ function panBy(v,animated=false){
+   offset=Math.max(-range,Math.min(range,v));
+   frame.style.transition=animated&&!motions.matches?'transform .46s cubic-bezier(.2,.66,.26,1)':'';
+   frame.style.transform='translate3d('+offset+'px,0,0)';
+   ctl('left').disabled=offset>=range-1;ctl('right').disabled=offset<=1-range
+ }
+ function shift(dir){panBy(offset+dir*Math.min(host.clientWidth*.69,range),true)}
+ view.addEventListener('pointerdown',e=>{
+   if(!room()||drag||e.button!==0||e.target.closest('button'))return;
+   drag={id:e.pointerId,x:e.clientX,at:offset};view.setPointerCapture(e.pointerId)
+ });
+ view.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId)panBy(drag.at+e.clientX-drag.x)});
+ for(const k of ['lostpointercapture','pointerup','pointercancel'])view.addEventListener(k,e=>{if(drag?.id===e.pointerId)drag=null});
+ section.addEventListener('keydown',e=>{
+   if(!room()||busy()||!['ArrowRight','ArrowLeft'].includes(e.key))return;
+   e.preventDefault();shift(e.key==='ArrowLeft'?1:-1)
+ });
  const ambient=(key,wide)=>{
    const id=key+wide;if(id===lastWeather)return;lastWeather=id;
    weather.replaceChildren();weather.dataset.view=key;
@@ -105,10 +183,10 @@ export async function mount(host,dialog,rows,api){
      air('smoke',8,54.9,43,5.4,4.1);air('sand',6,22,79,27,7)
    }
    if(key==='saloon'){
-     spot('lamp',9.5,46,19,2.46);spot('lamp',44,7,27,3.4);
-     spot('beam',36,18,74,9);spot('shine',50,50,24,4.4)
+     spot('lamp',4.8,59,11,2.46);spot('lamp',50,5,15,3.4);spot('lamp',15,25,9,2.6);
+     spot('beam',18,9,34,9);spot('shine',46,41,12,4.4)
    }
-   if(key==='sheriff'){spot('lamp',5.8,40,23,3.2);spot('beam',17,20,57,10)}
+   if(key==='sheriff'){spot('lamp',16.5,39,15,3.2);spot('lamp',96.4,29,7,2.7);spot('beam',14,15,33,10)}
    if(key==='station'){
      air('steam',11,50,66,23,3.35);air('soot',9,68,19,20,2.8);
      spot('lamp',73.2,34.4,20,2.4)
@@ -122,6 +200,9 @@ export async function mount(host,dialog,rows,api){
  function controls(){
    const view=scene==='trail',visible=moving(),only=project&&view;
    section.classList.toggle('cinema',only);section.classList.toggle('live-shot',visible&&playingNow);
+   ctl('twilight').hidden=scene!=='walk';accessible(ctl('twilight'),t('시간 바꾸기 · 밤 / 낮 / 자동','Time of day · Night / Day / Auto'));
+   section.classList.toggle('room',room());$('.roomNav').hidden=!room();
+   accessible(ctl('left'),t('왼쪽 보기','Look left'));accessible(ctl('right'),t('오른쪽 보기','Look right'));
    cinema.hidden=!view||only||failedMedia;
    pauseButton.hidden=!(view&&visible);dismiss.hidden=!only;
    cinema.innerHTML=icon(visible?'full':'play')+'<span>'+t('마루의 인사','Maru’s hello')+'</span>';
@@ -166,22 +247,26 @@ export async function mount(host,dialog,rows,api){
   playScene();
   if(busy()){audio.mute();walk?.pause();return}
   if(on)audio.enable();else audio.mute();
-  if(scene==='walk')walk?.resume()
+  if(scene==='walk'){walk?.resume();streetMix(far,angle*far/.72,Infinity)}
+  else audio.music(scene==='saloon'?1:0,0,true);
+  labelSong()
  }
  function advance(n){step=n;set('step',step);soundUI()}
  function layout(){
   if(!live||scene==='walk')return;
-  const w=host.clientWidth,h=host.clientHeight,home=scene==='trail',wide=w/h>=1.2,movie=moving()&&playingNow,ratio=movie?9/16:home?(wide?2:.8):1;
+  const w=host.clientWidth,h=host.clientHeight,home=scene==='trail',wide=w/h>=1.2,movie=moving()&&playingNow,ratio=room()?2:movie?9/16:home?(wide?2:.8):1;
   controls();ambient(scene,wide);
   const file=path(scene);
   if(photo.src!==file){photo.src=file;section.style.setProperty('--view','url("'+file+'")')}
   let width;
-  if(movie)width=project?Math.min(w,h*9/16):Math.min(w*1.004,h*.512);
+  if(room())width=Math.max(w*1.11,h*1.49);
+  else if(movie)width=project?Math.min(w,h*9/16):Math.min(w*1.004,h*.512);
   else if(home)width=wide?Math.max(w,Math.min(h*2,w*1.109)):Math.max(w,Math.min(h*.8,w*1.065));
   else width=Math.max(Math.min(w,h),Math.min(Math.max(w,h),Math.min(w,h)*1.34));
   const height=width/ratio;
   frame.style.width=width+'px';frame.style.height=height+'px';
-  frame.style.top=(project?h*.5:home?h*.485:h*.452)+'px';
+  frame.style.top=(project?h*.5:home?h*.485:room()?Math.min(h*.426,h*.74-height*(scene==='sheriff'?.31:.165)):h*.452)+'px';
+  range=room()?Math.max(0,(width-w)/2):0;panBy(offset);
   const mask=height<h*.97?'linear-gradient(transparent,#000 8%,#000 92%,transparent)':width<w*.995?'linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)':'none';
   picture.style.maskImage=project?'none':height<h*.97?'linear-gradient(transparent,#000 4%,#000 95%,transparent)':'none';picture.style.webkitMaskImage=picture.style.maskImage;
   photo.style.maskImage=mask;photo.style.webkitMaskImage=mask;
@@ -192,6 +277,14 @@ export async function mount(host,dialog,rows,api){
    return '<button class="hot '+(gold?'gold ':'')+(flip?'flip':'')+'" style="left:'+((x-(w-width)/2)/width*100)+'%;top:'+((y-(home?h*.485:h*.452)+height*.5)/height*100)+'%" data-do="'+id+'"><span class="pulse">'+(gold?icon(sym):'')+'</span><span class="tag">'+label+'</span></button>'
   }
   pins.innerHTML='';
+  if(room()){
+    if(scene==='saloon')pins.innerHTML='<button class="control gram" data-do="gram"></button>';
+    else {
+     pins.innerHTML='<button class="poster" data-do="family-2"></button>';
+     accessible(ctl('family-2'),t('마루 037 수배지 보기','See Maru 037'))
+    }
+    labelSong()
+  }
   if(home){
    let items=wide?[['saloon',.295,.279],['station',.534,.411],['sheriff',.851,.488],['bank',.93,.26]]:[['saloon',.267,.275],['station',.518,.342],['sheriff',.846,.54],['bank',.859,.283]];
    if(movie)items=[['saloon',.171,.267],['station',.496,.331],['sheriff',.809,.539],['bank',.858,.235]];else if(h<500)items=[['saloon',.278,.301],['station',.49,.415],['sheriff',.832,.517],['bank',.925,.27]];
@@ -211,7 +304,7 @@ export async function mount(host,dialog,rows,api){
   project=false;k=scenes(k);task++;clearTimeout(actTimer);toast('');
   if(k==='walk')return goWalk();
   if(scene==='walk')walk?.pause();
-  streetView=fromStreet;prev=scene;scene=k;
+  streetView=fromStreet;prev=scene;scene=k;drag=null;offset=0;
   three.hidden=true;$('.view').hidden=false;$('.haze').hidden=false;
   section.classList.remove('walking','in');void section.offsetWidth;section.classList.add('in');
   $('h1').textContent=k==='trail'?'THE WILD WEST':name(k);
@@ -219,8 +312,8 @@ export async function mount(host,dialog,rows,api){
   let text='',opts='';
   switch(k){
    case 'trail':text=help();break;
-   case 'saloon':text=t('축음기 옆에 가족의 음반이 놓여 있어요.','The family records are by the gramophone.');opts=act('record','CD 감상실','Play records','coin');break;
-   case 'sheriff':text=t('“마루가 은행 열쇠를 물고 달아났소!”','“Maru made off with the bank key!”');opts=step?act('bank','은행으로','Visit bank','key'):act('jade','마루 만나기','Find Maru','people');break;
+   case 'saloon':text=t('주제곡 2 · Who’s Knocking? · 30초','Theme II · Who’s Knocking? · 30s');opts=act('song','주제곡 2 재생','Play theme','play')+act('record','CD 감상실','Play records','coin',false);break;
+   case 'sheriff':text=step?help():t('“마루가 은행 열쇠를 물고 달아났소!”','“Maru made off with the bank key!”');opts=step?act('bank','은행으로','Visit bank','key'):act('jade','마루 만나기','Find Maru','people');break;
    case 'station':audio.fx('steam');text=t('기차가 떠나기 전에 역마차를 타 보세요.','Ride the stagecoach before the train leaves.');opts=act('stage','역마차 타기','Stagecoach','compass');break;
    case 'stage':audio.fx('hoof');text=t('말발굽 소리가 목장으로 이어집니다.','Follow the hoofbeats to the ranch.');opts=act('ranch','목장으로','Visit ranch','compass');break;
    case 'ranch':audio.fx('hoof');text=t('울타리 너머로 노란 리본이 보였어요.','A yellow ribbon flashed past the fence.');opts=act('jade','마루 따라가기','Follow Maru','people');break;
@@ -228,8 +321,8 @@ export async function mount(host,dialog,rows,api){
    case 'bank':text=!step?t('은행 금고가 잠겼어요. 열쇠는 어디 있을까요?','The vault is locked. Who has the key?'):step===1?t('금고 안에서 인기척이 납니다.','Something stirred inside the vault.'):help();opts=!step?act('trail','마루 찾기','Find Maru','people'):step===1?act('knock','똑똑 두드리기','Knock twice','knock'):act('unlock','열쇠 돌리기','Turn the key','key');break;
    case 'rescue':text=t('“꾸벅아, 여기 있었구나!”','“There you are, Kkubeok!”');opts=act('family-3','꾸벅이 만나기','Meet Kkubeok','people')+act('restart','다시 하기','Replay','key',false);break;
   }
-  if(k!=='trail'&&k!=='rescue'&&posMap[k]!==undefined)opts+=btn('film-'+posMap[k],caption(posMap[k]),'play','glass');
-  tip.textContent=text;actions.innerHTML=opts;
+  if(k!=='trail'&&k!=='saloon'&&k!=='rescue'&&posMap[k]!==undefined)opts+=btn('film-'+posMap[k],caption(posMap[k]),'play','glass');
+  tip.textContent=text;actions.innerHTML=opts;labelSong();
   if(k==='bank'){const hint=new Image();hint.src=art('rescue')}
  }
  function openSheet(n=0){
@@ -246,13 +339,13 @@ export async function mount(host,dialog,rows,api){
   '<div class="bottomLine">'+btn('share',t('공유','Share'),'share','pill')+btn('orbit',t('은하수','Galaxy'),'compass','pill')+'<a href="https://gblabs.co.kr/" target="_blank" rel="noopener noreferrer">Supported by GB LABS</a></div>';
   accessible(ctl('close'),t('닫기','Close'));aside.setAttribute('aria-label',heads[tab])
  }
- function closeSheet(){if(sheet.hidden)return;sheet.hidden=true;for(let a of section.children)a.inert=false;focus?.focus({preventScroll:true});sync()}
+ function closeSheet(){if(sheet.hidden)return;sheet.hidden=true;aside.replaceChildren();for(let a of section.children)a.inert=false;focus?.focus({preventScroll:true});sync()}
  async function goWalk(to=-1){
-  let serial=++task;project=false;scene='walk';controls();playScene();three.hidden=false;$('.view').hidden=$('.haze').hidden=true;
+  let serial=++task;project=false;scene='walk';controls();sync();three.hidden=false;$('.view').hidden=$('.haze').hidden=true;
   section.classList.add('walking');$('h1').textContent=name('walk');bar();actions.innerHTML='';tip.textContent=t('거리로 나가는 중…','Setting out…');near=-1;
   try{
    if(!walk){
-    if(!pending)pending=import('./street.js?v=037b').then(m=>m.makeStreet(three,street,proximity,atDoor,api.lang,()=>{if(live&&scene==='walk')show('trail');walk?.dispose();walk=null})).finally(()=>pending=null);
+    if(!pending)pending=import('./street.js?v=037c').then(m=>m.makeStreet(three,street,proximity,atDoor,api.lang,()=>{if(live&&scene==='walk')show('trail');walk?.dispose();walk=null},streetMix)).finally(()=>pending=null);
     const next=await pending;
     if(!live){next.dispose();return}
     walk=next
@@ -271,6 +364,14 @@ export async function mount(host,dialog,rows,api){
  function openStory(i){if(!rows[i])return;rows[i].play();doors.add(i);set('doors',[...doors]);sync()}
  function handle(k){
   if(!k||!live)return;
+  if(k==='left'||k==='right')return shift(k==='left'?1:-1);
+  if(k==='twilight'&&walk)return toast([t('자동 · 해가 지면 등불이 켜집니다.','Auto · Lamps come on at dusk'),t('밤 · 등불이 켜지는 시간','Night · Lantern light'),t('낮 · 햇살 가득한 거리','Day · Sunlit streets')][walk.twilight()],1700);
+  if(k==='song'||k==='gram'){
+    const play=!allowSong();
+    if(play&&!audio.enable())return toast(t('소리를 켤 수 없습니다.','Sound unavailable.'));
+    if(play){on=true;set('sound',true)}
+    audio.allow(play);sync();soundUI();return
+  }
   if(k==='cinema')return filmOnly(true);
   if(k==='dismiss')return filmOnly(false);
   if(k==='pause'){stopped=!stopped;controls();playScene();return}
@@ -310,6 +411,6 @@ export async function mount(host,dialog,rows,api){
  const changes=new MutationObserver(()=>sync());for(let d of document.querySelectorAll('dialog'))changes.observe(d,{attributes:true,attributeFilter:['open']});
  document.addEventListener('visibilitychange',sync);
  for(let i=0;i<25;i++){let p=document.createElement('i');p.style.cssText='left:'+Math.random()*100+'%;top:'+(Math.random()*43+37)+'%;animation-delay:-'+Math.random()*10+'s;animation-duration:'+(8+Math.random()*6)+'s';$('.glow').append(p)}
- function preview(){live=false;project=false;picture.pause();task++;clearTimeout(actTimer);closeSheet();audio.mute();walk?.pause();toast('');if(walk){walk.dispose();walk=null}}
- return {enter(){live=true;show('trail');ctl('exit').focus({preventScroll:true})},preview,hold(){walk?.pause()},go(n){if(typeof n==='number')goWalk(n)},dispose(){preview();motions.removeEventListener('change',motionChanged);changes.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',sync)}}
+ function preview(){live=false;far=13.2;angle=-.26;project=false;picture.pause();task++;clearTimeout(actTimer);closeSheet();audio.mute();walk?.pause();toast('');if(walk){walk.dispose();walk=null}}
+ return {enter(){live=true;show('trail');ctl('exit').focus({preventScroll:true})},preview,hold(){walk?.pause();audio.mute()},go(n){if(typeof n==='number')goWalk(n)},dispose(){preview();motions.removeEventListener('change',motionChanged);changes.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',sync)}}
 }
