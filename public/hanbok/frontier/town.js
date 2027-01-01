@@ -120,7 +120,7 @@ function soundscape(onFailure){
 export async function mount(host,dialog,rows,api){
  const root=host.attachShadow({mode:'open'}),$=s=>root.querySelector(s);
  const t=(ko,en)=>api.lang()?ko:en, name=k=>t(...labels[k]);
- const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./town.css?v=037d',import.meta.url).href;
+ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./town.css?v=037e',import.meta.url).href;
  const ready=new Promise((ok,no)=>{css.onload=ok;css.onerror=no});
  root.append(css);
  const section=document.createElement('div');section.className='screen';
@@ -223,7 +223,7 @@ export async function mount(host,dialog,rows,api){
  function controls(){
    const view=scene==='trail',visible=moving(),only=project&&view;
    section.classList.toggle('cinema',only);section.classList.toggle('live-shot',visible&&playingNow);
-   ctl('twilight').hidden=scene!=='walk';accessible(ctl('twilight'),t('시간 바꾸기 · 밤 / 낮 / 자동','Time of day · Night / Day / Auto'));
+   ctl('twilight').hidden=scene!=='walk'||!!passage;accessible(ctl('twilight'),t('시간 바꾸기 · 밤 / 낮 / 자동','Time of day · Night / Day / Auto'));
    section.classList.toggle('room',room());$('.roomNav').hidden=!room();
    accessible(ctl('left'),t('왼쪽 보기','Look left'));accessible(ctl('right'),t('오른쪽 보기','Look right'));
    cinema.hidden=!view||only||failedMedia;
@@ -268,9 +268,9 @@ export async function mount(host,dialog,rows,api){
  const busy=()=>!live||!dialog.open||!sheet.hidden||document.hidden||!!document.querySelector('dialog[open]:not(#town43)');
  function sync(){
   playScene();
-  if(busy()){audio.mute();walk?.pause();return}
+  if(busy()){audio.mute();walk?.pause();passage?.pause();return}
   if(on)audio.enable();else audio.mute();
-  if(scene==='walk'){walk?.resume();streetMix(far,angle*far/.72,Infinity)}
+  if(scene==='walk'){walk?.resume();passage?.resume();streetMix(far,angle*far/.72,Infinity)}
   else audio.music(scene==='saloon'?1:0,0,true);
   labelSong()
  }
@@ -336,7 +336,64 @@ export async function mount(host,dialog,rows,api){
       act('alight','여기서 내리기','Get off here','walk',false);
    bar()
  }
+ // A camera pass rendered from this street, requested only if there is no WebGL.
+ // Reuse the same speaker, station clock and doors as the interactive tour.
+ let passage=null,flatTour=false;
+ function filmRide(){
+   flatTour=true;
+   const screen=document.createElement('video');
+   screen.playsInline=true;screen.defaultMuted=screen.muted=true;
+   screen.disablePictureInPicture=true;screen.disableRemotePlayback=true;
+   accessible(screen,t('큰길에서 037호 기차역까지 마차 투어','Coach ride to the 037 steam train'));
+   screen.src=new URL('./coach-037.mp4',import.meta.url).href;
+   three.replaceChildren(screen);three.classList.add('film-ride');
+   let prevTime=0,beat=0,frameId=0,manual=motions.matches,stop='trail';
+   function track(){
+     frameId=0;
+     if(passage?.screen!==screen||screen.paused||busy())return;
+     const u=screen.currentTime;
+     const distance=76.2/13.5*(u<2?.25*u*u:u<13?u-1:u<16?13.5-(16-u)**2/6:13.5);
+     const feet=Math.floor(distance/.98);
+     if(feet!==beat&&u>.42&&u<15.36)trip('step');
+     beat=feet;
+     if(prevTime<11.87&&u>=11.87)trip('whistle');
+     if(prevTime<16.34&&u>=16.34)trip('brake');
+     prevTime=u;
+     streetMix(Math.hypot(7.4,12.6-distance),-7.4,Infinity);
+     const door=distance<5?'trail':distance<10?'saloon':distance<15?'bank':distance<26?'sheriff':distance<44?'jade':distance<61?'ranch':distance<70?'stage':'station';
+     if(stop!==door){stop=door;tip.textContent=name(door)}
+     frameId=requestAnimationFrame(track)
+   }
+   function broken(){
+     if(passage?.screen!==screen)return;
+     show('station');toast(t('기차역 사진으로 둘러보세요.','Explore the station by photo.'))
+   }
+   function waiting(){
+     if(passage?.screen!==screen||busy())return;
+     manual=true;
+     actions.innerHTML=act('ride-play','투어 재생','Play ride','play')+act('station','기차역으로','Station','train',false)
+   }
+   function resume(){
+     if(manual||screen.ended||!screen.paused||busy())return;
+     screen.play().catch(e=>{if(e.name!=='AbortError')waiting()})
+   }
+   screen.onplaying=()=>{
+     if(passage?.screen!==screen||busy()){screen.pause();return}
+     if(!frameId)track()
+   };
+   screen.onended=()=>{if(passage?.screen===screen)trip('arrive')};
+   screen.onerror=broken;
+   passage={screen,resume,pause:()=>screen.pause(),stop:()=>stop,
+     play(){manual=false;trip('board');resume()},
+     close(){
+       cancelAnimationFrame(frameId);screen.onplaying=screen.onended=screen.onerror=null;
+       screen.pause();screen.removeAttribute('src');screen.load();screen.remove();three.classList.remove('film-ride')
+     }
+   };
+   trip('board');controls();if(manual)waiting();sync()
+ }
  function endTrip(reset=false){
+   if(passage){passage.close();passage=null}
    if(riding)walk?.leaveRide(reset);
    trip('off')
  }
@@ -423,14 +480,23 @@ export async function mount(host,dialog,rows,api){
   section.classList.add('walking');$('h1').textContent=name('walk');bar();actions.innerHTML='';tip.textContent=t('거리로 나가는 중…','Setting out…');near=-1;
   try{
    if(!walk){
-    if(!pending)pending=import('./street.js?v=037d').then(m=>m.makeStreet(three,street,proximity,atDoor,api.lang,()=>{if(live&&scene==='walk')show('trail');walk?.dispose();walk=null},streetMix,trip)).finally(()=>pending=null);
+    if(!pending){
+     const surface=document.createElement('canvas');
+     if(flatTour||!window.WebGL2RenderingContext||!surface.getContext('webgl2',{alpha:true,antialias:devicePixelRatio<1.6,powerPreference:'low-power'})){
+       if(board)return filmRide();
+       show('trail');
+       if(to>=0)return openStory(to);
+       openSheet(0);aside.querySelector('.note').firstChild.textContent=t('이 기기에서는 사진으로 둘러보세요.','Explore by photo on this device.');return
+     }
+     pending=import('./street.js?v=037e').then(m=>m.makeStreet(three,street,proximity,atDoor,api.lang,()=>{if(live&&scene==='walk')show('trail');walk?.dispose();walk=null},streetMix,trip,surface)).finally(()=>pending=null)
+    }
     const next=await pending;
     if(!live){next.dispose();return}
     walk=next
    }
    if(serial!==task||!live||scene!=='walk'){if(scene!=='walk'||!live)walk.pause();return}
    sync();autoTarget=to;if(board)walk.board();else walk.start(to);if(busy())walk.pause();if(!busy())audio.fx('hoof')
-  }catch(e){if(serial!==task||!live)return;console.warn('Street view',e);if(board){show('station');toast(t('이 기기에서는 역 사진을 보여드립니다.','Showing the station photo on this device.'));return}show('trail');if(to>=0)openStory(to);else {openSheet(0);aside.querySelector('.note').firstChild.textContent=t('이 기기에서는 사진으로 둘러보세요.','Explore by photo on this device.')}}
+  }catch(e){if(serial!==task||!live)return;console.warn('Street view',e);if(board&&!walk)return filmRide();show('trail');if(to>=0)openStory(to);else {openSheet(0);aside.querySelector('.note').firstChild.textContent=t('이 기기에서는 사진으로 둘러보세요.','Explore by photo on this device.')}}
  }
  function proximity(i,moving=false){
   if(scene!=='walk')return;
@@ -468,10 +534,11 @@ export async function mount(host,dialog,rows,api){
   if(k.startsWith('place-'))return show(matches[i],true);
   if(k==='safe-object')k=step===1?'knock':'unlock';
   if(k==='tour')return goWalk(-1,true);
-  if(k==='alight'){endTrip();$('h1').textContent=name('walk');proximity(-1);bar();walk.start();return}
+  if(k==='ride-play')return passage?.play();
+  if(k==='alight'){if(passage)return show(passage.stop());endTrip();$('h1').textContent=name('walk');proximity(-1);bar();walk.start();return}
   if(k==='dog')k=step?'jade':'getkey';if(labels[k])return show(k);
   switch(k){
-   case 'exit':dialog.close();break;
+   case 'exit':endTrip();dialog.close();break;
    case 'map':openSheet(0);break;case 'friends':openSheet(2);break;case 'doors':openSheet(1);break;
    case 'orbit':api.orbit();sync();break;case 'record':api.record();sync();break;
    case 'getkey':audio.fx('key');advance(1);show('bank');toast(t('황동 열쇠를 받았습니다.','You have the brass key.'));break;
@@ -493,5 +560,5 @@ export async function mount(host,dialog,rows,api){
  document.addEventListener('visibilitychange',sync);
  for(let i=0;i<25;i++){let p=document.createElement('i');p.style.cssText='left:'+Math.random()*100+'%;top:'+(Math.random()*43+37)+'%;animation-delay:-'+Math.random()*10+'s;animation-duration:'+(8+Math.random()*6)+'s';$('.glow').append(p)}
  function preview(){resetSafe();endTrip();live=false;far=13.2;angle=-.26;project=false;picture.pause();task++;clearTimeout(actTimer);closeSheet();audio.mute();walk?.pause();toast('');if(walk){walk.dispose();walk=null}}
- return {enter(){live=true;show('trail');ctl('exit').focus({preventScroll:true})},preview,hold(){walk?.pause();audio.mute()},go(n){if(typeof n==='number')goWalk(n)},dispose(){preview();motions.removeEventListener('change',motionChanged);changes.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',sync)}}
+ return {enter(){live=true;show('trail');ctl('exit').focus({preventScroll:true})},preview,hold(){walk?.pause();passage?.pause();audio.mute()},go(n){if(typeof n==='number')goWalk(n)},dispose(){preview();motions.removeEventListener('change',motionChanged);changes.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',sync)}}
 }

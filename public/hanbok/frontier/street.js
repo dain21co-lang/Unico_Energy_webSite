@@ -3,12 +3,12 @@ import {company} from './company.js?v=037d';
 import * as T from '../city/vendor/three.module.min.js';
 
 // Main Street. The four front elevations, horizon and ground are shared by all 17 stops.
-export async function makeStreet(root,names,notify,atDoor,lang,onLost,mix=()=>{},trip=()=>{}){
+export async function makeStreet(root,names,notify,atDoor,lang,onLost,mix=()=>{},trip=()=>{},surface=document.createElement("canvas")){
  const load=new T.TextureLoader(),PI=Math.PI,clamp=T.MathUtils.clamp;
  const maps=await Promise.all(['facade0','facade1','facade2','facade3','mesa','dirt','../city/tex/planks'].map(async n=>{
    const t=await load.loadAsync(new URL(n+'.webp',import.meta.url).href);t.colorSpace=T.SRGBColorSpace;return t
  }));
- const gl=new T.WebGLRenderer({alpha:false,antialias:devicePixelRatio<1.6,powerPreference:'low-power'});
+ const gl=new T.WebGLRenderer({canvas:surface,alpha:false,antialias:devicePixelRatio<1.6,powerPreference:'low-power'});
  const canvas=gl.domElement,scene=new T.Scene(),camera=new T.PerspectiveCamera(63,1,.085,145);
  const joy=document.createElement('div'),pad=document.createElement('b');
  joy.id='joy';joy.append(pad);root.replaceChildren(canvas,joy);

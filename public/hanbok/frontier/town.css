@@ -227,3 +227,8 @@ nav [data-do=tour] svg{width:23px;height:23px}
 @keyframes hinge{0%{transform:rotateY(0)}64%{opacity:1}100%{opacity:0;transform:rotateY(102deg)}}
 @keyframes discover{0%{filter:brightness(.08);clip-path:inset(5% 23.5% 11% 20.5%)}58%{filter:brightness(.78);clip-path:inset(5% 23.5% 11% 20.5%)}100%{filter:none;clip-path:inset(0)}}
 @keyframes rim{0%,70%{mask-image:none}100%{mask-image:var(--border-mask,none)}}
+
+#three.film-ride{isolation:isolate;background-color:#26140b;display:grid;place-items:center}
+#three.film-ride::before{content:"";position:absolute;inset:-30px;background:linear-gradient(#20140973,#130c09ba),center/cover url(sunset.webp);filter:blur(16px);z-index:-1}
+#three.film-ride video{position:absolute;display:block;inset:0;width:min(100%,78vh);margin:auto;height:100%;object-fit:cover;object-position:42% 60%;box-shadow:0 4px 70px #180a04a8}
+@media(max-aspect-ratio:21/50){#three.film-ride video{object-fit:contain}}
