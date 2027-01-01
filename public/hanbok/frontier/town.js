@@ -256,7 +256,7 @@ export async function mount(host,dialog,rows,api){
    for(const a of [pins,$('.base'),ctl('exit'),ctl('hint')])a.inert=only
  }
  // A room owns one silent local clip. No source is requested until the room is visible.
- const films=new Set(['station','saloon']);
+ const films=new Set(['station','saloon','ranch','sheriff','jade','bank','stage']);
  const motionButton=ctl('motion'),net=navigator.connection;
  let clip=null,clipStopped=false,unavailable='';
  function updateMotion(){
@@ -280,7 +280,7 @@ export async function mount(host,dialog,rows,api){
      const v=clip=document.createElement('video');
      v.className='scene-video';v.dataset.place=scene;
      if(scene==='sheriff'){
-       v.dataset.tip='2.35';
+       v.dataset.tip='2.29';
        v.addEventListener('timeupdate',()=>{if(clip===v)life.follow(v)})
      }
      v.muted=v.defaultMuted=v.loop=v.playsInline=v.disablePictureInPicture=true;
