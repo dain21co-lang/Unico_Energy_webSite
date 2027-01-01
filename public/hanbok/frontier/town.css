@@ -232,3 +232,11 @@ nav [data-do=tour] svg{width:23px;height:23px}
 #three.film-ride::before{content:"";position:absolute;inset:-30px;background:linear-gradient(#20140973,#130c09ba),center/cover url(sunset.webp);filter:blur(16px);z-index:-1}
 #three.film-ride video{position:absolute;display:block;inset:0;width:min(100%,78vh);margin:auto;height:100%;object-fit:cover;object-position:42% 60%;box-shadow:0 4px 70px #180a04a8}
 @media(max-aspect-ratio:21/50){#three.film-ride video{object-fit:contain}}
+
+/* Preserve the original still on slow loads and use the exact same pan and fade as the photo. */
+.scene-video{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;pointer-events:none;opacity:0;-webkit-mask-image:var(--clip-edge,none);mask-image:var(--clip-edge,none);transition:opacity .22s ease}
+.scene-video.ready{opacity:1}
+.animated .frame>img{opacity:0;transition:opacity .14s ease .18s}
+.animated .weather{display:none}
+@media(min-aspect-ratio:6/5) and (min-width:741px){.room.animated .brand{left:114px}}
+@media(prefers-reduced-motion:reduce){.scene-video{display:none}}

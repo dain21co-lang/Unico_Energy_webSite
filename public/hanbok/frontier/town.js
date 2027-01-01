@@ -120,7 +120,7 @@ function soundscape(onFailure){
 export async function mount(host,dialog,rows,api){
  const root=host.attachShadow({mode:'open'}),$=s=>root.querySelector(s);
  const t=(ko,en)=>api.lang()?ko:en, name=k=>t(...labels[k]);
- const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./town.css?v=037e',import.meta.url).href;
+ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./town.css?v=037f',import.meta.url).href;
  const ready=new Promise((ok,no)=>{css.onload=ok;css.onerror=no});
  root.append(css);
  const section=document.createElement('div');section.className='screen';
@@ -128,7 +128,7 @@ export async function mount(host,dialog,rows,api){
  <div class="haze"></div><div class="view"><div class="frame"><img alt=""><video class="reel" playsinline muted loop preload="none" disablepictureinpicture aria-hidden="true"></video><div class="weather" aria-hidden="true"></div><div id="pins"></div></div></div>
  <div class="roomNav" hidden><button class="control" data-do="left">${icon('left')}</button><button class="control" data-do="right">${icon('right')}</button></div>
  <div id="three" hidden></div><div class="mask"></div><div class="glow" aria-hidden="true"></div><div class="wash"></div>
- <div class="top"><div class="ctl"><button class="control" data-do="exit">${icon('close')}</button><button class="control" data-do="dismiss" hidden>${icon('close')}</button><button class="control" data-do="twilight" hidden>${icon('clock')}</button><button class="control film" data-do="cinema" hidden></button></div>
+ <div class="top"><div class="ctl"><button class="control" data-do="exit">${icon('close')}</button><button class="control" data-do="motion" hidden></button><button class="control" data-do="dismiss" hidden>${icon('close')}</button><button class="control" data-do="twilight" hidden>${icon('clock')}</button><button class="control film" data-do="cinema" hidden></button></div>
  <div class="brand"><span>MARU 037</span><h1></h1></div>
  <div class="ctl"><button class="control" data-do="pause" hidden></button><button class="control key" data-do="hint">${icon('key')}</button><button class="control" data-do="sound"></button></div></div>
  <div id="message" role="status" hidden></div>
@@ -235,9 +235,51 @@ export async function mount(host,dialog,rows,api){
    pauseButton.innerHTML=icon(stopped?'play':'pause');
    for(const a of [pins,$('.base'),ctl('exit'),ctl('hint')])a.inert=only
  }
+ // A room owns one silent local clip. No source is requested until the room is visible.
+ const films=new Set(['station','saloon']);
+ const motionButton=ctl('motion'),net=navigator.connection;
+ let clip=null,clipStopped=false,unavailable='';
+ function updateMotion(){
+   motionButton.hidden=!clip||!clip.classList.contains('ready');
+   motionButton.innerHTML=icon(clipStopped?'play':'pause');
+   accessible(motionButton,clipStopped?t('배경 영상 재생','Play scene'):t('배경 영상 정지','Pause scene'))
+ }
+ function removeClip(){
+   const old=clip;
+   if(!old)return;
+   clip=null;clipStopped=false;section.classList.remove('animated');
+   old.pause();old.remove();old.removeAttribute('src');old.load();updateMotion()
+ }
+ function sceneVideo(blocked){
+   if(unavailable!==scene)unavailable='';
+   const allowed=live&&!opening&&films.has(scene)&&!motions.matches&&!net?.saveData&&unavailable!==scene;
+   if(clip&&(!allowed||clip.dataset.place!==scene))removeClip();
+   if(!allowed)return;
+   if(blocked||clipStopped){clip?.pause();return}
+   if(!clip){
+     const v=clip=document.createElement('video');
+     v.className='scene-video';v.dataset.place=scene;
+     v.muted=v.defaultMuted=v.loop=v.playsInline=v.disablePictureInPicture=true;
+     v.setAttribute('aria-hidden','true');v.setAttribute('playsinline','');v.setAttribute('muted','');
+     v.addEventListener('playing',()=>{
+       if(clip!==v)return;
+       if(busy()||clipStopped){v.pause();return}
+       v.classList.add('ready');section.classList.add('animated');updateMotion()
+     });
+     v.addEventListener('error',()=>{if(clip===v){unavailable=scene;removeClip()}});
+     frame.insertBefore(v,weather);
+     v.src=new URL('./live-'+scene+'.mp4',import.meta.url).href
+   }
+   const current=clip;
+   if(current.paused)current.play().catch(e=>{
+     if(clip!==current||e.name==='AbortError'||busy()||clipStopped)return;
+     unavailable=scene;removeClip()
+   })
+ }
  function playScene(){
    const blocked=busy(),showMotion=moving();
-   section.classList.toggle('sleep',blocked||stopped&&showMotion);
+   sceneVideo(blocked);
+   section.classList.toggle('sleep',blocked||stopped&&showMotion||clipStopped);
    if(blocked||!showMotion||stopped){picture.pause();return}
    if(!picture.hasAttribute('src'))picture.src=new URL('./hello.mp4?v=037b',import.meta.url).href;
    picture.volume=.78;picture.muted=!on;
@@ -258,7 +300,7 @@ export async function mount(host,dialog,rows,api){
  }
  picture.addEventListener('playing',()=>{if(!playingNow){playingNow=true;layout()}controls()});
  picture.addEventListener('error',()=>{failedMedia=true;project=false;playingNow=false;stopped=false;layout();controls();playScene()});
- const motionChanged=()=>{layout();playScene()};motions.addEventListener('change',motionChanged);
+ const motionChanged=()=>{layout();playScene()};motions.addEventListener('change',motionChanged);net?.addEventListener?.('change',motionChanged);
  function soundUI(){
   const b=ctl('sound');b.innerHTML=icon(on?'sound':'mute');b.setAttribute('aria-pressed',String(on));accessible(b,on?t('소리 끄기','Mute'):t('소리 켜기','Sound on'));
   ctl('hint').style.color=step?'#ffd288':'inherit';ctl('hint').innerHTML=icon(unlocked()?'tick':'key');accessible(ctl('hint'),help());
@@ -292,6 +334,7 @@ export async function mount(host,dialog,rows,api){
   range=room()?Math.max(0,(width-w)/2):0;panBy(offset);
   const mask=height<h*.97?'linear-gradient(transparent,#000 8%,#000 92%,transparent)':width<w*.995?'linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)':'none';
   picture.style.maskImage=project?'none':height<h*.97?'linear-gradient(transparent,#000 4%,#000 95%,transparent)':'none';picture.style.webkitMaskImage=picture.style.maskImage;
+  frame.style.setProperty('--clip-edge',mask);
   vault.style.setProperty('--border-mask',mask);photo.style.maskImage=mask;photo.style.webkitMaskImage=mask;
   const spot=(id,label,ax,ay,gold=false,sym='key',flip=false)=>{
    let x=(w-width)*.5+ax*width,y=(home?h*.485:h*.452)+(ay-.5)*height;
@@ -411,7 +454,7 @@ export async function mount(host,dialog,rows,api){
    if(opening||scene!=='bank'||step!==2)return;
    advance(3);
    if(motions.matches){audio.fx('open');show('rescue',streetView);return}
-   opening=true;vault.hidden=false;
+   opening=true;removeClip();vault.hidden=false;
    section.classList.add('opening');
    for(const b of actions.children)b.disabled=true;
    tip.textContent=t('찰칵…','Click…');audio.fx('key');
@@ -518,6 +561,7 @@ export async function mount(host,dialog,rows,api){
   }
   if(k==='cinema')return filmOnly(true);
   if(k==='dismiss')return filmOnly(false);
+  if(k==='motion'&&clip){clipStopped=!clipStopped;updateMotion();playScene();return}
   if(k==='pause'){stopped=!stopped;controls();playScene();return}
   if(on&&!busy())audio.enable();
   if(k.startsWith('tab-')){openSheet(Number(k.slice(4)));return}
@@ -559,6 +603,6 @@ export async function mount(host,dialog,rows,api){
  const changes=new MutationObserver(()=>sync());for(let d of document.querySelectorAll('dialog'))changes.observe(d,{attributes:true,attributeFilter:['open']});
  document.addEventListener('visibilitychange',sync);
  for(let i=0;i<25;i++){let p=document.createElement('i');p.style.cssText='left:'+Math.random()*100+'%;top:'+(Math.random()*43+37)+'%;animation-delay:-'+Math.random()*10+'s;animation-duration:'+(8+Math.random()*6)+'s';$('.glow').append(p)}
- function preview(){resetSafe();endTrip();live=false;far=13.2;angle=-.26;project=false;picture.pause();task++;clearTimeout(actTimer);closeSheet();audio.mute();walk?.pause();toast('');if(walk){walk.dispose();walk=null}}
- return {enter(){live=true;show('trail');ctl('exit').focus({preventScroll:true})},preview,hold(){walk?.pause();passage?.pause();audio.mute()},go(n){if(typeof n==='number')goWalk(n)},dispose(){preview();motions.removeEventListener('change',motionChanged);changes.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',sync)}}
+ function preview(){resetSafe();endTrip();live=false;removeClip();far=13.2;angle=-.26;project=false;picture.pause();task++;clearTimeout(actTimer);closeSheet();audio.mute();walk?.pause();toast('');if(walk){walk.dispose();walk=null}}
+ return {enter(){live=true;show('trail');ctl('exit').focus({preventScroll:true})},preview,hold(){clip?.pause();walk?.pause();passage?.pause();audio.mute()},go(n){if(typeof n==='number')goWalk(n)},dispose(){preview();motions.removeEventListener('change',motionChanged);net?.removeEventListener?.('change',motionChanged);changes.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',sync)}}
 }
