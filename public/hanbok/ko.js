@@ -13,6 +13,16 @@ window.HWS_LANG=lang;
 let ko=lang==='ko';
 
 const T={
+
+ "Maru's Wild West": "마루의 서부 마을",
+ "THE WILD WEST": "서부 마을",
+ "The Wild West": "서부 마을",
+ "Who's knocking inside the bank vault?": "은행 금고 안에서 누가 문을 두드릴까요?",
+ "Walk into Maru's Wild West": "마루의 서부 마을로 들어가기",
+ "Back to Maru's Wild West": "서부 마을로 돌아가기",
+ "Share Maru's Wild West": "서부 마을 공유",
+ "Maru's Wild West link": "서부 마을 링크"
+,
 "Hanbok With Sharks · Frozen Archive":"한복소녀와 상어 · 얼음 보관소",
 "A girl in jade silk, two sharks and a family of polar bears. Step into the ice and play.":"비취빛 한복을 입은 소녀와 상어 두 마리, 그리고 흰곰 가족. 얼음 속으로 들어와 놀다 가세요.",
 "Touch the screen to begin":"화면을 누르면 시작해요",

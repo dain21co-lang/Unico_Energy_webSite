@@ -1,0 +1,235 @@
+const art = file=>new URL('./'+file+'.webp',import.meta.url).href;
+const symbols={
+ close:'M6 6l12 12M6 18 18 6',menu:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
+ sound:'M4 9h4l5-5v16l-5-5H4zM16 8q4 4 0 8m3-11q7 7 0 14',mute:'M4 9h4l5-5v16l-5-5H4zM16 10l5 5m0-5-5 5',
+ walk:'M15 3a1.3 1.3 0 1 1-2.6 0 1.3 1.3 0 1 1 2.6 0M5 12l3-4 5-1 3 4 4 1M13 7l-2 7 4 3v5M10 16l-4 6',
+ key:'M13 8.5a5.5 5.5 0 1 1 2.6 4.7L13 16h-3v3H7v2H3v-4l10-8.5Zm5-2h.1',
+ town:'M2 21h20M4 21V9h16v12M2 9l2-5h16l2 5M9 21v-8h6v8M7 4v5m5-5v5m5-5v5',
+ play:'M6 3v18l14-9z',tick:'M5 12l5 5L20 6',share:'M13 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M13 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0M2 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0M8 10l5-3M8 14l5 3',
+ compass:'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M16 8l-3 6-5 2 3-6z',
+ people:'M10 5a3 3 0 1 0 0 6 3 3 0 1 0 0-6M3 20a7 6 0 0 1 14 0M16 5a3 3 0 0 1 0 6M18 14q4 1 4 6',
+ coin:'M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0',
+ knock:'M7 13V6a1.6 1.6 0 0 1 3 0v5-7a1.6 1.6 0 0 1 3 0v7-5a1.6 1.6 0 0 1 3 0v6-4a1.6 1.6 0 0 1 3 0v8q0 6-6 6h-1q-3 0-5-3l-4-6q-1-3 2-2z'
+};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+symbols[k]+'"/></svg>';
+const set=(name,d)=>{try{localStorage.setItem('hws.west037.'+name,JSON.stringify(d))}catch{}};
+function read(name,fallback){try{return JSON.parse(localStorage.getItem('hws.west037.'+name))??fallback}catch{return fallback}}
+const labels={trail:['메인 스트리트','Main Street'],saloon:['살룬','Saloon'],sheriff:['보안관 사무소','Sheriff’s Office'],station:['기차역','Station'],bank:['은행 금고','Bank Vault'],ranch:['목장','Ranch'],jade:['한복소녀의 집','Jade’s House'],stage:['역마차 길','Stage Road'],rescue:['금고의 비밀','The Secret'],walk:['서부 마을','The Wild West']};
+const trail=['trail','saloon','sheriff','bank','station','ranch','jade','stage'];
+const street=['Depot','Silk & Co.','Bath House','Sheriff','Stables','Post Office','Telegraph','Clock Shop','Hotel','General Store','Saloon','Photographer','Bakery','Bank','Doctor','Gallery','Maru 037'];
+const names=['이글루 입구','한복 체험관','눈 내리는 날','아기곰 깨우기','상어 달리기','추억의 이글루','헤엄치는 글자','거꾸로 된 도시','썰물 산책','수확','상어에게 큰절','눈도 깜빡 안 해요','다시 알람','가족의 부름','출동한 상어들','가족사진','마루037의 집'];
+const friends=[['비취 한복소녀','Girl in jade','jade'],['마루037','Maru 037','maru'],['꾸벅이','Kkubeok','bears'],['송이','Song-i','bears'],['포근이','Pogeun','bears'],['먹빛','Meokbit','sharks'],['은빛','Eunbit','sharks']];
+function soundscape(){
+ let ac,output,noise,wind,ticker,enabled=false;
+ function init(){
+  if(!ac)try{
+   ac=new (window.AudioContext||window.webkitAudioContext)();
+   output=ac.createGain();output.gain.value=0;output.connect(ac.destination);
+   noise=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate);
+   let d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+   const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise;n.loop=true;
+   f.type='bandpass';f.Q.value=.83;f.frequency.value=420;g.gain.value=.047;
+   n.connect(f).connect(g).connect(output);n.start();wind=f;
+  }catch{return false}
+  if(ac.state!=='running')ac.resume().catch(()=>{});
+  return true
+ }
+ function hit(delay,hz,amp,decay,air=false){
+  if(!enabled||!ac)return;
+  let t=ac.currentTime+delay,g=ac.createGain(),s;
+  if(air){s=ac.createBufferSource();s.buffer=noise;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=hz;f.Q.value=1.2;s.connect(f).connect(g)}
+  else{s=ac.createOscillator();s.frequency.setValueAtTime(hz,t);s.frequency.exponentialRampToValueAtTime(.75*hz,t+decay);s.connect(g)}
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(amp,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+decay);g.connect(output);s.start(t);s.stop(t+decay+.02)
+ }
+ function fx(k){
+  if(k==='hoof'){[0,.146,.344,.426].forEach((d,i)=>{hit(d,96+i*12,.058,.2);hit(d,850,.094,.095,true)})}
+  if(k==='key'){[0,.14,.235].forEach((d,i)=>{hit(d,3600,.14,.15,true);hit(d,1850+i*97,.033,.12)})}
+  if(k==='knock'){for(const t of [0,.22,.865,1.16]){let a=t>.5?.56:1;hit(t,160*a,.23*a,.32);hit(t,740*a,.32*a,.154,true);hit(t,510*a,.092*a,.23)}}
+  if(k==='open'){hit(0,450,.21,.44,true);hit(.27,69,.22,.64);for(let i=0;i<16;i++)hit(.36+i*.056,2000+Math.random()*2600,.128,.105,true)}
+  if(k==='steam')hit(0,1320,.09,2.6,true)
+ }
+ function mute(){enabled=false;clearInterval(ticker);if(ac)output.gain.setTargetAtTime(0,ac.currentTime,.028)}
+ function enable(){if(enabled)return true;if(!init())return false;enabled=true;output.gain.setTargetAtTime(.82,ac.currentTime,.04);ticker=setInterval(()=>{wind.frequency.setTargetAtTime(215+Math.random()*420,ac.currentTime,1.25)},2300);return true}
+ return {enable,mute,fx}
+}
+export async function mount(host,dialog,rows,api){
+ const root=host.attachShadow({mode:'open'}),$=s=>root.querySelector(s);
+ const t=(ko,en)=>api.lang()?ko:en, name=k=>t(...labels[k]);
+ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./town.css?v=037a',import.meta.url).href;
+ const ready=new Promise((ok,no)=>{css.onload=ok;css.onerror=no});
+ root.append(css);
+ const section=document.createElement('div');section.className='screen';
+ section.innerHTML=`
+ <div class="haze"></div><div class="view"><div class="frame"><img alt=""><div id="pins"></div></div></div>
+ <div id="three" hidden></div><div class="mask"></div><div class="glow" aria-hidden="true"></div><div class="wash"></div>
+ <div class="top"><div class="ctl"><button class="control" data-do="exit">${icon('close')}</button></div>
+ <div class="brand"><span>MARU 037</span><h1></h1></div>
+ <div class="ctl"><button class="control key" data-do="hint">${icon('key')}</button><button class="control" data-do="sound"></button></div></div>
+ <div id="message" role="status" hidden></div>
+ <div class="base"><div id="tip" aria-live="polite"></div><div id="actions"></div><nav></nav></div>
+ <div class="sheet" hidden><aside role="dialog" aria-modal="true" tabindex="-1"></aside></div>`;
+ root.append(section);await ready;
+ let audio=soundscape(),on=!!read('sound',api.sound()),scene='trail',prev='trail',step=Math.max(0,Math.min(3,Number(read('step',0))||0)),live=false,tab=0,timeout,actTimer,walk,pending,task=0,focus,near=-1,streetView=false,autoTarget=-1,visit=0;
+ const saved=k=>{let a=read(k,[]);return new Set(Array.isArray(a)?a:[])},seen=saved('seen'),doors=saved('doors');
+ const photo=$('img'),pins=$('#pins'),actions=$('#actions'),sheet=$('.sheet'),aside=$('aside'),nav=$('nav'),tip=$('#tip'),three=$('#three'),frame=$('.frame'),ctl=k=>$('[data-do="'+k+'"]');
+ const btn=(id,label,sym,cl='')=>'<button class="'+cl+'" data-do="'+id+'">'+(sym?icon(sym):'')+label+'</button>';
+ const path=k=>art(k==='trail'&&host.clientWidth/host.clientHeight>=1.2?'sunset':k);
+ const caption=n=>api.lang()?names[n]:rows[n].name;
+ const unlocked=()=>step===3;
+ const act=(id,ko,en,sym,main=true)=>btn(id,t(ko,en),sym,main?'primary':'glass');
+ const accessible=(el,v)=>{el.setAttribute('aria-label',v);el.title=v};
+ const scenes=k=>k==='bank'&&unlocked()?'rescue':k;
+ const posMap={saloon:10,station:0,sheriff:3,bank:13,rescue:13,ranch:4,jade:1,stage:8};
+ const matches={0:'station',1:'jade',3:'sheriff',4:'ranch',8:'stage',10:'saloon',13:'bank',16:'jade'};
+ function toast(s,ms=2300){clearTimeout(timeout);let e=$('#message');e.textContent=s;e.hidden=!s;if(s)timeout=setTimeout(()=>e.hidden=true,ms)}
+ function soundUI(){
+  const b=ctl('sound');b.innerHTML=icon(on?'sound':'mute');b.setAttribute('aria-pressed',String(on));accessible(b,on?t('소리 끄기','Mute'):t('소리 켜기','Sound on'));
+  ctl('hint').style.color=step?'#ffd288':'inherit';ctl('hint').innerHTML=icon(unlocked()?'tick':'key');accessible(ctl('hint'),help());
+  accessible(ctl('exit'),t('체험관으로 나가기','Exit town'))
+ }
+ function help(){return [t('마루가 입에 문 열쇠를 찾아보세요.','Find the key in Maru’s mouth.'),t('황동 열쇠를 얻었어요. 은행으로 가세요.','Take the brass key to the bank.'),t('안에서 대답이 왔어요. 열쇠를 돌려보세요.','Someone answered. Turn the key.'),t('마루와 함께 아기곰을 구했어요!','You and Maru rescued the cub!')][step]}
+ const busy=()=>!live||!dialog.open||!sheet.hidden||document.hidden||!!document.querySelector('dialog[open]:not(#town43)');
+ function sync(){
+  if(busy()){audio.mute();walk?.pause();return}
+  if(on)audio.enable();else audio.mute();
+  if(scene==='walk')walk?.resume()
+ }
+ function advance(n){step=n;set('step',step);soundUI()}
+ function layout(){
+  if(!live||scene==='walk')return;
+  const w=host.clientWidth,h=host.clientHeight,home=scene==='trail',wide=w/h>=1.2,ratio=home?(wide?2:.8):1;
+  const file=path(scene);
+  if(photo.src!==file){photo.src=file;section.style.setProperty('--view','url("'+file+'")')}
+  let width;
+  if(home)width=wide?Math.max(w,Math.min(h*2,w*1.109)):Math.max(w,Math.min(h*.8,w*1.065));
+  else width=Math.max(Math.min(w,h),Math.min(Math.max(w,h),Math.min(w,h)*1.34));
+  const height=width/ratio;
+  frame.style.width=width+'px';frame.style.height=height+'px';
+  frame.style.top=(home?h*.485:h*.452)+'px';
+  const mask=height<h*.97?'linear-gradient(transparent,#000 8%,#000 92%,transparent)':width<w*.995?'linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)':'none';
+  photo.style.maskImage=mask;photo.style.webkitMaskImage=mask;
+  const spot=(id,label,ax,ay,gold=false,sym='key',flip=false)=>{
+   let x=(w-width)*.5+ax*width,y=(home?h*.485:h*.452)+(ay-.5)*height;
+   const side=Math.min(72,w*.155);
+   x=Math.max(side,Math.min(w-side,x));y=Math.max(96,Math.min(h-(h<550?84:142),y));
+   return '<button class="hot '+(gold?'gold ':'')+(flip?'flip':'')+'" style="left:'+((x-(w-width)/2)/width*100)+'%;top:'+((y-(home?h*.485:h*.452)+height*.5)/height*100)+'%" data-do="'+id+'"><span class="pulse">'+(gold?icon(sym):'')+'</span><span class="tag">'+label+'</span></button>'
+  }
+  pins.innerHTML='';
+  if(home){
+   let items=wide?[['saloon',.295,.279],['station',.534,.411],['sheriff',.851,.488],['bank',.93,.26]]:[['saloon',.267,.275],['station',.518,.342],['sheriff',.846,.54],['bank',.859,.283]];
+   if(h<500)items=[['saloon',.278,.301],['station',.49,.415],['sheriff',.832,.517],['bank',.925,.27]];
+   pins.innerHTML='<button class="dog-hit" tabindex="-1" aria-hidden="true" data-do="dog" style="left:'+(wide?25:40)+'%;top:78%"></button>'+items.map(([id,x,y])=>spot(id,id==='sheriff'?t('보안관','Sheriff'):id==='bank'?t('은행','Bank'):name(id),x,y,id==='bank'&&step>0&&step<3)).join('')+
+   spot(!step?'getkey':'jade',!step?t('열쇠 받기','Take key'):t('마루','Maru'),wide?.387:.615,wide?.752:.765,!step,'key',true);
+  }
+ }
+ const resize=new ResizeObserver(layout);resize.observe(host);
+ function bar(){
+  const home=scene==='trail',walking=scene==='walk';
+  nav.innerHTML=(home?act('walk','마을 걷기','Walk','walk'):act(walking||!streetView?'trail':'walk',walking||!streetView?'큰길로':'거리로',walking||!streetView?'Main St.':'Walk',walking||!streetView?'town':'walk'))+
+   btn('map',t('지도','Map'),'menu')+btn('friends',t('친구 찾기','Friends'),'people');
+  if(!home&&!walking)nav.insertAdjacentHTML('beforeend',btn('doors','17', 'compass'));
+  if(ctl('doors'))accessible(ctl('doors'),t('17개 이야기','17 stories'));
+ }
+ function show(k,fromStreet=false){
+  k=scenes(k);task++;clearTimeout(actTimer);toast('');
+  if(k==='walk')return goWalk();
+  if(scene==='walk')walk?.pause();
+  streetView=fromStreet;prev=scene;scene=k;
+  three.hidden=true;$('.view').hidden=false;$('.haze').hidden=false;
+  section.classList.remove('walking','in');void section.offsetWidth;section.classList.add('in');
+  $('h1').textContent=k==='trail'?'THE WILD WEST':name(k);
+  photo.alt=name(k);seen.add(k==='rescue'?'bank':k);set('seen',[...seen]);bar();layout();soundUI();sync();
+  let text='',opts='';
+  switch(k){
+   case 'trail':text=help();break;
+   case 'saloon':text=t('축음기 옆에 가족의 음반이 놓여 있어요.','The family records are by the gramophone.');opts=act('record','CD 감상실','Play records','coin');break;
+   case 'sheriff':text=t('“마루가 은행 열쇠를 물고 달아났소!”','“Maru made off with the bank key!”');opts=step?act('bank','은행으로','Visit bank','key'):act('jade','마루 만나기','Find Maru','people');break;
+   case 'station':audio.fx('steam');text=t('기차가 떠나기 전에 역마차를 타 보세요.','Ride the stagecoach before the train leaves.');opts=act('stage','역마차 타기','Stagecoach','compass');break;
+   case 'stage':audio.fx('hoof');text=t('말발굽 소리가 목장으로 이어집니다.','Follow the hoofbeats to the ranch.');opts=act('ranch','목장으로','Visit ranch','compass');break;
+   case 'ranch':audio.fx('hoof');text=t('울타리 너머로 노란 리본이 보였어요.','A yellow ribbon flashed past the fence.');opts=act('jade','마루 따라가기','Follow Maru','people');break;
+   case 'jade':text=!step?t('마루가 열쇠를 건넵니다.','Maru has a key for you.'):help();opts=!step?act('getkey','열쇠 받기','Take key','key'):act('bank','은행으로','Visit bank','key');break;
+   case 'bank':text=!step?t('은행 금고가 잠겼어요. 열쇠는 어디 있을까요?','The vault is locked. Who has the key?'):step===1?t('금고 안에서 인기척이 납니다.','Something stirred inside the vault.'):help();opts=!step?act('trail','마루 찾기','Find Maru','people'):step===1?act('knock','똑똑 두드리기','Knock twice','knock'):act('unlock','열쇠 돌리기','Turn the key','key');break;
+   case 'rescue':text=t('“꾸벅아, 여기 있었구나!”','“There you are, Kkubeok!”');opts=act('family-3','꾸벅이 만나기','Meet Kkubeok','people')+act('restart','다시 하기','Replay','key',false);break;
+  }
+  if(k!=='trail'&&k!=='rescue'&&posMap[k]!==undefined)opts+=btn('film-'+posMap[k],caption(posMap[k]),'play','glass');
+  tip.textContent=text;actions.innerHTML=opts;
+  if(k==='bank'){const hint=new Image();hint.src=art('rescue')}
+ }
+ function openSheet(n=0){
+  if(sheet.hidden){focus=root.activeElement;sheet.hidden=false;for(let a of section.children)if(a!==sheet)a.inert=true;sync()}
+  tab=n;drawSheet();aside.scrollTop=0;aside.focus({preventScroll:true})
+ }
+ function drawSheet(){
+  const heads=[t('마을 지도','Places'),t('이야기 17','Stories · 17'),t('친구 찾기','Friends')];
+  let content='';
+  if(!tab)content='<div class="note">'+t('다녀온 곳','Visited')+'<span>'+seen.size+' / 8</span></div><div class="poi">'+trail.map(k=>'<button class="card" data-do="'+k+'" style="--pic:url('+art(k)+')"><span>'+name(k)+'</span>'+(seen.has(k)?icon('tick'):'')+'</button>').join('')+'</div>';
+  if(tab===1)content='<div class="note">'+t('제목을 누르면 열리고 나침반을 누르면 찾아갑니다.','Tap a story to open it or a compass to walk there.')+'<span>'+doors.size+' / 17</span></div>'+rows.map((r,i)=>'<div class="row '+(doors.has(i)?'read':'')+'"><span class="no">'+(doors.has(i)?icon('tick'):String(i+1).padStart(2,'0'))+'</span><button data-do="film-'+i+'"><div><b>'+caption(i)+'</b><small>'+street[i]+'</small></div></button><button class="goto" aria-label="'+t('찾아가기 ','Walk to ')+street[i]+'" data-do="goto-'+i+'">'+icon('compass')+'</button></div>').join('');
+  if(tab===2)content=friends.map(([ko,en,p],i)=>'<div class="row"><button data-do="family-'+(i+1)+'"><img loading="lazy" alt="" src="./hws/art/'+p+'.webp"><b>'+t(ko,en)+'</b></button></div>').join('')+'<div class="bottomLine">'+btn('family-0',t('가족사진','Family portrait'),'people','pill')+'</div>';
+  aside.innerHTML='<div class="sheetHead"><div><small>THE WILD WEST</small><h2>Maru 037</h2></div>'+btn('close','', 'close','control')+'</div><div class="tabs">'+heads.map((h,i)=>btn('tab-'+i,h,null,i===tab?'on':'')).join('')+'</div>'+content+
+  '<div class="bottomLine">'+btn('share',t('공유','Share'),'share','pill')+btn('orbit',t('은하수','Galaxy'),'compass','pill')+'<a href="https://gblabs.co.kr/" target="_blank" rel="noopener noreferrer">Supported by GB LABS</a></div>';
+  accessible(ctl('close'),t('닫기','Close'));aside.setAttribute('aria-label',heads[tab])
+ }
+ function closeSheet(){if(sheet.hidden)return;sheet.hidden=true;for(let a of section.children)a.inert=false;focus?.focus({preventScroll:true});sync()}
+ async function goWalk(to=-1){
+  let serial=++task;scene='walk';three.hidden=false;$('.view').hidden=$('.haze').hidden=true;
+  section.classList.add('walking');$('h1').textContent=name('walk');bar();actions.innerHTML='';tip.textContent=t('거리로 나가는 중…','Setting out…');near=-1;
+  try{
+   if(!walk){
+    if(!pending)pending=import('./street.js?v=037a').then(m=>m.makeStreet(three,street,proximity,atDoor,api.lang,()=>{if(live&&scene==='walk')show('trail');walk?.dispose();walk=null})).finally(()=>pending=null);
+    const next=await pending;
+    if(!live){next.dispose();return}
+    walk=next
+   }
+   if(serial!==task||!live||scene!=='walk'){if(scene!=='walk'||!live)walk.pause();return}
+   sync();autoTarget=to;walk.start(to);if(busy())walk.pause();audio.fx('hoof')
+  }catch(e){if(serial!==task||!live)return;console.warn('Street view',e);show('trail');if(to>=0)openStory(to);else {openSheet(0);aside.querySelector('.note').firstChild.textContent=t('이 기기에서는 사진으로 둘러보세요.','Explore by photo on this device.')}}
+ }
+ function proximity(i,moving=false){
+  if(scene!=='walk')return;
+  near=i;
+  tip.textContent=moving?t('걷는 중 · ','Walking to ')+street[i]:i<0?t('왼쪽 원으로 걷고 화면을 밀어 둘러보세요.','Use the pad to walk. Drag to look around.'):street[i];
+  actions.innerHTML=i<0||moving?'':(matches[i]?btn('place-'+i,name(matches[i]),'town','primary'):'')+btn('film-'+i,caption(i),'play',matches[i]?'glass':'primary')
+ }
+ function atDoor(i){if(scene==='walk')proximity(i)}
+ function openStory(i){if(!rows[i])return;rows[i].play();doors.add(i);set('doors',[...doors]);sync()}
+ function handle(k){
+  if(!k||!live)return;
+  if(on&&!busy())audio.enable();
+  if(k.startsWith('tab-')){openSheet(Number(k.slice(4)));return}
+  if(k==='share'){
+   const url=new URL(location.href);url.hash='#city';url.search='?lang='+t('ko','en');
+   if(navigator.share)navigator.share({title:'The Wild West · Maru 037',url:url.href}).catch(()=>{});
+   else navigator.clipboard?.writeText(url.href).then(()=>{ctl('share').textContent=t('복사했어요','Copied')}).catch(()=>{window.prompt(t('링크 복사','Copy link'),url.href)});return
+  }
+  if(!sheet.hidden){closeSheet();if(k==='close')return}
+  const i=Number(k.split('-')[1]);
+  if(k.startsWith('family-')){api.family(i);sync();return}
+  if(k.startsWith('film-'))return openStory(i);
+  if(k.startsWith('goto-'))return goWalk(i);
+  if(k.startsWith('place-'))return show(matches[i],true);
+  if(k==='dog')k=step?'jade':'getkey';if(labels[k])return show(k);
+  switch(k){
+   case 'exit':dialog.close();break;
+   case 'map':openSheet(0);break;case 'friends':openSheet(2);break;case 'doors':openSheet(1);break;
+   case 'orbit':api.orbit();sync();break;case 'record':api.record();sync();break;
+   case 'getkey':audio.fx('key');advance(1);show('bank');toast(t('황동 열쇠를 받았습니다.','You have the brass key.'));break;
+   case 'restart':advance(0);show('trail');break;
+   case 'hint':toast(help());break;
+   case 'knock':{
+    if(scene!=='bank'||step!==1)return;
+    audio.fx('knock');ctl('knock').disabled=true;tip.textContent=t('똑, 똑…','Knock, knock…');
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)photo.animate([{transform:'scale(1)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],{duration:235,iterations:2});
+    actTimer=setTimeout(()=>{if(scene!=='bank'||!live)return;advance(2);show('bank',streetView);toast(t('똑… 똑!','Tap… tap!'),1450)},1280);break}
+   case 'unlock':if(step===2){audio.fx('open');advance(3);show('rescue',streetView)}break;
+   case 'sound':on=!on;if(on&&!audio.enable())on=false;set('sound',on);sync();if(on)audio.fx('hoof');soundUI();break;
+  }
+ }
+ section.addEventListener('keydown',e=>{if(e.key==='Tab')section.classList.add('keyboard')});section.addEventListener('pointerdown',()=>section.classList.remove('keyboard'));section.addEventListener('click',e=>{if(e.target===sheet)return closeSheet();const b=e.target.closest('button');if(b&&!b.disabled)handle(b.dataset.do)});
+ dialog.addEventListener('cancel',e=>{if(!sheet.hidden){e.preventDefault();closeSheet()}else if(scene!=='trail'){e.preventDefault();show('trail')}});
+ dialog.addEventListener('keydown',e=>{if(busy()||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key.toLowerCase()==='m'){e.preventDefault();openSheet()}if(e.key==='Enter'&&scene==='walk'&&near>=0&&!root.activeElement?.matches('button'))openStory(near)});
+ const changes=new MutationObserver(()=>sync());for(let d of document.querySelectorAll('dialog'))changes.observe(d,{attributes:true,attributeFilter:['open']});
+ document.addEventListener('visibilitychange',sync);
+ for(let i=0;i<25;i++){let p=document.createElement('i');p.style.cssText='left:'+Math.random()*100+'%;top:'+(Math.random()*43+37)+'%;animation-delay:-'+Math.random()*10+'s;animation-duration:'+(8+Math.random()*6)+'s';$('.glow').append(p)}
+ function preview(){live=false;task++;clearTimeout(actTimer);closeSheet();audio.mute();walk?.pause();toast('');if(walk){walk.dispose();walk=null}}
+ return {enter(){live=true;show('trail');ctl('exit').focus({preventScroll:true})},preview,hold(){walk?.pause()},go(n){if(typeof n==='number')goWalk(n)},dispose(){preview();changes.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',sync)}}
+}
