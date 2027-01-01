@@ -1,8 +1,9 @@
-import {company} from './company.js?v=037c';
+import {railway} from './rail.js?v=037d';
+import {company} from './company.js?v=037d';
 import * as T from '../city/vendor/three.module.min.js';
 
 // Main Street. The four front elevations, horizon and ground are shared by all 17 stops.
-export async function makeStreet(root,names,notify,atDoor,lang,onLost,mix=()=>{}){
+export async function makeStreet(root,names,notify,atDoor,lang,onLost,mix=()=>{},trip=()=>{}){
  const load=new T.TextureLoader(),PI=Math.PI,clamp=T.MathUtils.clamp;
  const maps=await Promise.all(['facade0','facade1','facade2','facade3','mesa','dirt','../city/tex/planks'].map(async n=>{
    const t=await load.loadAsync(new URL(n+'.webp',import.meta.url).href);t.colorSpace=T.SRGBColorSpace;return t
@@ -181,7 +182,7 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost,mix=()=>{}
    for(let i=-2;i<=2;i++)put(new T.TorusGeometry(.986,.024,5,21,PI),wx,1.54,wz+i*.93,1,1,1,0x77543c);
    shadow(wx,wz,2.2,4.05)
  }
- wagon(5.8,8.55);wagon(-5.9,-72.6);
+ wagon(5.8,8.55);wagon(-9.8,-73.3);
  // Individual lamps have a bright core and a broad faint halo with no extra lights.
  const bulb=document.createElement('canvas');bulb.width=bulb.height=96;
  const ctx=bulb.getContext('2d'),glow=ctx.createRadialGradient(48,48,0,48,48,48);
@@ -282,6 +283,45 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost,mix=()=>{}
  const events=[],keys=new Set(),ray=new T.Raycaster();
  function bind(el,type,fn){el.addEventListener(type,fn);events.push(()=>el.removeEventListener(type,fn))}
  let stillTimer=0,elapsed=0;function queue(){if(running&&!disposed&&!raf)raf=requestAnimationFrame(tick)}
+ // The ride stays in the same street scene. Map, background tabs and media panels
+ // suspend the shared clock, including the train, the sound events and the horse.
+ const rail=railway(T,scene,maps,halo);
+ let ride=null,trainOrigin=-7,lastHoof=0,prevRail=0;
+ const routeLength=19.5;
+ function board(){
+   keys.clear();halt();look=null;destination=null;near=-2;
+   trainOrigin=elapsed;
+   ride={seconds:0,travel:0,x:0,z:11.6,phase:0,speed:0,arrived:false};
+   prevRail=0;lastHoof=0;trainTime=0;trip('board');queue()
+ }
+ let trainTime=7;
+ function carriage(dt){
+   const r=ride;
+   r.seconds=reduced.matches?routeLength:Math.min(routeLength,r.seconds+dt);
+   const u=r.seconds,vm=76.2/13.5;
+   const travel=vm*(u<2?.25*u*u:u<13?u-1:u<16?13.5-(16-u)**2/6:13.5);
+   const speed=clamp(Math.min(u/2,(16-u)/3),0,1);
+   const phase=travel*2*PI/2.86;
+   const lean=T.MathUtils.smoothstep(u,11.25,17.65);
+   r.travel=travel;r.speed=speed;r.phase=phase;r.z=11.6-travel;
+   r.x=.015+.173*Math.sin(travel*.107);
+   x=r.x-.418*lean+.022*Math.sin(phase)*speed;z=r.z;
+   yaw=.19*Math.cos(u*.746)*(1-lean)+.227*lean;
+   pitch=.041+.015*Math.sin(u*.83)-.039*lean;
+   camera.position.set(x,3.18+.027*Math.cos(phase*2)*speed-.37*lean,z);
+   camera.rotation.set(pitch,yaw,.007*Math.sin(phase)*speed,'YXZ');horizon.position.set(x,2.7,z);
+   const beat=Math.floor(travel/.98);
+   if(beat!==lastHoof&&speed>.21)trip('step');lastHoof=beat;
+   if(u>=routeLength&&!r.arrived){r.arrived=true;trip('arrive')}
+ }
+ function leaveRide(reset=false){
+   if(!ride)return;
+   const here=ride.arrived;
+   ride=null;near=-2;
+   if(reset){x=0;z=11.9;yaw=root.clientWidth<root.clientHeight*.72?.345:.116;pitch=.072}
+   else if(here){z=-67.39;yaw=.18;pitch=.046}
+   trip('off');queue()
+ }
  function resize(){
    const w=root.clientWidth,h=root.clientHeight;
    if(!w||!h||disposed)return;
@@ -306,8 +346,12 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost,mix=()=>{}
  function tick(now){
    raf=0;if(!running||disposed)return;
    const dt=clamp((now-prev)*.001,0,.066);prev=now;
+   const since=Math.min(.22,Math.max(0,(now-lastDraw)/1000));lastDraw=now;
+   if(!reduced.matches){elapsed+=since;animate(elapsed)}
+   if(ride)carriage(since);
    const key=code=>Number(keys.has(code)),f=moveY+key('KeyW')+key('ArrowUp')-key('KeyS')-key('ArrowDown'),s=moveX+key('KeyD')-key('KeyA');
    let active=!!(f||s||keys.size);
+   if(!ride){
    if(active)destination=null;
    if(destination){
      const a=destination,t=clamp((now-a.at)/a.ms,0,1),u=t*t*(3-2*t);
@@ -323,20 +367,29 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost,mix=()=>{}
    camera.position.set(x,1.78+(active?.032*Math.sin(phase):0),z);
    camera.rotation.set(pitch,yaw,0,'YXZ');horizon.position.set(x,1.78,z);
    if(!destination)where();
-   const since=Math.min(.22,Math.max(0,(now-lastDraw)/1000));lastDraw=now;
-   if(!reduced.matches){elapsed+=since;animate(elapsed)}
+   }
    light(elapsed,since);
-   const coach=perform(elapsed,camera), beat=Math.floor(elapsed*2.23);
-   mix(Math.hypot(x+7.4,z-1),(-7.4-x)*Math.cos(yaw)-(1-z)*Math.sin(yaw),beat!==lastStep&&lastStep>=0?coach:Infinity);
+   trainTime=reduced.matches?17.5:elapsed-trainOrigin;
+   rail.update(trainTime,camera,night);
+   const tickRail=trainTime%50;
+   if(!reduced.matches&&z<-36){
+     if(prevRail<11.87&&tickRail>=11.87)trip('whistle');
+     if(prevRail<16.34&&tickRail>=16.34)trip('brake');
+     if(prevRail<27.4&&tickRail>=27.4)trip('depart');
+   }
+   prevRail=tickRail;
+   const coach=perform(elapsed,camera,ride), beat=Math.floor(elapsed*2.23);
+   mix(Math.hypot(x+7.4,z-1),(-7.4-x)*Math.cos(yaw)-(1-z)*Math.sin(yaw),!ride&&beat!==lastStep&&lastStep>=0?coach:Infinity);
    lastStep=beat;
    gl.render(scene,camera);
    clearTimeout(stillTimer);
-   if(!reduced.matches&&!destination&&!active&&running)stillTimer=setTimeout(queue,navigator.connection?.saveData?78:35);
-   if(destination||active)queue()
+   if(!reduced.matches&&!destination&&!active&&running&&(!ride||ride.arrived))stillTimer=setTimeout(queue,navigator.connection?.saveData?78:35);
+   if(destination||active||ride&&!ride.arrived)queue()
  }
  function tap(e){
    let r=canvas.getBoundingClientRect();
    ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},camera);
+   if(z<-49&&rail.train.visible&&ray.intersectObjects(rail.train.children.filter(o=>o.isMesh&&!o.isInstancedMesh),false).length){trip('depot');return}
    const hit=ray.intersectObjects([...targets,floor],false)[0];if(!hit)return;
    if(hit.object===floor){
      const p=hit.point;
@@ -346,7 +399,7 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost,mix=()=>{}
    }else go(hit.object.userData.door)
  }
  bind(canvas,'pointerdown',e=>{
-   if(!running||look||e.button!==0)return;canvas.setPointerCapture(e.pointerId);
+   if(!running||look||e.button!==0||ride)return;canvas.setPointerCapture(e.pointerId);
    look={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,moved:false};destination=null;queue()
  });
  bind(canvas,'pointermove',e=>{
@@ -368,18 +421,19 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost,mix=()=>{}
  bind(joy,'pointerdown',e=>{if(!running||finger!==null)return;finger=e.pointerId;joy.setPointerCapture(finger);destination=null;drive(e)});
  bind(joy,'pointermove',drive);
  for(const k of ['pointerup','pointercancel','lostpointercapture'])bind(joy,k,e=>{if(e.pointerId===finger)halt()});
- bind(window,'keydown',e=>{if(!running||e.metaKey||e.altKey||e.ctrlKey||!/^Key[WASD]$|^Arrow(Left|Right|Up|Down)$/.test(e.code))return;e.preventDefault();keys.add(e.code);queue()});
+ bind(window,'keydown',e=>{if(!running||ride||e.metaKey||e.altKey||e.ctrlKey||!/^Key[WASD]$|^Arrow(Left|Right|Up|Down)$/.test(e.code))return;e.preventDefault();keys.add(e.code);queue()});
  bind(window,'keyup',e=>{keys.delete(e.code);queue()});
  bind(window,'blur',()=>{keys.clear();look=null;halt()});
  bind(canvas,'webglcontextlost',onLost);
  const observer=new ResizeObserver(resize);observer.observe(root);
- function pause(){running=false;clearTimeout(stillTimer);keys.clear();look=null;halt();cancelAnimationFrame(raf);raf=0}
- function resume(){if(disposed||running)return;running=true;prev=lastDraw=performance.now();resize();queue()}
+ let pauseAt=0;
+ function pause(){if(running)pauseAt=performance.now();running=false;clearTimeout(stillTimer);keys.clear();look=null;halt();cancelAnimationFrame(raf);raf=0}
+ function resume(){if(disposed||running)return;running=true;prev=lastDraw=performance.now();if(destination&&pauseAt)destination.at+=prev-pauseAt;pauseAt=0;resize();queue()}
  function dispose(){
    if(disposed)return;
    disposed=true;pause();observer.disconnect();events.forEach(f=>f());
    const garbage=new Set(maps);scene.traverse(o=>{if(o.geometry)garbage.add(o.geometry);if(o.material)garbage.add(o.material);if(o.isInstancedMesh)garbage.add(o)});
    garbage.forEach(o=>o.dispose());sun.shadow.dispose();gl.dispose();gl.forceContextLoss();canvas.remove();joy.remove()
  }
- return {twilight(){mode=mode===0?(night>.65?2:1):mode===1?2:0;queue();return mode},start(i=-1){destination=null;near=-2;resume();if(i<0){where();queue()}else go(i)},resume,pause,dispose}
+ return {board,leaveRide,twilight(){mode=mode===0?(night>.65?2:1):mode===1?2:0;queue();return mode},start(i=-1){leaveRide();destination=null;near=-2;resume();if(i<0){where();queue()}else go(i)},resume,pause,dispose}
 }

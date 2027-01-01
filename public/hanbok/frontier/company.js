@@ -108,7 +108,8 @@ export function company(T,scene){
    oval(skull,ivory,0,.009,.253,.077,.074,.583,.735);
    tube(skull,dark,0,-.25,.373,.319,.048,.292,-.98);tube(skull,dark,0,.076,.041,.451,.053,.438,.132);
    for(let s of [-1,1]){
-     taper(skull,hue,s*.118,.292,-.049,.096,.243,.077,-.155,0,-s*.196);
+     oval(skull,hue,s*.132,.288,-.048,.103,.282,.082,-.16,0,-s*.236);
+     oval(skull,0x44251a,s*.132,.306,-.089,.054,.175,.018,-.16,0,-s*.24);
      small(skull,coal,s*.195,.035,.109,.054,.057,.069);small(skull,coal,s*.095,-.303,.554,.05,.042,.055);
      beam(skull,leather,[s*.217,.093,.021],[s*.16,-.306,.365],.031);
      small(skull,brass,s*.161,-.266,.379,.053,.061,.054);
@@ -184,9 +185,9 @@ export function company(T,scene){
  beam(team,leather,[.146,1.53,1.44],[.317,1.86,1.55],.022);
  // Reverse out of sight past the ends of Main Street rather than teleporting.
  const cycle=(p,start,v,x)=>{
-   const L=120,shift=v>0?start+89:151-start;
+   const L=105,shift=v>0?start+74:136-start;
    return t=>{
-     let q=(shift+t*abs(v))%(L*2);p.position.z=-89+Math.min(q,2*L-q);
+     let q=(shift+t*abs(v))%(L*2);p.position.z=-74+Math.min(q,2*L-q);
      p.rotation.y=q<L?0:PI;p.position.x=x
    }
  };
@@ -285,6 +286,36 @@ export function company(T,scene){
    }
  }
  motions.push(friend(false),friend(true));
+  // A view over the driver's shoulder. The team is tied to distance, not the display refresh.
+ const driverSeat=actor(0,0,PI,1,'ride'),stride=horse(driverSeat,0x804023,1.83,true);
+ for(let s of [-1,1]){
+   beam(driverSeat,leather,[s*.17,1.87,1.50],[s*.348,1.84,.62],.031);
+   beam(driverSeat,leather,[s*.348,1.84,.62],[s*.39,1.91,-.97],.031);
+   beam(driverSeat,leather,[s*.39,1.91,-.97],[s*.41,2.13,-2.72],.031);
+   oval(driverSeat,brass,s*.348,1.84,.62,.052,.062,.081);
+   beam(driverSeat,0x8b532c,[s*.49,1.03,.36],[s*.72,1.34,-2.45],.072);
+   beam(driverSeat,brass,[s*.577,1.153,-.758],[s*.583,1.166,-.842],.084);
+ }
+ block(driverSeat,0x62301d,0,1.63,-1.927,1.79,.25,.142);
+ block(driverSeat,brass,0,1.759,-1.927,1.81,.044,.164);
+ // The mane lifts in narrow locks rather than one rigid sheet.
+ tube(driverSeat,leather,0,1.900,.941,.591,.086,.762,.385);
+ tube(driverSeat,brass,0,1.929,.953,.60,.012,.767,.385);
+ oval(driverSeat,0x321909,0,2.226,.93,.206,.423,.209,.63);
+ const locks=[];
+ for(let k=0;k<17;k++){
+   const a=(k-8)/8;
+   const tuft=oval(driverSeat,k%3?0x2b1711:0x4b2413,.088*a-.041,2.005-.055*abs(a),.633-.09*abs(a),.052,1.04-.12*abs(a),.123,.70+.11*a,0,a*.12);
+   locks.push(tuft)
+ }
+ function rideHorse(coach){
+   if(!coach)return;
+   const {x,z,travel,phase,speed}=coach;
+   driverSeat.position.set(x,0,z-2.72);
+   driverSeat.rotation.y=PI+.012*sin(phase);
+   stride(travel/2.86);
+   locks.forEach((o,k)=>{o.rotation.z=.018*(k-8)+.064*speed*sin(phase+k*.54);o.position.y=2.005-.055*abs(k-8)/8+.034*cos(2*phase)})
+ }
  const batches=elements.map((arr,k)=>{
    const b=new T.InstancedMesh(k===6?plane:shapes[k],k===6?shade:mat,arr.length);
    b.frustumCulled=false;b.instanceMatrix.setUsage(T.DynamicDrawUsage);b.receiveShadow=k!==6;
@@ -293,10 +324,15 @@ export function company(T,scene){
  // Cull by performer, keeping the seven batches compact at walking speed.
  const clip=new T.Frustum(),clipMatrix=new T.Matrix4(),sphere=new T.Sphere();
  for(const arr of elements)for(const el of arr){let root=el.n;while(root.parent)root=root.parent;el.owner=root}
- function perform(t,cam){
+ function perform(t,cam,ride){
+   rideHorse(ride);
    for(const move of motions)move(t,cam);
    cam.updateMatrixWorld();clip.setFromProjectionMatrix(clipMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
    for(let {p,r,kind} of actors){
+     if(kind==='ride'){p.visible=!!ride;if(ride)p.updateMatrixWorld(true);continue}
+     if(ride&&kind==='coach')p.position.x=-2.06;
+     if(ride&&kind==='lead')p.position.x=1.93;
+     if(p.position.z<-74){p.visible=false;continue}
      const dz=p.position.z-cam.position.z,dx0=p.position.x-cam.position.x;
      const d=hypot(dx0,dz);
      if(kind==='coach'&&abs(dx0)<1.5){
@@ -312,7 +348,7 @@ export function company(T,scene){
      sphere.center.copy(p.position);sphere.center.y=1.1;sphere.radius=kind==='coach'?5.4:kind==='lead'?2.53:1.42;
      p.visible=d<63&&clip.intersectsSphere(sphere);if(p.visible)p.updateMatrixWorld(true)
    }
-   badge.visible=actors[actors.length-2].p.visible;
+   badge.visible=actors.find(o=>o.kind==='friend').p.visible;
    if(badge.visible){badge.matrix.copy(hook.matrixWorld);badge.matrixWorldNeedsUpdate=true}
    batches.forEach((b,k)=>{
      let count=0;
