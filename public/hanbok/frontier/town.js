@@ -1,3 +1,4 @@
+import {details} from './details.js?v=037g';
 const art = file=>new URL('./'+file+'.webp',import.meta.url).href;
 const symbols={
  ride:'M2 14h20M5 14V6h13v8M3 6l2-3h13l2 3M9 7v6m5-6v6M9 17.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 17.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
@@ -47,6 +48,21 @@ function soundscape(onFailure){
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(amp,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+decay);g.connect(output);s.start(t);s.stop(t+decay+.02)
  }
  function fx(k){
+  if(k==='stamp'&&ac?.state==='running'){
+    // The map pauses the music bus. A single dry stamp accompanies the first new mark.
+    const t=ac.currentTime,p=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();
+    p.buffer=noise;b.type='lowpass';b.frequency.value=670;b.Q.value=1.3;
+    g.gain.setValueAtTime(.0001,t);g.gain.setValueAtTime(.0001,t+.084);
+    g.gain.linearRampToValueAtTime(.46,t+.088);g.gain.exponentialRampToValueAtTime(.0001,t+.23);
+    p.connect(b).connect(g).connect(ac.destination);p.start(t+.082);p.stop(t+.24)
+  }
+  if(k==='creak'&&enabled&&ac){
+    const t=ac.currentTime,p=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();
+    p.buffer=noise;b.type='bandpass';b.Q.value=23;
+    b.frequency.setValueAtTime(730,t);b.frequency.linearRampToValueAtTime(494,t+.24);b.frequency.linearRampToValueAtTime(591,t+.38);
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.18,t+.09);g.gain.exponentialRampToValueAtTime(.002,t+.39);
+    p.connect(b).connect(g).connect(output);p.start(t);p.stop(t+.4);hit(.31,196,.013,.11)
+  }
   if(k==='hoof'){[0,.146,.344,.426].forEach((d,i)=>{hit(d,96+i*12,.058,.2);hit(d,850,.094,.095,true)})}
   if(k==='key'){[0,.14,.235].forEach((d,i)=>{hit(d,3600,.14,.15,true);hit(d,1850+i*97,.033,.12)})}
   if(k==='knock'){for(const t of [0,.22,.865,1.16]){let a=t>.5?.56:1;hit(t,160*a,.23*a,.32);hit(t,740*a,.32*a,.154,true);hit(t,510*a,.092*a,.23)}}
@@ -120,7 +136,7 @@ function soundscape(onFailure){
 export async function mount(host,dialog,rows,api){
  const root=host.attachShadow({mode:'open'}),$=s=>root.querySelector(s);
  const t=(ko,en)=>api.lang()?ko:en, name=k=>t(...labels[k]);
- const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./town.css?v=037f',import.meta.url).href;
+ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./town.css?v=037g',import.meta.url).href;
  const ready=new Promise((ok,no)=>{css.onload=ok;css.onerror=no});
  root.append(css);
  const section=document.createElement('div');section.className='screen';
@@ -159,14 +175,18 @@ export async function mount(host,dialog,rows,api){
  let offset=0,range=0,drag=null,far=13.2,angle=-.26;
  section.append(audio.disc);
  const allowSong=()=>on&&audio.active();
+ const quiet=()=>motions.matches||!!net?.saveData;
+ const life=details({section,frame,pins,aside,photo,picture,disc:audio.disc,read,set,fx:audio.fx,on:()=>live&&on&&dialog.open&&!sheet.hidden,quiet});
+ audio.disc.addEventListener('timeupdate',life.timing);
  function labelSong(){
+   life.timing();
    const playing=allowSong(),b=ctl('song');
    if(b){b.innerHTML=icon(playing?'pause':'play')+t(playing?'주제곡 2 멈춤':'주제곡 2 재생',playing?'Pause theme':'Play theme');b.setAttribute('aria-pressed',String(playing))}
    const gram=ctl('gram');
    if(gram){accessible(gram,t(playing?'축음기 일시정지':'축음기 켜기',playing?'Pause gramophone':'Play gramophone'));gram.innerHTML=icon(playing?'pause':'play')}
-   section.classList.toggle('spinning',scene==='saloon'&&playing&&!audio.disc.paused)
+   section.classList.toggle('spinning',scene==='saloon'&&playing&&!audio.disc.paused&&audio.disc.readyState>=2)
  }
- for(const event of ['ended','playing','pause'])audio.disc.addEventListener(event,labelSong);
+ for(const event of ['ended','playing','pause','waiting'])audio.disc.addEventListener(event,labelSong);
  function streetMix(distance,side,hooves){
    far=distance;angle=Math.max(-.83,Math.min(.83,side/distance*.72));
    if(scene==='walk'&&on){
@@ -259,6 +279,10 @@ export async function mount(host,dialog,rows,api){
    if(!clip){
      const v=clip=document.createElement('video');
      v.className='scene-video';v.dataset.place=scene;
+     if(scene==='sheriff'){
+       v.dataset.tip='2.35';
+       v.addEventListener('timeupdate',()=>{if(clip===v)life.follow(v)})
+     }
      v.muted=v.defaultMuted=v.loop=v.playsInline=v.disablePictureInPicture=true;
      v.setAttribute('aria-hidden','true');v.setAttribute('playsinline','');v.setAttribute('muted','');
      v.addEventListener('playing',()=>{
@@ -331,6 +355,7 @@ export async function mount(host,dialog,rows,api){
   const height=width/ratio;
   frame.style.width=width+'px';frame.style.height=height+'px';
   frame.style.top=(project?h*.5:home?h*.485:room()?Math.min(h*.426,h*.74-height*(scene==='sheriff'?.31:.165)):h*.452)+'px';
+  life.setup(scene,home?(movie?'movie':wide?'wide':'portrait'):'');
   range=room()?Math.max(0,(width-w)/2):0;panBy(offset);
   const mask=height<h*.97?'linear-gradient(transparent,#000 8%,#000 92%,transparent)':width<w*.995?'linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)':'none';
   picture.style.maskImage=project?'none':height<h*.97?'linear-gradient(transparent,#000 4%,#000 95%,transparent)':'none';picture.style.webkitMaskImage=picture.style.maskImage;
@@ -370,7 +395,7 @@ export async function mount(host,dialog,rows,api){
    if(!live||scene!=='walk')return;
    if(k==='depot')return show('station',true);
    if(k==='step')return audio.hoof(.6);
-   if(k==='whistle'||k==='brake'||k==='depart'){audio.fx(k);return}
+   if(k==='whistle'||k==='brake'||k==='depart'||k==='creak'){audio.fx(k);return}
    riding=true;arrived=k==='arrive';near=-1;
    section.classList.add('riding');
    $('h1').textContent=arrived?t('037호 도착','No. 037'):t('역마차 투어','Stagecoach');
@@ -481,7 +506,7 @@ export async function mount(host,dialog,rows,api){
   if(scene==='walk')walk?.pause();
   streetView=fromStreet;prev=scene;scene=k;drag=null;offset=0;
   three.hidden=true;$('.view').hidden=false;$('.haze').hidden=false;
-  section.classList.remove('walking','in');void section.offsetWidth;section.classList.add('in');
+  section.classList.remove('walking','in','receiving');void section.offsetWidth;section.classList.add('in');
   $('h1').textContent=k==='trail'?'THE WILD WEST':name(k);
   section.classList.toggle('rescued',k==='rescue');
   photo.alt=name(k);seen.add(k==='rescue'?'bank':k);set('seen',[...seen]);bar();layout();soundUI();sync();
@@ -506,18 +531,24 @@ export async function mount(host,dialog,rows,api){
   tab=n;drawSheet();aside.scrollTop=0;aside.focus({preventScroll:true})
  }
  function drawSheet(){
+  life.stopStamps();
   const heads=[t('마을 지도','Places'),t('이야기 17','Stories · 17'),t('친구 찾기','Friends')];
   let content='';
-  if(!tab)content='<div class="note">'+t('다녀온 곳','Visited')+'<span>'+seen.size+' / 8</span></div><div class="poi">'+trail.map(k=>'<button class="card" data-do="'+k+'" style="--pic:url('+art(k)+')"><span>'+name(k)+'</span>'+(seen.has(k)?icon('tick'):'')+'</button>').join('')+'</div>';
+  if(!tab)content='<div class="note">'+t('다녀온 곳','Visited')+'<span>'+seen.size+' / 8</span></div><div class="poi">'+trail.map(k=>'<button class="card'+(seen.has(k)?' visited':'')+'" data-do="'+k+'" style="--pic:url('+art(k)+')"><span>'+name(k)+'</span>'+(seen.has(k)?life.seal():'')+'</button>').join('')+'</div>';
   if(!tab)content=content.replace('<div class="poi">','<button class="ticket" data-do="tour">'+icon('ride')+'<span><b>'+t('역마차 투어','Stagecoach ride')+'</b><small>'+t('큰길에서 기차역까지','Main Street to the depot')+'</small></span><em>037</em></button><div class="poi">');
   if(tab===1)content='<div class="note">'+t('제목을 누르면 열리고 나침반을 누르면 찾아갑니다.','Tap a story to open it or a compass to walk there.')+'<span>'+doors.size+' / 17</span></div>'+rows.map((r,i)=>'<div class="row '+(doors.has(i)?'read':'')+'"><span class="no">'+(doors.has(i)?icon('tick'):String(i+1).padStart(2,'0'))+'</span><button data-do="film-'+i+'"><div><b>'+caption(i)+'</b><small>'+street[i]+'</small></div></button><button class="goto" aria-label="'+t('찾아가기 ','Walk to ')+street[i]+'" data-do="goto-'+i+'">'+icon('compass')+'</button></div>').join('');
   if(tab===2)content=friends.map(([ko,en,p],i)=>'<div class="row"><button data-do="family-'+(i+1)+'"><img loading="lazy" alt="" src="./hws/art/'+p+'.webp"><b>'+t(ko,en)+'</b></button></div>').join('')+'<div class="bottomLine">'+btn('family-0',t('가족사진','Family portrait'),'people','pill')+'</div>';
   aside.innerHTML='<div class="sheetHead"><div><small>THE WILD WEST</small><h2>Maru 037</h2></div>'+btn('close','', 'close','control')+'</div><div class="tabs">'+heads.map((h,i)=>btn('tab-'+i,h,null,i===tab?'on':'')).join('')+'</div>'+content+
   '<div class="bottomLine">'+btn('share',t('공유','Share'),'share','pill')+btn('orbit',t('은하수','Galaxy'),'compass','pill')+'<a href="https://gblabs.co.kr/" target="_blank" rel="noopener noreferrer">Supported by GB LABS</a></div>';
+  if(tab===0){
+    for(const c of aside.querySelectorAll('.card.visited'))c.setAttribute('aria-label',name(c.dataset.do)+t(' · 방문함',' · Visited'));
+    life.mark()
+  }
   accessible(ctl('close'),t('닫기','Close'));aside.setAttribute('aria-label',heads[tab])
  }
- function closeSheet(){if(sheet.hidden)return;sheet.hidden=true;aside.replaceChildren();for(let a of section.children)a.inert=false;focus?.focus({preventScroll:true});sync()}
+ function closeSheet(){life.stopStamps();if(sheet.hidden)return;sheet.hidden=true;aside.replaceChildren();for(let a of section.children)a.inert=false;focus?.focus({preventScroll:true});sync()}
  async function goWalk(to=-1,board=false){
+  section.classList.remove('receiving');life.clear();
   resetSafe();endTrip();clearTimeout(actTimer);toast('');
   let serial=++task;project=false;scene='walk';controls();sync();three.hidden=false;$('.view').hidden=$('.haze').hidden=true;
   section.classList.add('walking');$('h1').textContent=name('walk');bar();actions.innerHTML='';tip.textContent=t('거리로 나가는 중…','Setting out…');near=-1;
@@ -531,7 +562,7 @@ export async function mount(host,dialog,rows,api){
        if(to>=0)return openStory(to);
        openSheet(0);aside.querySelector('.note').firstChild.textContent=t('이 기기에서는 사진으로 둘러보세요.','Explore by photo on this device.');return
      }
-     pending=import('./street.js?v=037e').then(m=>m.makeStreet(three,street,proximity,atDoor,api.lang,()=>{if(live&&scene==='walk')show('trail');walk?.dispose();walk=null},streetMix,trip,surface)).finally(()=>pending=null)
+     pending=import('./street.js?v=037g').then(m=>m.makeStreet(three,street,proximity,atDoor,api.lang,()=>{if(live&&scene==='walk')show('trail');walk?.dispose();walk=null},streetMix,trip,surface)).finally(()=>pending=null)
     }
     const next=await pending;
     if(!live){next.dispose();return}
@@ -585,13 +616,28 @@ export async function mount(host,dialog,rows,api){
    case 'exit':endTrip();dialog.close();break;
    case 'map':openSheet(0);break;case 'friends':openSheet(2);break;case 'doors':openSheet(1);break;
    case 'orbit':api.orbit();sync();break;case 'record':api.record();sync();break;
-   case 'getkey':audio.fx('key');advance(1);show('bank');toast(t('황동 열쇠를 받았습니다.','You have the brass key.'));break;
+   case 'getkey':{
+    if(step!==0)break;
+    const r=frame.getBoundingClientRect(),home=scene==='trail',wide=host.clientWidth/host.clientHeight>=1.2;
+    const movie=home&&moving()&&playingNow;
+    const from={x:r.left+r.width*(home?(movie?.41:wide?.31:.453):.421),y:r.top+r.height*(home?(movie?.799:wide?.765:.78):.449)};
+    const finish=()=>{show('bank');toast(t('황동 열쇠를 받았습니다.','You have the brass key.'))};
+    audio.fx('key');advance(1);
+    if(quiet()){finish();break}
+    section.classList.add('receiving');
+    if(home){layout();tip.textContent=help()}
+    else{actions.innerHTML=act('bank','은행으로','Visit bank','key');tip.textContent=help()}
+    life.give(from,ctl('hint'));
+    const serial=task;
+    actTimer=setTimeout(()=>{section.classList.remove('receiving');if(task===serial&&!busy())finish()},870);
+    break
+   }
    case 'restart':advance(0);show('trail');break;
    case 'hint':toast(help());break;
    case 'knock':{
     if(scene!=='bank'||step!==1||ctl('knock').disabled)return;
     audio.fx('knock');ctl('knock').disabled=true;tip.textContent=t('똑, 똑…','Knock, knock…');
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)photo.animate([{transform:'scale(1)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],{duration:235,iterations:2});
+    life.knock();
     actTimer=setTimeout(()=>{if(scene!=='bank'||!live)return;advance(2);show('bank',streetView);toast(t('똑… 똑!','Tap… tap!'),1450)},1280);break}
    case 'unlock':openSafe();break;
    case 'sound':on=!on;if(on&&!audio.enable())on=false;set('sound',on);sync();if(on)audio.fx('hoof');soundUI();break;
@@ -603,6 +649,6 @@ export async function mount(host,dialog,rows,api){
  const changes=new MutationObserver(()=>sync());for(let d of document.querySelectorAll('dialog'))changes.observe(d,{attributes:true,attributeFilter:['open']});
  document.addEventListener('visibilitychange',sync);
  for(let i=0;i<25;i++){let p=document.createElement('i');p.style.cssText='left:'+Math.random()*100+'%;top:'+(Math.random()*43+37)+'%;animation-delay:-'+Math.random()*10+'s;animation-duration:'+(8+Math.random()*6)+'s';$('.glow').append(p)}
- function preview(){resetSafe();endTrip();live=false;removeClip();far=13.2;angle=-.26;project=false;picture.pause();task++;clearTimeout(actTimer);closeSheet();audio.mute();walk?.pause();toast('');if(walk){walk.dispose();walk=null}}
+ function preview(){section.classList.remove('receiving');life.clear();resetSafe();endTrip();live=false;removeClip();far=13.2;angle=-.26;project=false;picture.pause();task++;clearTimeout(actTimer);closeSheet();audio.mute();walk?.pause();toast('');if(walk){walk.dispose();walk=null}}
  return {enter(){live=true;show('trail');ctl('exit').focus({preventScroll:true})},preview,hold(){clip?.pause();walk?.pause();passage?.pause();audio.mute()},go(n){if(typeof n==='number')goWalk(n)},dispose(){preview();motions.removeEventListener('change',motionChanged);net?.removeEventListener?.('change',motionChanged);changes.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',sync)}}
 }

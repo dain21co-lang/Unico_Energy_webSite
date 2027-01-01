@@ -240,3 +240,66 @@ nav [data-do=tour] svg{width:23px;height:23px}
 .animated .weather{display:none}
 @media(min-aspect-ratio:6/5) and (min-width:741px){.room.animated .brand{left:114px}}
 @media(prefers-reduced-motion:reduce){.scene-video{display:none}}
+
+/* MARU 037 / motion belongs to the location, not to the controls */
+.details{position:absolute;inset:0;pointer-events:none;overflow:hidden;-webkit-mask-image:var(--clip-edge);mask-image:var(--clip-edge)}
+.details>*,.details canvas,.details i,.details .mote,.details .brass-tap{position:absolute}
+.details svg,.details canvas,.flying-key svg{display:block;width:100%;height:100%;stroke:none;fill:none;overflow:visible}
+.details canvas{inset:0}
+.sleep .details *,.sleep .details *:before,.sleep .details *:after{animation-play-state:paused!important}
+.opening .details{visibility:hidden}
+.wink{animation:maru-wink 9.4s linear infinite;opacity:0}
+@keyframes maru-wink{
+ 0%,23.3%,29%,100%{opacity:0;clip-path:inset(0 0 100%)}
+ 24%{opacity:1;clip-path:inset(0 0 58%)}
+ 25%,27%{opacity:1;clip-path:inset(0)}
+ 28%{opacity:1;clip-path:inset(0 0 34%)}
+}
+.badge-glint{opacity:0;background:radial-gradient(closest-side,#fffbeaeb,#ffd5704a 37%,transparent);animation:flash-brass 9.4s ease infinite}
+.badge-glint i,.badge-glint i::before{position:absolute;content:"";display:block;top:49%;height:2%;left:9%;width:82%;background:linear-gradient(90deg,transparent,#fffde2,transparent);transform:rotate(-26deg)}
+.badge-glint i::before{top:0;transform:rotate(90deg);left:19%;width:62%;height:100%}
+@keyframes flash-brass{0%,11%,22%,100%{transform:translate(-9%,7%) scale(.15);opacity:0}16%{transform:translate(5%,-6%) scale(.92);opacity:.93}21%{transform:translate(18%,-15%) scale(.32);opacity:0}}
+.curl{opacity:0;animation:bend-paper 7.3s ease both infinite}
+.tip-curl{transform-origin:30px 23px;animation:lift-paper 7.3s ease infinite}
+@keyframes bend-paper{0%,5%,38%,100%{opacity:0}11%,31%{opacity:.97}}
+@keyframes lift-paper{0%,7%,37%,100%{transform:rotate(0)}19%{transform:rotate(-20deg)}24%{transform:rotate(-7deg)}29%{transform:rotate(-14deg)}}
+.pump{mask-image:radial-gradient(closest-side,#000 80%,transparent 99%);-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent 99%);filter:blur(.35px)}
+.pump .sails{animation:pump-gust 11s linear infinite}
+@keyframes pump-gust{0%{transform:rotate(0)}25%{transform:rotate(69deg)}58%{transform:rotate(224deg)}87%{transform:rotate(330deg)}100%{transform:rotate(360deg)}}
+.platter{opacity:.94}
+.shellac{transform-origin:0 0;animation:revolve .76923s linear infinite paused}
+.pickup{transform-origin:124px 4px;transition:transform .32s ease}
+.screen.spinning .details .shellac{animation-play-state:running!important}
+.flying-key{position:absolute;pointer-events:none;z-index:7;width:83px;height:40px;left:-41.5px;top:-20px;filter:drop-shadow(1px 4px 3px #2b100896) drop-shadow(0 0 5px #ffbb4d80)}
+.knock-dust{overflow:hidden}
+.brass-tap{background:radial-gradient(closest-side at 32% 29%,#ffefbcaa,transparent);border:1px solid #ffda8c88;opacity:0;border-radius:50%;animation:knock-spark .208s ease-out both}
+@keyframes knock-spark{0%{opacity:0;transform:scale(.88)}13%{opacity:.75}100%{opacity:0;transform:scale(1.08)}}
+.mote{width:2px;height:2px;background:#ffdcaa;border-radius:50%;box-shadow:0 0 4px 2px #fbd3a463;animation:break-free .74s cubic-bezier(.33,0,.75,.51) both}
+@keyframes break-free{0%{opacity:0;transform:translate(0,0)}7%{opacity:.92}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6)}}
+.rolling{animation:cross-road 14s linear infinite}
+.ground{width:103%;left:5%;top:77%;height:24%;border-radius:50%;background:radial-gradient(closest-side,#311405ac,transparent);transform:skewX(38deg)}
+.twigs{position:absolute;inset:0;animation:skip-weed .59s infinite}
+.twigs canvas{animation:spin-weed 1.42s infinite linear}
+.twigs canvas:first-child{opacity:.87;animation-duration:1.49s;filter:brightness(.74)}
+.twigs canvas:last-child{animation-duration:1.35s;filter:brightness(1.19)}
+.rolling .trail-dust{height:40%;width:95%;background:radial-gradient(closest-side,#ecc9a5b0,transparent);animation:scuff 1.15s var(--phase) infinite ease-out both}
+@keyframes cross-road{0%,6%{transform:translate(0,0) scale(.66);opacity:0}12%{opacity:1}24%{transform:translate(332%,15%) scale(.9)}44%{opacity:1}48%,100%{transform:translate(855%,40%) scale(1.06);opacity:0}}
+@keyframes skip-weed{0%,100%{transform:translateY(0) scaleY(.94);animation-timing-function:ease-out}46%{transform:translateY(-14%) scaleY(1);animation-timing-function:ease-in}}
+@keyframes spin-weed{to{transform:rotate(360deg)}}
+@keyframes scuff{0%{transform:translate(14%,36%) scale(.28);opacity:0}19%{opacity:.71}100%{transform:translate(-135%,-53%) scale(1.6);opacity:0}}
+.card .postmark{width:clamp(34px,10.4vw,46px);height:auto;aspect-ratio:1;top:6px;right:6px;background:none;padding:0;transform:rotate(-13deg);border-radius:50%;box-shadow:1px 2px 4px #1c0a06a8;stroke:none;text-shadow:none;opacity:.96}
+.card:nth-child(3n+1) .postmark{transform:rotate(9deg)}
+.card.unstamped .postmark{opacity:0}
+.card.stamp-in .postmark{animation:ink-037 .4s var(--beat) ease-out both}
+.card.stamp-in:before{animation:stamp-press .32s calc(var(--beat) + .12s) ease-out}
+@keyframes ink-037{0%{opacity:0;scale:2.5}31%{opacity:1;scale:.8}54%{scale:1.1}100%{opacity:.96;scale:1}}
+@keyframes stamp-press{0%,100%{transform:none}26%{transform:scale(1.033) translateY(1px)}}
+@media(prefers-reduced-motion:reduce){
+ .details,.flying-key{display:none}
+ .card.unstamped .postmark{opacity:.96}
+}
+
+@media(max-width:740px){
+ .screen.receiving:not(.cinema) .top .key{display:inline-flex!important}
+ .screen.receiving:not(.cinema) .top [data-do=pause]{display:none}
+}

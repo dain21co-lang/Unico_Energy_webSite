@@ -76,6 +76,44 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost,mix=()=>{}
    const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;maps.push(t);const signFace=basic(t);signs.push(signFace);return signFace
  }
  const doors=[],targets=[],mat=maps.slice(0,4).map(t=>basic(t));
+ // Hinged projecting signs. The two straps and both painted faces hang from
+ // the same axle, including when approached from the station end of the road.
+ const swinging=[];
+ let nextCreak=1.6;
+ function hang(i,x,y,z,side){
+   const cx=x-side*1.04;
+   bar(cx,y,z,2.3,.07,.08,0x38261b);
+   bar(x-side*.27,y-.21,z,.72,.044,.055,0x352318,0,0,-side*.68);
+   bar(x-side*2.13,y,z,.092,.137,.13,0xc9944a);
+   const pivot=new T.Group();
+   pivot.position.set(cx,y,z);scene.add(pivot);swinging.push({pivot,i,last:0});
+   const board=document.createElement('canvas');board.width=384;board.height=144;
+   const a=board.getContext('2d'),base=a.createLinearGradient(0,0,0,144);
+   base.addColorStop(0,'#391d12');base.addColorStop(.36,i===3?'#36453f':'#7a3720');base.addColorStop(1,i===3?'#253531':'#502114');
+   a.fillStyle=base;a.fillRect(0,0,384,144);
+   a.strokeStyle='#e9b465';a.lineWidth=4;a.strokeRect(5,5,374,134);a.lineWidth=1.5;a.strokeRect(12,12,360,120);
+   a.font='bold 65px Georgia,serif';a.textAlign='center';a.textBaseline='middle';a.fillStyle='#ffdf99';
+   a.shadowOffsetY=3;a.shadowColor='#291208';a.fillText(names[i].toUpperCase(),192,77,332);
+   a.font='bold 20px serif';a.fillText('—  ★  —',192,26);a.fillText('◆',192,117);
+   a.shadowOffsetY=0;
+   for(let k=0;k<500;k++){
+     a.fillStyle=k%3?'#19080025':'#f2c4931f';a.fillRect(k*179.79%384,k*53.43%144,5+k%49,1)
+   }
+   for(const u of [27,357])for(const v of [27,117]){
+     a.fillStyle='#29150c';a.beginPath();a.arc(u,v,4,0,PI*2);a.fill();a.fillStyle='#c39868';a.fillRect(u-2,v-2,4,2)
+   }
+   const tex=new T.CanvasTexture(board);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=3;maps.push(tex);
+   const face=basic(tex),edge=basic(null,0x512914),iron=basic(null,0x2d2118);signs.push(face);
+   const part=(shape,m,dx,dy,dz,w,h,d)=>{
+     const obj=new T.Mesh(shape,m);obj.position.set(dx,dy,dz);obj.scale.set(w,h,d);pivot.add(obj);return obj
+   };
+   part(box,edge,0,-.554,0,1.75,.668,.096);
+   for(const s of [-1,1]){
+     part(box,iron,.61*s,-.1,0,.049,.285,.09);
+     const f=part(plank,face,0,-.554,s*.05,1.742,.658,1);
+     f.rotation.y=s===1?0:PI;f.userData.door=i;targets.push(f)
+   }
+ }
  function building(i,j,side){
    const z=1-j*8.48+(side===1&&j>0?-1:0),w=7.4+rand()*.8,style=i===10?0:i===13?2:((i+j)%3?1:3);
    const x=side*(7.25+rand()*.34),h=style===1?5.28+rand()*.9:6.95+rand()*.55,ry=-side*PI/2,trim=style===1?0x505046:0x4e2816;
@@ -107,6 +145,7 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost,mix=()=>{}
        bar(x-side*1.94,aw/2,pz,.14,aw,.14,timber());bar(x-side*1.94,aw-.49,pz,.19,.1,.19,0xb7895b);
        bar(x-side*1.68,aw-.49,pz,.11,.88,.1,trim,0,0,-side*.76)
      }
+     if(i===10||i===3||i===4)hang(i,x-side*1.94,aw+.01,z+w*.205,side);
      if(style===0){
        for(let k=0;k<20;k++)bar(x-side*1.91,3.53,z-w*.47+w*.94*k/19,.06,1,.055,trim);
        bar(x-side*1.91,4.06,z,.14,.15,w,0x95603c);
@@ -260,6 +299,17 @@ export async function makeStreet(root,names,notify,atDoor,lang,onLost,mix=()=>{}
  }
  let lastDraw=performance.now(),lane=-4;
  function animate(t){
+   for(const a of swinging){
+     const p=a.pivot,dz=Math.abs(camera.position.z-p.position.z);
+     p.visible=reduced.matches||dz<38;
+     if(!p.visible)continue;
+     const wave=Math.sin(t*2.78+a.i*.89),gust=.63+.37*Math.sin(.77*t+a.i*.27);
+     p.rotation.x=.208*wave*gust+.028*Math.sin(t*4.93+a.i);
+     if(t>nextCreak&&wave>.94&&a.last<=.94&&gust>.64&&Math.hypot(camera.position.x-p.position.x,dz)<7){
+       trip('creak');nextCreak=t+11
+     }
+     a.last=wave
+   }
    rotor.rotation.z=-(t*.43+.29*Math.sin(t*.53));
    const v=((t+1.32)%17),f=v/6.5;
    if(v>6.5)lane=Math.round((camera.position.z-13)/8)*8;
